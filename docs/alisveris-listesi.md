@@ -75,7 +75,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 **Burgu kontrol listesi** (dükkânda, tellerle ve kumpasla):
 - [ ] **E teli (en kalını) milin deliğinden geçiyor mu?** Uç gerilip incelerek geçse de olur.
-- [ ] Delik **milin içinden enine** mi geçiyor? Tepeden dikey delik + yarıklı (eski Fender) tipi olmasın.
+- [ ] Milin deliği **enine** de olabilir, **tepeden dikey + yarıklı** (Fender tipi) da. 🆕 Kala'nın kendi U-Bass burgusu (özel Hipshot Ultralite) da tepeden delikli. Tel deliğe sığmazsa delik matkapla 4–4,5 mm'ye büyütülür.
 - [ ] **Mil çapı ≥ 9–10 mm** mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
 - [ ] **2 sol + 2 sağ** mı (ya da yönü çevrilebilen tipte mi)?
 - [ ] Burgu gövdesi sap boyunca **≤ 40 mm** mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)
