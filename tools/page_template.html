@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Candy Apple Mini Bass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a workshop spec sheet. The hero drawing sits on the laser bed and flips between the finished bass and its cut file. */
+:root{
+  --bg:#F6F3F3; --surface:#FFFFFF; --ink:#1E1517; --muted:#6B5E61; --line:#E3D9DA; --grid:rgba(30,21,23,.07); --grid-strong:rgba(30,21,23,.13);
+  --candy:#B3131D; --candy-deep:#6E0910; --candy-hi:#F0525A; --sheen:rgba(255,255,255,.42);
+  --cut:#D9341C; --etch:#1F5BD0;
+  --birch:#EAD7B5; --birch-edge:#BE9F6C; --walnut:#4B3226; --silver:#B4B8BF; --string:#141012;
+  --hw:#1A1618; --hw-hi:#3A3437;
+  --ok:#2E7D4F; --wait:#A86A00; --compare:#8E8285; --on-candy:#FFFFFF;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151012; --surface:#1F181A; --ink:#F2EAEA; --muted:#A8999C; --line:#3A2E31; --grid:rgba(242,234,234,.07); --grid-strong:rgba(242,234,234,.14);
+    --candy:#C81E28; --candy-deep:#5E070D; --candy-hi:#FF6B72; --sheen:rgba(255,255,255,.30);
+    --cut:#FF6A45; --etch:#7AA7FF;
+    --birch:#D2BC93; --birch-edge:#A88E62; --walnut:#5A3E30; --silver:#9EA3AB; --string:#0A0809;
+    --hw:#0E0C0D; --hw-hi:#2E282B;
+    --ok:#5BC48A; --wait:#E3A94A; --compare:#7D7073;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151012; --surface:#1F181A; --ink:#F2EAEA; --muted:#A8999C; --line:#3A2E31; --grid:rgba(242,234,234,.07); --grid-strong:rgba(242,234,234,.14);
+  --candy:#C81E28; --candy-deep:#5E070D; --candy-hi:#FF6B72; --sheen:rgba(255,255,255,.30);
+  --cut:#FF6A45; --etch:#7AA7FF;
+  --birch:#D2BC93; --birch-edge:#A88E62; --walnut:#5A3E30; --silver:#9EA3AB; --string:#0A0809;
+  --hw:#0E0C0D; --hw-hi:#2E282B;
+  --ok:#5BC48A; --wait:#E3A94A; --compare:#7D7073;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--candy);text-underline-offset:2px}
+a:hover{color:var(--candy-hi)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--etch);outline-offset:2px}
+p{margin:0}
+
+.hero .wrap{padding-block:48px 28px}
+.eyebrow{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(3.1rem,11vw,7.4rem);line-height:.86;letter-spacing:.005em;text-transform:uppercase;margin:0;text-wrap:balance}
+h1 .candy{color:var(--candy);background:linear-gradient(100deg,var(--candy-deep) 0%,var(--candy) 28%,var(--candy-hi) 46%,var(--candy) 60%,var(--candy-deep) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{max-width:62ch;font-size:1.15rem;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+.chip.ok::before{background:var(--ok)}
+.chip.wait::before{background:var(--wait)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0}
+.specs div{background:var(--surface);padding:12px 14px;min-width:0}
+.specs dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.specs dd{margin:4px 0 0;font-family:var(--f-display);font-weight:600;font-size:1.55rem;line-height:1.05}
+.specs dd small{display:block;font-family:var(--f-body);font-size:.8rem;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.35}
+
+section{border-top:1px solid var(--line)}
+section > .wrap{padding-block:44px}
+.sec-head{display:grid;gap:8px;margin-bottom:24px}
+.kicker{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--candy)}
+h2{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5.4vw,3.2rem);line-height:.95;text-transform:uppercase;margin:0;text-wrap:balance}
+.sec-head p{max-width:65ch;color:var(--muted)}
+h3{font-family:var(--f-display);font-weight:600;font-size:1.45rem;line-height:1.1;margin:0}
+
+.fig{margin:0;background:var(--surface);border:1px solid var(--line);min-width:0}
+.fig-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.note{font-family:var(--f-mono);font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.toggle button{font:500 .9rem var(--f-body);padding:8px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.toggle button+button{border-left:1px solid var(--line)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll svg{display:block;width:100%;height:auto}
+#bass{min-width:720px}
+.fig figcaption{padding:12px 14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.mk{display:inline-block;width:26px;height:0;border-top:2px solid var(--cut)}
+.mk.etch{border-top-color:var(--etch);border-top-width:1.5px}
+.mk.hidden{border-top:1.5px dashed var(--etch)}
+.zn{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--etch);border-radius:50%;font:600 .7rem var(--f-mono);color:var(--etch)}
+.fig[data-view="finished"] .v-laser{display:none}
+.fig[data-view="laser"] .v-finished{display:none}
+
+.s-cut{fill:none;stroke:var(--cut);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+.s-etch{fill:none;stroke:var(--etch);stroke-width:.8}
+.s-hidden{fill:none;stroke:var(--etch);stroke-width:.8;stroke-dasharray:4 3}
+.s-lead{fill:none;stroke:var(--muted);stroke-width:.5}
+.gridline{fill:none;stroke:var(--grid);stroke-width:.4}
+.gridline-strong{fill:none;stroke:var(--grid-strong);stroke-width:.6}
+.t-lab{font-family:var(--f-mono);font-size:8px;fill:var(--muted)}
+.zone circle{fill:var(--surface);stroke:var(--etch);stroke-width:.8}
+.zone text{fill:var(--etch);font-family:var(--f-mono);font-size:7px;font-weight:600}
+
+.scalecmp{display:grid;gap:10px;padding:16px 14px;border-top:1px solid var(--line)}
+.scalecmp .row{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:12px;align-items:center}
+.scalecmp .lab{font-size:.88rem}
+.track{height:10px;background:var(--bg);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--compare)}
+.track i.mini{background:var(--candy)}
+.scalecmp .val{font-family:var(--f-mono);font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+
+.evo .stage{position:relative;aspect-ratio:16/9;max-width:100%;background:radial-gradient(ellipse at 50% 40%,var(--surface) 0%,var(--bg) 80%)}
+@media (max-width:640px){.evo .stage{aspect-ratio:4/3}}
+.evo canvas{display:block;width:100%;height:100%;cursor:grab}
+.evo canvas:active{cursor:grabbing}
+.evo-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.evo-ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.evo-ctrl input[type=range]{flex:1 1 200px;min-width:0;accent-color:var(--candy)}
+.btn{font:600 .92rem var(--f-body);padding:9px 18px;border-radius:8px;border:0;background:var(--candy);color:var(--on-candy);cursor:pointer;min-width:132px}
+.btn:hover{background:var(--candy-deep)}
+.evo-cap{display:grid;gap:4px;padding:14px;border-top:1px solid var(--line);min-height:92px;align-content:start}
+.evo-cap b{font-family:var(--f-display);font-size:1.55rem;font-weight:600;line-height:1.1}
+.evo-cap span{color:var(--muted);max-width:70ch}
+.evo-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media (max-width:720px){.evo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.evo-steps li{display:flex}
+.evo-steps button{flex:1;text-align:left;background:var(--surface);border:0;padding:10px 12px;font:500 .92rem var(--f-body);color:var(--ink);cursor:pointer;display:grid;gap:2px;align-content:start}
+.evo-steps button:hover{background:var(--bg)}
+.evo-steps .sn{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.evo-steps button[aria-current="step"]{background:var(--bg);box-shadow:inset 0 -3px 0 var(--candy)}
+
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shot{overflow:hidden}
+.shot.wide{grid-column:1 / -1}
+.shot img,.shot video{display:block;width:100%;height:auto;max-width:100%;background:var(--bg)}
+@media (max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+#stack{min-width:620px}
+#section{min-width:560px}
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0 0}
+.decisions div{background:var(--surface);padding:16px;min-width:0;display:grid;gap:6px;align-content:start}
+.decisions dt{font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.1}
+.decisions dd{margin:0;font-size:.95rem;color:var(--muted)}
+
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.mark{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.mark svg{width:56px;height:40px;display:block;background:var(--surface);border:1px solid var(--line)}
+.mark b{display:block;font-weight:600}
+.mark span{font-size:.92rem;color:var(--muted)}
+.card{margin-top:28px;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr)}
+.card-id{padding:20px;border-right:1px dashed var(--etch);display:grid;align-content:start;gap:8px}
+.card-id .big{font-family:var(--f-display);font-weight:800;font-size:4rem;line-height:.85;color:var(--etch)}
+.card-id .lbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card-body{padding:20px;display:grid;gap:14px;min-width:0}
+.card-body dl{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:8px 16px;margin:0}
+.card-body dt{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.card-body dd{margin:0}
+@media (max-width:640px){
+  .card{grid-template-columns:minmax(0,1fr)}
+  .card-id{border-right:0;border-bottom:1px dashed var(--etch);grid-template-columns:auto minmax(0,1fr);align-items:end}
+  .card-body dl{grid-template-columns:minmax(0,1fr)}
+  .card-body dt{padding-top:0}
+}
+
+#ruler{min-width:660px}
+.frets{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.frets > div{background:var(--surface);padding:10px 12px;font-variant-numeric:tabular-nums}
+.frets .n{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frets .d{font-family:var(--f-mono);font-size:1rem;font-weight:500}
+.frets .g{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:620px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tbody th{font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.group th{background:var(--bg);font-family:var(--f-display);font-weight:600;font-size:1.15rem;letter-spacing:.01em}
+tr.sub td,tr.sub th{font-weight:600;border-bottom-width:2px}
+.tr-note{color:var(--muted);font-size:.85rem}
+.tk{font-style:italic;color:var(--muted)}
+.scen{display:grid;gap:12px;margin-top:28px}
+.scen .row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:14px;align-items:center}
+.scen .lab{font-size:.92rem}
+.scen .lab small{display:block;color:var(--muted);font-size:.8rem}
+.scen .track{height:16px}
+.scen .track i{background:var(--candy)}
+.scen .track i.cmp{background:repeating-linear-gradient(135deg,var(--compare) 0 4px,transparent 4px 8px)}
+.scen .val{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:14px}
+.axis .ticks{position:relative;height:18px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.axis .ticks span{position:absolute;top:0;transform:translateX(-50%)}
+.axis .ticks span:first-child{transform:none}
+.axis .ghost{visibility:hidden;font-family:var(--f-mono);font-weight:500}
+@media (max-width:640px){
+  .scen .row,.axis{grid-template-columns:minmax(0,1fr) auto}
+  .scen .lab{grid-column:1 / -1}
+  .axis > :first-child{display:none}
+}
+
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.plan li{background:var(--surface);display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start}
+.plan .when{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:4px}
+.plan .when b{display:block;font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--ink);font-weight:800}
+.plan .what b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.15}
+.plan .what span{color:var(--muted);font-size:.94rem}
+.plan li.hold{background:var(--bg)}
+.plan li.gift .when b,.plan li.gift .what b{color:var(--candy)}
+@media (max-width:560px){.plan li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.checks li{background:var(--surface);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 16px;align-items:start}
+.checks input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok)}
+.checks label{cursor:pointer}
+.checks b{display:block}
+.checks span{font-size:.92rem;color:var(--muted)}
+.count{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);margin-top:12px}
+
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px;margin:0;padding:0;list-style:none}
+.open li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.open li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;border:2px solid var(--wait)}
+.open b{display:block}
+.open span{color:var(--muted);font-size:.94rem}
+
+footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Anniversary gift · design draft · 15 October 2026 · private, keep local</p>
+    <h1><span class="candy">Candy Apple</span><br>Mini Bass</h1>
+    <p class="lede">A 20-inch bass traced from the Ibanez SR300EB, cut from birch plywood on Mom's laser and finished in candy apple red. It is her first instrument, so every choice favours easy playing over showing off.</p>
+    <div class="chips">
+      <span class="chip ok">Agreed: SR outline, construction, hand-work guides, parts, 1 November</span>
+      <span class="chip wait">Waiting for review: 17-day schedule, workshop evenings</span>
+    </div>
+    <dl class="specs">
+      <div><dt>Scale</dt><dd>508 mm<small>20 in, nut to saddle</small></dd></div>
+      <div><dt>Frets</dt><dd>20 + zero fret<small>laser-cut slots</small></dd></div>
+      <div><dt>Strings</dt><dd>E A D G<small>Kala Pahoehoe, soft and black</small></dd></div>
+      <div><dt>Sound</dt><dd>Piezo + volume<small>Artec preamp, Midex 20 W amp</small></dd></div>
+      <div><dt>Length</dt><dd>__LEN__ mm<small>SR300EB body at 0.7</small></dd></div>
+      <div><dt>Gift</dt><dd>1 Nov<small>anniversary, 17 days out</small></dd></div>
+    </dl>
+  </div>
+</header>
+
+<section id="drawing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Design §1 · Form</span>
+      <h2>Traced from the real SR300EB</h2>
+      <p>The outline comes from Ibanez's own front photo of the candy apple SR300EB. Its 24 frets set the scale (2.140 px per mm, within about 1.6 mm). The body is shrunk to 0.7 around the bridge and the headstock to 0.85 around the nut, with the throat widened for the thicker strings.</p>
+    </div>
+    <figure class="fig" id="bassfig" data-view="finished">
+      <div class="fig-bar">
+        <div class="toggle" role="group" aria-label="Drawing view">
+          <button type="button" id="view-finished" data-view="finished" aria-pressed="true">Finished look</button>
+          <button type="button" id="view-laser" data-view="laser" aria-pressed="false">Laser view</button>
+        </div>
+        <span class="note">grid = 10 mm · 1 unit = 1 mm</span>
+      </div>
+      <div class="scroll">
+        <svg id="bass" viewBox="-14 -164 746 330" role="img" aria-label="Top view of the mini bass, tail on the left and headstock on the right, drawn to scale in millimetres">
+          <defs>
+            <linearGradient id="candyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color:var(--candy-deep)"/>
+              <stop offset=".42" style="stop-color:var(--candy)"/>
+              <stop offset=".6" style="stop-color:var(--candy-hi)"/>
+              <stop offset=".76" style="stop-color:var(--candy)"/>
+              <stop offset="1" style="stop-color:var(--candy-deep)"/>
+            </linearGradient>
+            <radialGradient id="sheen" cx=".36" cy=".28" r=".5">
+              <stop offset="0" style="stop-color:var(--sheen)"/>
+              <stop offset="1" style="stop-color:var(--sheen);stop-opacity:0"/>
+            </radialGradient>
+            <pattern id="grid10" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="gridline"/></pattern>
+            <pattern id="grid50" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="gridline-strong"/></pattern>
+          </defs>
+        </svg>
+      </div>
+      <figcaption>
+        <div class="legend" id="legend-finished">
+          <span>Candy apple red over silver on the body and headstock face, with her name left in bare wood through a laser-cut stencil. Natural birch neck, dark fretboard, black acrylic pickup covers and bridge. The one knob is a real volume control.</span>
+        </div>
+        <div class="legend" id="legend-laser" hidden>
+          <span><i class="mk"></i>cut</span>
+          <span><i class="mk etch"></i>etched line</span>
+          <span><i class="mk hidden"></i>hidden inside the body</span>
+          <span><i class="zn">1</i>body edges</span>
+          <span><i class="zn">2</i>neck back</span>
+          <span><i class="zn">3</i>heel</span>
+          <span><i class="zn">4</i>headstock edges</span>
+        </div>
+      </figcaption>
+      <div class="scalecmp" aria-label="Scale length comparison, drawn to scale">
+        <div class="row"><span class="lab">Ibanez SR300EB</span><span class="track"><i style="width:100%"></i></span><span class="val">864 mm · 34 in</span></div>
+        <div class="row"><span class="lab">This bass</span><span class="track"><i class="mini" style="width:58.8%"></i></span><span class="val">508 mm · 20 in</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="evolution">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Build sequence · 3D</span>
+      <h2>Watch it come together</h2>
+      <p>Eight steps from flat plywood to a strung bass, about 35 seconds end to end. Drag the model to turn it, or tap a step to jump there.</p>
+    </div>
+    <figure class="fig evo">
+      <div class="stage" id="evo-stage">
+        <canvas id="evo-canvas" role="img" aria-label="3D model of the bass, built step by step"></canvas>
+        <p class="evo-fallback" id="evo-fallback" hidden>The 3D view needs WebGL. The step list below still walks through the build.</p>
+      </div>
+      <div class="evo-ctrl">
+        <button type="button" class="btn" id="evo-play">Play the build</button>
+        <input type="range" id="evo-tl" min="0" max="1000" value="1000" aria-label="Build timeline">
+        <span class="note" id="evo-time">Step 8 of 8</span>
+      </div>
+      <div class="evo-cap" aria-live="polite"><b id="evo-title">Ready</b><span id="evo-text">Strung, tuned and waiting for the six usable checks.</span></div>
+      <ol class="evo-steps" id="evo-steps" aria-label="Build steps"></ol>
+    </figure>
+  </div>
+</section>
+
+<section id="renders">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Blender · Cycles</span>
+      <h2>What it will look like</h2>
+      <p>Photoreal renders built from the same traced geometry: candy red over a metallic base under clear coat, oiled birch neck, stained fretboard, black acrylic and chrome. Rendered on this laptop's GPU.</p>
+    </div>
+    <div class="shots">
+      <figure class="fig shot wide"><img src="renders/hero.png" alt="Three-quarter view of the candy apple red mini bass on a grey backdrop" loading="lazy"><figcaption>Hero view</figcaption></figure>
+      <figure class="fig shot wide"><img src="renders/compare_sr300eb.png" alt="The real Ibanez SR300EB above the mini bass render, both at the same scale" loading="lazy"><figcaption>Next to the real SR300EB, same millimetres per pixel</figcaption></figure>
+      <figure class="fig shot"><img src="renders/headstock.png" alt="Headstock close-up with her name in bare wood through the red paint" loading="lazy"><figcaption>Headstock with her name</figcaption></figure>
+      <figure class="fig shot"><img src="renders/body_closeup.png" alt="Close-up of bridge, pickup covers and volume knob" loading="lazy"><figcaption>Bridge, covers and the one real knob</figcaption></figure>
+      <figure class="fig shot wide"><video src="renders/turntable.mp4" controls loop muted playsinline preload="metadata" poster="renders/turntable/f000.png"></video><figcaption>Turntable, 72 frames</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Design §2 · Construction</span>
+      <h2>Six layers of birch, glued on pins</h2>
+      <p>Every wooden part is 6 mm plywood cut flat on the laser. The precision lives in the cut files, so the hand work is mostly removing marked wood.</p>
+    </div>
+    <div class="two">
+      <figure class="fig">
+        <div class="fig-bar"><h3>Layer stack, front to back</h3><span class="note">thickness drawn 4.6× taller</span></div>
+        <div class="scroll">
+          <svg id="stack" viewBox="0 0 760 232" role="img" aria-label="Side view of the six layers: fretboard, layers A and B running the full length, and three body-only layers with a chamber and a battery hatch"></svg>
+        </div>
+        <figcaption>Layers A and B run the whole length, so the neck goes through the body with no joint. Layers 1 to 3 hold the chamber, the battery pocket and the jack channel.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-bar"><h3>Neck cross-section</h3><span class="note">to scale, mid-neck</span></div>
+        <div class="scroll">
+          <svg id="section" viewBox="-80 -14 170 48" role="img" aria-label="Neck cross-section: fretboard on top, layers A and B below with hatched corners to rasp away, and a blue target curve">
+            <defs>
+              <pattern id="hatch" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="1.6" height="1.6" style="fill:var(--birch)"/>
+                <line x1="0" y1="0" x2="0" y2="1.6" style="stroke:var(--etch);stroke-width:.45"/>
+              </pattern>
+            </defs>
+            <rect x="-21" y="12" width="42" height="6" style="fill:url(#hatch);stroke:var(--birch-edge);stroke-width:.3"/>
+            <rect x="-24" y="6" width="48" height="6" style="fill:url(#hatch);stroke:var(--birch-edge);stroke-width:.3"/>
+            <path d="M-24,6 A24,12 0 0 0 24,6 Z" style="fill:var(--birch)"/>
+            <line x1="-20.78" y1="12" x2="20.78" y2="12" style="stroke:var(--birch-edge);stroke-width:.4"/>
+            <circle cx="-8" cy="9" r="3" style="fill:var(--silver)"/>
+            <circle cx="8" cy="9" r="3" style="fill:var(--silver)"/>
+            <path d="M-24,6 A24,12 0 0 0 24,6" style="fill:none;stroke:var(--etch);stroke-width:.5"/>
+            <rect x="-24" y="0" width="48" height="6" style="fill:var(--walnut)"/>
+            <circle cx="-18" cy="-5.2" r="2.2" style="fill:var(--string)"/>
+            <circle cx="-6" cy="-4.9" r="1.9" style="fill:var(--string)"/>
+            <circle cx="6" cy="-4.6" r="1.6" style="fill:var(--string)"/>
+            <circle cx="18" cy="-4.3" r="1.3" style="fill:var(--string)"/>
+            <g style="font:2.6px var(--f-mono);fill:var(--muted)">
+              <line x1="-27" y1="0" x2="-27" y2="18" style="stroke:var(--muted);stroke-width:.25"/>
+              <line x1="-28" y1="0" x2="-26" y2="0" style="stroke:var(--muted);stroke-width:.25"/>
+              <line x1="-28" y1="18" x2="-26" y2="18" style="stroke:var(--muted);stroke-width:.25"/>
+              <text x="-30" y="10" text-anchor="end">18 mm deep</text>
+              <text x="-30" y="16.5" text-anchor="end" style="fill:var(--etch)">hatched: rasp away</text>
+              <text x="27" y="3.9">fretboard, stained, laser-slotted</text>
+              <text x="27" y="9.9">layer A, aluminium rods inside</text>
+              <text x="27" y="15.9">layer B, cut narrower</text>
+              <text x="-30" y="-3.4" text-anchor="end">strings E A D G</text>
+              <line x1="-24" y1="22" x2="24" y2="22" style="stroke:var(--muted);stroke-width:.25"/>
+              <line x1="-24" y1="21" x2="-24" y2="23" style="stroke:var(--muted);stroke-width:.25"/>
+              <line x1="24" y1="21" x2="24" y2="23" style="stroke:var(--muted);stroke-width:.25"/>
+              <text x="0" y="26.4" text-anchor="middle">48 mm wide</text>
+              <text x="0" y="31.2" text-anchor="middle" style="fill:var(--etch)">blue line: final shape, checked with a laser-cut gauge</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>The glue line between A and B ends up as an even stripe along the neck when the curve is right. That stripe is your progress bar.</figcaption>
+      </figure>
+    </div>
+    <dl class="decisions">
+      <div><dt>Neck through the body</dt><dd>Layers A and B are cut in one piece with the neck and headstock, so there is no neck joint to fit.</dd></div>
+      <div><dt>Alignment pins</dt><dd>Every layer has three 6 mm dowel holes, placed under the bridge and the pickup covers so none show on the finished bass.</dd></div>
+      <div><dt>Stepped neck</dt><dd>Layer B is cut narrower than layer A, so the stack already roughs out the rounded back before you touch a rasp.</dd></div>
+      <div><dt>Laser fret slots</dt><dd>Twenty slots that stop 2 mm short of the fretboard edges. The board stays in one piece and every fret lands on the formula.</dd></div>
+      <div><dt>Zero fret</dt><dd>A fret at the nut sets string height there. A laser-cut comb behind it only spaces the strings, so no nut filing.</dd></div>
+      <div><dt>Acrylic saddles</dt><dd>Three or four saddles cut from hard black acrylic in 0.3 mm height steps. Hard material keeps the piezo sound clear.</dd></div>
+      <div><dt>Screwed-on bridge</dt><dd>Clamped, strung and checked at the 12th fret, then screwed down in place. The strings go back on the same day.</dd></div>
+      <div><dt>Jack channel, no drilling</dt><dd>The output jack sits in a channel cut through layers 2 and 3, so the tail needs no long drill hole.</dd></div>
+      <div><dt>SR looks, all real</dt><dd>Black acrylic pickup covers with etched pole pieces, and one knob that is a real volume control. No fake knobs.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Design §2b · Hand-work guides</span>
+      <h2>Colour by numbers, in wood</h2>
+      <p>The laser etches the instructions onto the parts. Each mark means one thing, and each numbered zone has a step card in the build guide.</p>
+    </div>
+    <div class="marks">
+      <div class="mark">
+        <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M8 30 C 18 6, 38 6, 48 30" class="s-cut" style="stroke-width:2"/></svg>
+        <div><b>Red line: cut</b><span>The laser does it. Nothing for you to do.</span></div>
+      </div>
+      <div class="mark">
+        <svg viewBox="0 0 56 40" aria-hidden="true"><line x1="6" y1="20" x2="50" y2="20" style="stroke:var(--etch);stroke-width:1.5"/></svg>
+        <div><b>Blue line: stop line</b><span>Sand or round the edge until you reach it, then stop.</span></div>
+      </div>
+      <div class="mark">
+        <svg viewBox="0 0 56 40" aria-hidden="true"><defs><pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--etch);stroke-width:1.2"/></pattern></defs><rect x="6" y="8" width="44" height="24" style="fill:url(#h2)"/></svg>
+        <div><b>Hatching: remove</b><span>Rasp until the hatching is gone. That is exactly enough.</span></div>
+      </div>
+      <div class="mark">
+        <svg viewBox="0 0 56 40" aria-hidden="true"><circle cx="28" cy="20" r="12" style="fill:none;stroke:var(--etch);stroke-width:1.5"/><text x="28" y="25" text-anchor="middle" style="font:600 14px var(--f-mono);fill:var(--etch)">2</text></svg>
+        <div><b>Circled number: zone</b><span>Open step card 2 before you start on that area.</span></div>
+      </div>
+    </div>
+    <article class="card" aria-label="Example step card">
+      <div class="card-id"><span class="lbl">Step card</span><span class="big">2</span><span class="lbl">Neck back</span></div>
+      <div class="card-body">
+        <dl>
+          <dt>Tools</dt><dd>Flat side of the Bosch rasp, then 120-grit paper on a laser-cut block.</dd>
+          <dt>Do</dt><dd>Work along the neck, never across it. Take the hatched corners of layer B first, then the hatched edge of layer A.</dd>
+          <dt>Done when</dt><dd>No hatching is left, the A/B glue line shows as an even stripe, and gauges N3, N7 and N12 sit with no light under them.</dd>
+          <dt>Too far if</dt><dd>A gauge rocks, or you see a dip in the stripe. Stop, switch to 180-grit, and only sand where the gauge touches.</dd>
+        </dl>
+        <p class="tr-note">Practise this card first on the 10 cm neck sample cut on calibration day.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="frets">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Fret map · 508 mm scale</span>
+      <h2>Where every fret lands</h2>
+      <p>Distance from the zero fret, from d = 508 × (1 − 2<sup>−n/12</sup>). Twenty frets so the fretboard runs onto the body the way the SR's does. The laser places each slot to about ±0.05 mm.</p>
+    </div>
+    <figure class="fig">
+      <div class="scroll">
+        <svg id="ruler" viewBox="-16 -30 542 58" role="img" aria-label="Ruler from nut to saddle with the 20 fret positions marked"></svg>
+      </div>
+    </figure>
+    <div class="frets" id="fretgrid"></div>
+  </div>
+</section>
+
+<section id="costs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Design §3 · Parts</span>
+      <h2>What to buy, in lira</h2>
+      <p>Prices seen on the linked pages on 15 October 2026. Campaign prices can end. Order the strings first: they get measured before anything is cut.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Part</th><th>Pick</th><th class="num">TL</th></tr></thead>
+        <tbody>
+          <tr class="group"><th colspan="3">Instrument</th></tr>
+          <tr><th>Strings</th><td><a href="https://www.hepsiburada.com/kala-road-toad-pahoehoe-u-bass-tel-seti-pm-HBC0000EA2NGF">Kala Road Toad Pahoehoe</a>, Hepsiburada <span class="tr-note">· campaign price, order first</span></td><td class="num">2.234</td></tr>
+          <tr><th>Tuners, 2+2</th><td><a href="https://www.n11.com/urun/bas-gitar-burgusu-sag-gabbr-4921188">Extreme GABBL/GABBR ×4</a>, n11 <span class="tr-note">· chrome; the SR's are black</span></td><td class="num">1.529</td></tr>
+          <tr><th>Fret wire</th><td><a href="https://www.gitarparca.com/maxtone-fw-2-22mm-gitar-fret-24-adet">Maxtone FW-2, 24 pieces</a>, gitarparca <span class="tr-note">· 21 needed</span></td><td class="num">554</td></tr>
+          <tr><th>6 mm birch ply</th><td><a href="https://www.trendyol.com/hus-kontrplakk/hus-kontrplak-lazer-kesim-2li-set-hobi-dek-6mm-p-1215656162">2 sheets, 75 × 80 cm</a>, Trendyol <span class="tr-note">· free if Mom has offcuts</span></td><td class="num">1.600</td></tr>
+          <tr><th>Dowels</th><td><a href="https://www.trendyol.com/ncy/ahsap-kavela-cita-cubuk-kavela-1-kalite-yivsiz-6-mm-20-cm-20-adet-p-801927363">6 mm kavela, 20 pieces</a>, Trendyol</td><td class="num">199</td></tr>
+          <tr><th>Strap buttons</th><td><a href="https://www.gitarparca.com/daddario-aski-pimi-siyah">D'Addario, black</a>, gitarparca</td><td class="num">149</td></tr>
+          <tr><th>Black acrylic, 3 mm</th><td><a href="https://cannasstore.com/urun/siyah-pleksi-levha/">Cannas, 35 × 50 cm</a> <span class="tr-note">· covers, saddles, bridge, comb, battery cover; free if Mom has some</span></td><td class="num">376</td></tr>
+          <tr><th>Aluminium rods</th><td><a href="https://www.sanayideposu.com/urun/6-mm-aluminyum-cubuk">6 mm round rod, 6063</a>, Sanayi Deposu <span class="tr-note">· nobody sells 6×6 bar; round rod fits the same 6 mm channel</span></td><td class="num">220</td></tr>
+          <tr><th>Volume knob</th><td><a href="https://www.gencmuzik.com.tr/valencia-mnb2bk-gitar-pot-dugme-basligi-kubbeli-metal-siyah-1-p-span-style-font-size-small-gitar-pot-dugme-basligi-siyah-span-p-">Valencia MNB2 black dome</a>, Genç Müzik <span class="tr-note">· order after the Artec arrives and its shaft is measured</span></td><td class="num">268</td></tr>
+          <tr class="sub"><th>Subtotal</th><td></td><td class="num">≈ 7.127</td></tr>
+
+          <tr class="group"><th colspan="3">Small supplies</th></tr>
+          <tr><th>9V battery</th><td><a href="https://www.amazon.com.tr/dp/B0GNSQCCC8">I-Gen 6LR61 alkaline</a>, Amazon</td><td class="num">127</td></tr>
+          <tr><th>Epoxy</th><td><a href="https://www.amazon.com.tr/dp/B0FDF9PGFY">Selsil 5-minute syringe</a>, Amazon <span class="tr-note">· glues the rods into layer A</span></td><td class="num">240</td></tr>
+          <tr><th>Magnets, 10 × 3 mm</th><td><a href="https://www.amazon.com.tr/dp/B0FGQ9TGRJ">Alkatronik, 4 with countersunk holes</a>, Amazon <span class="tr-note">· battery cover</span></td><td class="num">148</td></tr>
+          <tr><th>Screws</th><td><a href="https://www.amazon.com.tr/dp/B0F8QXGB36">Meridyen 3.5 × 16, 10 pieces</a>, Amazon <span class="tr-note">· bridge; heads blacked with a marker</span></td><td class="num">99</td></tr>
+          <tr><th>Fretboard stain</th><td><a href="https://www.ehobici.com/urun/cadence-renkli-vernik-90ml-cv07-venge-20910">Cadence Venge, 90 ml, water-based</a>, ehobici <span class="tr-note">· near black, like the SR's board</span></td><td class="num">145</td></tr>
+          <tr><th>CA glue</th><td><a href="https://www.amazon.com.tr/dp/B07BTLFSLV">Pattex Super, 3 g</a>, Amazon <span class="tr-note">· frets and acrylic parts</span></td><td class="num">60</td></tr>
+          <tr class="sub"><th>Subtotal</th><td></td><td class="num">≈ 818</td></tr>
+
+          <tr class="group"><th colspan="3">Pickup and amp</th></tr>
+          <tr><th>Preamp with volume</th><td><a href="https://www.hepsiburada.com/artec-epp-plus-a-preamfi-ve-jack-girisi-pm-HBC000066I88T">Artec EPP-PLUS-A</a>, Hepsiburada <span class="tr-note">· <a href="http://artecsound.com/acou/epp.htm">Artec lists it</a> with the piezo cable included</span></td><td class="num">3.610</td></tr>
+          <tr><th>Piezo strip</th><td>Only if the Artec arrives without one: <a href="https://www.trendyol.com/raymond-joes/pp603-akustik-gitar-esikalti-manyetik-piezo-6-9cm-p-209200509">Raymond Joes PP603</a> 630 or <a href="https://www.gitarparca.com/shadow-sh-1140-akustik-gitar-piezo-alt-esik-manyetigi">Shadow SH1140</a> 1.287</td><td class="num">–</td></tr>
+          <tr><th>Amp</th><td><a href="https://www.trendyol.com/midex/midex-rpa-20bk-hd-bas-gitar-amfisi-20-watt-kulaklik-ve-jak-kablosu-dahil-p-34790487">Midex RPA-20, 20 W bass amp</a>, Trendyol <span class="tr-note">· headphones and cable included</span></td><td class="num">4.620</td></tr>
+          <tr class="sub"><th>Subtotal</th><td></td><td class="num">≈ 8.230</td></tr>
+
+          <tr class="group"><th colspan="3">Finish</th></tr>
+          <tr><th>Primer</th><td><a href="https://www.hepsiburada.com/motip-gri-renkli-universal-akrilik-sprey-astar-500-ml-yuksek-kapaticilik-ve-kolay-uygulama-p-HBCV00004W2BNZ">Motip grey primer</a></td><td class="num">430</td></tr>
+          <tr><th>Silver base</th><td><a href="https://www.hepsiburada.com/motip-carat-sprey-boya-metalik-gumus-400-ml-p-HBCV00004T1XWW">Motip Carat metallic silver</a></td><td class="num">444</td></tr>
+          <tr><th>Candy red ×2</th><td><a href="https://www.hepsiburada.com/motip-transparan-sprey-boya-kirmizi-400-ml-stop-boyasi-p-HBCV00004W2BNX">Motip transparent red</a> <span class="tr-note">· tail-light tint, tested on a scrap panel first</span></td><td class="num">1.200</td></tr>
+          <tr><th>Gloss clear</th><td><a href="https://www.hepsiburada.com/motip-akrilik-vernik-500-ml-made-in-holland-04313066-pm-otev04313066">Motip acrylic clear</a></td><td class="num">439</td></tr>
+          <tr><th>Neck oil, tape</th><td><a href="https://www.trendyol.com/hemel/kitchenware-oil-clear-seffaf-ahsap-mutfak-gerecleri-yagi-0-175-ml-p-107544524">Hemel wood oil</a>, <a href="https://www.koctas.com.tr/luna-maskeleme-bandi/p/1000168085">Luna masking tape</a></td><td class="num">553</td></tr>
+          <tr class="sub"><th>Subtotal</th><td></td><td class="num">≈ 3.066</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:32px">Tools to ask Mom about</h3>
+    <p class="tr-note" style="margin:6px 0 14px">Buy only what she does not have. She already has a drill, and the laser makes the drill guides, sanding blocks and leveling beam.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Türkçe</th><th>If buying</th><th class="num">TL</th></tr></thead>
+        <tbody>
+          <tr><th>Clamps, 4</th><td class="tk">İşkence</td><td><a href="https://www.koctas.com.tr/proxtech-yuksek-kalite-200mm-f-tipi-ahsap-celik-mobilyaci-mengene-kiskac-iskence-4lu-set-200mm/p/5000464238">Proxtech F clamps, 200 mm</a></td><td class="num">745</td></tr>
+          <tr><th>Wood glue</th><td class="tk">Ahşap tutkalı</td><td><a href="https://www.akakce.com/tutkal/en-ucuz-titebond-original-wood-glue-237ml-fiyati,740620476.html">Titebond Original</a> <span class="tr-note">· 473 ml, seller not confirmed</span></td><td class="num">~984</td></tr>
+          <tr><th>Sandpaper</th><td class="tk">Zımpara kağıdı</td><td><a href="https://www.hepsiburada.com/ugr-kagit-zimpara-su-zimpara-seti-10-parca-60-80-100-120-150-180-320-600-800-1200-a4-kagit-boyutunda-pm-HBC00004ZC1C2">UGR 60–1200 set</a> + Uniflex 320/400/600</td><td class="num">486</td></tr>
+          <tr><th>Rasp + files</th><td class="tk">Ahşap raspası, eğe</td><td><a href="https://www.akakce.com/ege-ege-seti/en-ucuz-bosch-1600a02zb1-3-parca-ahsap-ege-seti-fiyati,937855338.html">Bosch 3-piece rasps</a> + <a href="https://www.akakce.com/ege-ege-seti/en-ucuz-6-parca-mini-hobi-ege-seti-ahsap-oyma-marangoz-hobi-ege-torpu-seti-fiyati,741541676.html">mini files</a></td><td class="num">953</td></tr>
+          <tr><th>Digital calipers</th><td class="tk">Dijital kumpas</td><td><a href="https://www.akakce.com/kumpas/en-ucuz-rayno-ryn6122-150x0-02-mm-dijital-fiyati,1255174996.html">Rayno RYN6122</a> <span class="tr-note">· needed by Sat 17 Oct</span></td><td class="num">470</td></tr>
+          <tr><th>End nippers</th><td class="tk">Tepe keski</td><td><a href="https://www.akakce.com/yan-keski/en-ucuz-troy-21019-160-mm-tepe-keski-fiyati,205335603.html">Troy 21019</a> <span class="tr-note">· trims fret ends</span></td><td class="num">408</td></tr>
+          <tr class="sub"><th>Subtotal</th><td></td><td></td><td class="num">≈ 4.046</td></tr>
+          <tr><th class="tr-note">Optional</th><td class="tk">Gravür makinesi · Eksantrik zımpara</td><td><a href="https://www.akakce.com/gravur-makinesi/en-ucuz-attlas-att-135-g-gravur-seti-fiyati,21806043.html">Attlas rotary tool</a> 909, <a href="https://www.akakce.com/zimpara-makinesi/en-ucuz-kl-eco-ke30125ez-300-w-eksantrik-fiyati,1006849994.html">KL Eco sander</a> 1.696</td><td class="num">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:32px">Total, by what Mom already has</h3>
+    <div class="scen" aria-label="Total cost scenarios, bars drawn to scale">
+      <div class="row"><span class="lab">Buy everything</span><span class="track"><i style="width:93.2%"></i></span><span class="val">≈ 23.290 TL</span></div>
+      <div class="row"><span class="lab">Store-bought Kala U-Bass + same amp<small>for comparison</small></span><span class="track"><i class="cmp" style="width:77.6%"></i></span><span class="val">≈ 19.390 TL</span></div>
+      <div class="row"><span class="lab">Mom has the tools</span><span class="track"><i style="width:77%"></i></span><span class="val">≈ 19.240 TL</span></div>
+      <div class="row"><span class="lab">Mom has the tools and wood</span><span class="track"><i style="width:70.6%"></i></span><span class="val">≈ 17.640 TL</span></div>
+      <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:20%">5k</span><span style="left:40%">10k</span><span style="left:60%">15k</span><span style="left:80%">20k</span></span><span class="ghost">≈ 23.290 TL</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Design §5 · Schedule · waiting for review</span>
+      <h2>Seventeen days to 1 November</h2>
+      <p>Glue and paint need overnight waits, so most evenings have one short job. 28–29 October is a holiday and cargo slows down, so every order goes in by Friday 16 October.</p>
+    </div>
+    <ol class="plan">
+      <li><div class="when"><b>15–16</b>Thu–Fri Oct</div><div class="what"><b>Order everything, strings first</b><span>Ask Mom which tools and ply offcuts she has. I write the spec, the build plan and the cut-file generator.</span></div></li>
+      <li><div class="when"><b>17</b>Sat Oct</div><div class="what"><b>Measure</b><span>Strings arrive. Measure the four strings, tuner posts, fret tang, piezo strip and jack barrel with the calipers, then generate the cut files.</span></div></li>
+      <li><div class="when"><b>18–19</b>Sun–Mon Oct</div><div class="what"><b>Calibration day</b><span>Test cuts for kerf, fret-slot grip, dowel fit and acrylic saddles. Spray the paint test panel. Practise step card 2 on the 10 cm neck sample.</span></div></li>
+      <li><div class="when"><b>20</b>Tue Oct</div><div class="what"><b>Cut everything, first glue-up</b><span>All layers, fretboard, covers and jigs. Glue layers 1–3 on the pins in the evening.</span></div></li>
+      <li><div class="when"><b>21</b>Wed Oct</div><div class="what"><b>Neck layers and fretboard</b><span>Layer B, the epoxied aluminium rods and layer A in the morning. Fretboard in the evening.</span></div></li>
+      <li><div class="when"><b>22</b>Thu Oct</div><div class="what"><b>Frets</b><span>Press 21 frets into the laser slots, trim the ends, level with the laser-cut beam.</span></div></li>
+      <li><div class="when"><b>23–25</b>Fri–Sun Oct</div><div class="what"><b>Shape</b><span>Zones 1 to 4 with the step cards: edges to the stop line, neck back, heel, headstock.</span></div></li>
+      <li><div class="when"><b>26–28</b>Mon–Wed Oct</div><div class="what"><b>Paint</b><span>Primer Monday. Silver and the first candy coats Tuesday. Last candy coats and clear Wednesday. Name stencil on the headstock first.</span></div></li>
+      <li class="hold"><div class="when"><b>29</b>Thu Oct</div><div class="what"><b>Hands off: paint cures</b><span>Her birthday and Republic Day. No workshop.</span></div></li>
+      <li><div class="when"><b>30</b>Fri Oct</div><div class="what"><b>Assemble and string up</b><span>Oil the neck, fit tuners, covers, knob, piezo and jack. Clamp the bridge, check the 12th fret, screw it down, string up.</span></div></li>
+      <li><div class="when"><b>31</b>Sat Oct</div><div class="what"><b>Settle and check</b><span>Retune every few hours as the strings stretch. Run checks 2 to 5. Tune at night for the overnight check.</span></div></li>
+      <li class="gift"><div class="when"><b>1</b>Sun Nov</div><div class="what"><b>Anniversary</b><span>Morning: overnight check, final tune, wrap it. Add a note that new strings need daily tuning for a week.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="usable">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Definition of done</span>
+      <h2>It is usable when</h2>
+      <p>All six pass before it gets wrapped. Tick them off as you test; the ticks stay in this browser.</p>
+    </div>
+    <ul class="checks">
+      <li><input type="checkbox" id="u1"><label for="u1"><b>Holds its tuning overnight</b><span>Tuned to E A D G at night, within about ±10 cents in the morning.</span></label></li>
+      <li><input type="checkbox" id="u2"><label for="u2"><b>12th fret is in tune</b><span>Each string at the 12th fret is one octave above open, within about ±10 cents.</span></label></li>
+      <li><input type="checkbox" id="u3"><label for="u3"><b>No fret buzz</b><span>Every fret on every string, plucked normally, sounds clean.</span></label></li>
+      <li><input type="checkbox" id="u4"><label for="u4"><b>Clean through the amp</b><span>Plays through the Midex at a useful volume, the knob turns it smoothly up and down, and nothing crackles when the cable moves.</span></label></li>
+      <li><input type="checkbox" id="u5"><label for="u5"><b>Comfortable to hold</b><span>Sits on her lap without the neck sagging toward the floor.</span></label></li>
+      <li><input type="checkbox" id="u6"><label for="u6"><b>Strings sound even</b><span>Each open string, plucked the same way, is within about 3 dB of the others through the amp. A weak one gets a paper-thin shim under that part of the piezo.</span></label></li>
+    </ul>
+    <p class="count" id="count" aria-live="polite">0 of 6 passed</p>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Still open</span>
+      <h2>Before the spec is final</h2>
+    </div>
+    <ul class="open">
+      <li><div><b>Workshop evenings</b><span>The schedule assumes a short session at Mom's most evenings from 18 October. Which days work?</span></div></li>
+      <li><div><b>Volume control shape</b><span>Artec does not show whether the EPP-PLUS-A control is a knob or a small wheel. It gets measured on arrival and the cut files adapt: a knob hole, or a slot for the wheel.</span></div></li>
+      <li><div><b>What Mom already has</b><span>Tools from the list, 6 mm birch ply offcuts, 3 mm black acrylic and screws near the laser. Each one she has comes off the total.</span></div></li>
+      <li><div><b>Measurements on arrival</b><span>String thickness, tuner post holes, fret-wire tang, piezo strip length, jack barrel. They go into one settings file.</span></div></li>
+      <li><div><b>Black tuners</b><span>The SR uses black hardware. The tuners we found are chrome; black ones would match better if a local shop has them.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Outline traced from Ibanez's SR300EB-CA front product photo; scale fitted from its 24 frets. Prices from Hepsiburada, Trendyol, n11, Amazon.com.tr, Koçtaş, gitarparca and Akakçe, read on 15 October 2026. Kala comparison: lowest Akakçe price (14.771 TL) plus the Midex amp. Geometry is a draft until the parts are measured. This page is private: keep it on this computer.</div>
+</footer>
+
+<script type="application/json" id="geo">__GEO__</script>
+<script>
+(function(){
+  var G = JSON.parse(document.getElementById('geo').textContent);
+  var NS = 'http://www.w3.org/2000/svg';
+  var SCALE = G.scale, NUT = G.nut_x, SADDLE = G.saddle_x, NF = G.frets, NK = G.neck;
+  var NUT_Y = [-15, -5, 5, 15], BR_Y = [-24, -8, 8, 24], WIDTH = [2.4, 2.0, 1.7, 1.4];
+  function hw(x){ return NK.nut_half + (NUT - x) / (NUT - NK.heel_x) * (NK.heel_half - NK.nut_half); }
+  function fx(n){ return G.fret_x[n]; }
+  function sy(k, x){ return BR_Y[k] + (x - SADDLE) / (NUT - SADDLE) * (NUT_Y[k] - BR_Y[k]); }
+  function el(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function f(v){ return Math.round(v * 10) / 10; }
+  function poly(pts){ return 'M' + pts.map(function(p){ return p[0] + ',' + p[1]; }).join('L') + 'Z'; }
+  function text(parent, x, y, s, cls, anchor){ var t = el('text', { x: x, y: y, 'class': cls, 'text-anchor': anchor || 'start' }, parent); t.textContent = s; return t; }
+  function lead(parent, x1, y1, x2, y2){ el('path', { d: 'M' + f(x1) + ',' + f(y1) + ' L' + f(x2) + ',' + f(y2), 'class': 's-lead' }, parent); }
+  function edgeY(pts, x, sign){
+    var best = 0;
+    pts.forEach(function(p){ if (Math.abs(p[0] - x) < 3 && p[1] * sign > best) best = p[1] * sign; });
+    return best * sign;
+  }
+  function nearest(pts, x, sign){
+    var b = null, d = 1e9;
+    pts.forEach(function(p){ if (p[1] * sign > 0 && Math.abs(p[0] - x) < d){ d = Math.abs(p[0] - x); b = p; } });
+    return b;
+  }
+  var tailPt = G.body.reduce(function(a, p){ return p[0] < a[0] ? p : a; });
+  var hornPt = G.body.reduce(function(a, p){ return p[0] > a[0] ? p : a; });
+  var fbPts = [[G.neck.fretboard_end_x, -hw(G.neck.fretboard_end_x)], [NUT, -NK.nut_half], [NUT, NK.nut_half], [G.neck.fretboard_end_x, hw(G.neck.fretboard_end_x)]];
+  var DOTS = [3, 5, 7, 9, 15, 17, 19];
+  var DOWELS = [[30, 0], [85, -25], [140, 25]];
+  var BR = G.bridge, CH = G.chamber, BH = G.battery_hatch;
+  var NAME_X = NUT + 143;
+
+  var svg = document.getElementById('bass');
+
+  /* Finished look */
+  var g = el('g', { 'class': 'v-finished' }, svg);
+  el('path', { d: poly(G.body), style: 'fill:url(#candyGrad);stroke:var(--candy-deep);stroke-width:1.2' }, g);
+  el('path', { d: poly(G.body), style: 'fill:url(#sheen)' }, g);
+  el('path', { d: poly(G.head), style: 'fill:url(#candyGrad);stroke:var(--candy-deep);stroke-width:1' }, g);
+  el('path', { d: poly(fbPts), style: 'fill:var(--walnut)' }, g);
+  for (var n = 1; n <= NF; n++){ var x = fx(n), h = hw(x); el('line', { x1: f(x), y1: f(-h), x2: f(x), y2: f(h), style: 'stroke:var(--silver);stroke-width:1.6' }, g); }
+  el('line', { x1: NUT, y1: -NK.nut_half, x2: NUT, y2: NK.nut_half, style: 'stroke:var(--silver);stroke-width:2.2' }, g);
+  el('rect', { x: NUT + 2, y: -NK.nut_half + 1, width: 4, height: 2 * NK.nut_half - 2, rx: 1, style: 'fill:var(--hw)' }, g);
+  DOTS.forEach(function(n){ el('circle', { cx: f((fx(n - 1) + fx(n)) / 2), cy: 0, r: 2.4, style: 'fill:var(--birch)' }, g); });
+  [-9, 9].forEach(function(y){ el('circle', { cx: f((fx(11) + fx(12)) / 2), cy: y, r: 2.4, style: 'fill:var(--birch)' }, g); });
+  G.pickups.forEach(function(p){
+    el('rect', { x: p.x0, y: -p.half, width: f(p.x1 - p.x0), height: f(2 * p.half), rx: 6, style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:.8' }, g);
+    var cx = (p.x0 + p.x1) / 2;
+    [-5, 5].forEach(function(dx){ for (var k = 0; k < 4; k++) el('circle', { cx: f(cx + dx), cy: f(sy(k, cx + dx)), r: 1.4, style: 'fill:var(--silver)' }, g); });
+  });
+  el('rect', { x: BR.x0, y: -BR.half, width: f(BR.x1 - BR.x0), height: 2 * BR.half, rx: 4, style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:.8' }, g);
+  el('rect', { x: SADDLE - 1.5, y: -31, width: 3, height: 62, rx: 1, style: 'fill:var(--hw-hi)' }, g);
+  el('circle', { cx: G.knob[0], cy: G.knob[1], r: 8.5, style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:1' }, g);
+  el('circle', { cx: G.knob[0] - 2, cy: G.knob[1] - 2, r: 3, style: 'fill:var(--hw-hi)' }, g);
+  G.posts.forEach(function(p){
+    var s = p[1] < 0 ? -1 : 1, ey = edgeY(G.head, p[0], s), ky = ey + s * 9;
+    el('line', { x1: p[0], y1: f(ey), x2: p[0], y2: f(ky), style: 'stroke:var(--silver);stroke-width:3' }, g);
+    el('rect', { x: p[0] - 7, y: f(ky - 5), width: 14, height: 10, rx: 3, style: 'fill:var(--silver)' }, g);
+  });
+  for (var s = 0; s < 4; s++){
+    var ax = BR.x0 + 7;
+    el('circle', { cx: ax, cy: BR_Y[s], r: 2, style: 'fill:var(--string)' }, g);
+    el('polyline', { points: ax + ',' + BR_Y[s] + ' ' + SADDLE + ',' + BR_Y[s] + ' ' + NUT + ',' + NUT_Y[s] + ' ' + G.posts[s][0] + ',' + G.posts[s][1],
+      style: 'fill:none;stroke:var(--string);stroke-width:' + WIDTH[s] + ';stroke-linejoin:round;stroke-linecap:round' }, g);
+  }
+  G.posts.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 4.2, style: 'fill:var(--silver);stroke:var(--hw);stroke-width:.6' }, g); });
+  var nm = el('text', { transform: 'translate(' + NAME_X + ',0) rotate(-90)', 'text-anchor': 'middle', y: 2.5, style: 'font:800 7.5px var(--f-display);letter-spacing:.1em;fill:var(--birch)' }, g);
+  nm.textContent = 'HER NAME';
+  el('circle', { cx: tailPt[0] - 1, cy: tailPt[1], r: 5, style: 'fill:var(--silver);stroke:var(--hw);stroke-width:.8' }, g);
+  el('circle', { cx: hornPt[0] - 2, cy: hornPt[1], r: 3.2, style: 'fill:var(--hw)' }, g);
+
+  /* Laser view */
+  var L = el('g', { 'class': 'v-laser' }, svg);
+  el('rect', { x: -14, y: -164, width: 746, height: 330, style: 'fill:url(#grid10)' }, L);
+  el('rect', { x: -14, y: -164, width: 746, height: 330, style: 'fill:url(#grid50)' }, L);
+  el('ellipse', { cx: CH.cx, cy: CH.cy, rx: CH.rx, ry: CH.ry, 'class': 's-hidden' }, L);
+  el('rect', { x: BH.x0, y: BH.y0, width: BH.x1 - BH.x0, height: BH.y1 - BH.y0, rx: 3, 'class': 's-hidden' }, L);
+  [-6, 6].forEach(function(y){ el('line', { x1: tailPt[0], y1: y, x2: CH.cx - CH.rx + 6, y2: y, 'class': 's-hidden' }, L); });
+  [-8, 8].forEach(function(y){ el('line', { x1: 190, y1: y, x2: 560, y2: y, 'class': 's-hidden' }, L); });
+  el('path', { d: poly(G.body_inset6), 'class': 's-etch' }, L);
+  el('path', { d: poly(G.body), 'class': 's-cut' }, L);
+  el('path', { d: poly(G.head), 'class': 's-cut' }, L);
+  el('path', { d: poly(fbPts), 'class': 's-cut' }, L);
+  for (var m = 1; m <= NF; m++){ var xm = fx(m), hm = hw(xm) - 2; el('line', { x1: f(xm), y1: f(-hm), x2: f(xm), y2: f(hm), 'class': 's-cut', style: 'stroke-width:.8' }, L); }
+  el('line', { x1: NUT, y1: -NK.nut_half + 2, x2: NUT, y2: NK.nut_half - 2, 'class': 's-cut', style: 'stroke-width:.8' }, L);
+  el('rect', { x: NUT + 2, y: -NK.nut_half + 1, width: 4, height: 2 * NK.nut_half - 2, 'class': 's-cut', style: 'stroke-width:.6' }, L);
+  DOTS.forEach(function(n){ el('circle', { cx: f((fx(n - 1) + fx(n)) / 2), cy: 0, r: 2.4, 'class': 's-etch' }, L); });
+  [-9, 9].forEach(function(y){ el('circle', { cx: f((fx(11) + fx(12)) / 2), cy: y, r: 2.4, 'class': 's-etch' }, L); });
+  G.pickups.forEach(function(p){ el('rect', { x: p.x0, y: -p.half, width: f(p.x1 - p.x0), height: f(2 * p.half), rx: 6, 'class': 's-cut' }, L); });
+  el('rect', { x: BR.x0, y: -BR.half, width: f(BR.x1 - BR.x0), height: 2 * BR.half, rx: 4, 'class': 's-cut' }, L);
+  el('rect', { x: SADDLE - 1.5, y: -36, width: 3, height: 72, 'class': 's-hidden' }, L);
+  el('circle', { cx: G.knob[0], cy: G.knob[1], r: 4, 'class': 's-cut' }, L);
+  G.posts.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 5, 'class': 's-cut' }, L); });
+  DOWELS.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 3, 'class': 's-cut' }, L); });
+  var et = el('text', { transform: 'translate(' + NAME_X + ',0) rotate(-90)', 'text-anchor': 'middle', y: 2.5, style: 'font:800 7.5px var(--f-display);letter-spacing:.1em;fill:var(--etch)' }, L);
+  et.textContent = 'HER NAME';
+  var z1 = nearest(G.body_inset6, 130, -1);
+  [[1, z1[0], z1[1] + 12], [2, 430, 40], [3, 244, 0], [4, 700, -18]].forEach(function(z){
+    var zg = el('g', { 'class': 'zone' }, L);
+    el('circle', { cx: f(z[1]), cy: f(z[2]), r: 6 }, zg);
+    var zt = el('text', { x: f(z[1]), y: f(z[2] + 2.5), 'text-anchor': 'middle' }, zg);
+    zt.textContent = String(z[0]);
+  });
+  var stopPt = nearest(G.body_inset6, 215, -1), x9 = fx(9), headTip = nearest(G.head, 700, 1);
+  lead(L, 0, -142, tailPt[0], -6); text(L, -8, -146, 'Output jack, doubles as strap pin', 't-lab');
+  lead(L, 34, -124, SADDLE, -37); text(L, 20, -128, 'Piezo slot under the saddle, 70-72 mm', 't-lab');
+  lead(L, 215, -142, stopPt[0], stopPt[1]); text(L, 190, -146, 'Stop line: round the edges to here', 't-lab');
+  lead(L, 350, -124, x9, -(hw(x9) - 2)); text(L, 330, -128, 'Fret slots stop 2 mm short of the edge', 't-lab');
+  lead(L, 520, -142, NUT, -NK.nut_half); text(L, 500, -146, 'Zero fret and string comb', 't-lab');
+  lead(L, 690, -124, G.posts[1][0], G.posts[1][1] - 5); text(L, 722, -128, 'Tuner holes, sized to the strings', 't-lab', 'end');
+  lead(L, 30, 128, BH.x0 + 10, BH.y1); text(L, -8, 132, 'Battery pocket (back)', 't-lab');
+  lead(L, 30, 146, G.knob[0], G.knob[1] + 4); text(L, -8, 150, 'Volume knob', 't-lab');
+  lead(L, 130, 146, CH.cx + 10, CH.cy + CH.ry); text(L, 110, 150, 'Chamber in layers 2 and 3', 't-lab');
+  lead(L, 170, 128, DOWELS[2][0], DOWELS[2][1] + 3); text(L, 150, 132, 'Dowel holes under the covers', 't-lab');
+  lead(L, 330, 128, (G.pickups[1].x0 + G.pickups[1].x1) / 2, G.pickups[1].half); text(L, 300, 132, 'Pickup covers, black acrylic', 't-lab');
+  lead(L, 360, 146, 420, 8); text(L, 330, 150, 'Aluminium rods inside layer A', 't-lab');
+  lead(L, 650, 128, NAME_X, 14); text(L, 722, 132, 'Her name, bare wood through the paint', 't-lab', 'end');
+
+  /* View toggle */
+  var fig = document.getElementById('bassfig');
+  function setView(v){
+    fig.setAttribute('data-view', v);
+    fig.querySelectorAll('.toggle button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v)); });
+    document.getElementById('legend-finished').hidden = v !== 'finished';
+    document.getElementById('legend-laser').hidden = v !== 'laser';
+    try { localStorage.setItem('cam-view', v); } catch (e) {}
+  }
+  fig.querySelectorAll('.toggle button').forEach(function(b){ b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); }); });
+  try { var sv = localStorage.getItem('cam-view'); if (sv === 'laser' || sv === 'finished') setView(sv); } catch (e) {}
+
+  /* Layer stack */
+  var st = document.getElementById('stack'), X0 = 160, SX = .8;
+  function sx(x){ return f(X0 + x * SX); }
+  var headEnd = G.head.reduce(function(a, p){ return Math.max(a, p[0]); }, 0);
+  var bodyEnd = hornPt[0];
+  var rows = [['Fretboard', 10], ['Layer A', 40], ['Layer B', 70], ['Layer 3', 100], ['Layer 2', 130], ['Layer 1 (back)', 160]];
+  rows.forEach(function(r){ var t = el('text', { x: 150, y: r[1] + 15, 'text-anchor': 'end', style: 'font:500 12px var(--f-body);fill:var(--ink)' }, st); t.textContent = r[0]; });
+  el('rect', { x: sx(G.neck.fretboard_end_x), y: 10, width: f((NUT - G.neck.fretboard_end_x) * SX), height: 22, style: 'fill:var(--walnut)' }, st);
+  [40, 70].forEach(function(y){ el('rect', { x: X0, y: y, width: f((headEnd - 2) * SX), height: 22, style: 'fill:var(--birch);stroke:var(--birch-edge);stroke-width:1' }, st); });
+  el('line', { x1: sx(190), y1: 47, x2: sx(560), y2: 47, 'class': 's-hidden', style: 'stroke-width:1.4' }, st);
+  text(st, sx(375), 58, 'aluminium rods', 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
+  [100, 130, 160].forEach(function(y){ el('rect', { x: X0, y: y, width: f((bodyEnd - 2) * SX), height: 22, style: 'fill:var(--birch);stroke:var(--birch-edge);stroke-width:1' }, st); });
+  [100, 130].forEach(function(y){ el('rect', { x: sx(CH.cx - CH.rx), y: y, width: f(2 * CH.rx * SX), height: 22, 'class': 's-hidden', style: 'fill:var(--surface)' }, st); });
+  text(st, sx(CH.cx), 145, 'chamber', 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
+  el('rect', { x: sx(BH.x0), y: 160, width: f((BH.x1 - BH.x0) * SX), height: 22, 'class': 's-hidden', style: 'fill:var(--surface)' }, st);
+  text(st, sx((BH.x0 + BH.x1) / 2), 175, 'battery', 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
+  el('line', { x1: X0, y1: 196, x2: sx(headEnd), y2: 196, style: 'stroke:var(--line);stroke-width:1' }, st);
+  [[2, 'tail', 'middle'], [SADDLE, 'saddle', 'middle'], [bodyEnd, 'horn tip', 'middle'], [NUT, 'nut', 'middle'], [headEnd, 'headstock', 'end']].forEach(function(a){
+    el('line', { x1: sx(a[0]), y1: a[0] === SADDLE || a[0] === NUT ? 4 : 192, x2: sx(a[0]), y2: 200, style: 'stroke:var(--muted);stroke-dasharray:' + (a[0] === SADDLE || a[0] === NUT ? '2 3' : 'none') }, st);
+    text(st, sx(a[0]), 214, a[1], 't-lab', a[2]).setAttribute('style', 'font-size:10px');
+  });
+  text(st, X0, 230, 'each layer 6 mm · body 30 mm thick · neck 18 mm deep · length ' + Math.round(headEnd - 2) + ' mm', 't-lab').setAttribute('style', 'font-size:10px');
+
+  /* Fret ruler + grid */
+  var R = document.getElementById('ruler');
+  el('rect', { x: 0, y: 0, width: SCALE, height: 8, style: 'fill:var(--bg);stroke:var(--line);stroke-width:.6' }, R);
+  for (var t = 10; t < SCALE; t += 10) el('line', { x1: t, y1: 0, x2: t, y2: t % 50 === 0 ? 5 : 3, style: 'stroke:var(--muted);stroke-width:' + (t % 50 === 0 ? .5 : .3) }, R);
+  [0, SCALE].forEach(function(x){ el('line', { x1: x, y1: -12, x2: x, y2: 12, style: 'stroke:var(--ink);stroke-width:1.4' }, R); });
+  var grid = document.getElementById('fretgrid'), prev = 0;
+  for (var k = 1; k <= NF; k++){
+    var d = NUT - fx(k);
+    el('line', { x1: f(d), y1: -11, x2: f(d), y2: 8, style: 'stroke:var(--cut);stroke-width:.8' }, R);
+    var lt = el('text', { x: f(d), y: -14, 'text-anchor': 'middle', style: 'font:500 5.5px var(--f-mono);fill:var(--ink)' }, R);
+    lt.textContent = String(k);
+    var cell = document.createElement('div');
+    cell.innerHTML = '<div class="n">Fret ' + k + '</div><div class="d">' + d.toFixed(2) + ' mm</div><div class="g">+' + (d - prev).toFixed(2) + ' from fret ' + (k - 1) + '</div>';
+    grid.appendChild(cell);
+    prev = d;
+  }
+  function lab(x, y, s, a){ var tt = el('text', { x: x, y: y, 'text-anchor': a, style: 'font:5.5px var(--f-mono);fill:var(--muted)' }, R); tt.textContent = s; }
+  lab(0, 20, 'zero fret', 'start'); lab(SCALE, 20, 'saddle 508', 'end'); lab(254, 20, '12th fret = half the scale, 254.00 mm', 'middle');
+
+  /* Usable checklist */
+  var KEY = 'cam-usable', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  var boxes = document.querySelectorAll('.checks input');
+  function count(){ var c = 0; boxes.forEach(function(b){ if (b.checked) c++; }); document.getElementById('count').textContent = c + ' of ' + boxes.length + ' passed'; }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', function(){ saved[b.id] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} count(); });
+  });
+  count();
+
+  window.MINIBASS = { G: G, hw: hw, sy: sy, NUT_Y: NUT_Y, BR_Y: BR_Y, WIDTH: WIDTH, DOTS: DOTS, DOWELS: DOWELS, tailPt: tailPt, hornPt: hornPt, edgeY: edgeY };
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(function(){
+  var STEPS = [
+    { t: 'Cut the parts', d: 'The laser cuts five 6 mm birch layers, the fretboard, and the black acrylic covers and saddles. Zone numbers and stop lines are etched in the same job.', dur: 3.5 },
+    { t: 'Stack on the pins', d: 'Each layer slides down three dowel pins and lands where the file put it. The aluminium rods are epoxied into their channel before layer A goes on.', dur: 5.5 },
+    { t: 'Fretboard and frets', d: 'The stained fretboard goes on, then 21 frets are pressed into their laser-cut slots. The zero fret sits at the nut.', dur: 4 },
+    { t: 'Shape it', d: 'Round the body edges to the etched stop line, then flip it and rasp the hatched neck steps until the glue line is an even stripe.', dur: 5.5 },
+    { t: 'Paint', d: 'Primer, then metallic silver, then thin coats of see-through red on the body and headstock face. The silver underneath is what makes it candy apple.', dur: 4.5 },
+    { t: 'Hardware', d: 'Black bridge over the piezo strip, pickup covers, the volume knob, tuners and the output jack at the tail.', dur: 3.5 },
+    { t: 'Strings', d: 'Four black Kala strings. They stretch for days, so retune daily.', dur: 3 },
+    { t: 'Ready', d: 'Strung, tuned and waiting for the six usable checks.', dur: 5 }
+  ];
+  var ST = [], TOTAL = 0;
+  STEPS.forEach(function(s){ ST.push(TOTAL); TOTAL += s.dur; });
+  var T = TOTAL, playing = false, onScreen = true;
+  var stage = document.getElementById('evo-stage'), canvas = document.getElementById('evo-canvas'), fbEl = document.getElementById('evo-fallback');
+  var tl = document.getElementById('evo-tl'), playBtn = document.getElementById('evo-play');
+  var titleEl = document.getElementById('evo-title'), textEl = document.getElementById('evo-text'), timeEl = document.getElementById('evo-time');
+  var list = document.getElementById('evo-steps');
+  function ease(t){ return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function stepAt(t){ for (var k = 0; k < STEPS.length; k++){ if (t < ST[k] + STEPS[k].dur - 1e-6) return k; } return STEPS.length - 1; }
+  var apply = function(){}, render = function(){};
+  function fallback(msg){ canvas.hidden = true; fbEl.hidden = false; if (msg) fbEl.textContent = msg; }
+
+  function setup(){
+    var M = window.MINIBASS;
+    if (!M) throw new Error('geometry missing');
+    var G = M.G, NUT = G.nut_x, SADDLE = G.saddle_x, hw = M.hw, NK = G.neck;
+
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.setClearColor(0x000000, 0);
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(32, 16 / 9, 1, 6000);
+
+    var pm = new THREE.PMREMGenerator(renderer);
+    var envScene = new THREE.Scene();
+    envScene.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x3a3a3a, side: THREE.BackSide })));
+    [[0, 4.9, 0, 6, 6, 3], [-4.9, 1.5, 2, 4, 3, 1.6], [4.9, 2, -1.5, 3, 4, 1.1]].forEach(function(a){
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(a[3], a[4]), new THREE.MeshBasicMaterial({ color: new THREE.Color(a[5], a[5], a[5]), side: THREE.DoubleSide }));
+      m.position.set(a[0], a[1], a[2]); m.lookAt(0, 0, 0); envScene.add(m);
+    });
+    scene.environment = pm.fromScene(envScene, .04).texture;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3030, .45));
+    var key = new THREE.DirectionalLight(0xffffff, .85); key.position.set(-300, 900, 500); scene.add(key);
+    var rim = new THREE.DirectionalLight(0xffffff, .35); rim.position.set(400, -400, -500); scene.add(rim);
+
+    var headEnd = G.head.reduce(function(a, p){ return Math.max(a, p[0]); }, 0);
+    var pivot = new THREE.Group(); scene.add(pivot);
+    var model = new THREE.Group(); model.position.set(-(2 + headEnd) / 2, -15, 0); pivot.add(model);
+
+    var C = {};
+    function col(name){ var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return new THREE.Color(v || '#888888').convertSRGBToLinear(); }
+    function readColors(){
+      C.birch = col('--birch'); C.edge = col('--birch-edge'); C.walnut = col('--walnut'); C.silver = col('--silver');
+      C.string = col('--string'); C.candy = col('--candy'); C.hw = col('--hw'); C.oiled = C.birch.clone().multiplyScalar(.8);
+    }
+    readColors();
+
+    var items = [];
+    function mkMat(kind){
+      if (kind === 'body') return new THREE.MeshPhysicalMaterial({ color: C.birch.clone(), roughness: .82, metalness: 0, clearcoat: 0, clearcoatRoughness: .08, transparent: true });
+      if (kind === 'walnut') return new THREE.MeshStandardMaterial({ color: C.walnut.clone(), roughness: .7, transparent: true });
+      if (kind === 'metal') return new THREE.MeshStandardMaterial({ color: C.silver.clone(), roughness: .3, metalness: .9, transparent: true });
+      if (kind === 'black') return new THREE.MeshStandardMaterial({ color: C.hw.clone(), roughness: .35, metalness: .25, transparent: true });
+      if (kind === 'string') return new THREE.MeshStandardMaterial({ color: C.string.clone(), roughness: .55, transparent: true });
+      return new THREE.MeshStandardMaterial({ color: C.birch.clone(), roughness: .78, transparent: true });
+    }
+    function add(geom, kind, opts, parent){
+      opts = opts || {};
+      var m = mkMat(kind), mesh = new THREE.Mesh(geom, m);
+      var it = { mesh: mesh, mat: m, kind: kind, role: opts.role || kind, edge: null, lines: null };
+      if (opts.offset){ m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; }
+      if (opts.side) m.side = THREE.DoubleSide;
+      if (opts.edges){
+        var lm = new THREE.LineBasicMaterial({ color: C.edge.clone(), transparent: true });
+        var ls = new THREE.LineSegments(new THREE.EdgesGeometry(geom, 28), lm);
+        mesh.add(ls); it.edge = lm; it.lines = ls;
+      }
+      if (opts.pos) mesh.position.set(opts.pos[0], opts.pos[1], opts.pos[2]);
+      (parent || model).add(mesh); items.push(it); return it;
+    }
+    function setO(it, o, edgeF){
+      it.mat.opacity = o; it.mat.transparent = o < .999; it.mat.depthWrite = o > .5; it.mesh.visible = o > .002;
+      if (it.edge){ it.edge.opacity = o * (edgeF == null ? 1 : edgeF) * .7; it.lines.visible = it.edge.opacity > .01; }
+    }
+    function mirror(pts){ return pts.map(function(p){ return [p[0], -p[1]]; }); }
+    function polyShape(pts){ var s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]); s.closePath(); return s; }
+    function roundRect(x0, x1, half, r){
+      var s = new THREE.Shape();
+      s.moveTo(x0 + r, -half); s.lineTo(x1 - r, -half); s.quadraticCurveTo(x1, -half, x1, -half + r);
+      s.lineTo(x1, half - r); s.quadraticCurveTo(x1, half, x1 - r, half); s.lineTo(x0 + r, half);
+      s.quadraticCurveTo(x0, half, x0, half - r); s.lineTo(x0, -half + r); s.quadraticCurveTo(x0, -half, x0 + r, -half);
+      return s;
+    }
+    function slab(shape, depth, bevel){
+      var o = { depth: depth, bevelEnabled: !!bevel, curveSegments: 6 };
+      if (bevel){ o.bevelThickness = bevel; o.bevelSize = bevel; o.bevelSegments = 4; }
+      var g = new THREE.ExtrudeGeometry(shape, o); g.rotateX(-Math.PI / 2); return g;
+    }
+    var CH = G.chamber, BH = G.battery_hatch, BR = G.bridge;
+    function bodyShape(hole){ var s = polyShape(mirror(G.body)); if (hole) s.holes.push(hole()); return s; }
+    function chamber(){ var p = new THREE.Path(); p.absellipse(CH.cx, -CH.cy, CH.rx, CH.ry, 0, Math.PI * 2, true); return p; }
+    function hatchHole(){ var p = new THREE.Path(); p.moveTo(BH.x0, -BH.y1); p.lineTo(BH.x0, -BH.y0); p.lineTo(BH.x1, -BH.y0); p.lineTo(BH.x1, -BH.y1); p.closePath(); return p; }
+    function strip(inset){ var a = NK.heel_x - 3, b = NUT + 2; return polyShape([[a, -(hw(a) - inset)], [b, -(hw(b) - inset)], [b, hw(b) - inset], [a, hw(a) - inset]]); }
+    var headShape = function(){ return polyShape(mirror(G.head)); };
+
+    /* Layers 1-3, B, A (layered body fades out when the body is shaped) */
+    var DEF = [
+      { y: 0, parts: [[function(){ return slab(bodyShape(hatchHole), 6); }, 'body', { role: 'layer' }]] },
+      { y: 6, parts: [[function(){ return slab(bodyShape(chamber), 6); }, 'body', { role: 'layer' }]] },
+      { y: 12, parts: [[function(){ return slab(bodyShape(chamber), 6); }, 'body', { role: 'layer' }]] },
+      { y: 18, parts: [[function(){ return slab(bodyShape(), 6); }, 'body', { role: 'layer' }], [function(){ return slab(strip(3), 6); }, 'birch', { role: 'strip', offset: true }], [function(){ return slab(headShape(), 6); }, 'body', { role: 'head', offset: true }]] },
+      { y: 24, parts: [[function(){ return slab(bodyShape(), 6); }, 'body', { role: 'layer' }], [function(){ return slab(strip(0), 6); }, 'birch', { role: 'strip', offset: true }], [function(){ return slab(headShape(), 6); }, 'body', { role: 'head', offset: true }]] }
+    ];
+    var layers = DEF.map(function(L){
+      var g = new THREE.Group(); model.add(g); g.position.y = L.y;
+      var its = L.parts.map(function(p){ var o = p[2]; o.edges = true; return add(p[0](), p[1], o, g); });
+      return { g: g, y: L.y, items: its };
+    });
+    var smoothBody = add(slab(polyShape(mirror(G.body_inset4)), 22, 4), 'body', { role: 'smooth', pos: [0, 4, 0] });
+
+    var dowels = M.DOWELS.map(function(p){ return add(new THREE.CylinderGeometry(3, 3, 28, 16), 'birch', { pos: [p[0], 15, p[1]] }); });
+    var bars = [-8, 8].map(function(z){ var rg = new THREE.CylinderGeometry(3, 3, 370, 16); rg.rotateZ(Math.PI / 2); return add(rg, 'metal', { pos: [375, 27, z] }); });
+
+    /* Carved neck: half-ellipse section that follows the neck taper */
+    var NX = 48, NT = 24, x0 = NK.heel_x - 2, x1 = NUT, pos = [], idx = [], i, j;
+    for (i = 0; i <= NX; i++){
+      var xx = x0 + (x1 - x0) * i / NX, w = hw(xx);
+      for (j = 0; j <= NT; j++){ var th = Math.PI * j / NT; pos.push(xx, 30 - 12 * Math.sin(th), w * Math.cos(th)); }
+    }
+    for (i = 0; i < NX; i++) for (j = 0; j < NT; j++){ var a = i * (NT + 1) + j, b = a + NT + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    var cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); cg.setIndex(idx); cg.computeVertexNormals();
+    var carved = add(cg, 'birch', { role: 'carved', side: true });
+
+    /* Fretboard, dots, frets, comb */
+    var fbGroup = new THREE.Group(); model.add(fbGroup);
+    var fe = NK.fretboard_end_x;
+    var fbItems = [add(slab(polyShape([[fe, -hw(fe)], [NUT, -NK.nut_half], [NUT, NK.nut_half], [fe, hw(fe)]]), 6), 'walnut', {}, fbGroup)];
+    M.DOTS.forEach(function(n){ fbItems.push(add(new THREE.CylinderGeometry(2.4, 2.4, .4, 20), 'birch', { pos: [(G.fret_x[n - 1] + G.fret_x[n]) / 2, 6.2, 0] }, fbGroup)); });
+    [-9, 9].forEach(function(z){ fbItems.push(add(new THREE.CylinderGeometry(2.4, 2.4, .4, 20), 'birch', { pos: [(G.fret_x[11] + G.fret_x[12]) / 2, 6.2, z] }, fbGroup)); });
+    var frets = G.fret_x.map(function(fx){ return add(new THREE.BoxGeometry(2.2, 1.2, 2 * hw(fx)), 'metal', { pos: [fx, 36.6, 0] }); });
+    var comb = add(new THREE.BoxGeometry(4, 7, 2 * NK.nut_half - 2), 'black', { pos: [NUT + 4, 33.5, 0] });
+
+    /* Hardware */
+    var bridge = add(slab(roundRect(BR.x0, BR.x1, BR.half, 4), 6, 1), 'black', { pos: [0, 31, 0] });
+    var saddle = add(new THREE.BoxGeometry(3, 7, 62), 'black', { pos: [SADDLE, 41.5, 0] });
+    var covers = G.pickups.map(function(p){
+      var g = new THREE.Group(); model.add(g);
+      var its = [add(slab(roundRect(p.x0, p.x1, p.half, 6), 1.6, 1), 'black', { pos: [0, 31, 0] }, g)];
+      var cx = (p.x0 + p.x1) / 2;
+      [-5, 5].forEach(function(dx){ for (var k = 0; k < 4; k++) its.push(add(new THREE.CylinderGeometry(1.4, 1.4, .5, 14), 'metal', { pos: [cx + dx, 33.9, M.sy(k, cx + dx)] }, g)); });
+      return { g: g, items: its };
+    });
+    var knob = add(new THREE.CylinderGeometry(8, 8.6, 11, 32), 'black', { pos: [G.knob[0], 35.5, G.knob[1]] });
+    var tuners = G.posts.map(function(p){
+      var g = new THREE.Group(); model.add(g);
+      var z = p[1], s = z < 0 ? -1 : 1, edge = Math.abs(M.edgeY(G.head, p[0], s)), its = [];
+      its.push(add(new THREE.CylinderGeometry(4, 4, 14, 20), 'metal', { pos: [p[0], 37, z] }, g));
+      its.push(add(new THREE.BoxGeometry(18, 8, 18), 'metal', { pos: [p[0], 14, z] }, g));
+      var len = Math.max(edge + 9 - Math.abs(z), 4), shaft = new THREE.CylinderGeometry(1.6, 1.6, len, 12); shaft.rotateX(Math.PI / 2);
+      its.push(add(shaft, 'metal', { pos: [p[0], 14, z + s * len / 2] }, g));
+      its.push(add(new THREE.BoxGeometry(14, 3, 10), 'metal', { pos: [p[0], 14, s * (edge + 12)] }, g));
+      return { g: g, items: its };
+    });
+    var jackG = new THREE.CylinderGeometry(6, 6, 12, 20); jackG.rotateZ(Math.PI / 2);
+    var jack = add(jackG, 'metal', { pos: [M.tailPt[0] - 4, 15, M.tailPt[1]] });
+    var strap = add(new THREE.SphereGeometry(3.5, 16, 12), 'black', { pos: [M.hornPt[0] - 2, 15, M.hornPt[1]] });
+
+    /* Strings: three straight runs each, grown from the bridge */
+    var UP = new THREE.Vector3(0, 1, 0);
+    var strings = [0, 1, 2, 3].map(function(k){
+      var r = M.WIDTH[k] / 2;
+      var pts = [new THREE.Vector3(BR.x0 + 7, 38.6, M.BR_Y[k]), new THREE.Vector3(SADDLE, 45 + r, M.BR_Y[k]), new THREE.Vector3(NUT, 37.2 + r, M.NUT_Y[k]), new THREE.Vector3(G.posts[k][0], 40, G.posts[k][1])];
+      var segs = [];
+      for (var q = 0; q < 3; q++) segs.push({ a: pts[q], b: pts[q + 1], len: pts[q].distanceTo(pts[q + 1]), it: add(new THREE.CylinderGeometry(r, r, 1, 10), 'string', {}) });
+      return segs;
+    });
+    var tmp = new THREE.Vector3();
+    function setCyl(it, a, b){
+      tmp.subVectors(b, a); var len = tmp.length();
+      if (len < .05){ setO(it, 0); return; }
+      setO(it, 1);
+      it.mesh.position.copy(a).addScaledVector(tmp, .5);
+      it.mesh.scale.set(1, len, 1);
+      it.mesh.quaternion.setFromUnitVectors(UP, tmp.normalize());
+    }
+    function grow(segs, q){
+      var total = segs.reduce(function(s, g){ return s + g.len; }, 0), left = q * total;
+      segs.forEach(function(g){
+        if (left <= 0){ setO(g.it, 0); return; }
+        if (left >= g.len){ setCyl(g.it, g.a, g.b); left -= g.len; return; }
+        setCyl(g.it, g.a, g.a.clone().lerp(g.b, left / g.len)); left = 0;
+      });
+    }
+
+    var sc = document.createElement('canvas'); sc.width = sc.height = 128;
+    var cx2 = sc.getContext('2d'), gr = cx2.createRadialGradient(64, 64, 4, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); cx2.fillStyle = gr; cx2.fillRect(0, 0, 128, 128);
+    var shadowMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false });
+    var shadow = new THREE.Mesh(new THREE.PlaneGeometry(880, 320), shadowMat); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -16; scene.add(shadow);
+
+    apply = function(t){
+      function p(a, b){ return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+      var s0 = ST[0], s1 = ST[1], s2 = ST[2], s3 = ST[3], s4 = ST[4], s5 = ST[5], s6 = ST[6], s7 = ST[7];
+      var k1 = p(s4 + .3, s4 + 1.6), k2 = p(s4 + 1.9, s4 + 4), edgeF = 1 - p(s4, s4 + .8);
+      var bodyCol = C.birch.clone().lerp(C.silver, k1).lerp(C.candy, k2);
+      var neckCol = C.birch.clone().lerp(C.oiled, p(s4 + 2.4, s4 + 4.2));
+      var shaped = p(s3 + .2, s3 + 1.4), carve = p(s3 + 2.4, s3 + 4);
+      function paint(it){ it.mat.color.copy(bodyCol); it.mat.metalness = .85 * k1 * (1 - k2) + .3 * k2; it.mat.roughness = .82 - .5 * k1 - .04 * k2; if (it.mat.clearcoat !== undefined) it.mat.clearcoat = k2; }
+      items.forEach(function(it){
+        if (it.kind === 'metal') it.mat.color.copy(C.silver);
+        else if (it.kind === 'walnut') it.mat.color.copy(C.walnut);
+        else if (it.kind === 'string') it.mat.color.copy(C.string);
+        else if (it.kind === 'black') it.mat.color.copy(C.hw);
+        else if (it.kind === 'birch') it.mat.color.copy(it.role === 'strip' || it.role === 'carved' ? neckCol : C.birch);
+        else if (it.kind === 'body') paint(it);
+        if (it.edge) it.edge.color.copy(C.edge);
+      });
+      var dropAt = [.2, .9, 1.6, 2.3, 3.9];
+      layers.forEach(function(L, i){
+        var o = p(s0 + i * .45, s0 + i * .45 + .6), yExp = L.y + 70 + i * 28;
+        L.g.position.y = yExp + (L.y - yExp) * ease(p(s1 + dropAt[i], s1 + dropAt[i] + .9));
+        L.items.forEach(function(it){
+          if (it.role === 'layer') setO(it, o * (1 - shaped), edgeF);
+          else if (it.role === 'strip') setO(it, o * (1 - carve), 1);
+          else setO(it, o, edgeF);
+        });
+      });
+      setO(smoothBody, shaped);
+      dowels.forEach(function(d){ setO(d, p(s1, s1 + .4) * (1 - shaped)); });
+      var bo = p(s1 + 2.6, s1 + 3), bd = ease(p(s1 + 3, s1 + 3.8));
+      bars.forEach(function(b){ b.mesh.position.y = 27 + 180 * (1 - bd); setO(b, bo); });
+      setO(carved, carve);
+
+      var fo = p(s0 + 2.25, s0 + 2.85), fExp = 240;
+      fbGroup.position.y = fExp + (30 - fExp) * ease(p(s2, s2 + 1.2));
+      fbItems.forEach(function(it){ setO(it, fo); });
+      frets.forEach(function(f, n){ var a = s2 + 1.3 + n * .12, q = p(a, a + .35); f.mesh.position.y = 36.6 + 30 * (1 - ease(q)); setO(f, q); });
+      setO(comb, p(s2 + 1.3, s2 + 1.65));
+
+      var flip = ease(p(s3 + 1.8, s3 + 2.6)) * (1 - ease(p(s3 + 4.3, s3 + 5.5)));
+      pivot.rotation.x = -2.7 * flip;
+      pivot.rotation.y = Math.PI * 2 * ease(p(s7 + .3, s7 + 4.8));
+      shadowMat.opacity = 1 - flip;
+
+      var bq = p(s5, s5 + .8); bridge.mesh.position.y = 31 + 60 * (1 - ease(bq)); setO(bridge, bq);
+      var sq = p(s5 + .5, s5 + 1.1); saddle.mesh.position.y = 41.5 + 40 * (1 - ease(sq)); setO(saddle, sq);
+      covers.forEach(function(cv, k){ var a = s5 + .6 + k * .3, q = p(a, a + .6); cv.g.position.y = 50 * (1 - ease(q)); cv.items.forEach(function(it){ setO(it, q); }); });
+      var kq = p(s5 + 1.3, s5 + 1.9); knob.mesh.position.y = 35.5 + 40 * (1 - ease(kq)); setO(knob, kq);
+      tuners.forEach(function(tu, k){ var a = s5 + 1.2 + k * .3, q = p(a, a + .6); tu.g.position.y = 60 * (1 - ease(q)); tu.items.forEach(function(it){ setO(it, q); }); });
+      var jq = p(s5 + 2.5, s5 + 3.2); jack.mesh.position.x = M.tailPt[0] - 4 - 40 * (1 - ease(jq)); setO(jack, jq); setO(strap, jq);
+      strings.forEach(function(segs, k){ grow(segs, ease(p(s6 + k * .35, s6 + k * .35 + 1.6))); });
+    };
+
+    var controls = null;
+    if (THREE.OrbitControls){
+      controls = new THREE.OrbitControls(camera, canvas);
+      controls.enableZoom = false; controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = .08; controls.rotateSpeed = .6;
+      canvas.style.touchAction = 'pan-y';
+    }
+    var dir = new THREE.Vector3(0, .58, .815).normalize(), target = new THREE.Vector3(0, 30, 0);
+    function fit(){
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      var vh = THREE.MathUtils.degToRad(camera.fov) / 2, hh = Math.atan(Math.tan(vh) * camera.aspect);
+      var d = Math.max(365 / Math.tan(hh), 270 / Math.tan(vh));
+      camera.position.copy(target).addScaledVector(dir, d); camera.lookAt(target); camera.updateProjectionMatrix();
+      if (controls){ controls.target.copy(target); controls.update(); }
+    }
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
+    render = function(){ if (controls) controls.update(); renderer.render(scene, camera); };
+    function onTheme(){ readColors(); apply(T); }
+    try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', onTheme); } catch (e) {}
+    new MutationObserver(onTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  if (!window.THREE) fallback('The 3D view could not load. The step list below still walks through the build.');
+  else { try { setup(); } catch (e) { if (window.console) console.error(e); fallback('The 3D view needs WebGL, which this browser has turned off. The step list below still walks through the build.'); } }
+
+  var btns = STEPS.map(function(s, i){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.id = 'evo-step-' + (i + 1);
+    b.innerHTML = '<span class="sn">Step ' + (i + 1) + '</span><span>' + s.t + '</span>';
+    b.addEventListener('click', function(){ T = ST[i]; playing = true; tick(); });
+    li.appendChild(b); list.appendChild(li); return b;
+  });
+  function sync(){
+    var i = stepAt(T);
+    tl.value = Math.round(T / TOTAL * 1000);
+    titleEl.textContent = STEPS[i].t; textEl.textContent = STEPS[i].d;
+    timeEl.textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    btns.forEach(function(b, k){ if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    playBtn.textContent = playing ? 'Pause' : (T >= TOTAL ? 'Play the build' : 'Resume');
+  }
+  function tick(){ apply(T); sync(); }
+  playBtn.addEventListener('click', function(){ if (playing) playing = false; else { if (T >= TOTAL) T = 0; playing = true; } tick(); });
+  tl.addEventListener('input', function(){ playing = false; T = tl.value / 1000 * TOTAL; tick(); });
+  if (window.IntersectionObserver) new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; }).observe(stage);
+  var last = 0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!onScreen){ last = 0; return; }
+    var dt = last ? Math.min((now - last) / 1000, .1) : 0; last = now;
+    if (playing){ T += dt; if (T >= TOTAL){ T = TOTAL; playing = false; } tick(); }
+    render();
+  }
+  tick();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

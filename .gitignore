@@ -1,0 +1,5 @@
+.venv/
+.remember/
+__pycache__/
+# 72 render frames (~75 MB); turntable.mp4 holds the same animation
+docs/renders/turntable/
