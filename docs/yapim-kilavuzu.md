@@ -39,11 +39,12 @@ Lazerdeki işaretlerin anlamı:
 
 ### Kart 22-1 · Hazırlık
 **Yap**
+
 1. `docs/GECE-NOTU` ve bu dosyayı oku; değişen kararları onayla ya da bana yaz.
 2. DORE'yi ara (0850 955 77 77): Kala Road Toad Pahoehoe U-Bass tel seti stokta mı? Cuma ayırtsınlar.
 3. Annenle konuş: Cumartesi bütün gün lazer lazım; Pazar, Pazartesi, Salı akşamları ve Çarşamba öğleden sonra kısa çalışma.
 4. Atölyeye sor: lazer hangi programla çalışıyor (RDWorks mi, LightBurn mi)? SVG ya da DXF açabiliyor mu? Bir USB bellek hazırla.
-5. İsim: kafadaki isme karar verdiysen `olcumler.toml` içindeki `isim = ""` satırına yaz. **A katmanı kesilmeden önce** karar verilmeli; isim şablonunun hizalama artıları A'ya kazınıyor.
+5. İsim: kafadaki isme karar verince `olcumler.toml` içindeki `isim = ""` satırına yaz (ya da bana söyle). **Çarşamba sabahına kadar** yeter: hizalama artıları A'ya her durumda kazınıyor, isim şablonu Çarşamba atölyede küçük bir kesimle çıkar.
 
 **Bitti, eğer** tel ayrıldı, Cumartesi günü kesin, programın adı biliniyor.
 
@@ -54,6 +55,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 23-1 · Alışveriş
 **Alet** `docs/alisveris-listesi.md`, kumpas (ilk iş onu al).
 **Yap**
+
 1. Listedeki sırayla git. Kontrplağı dükkânda 3 yerden ölç; **en ince değeri** not al.
 2. Çubuğu kontrplaktan **sonra** al: kontrplak ≥ 6,1 mm ise 6 mm çubuk, değilse 5 mm.
 3. Burguları telle dene (listedeki kontrol listesi), en hafifini al.
@@ -62,6 +64,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 23-2 · Evde ölçüm
 **Alet** kumpas, mutfak tartısı.
 **Yap**
+
 1. Listenin sonundaki "Eve gelince ölç ve yaz" maddelerini ölç.
 2. `olcumler.toml`'a yaz, ölçtüğün bölümde `olculdu = true` yap. Ya da sayıları bana yaz, ben girerim.
 3. Dosyaları üret: `.venv/bin/python tools/cutfiles.py`. Çıktıdaki **kontroller** satırı "0 sorun" demeli.
@@ -78,6 +81,7 @@ Lazerdeki işaretlerin anlamı:
 
 ### Kart 24-1 · Lazer ayarı ve dosyayı içeri alma
 **Yap**
+
 1. Dosyayı aç (SVG ya da DXF, aynı şey). Ölçek **1:1, mm**.
 2. Renkler katman olur, sıraları:
    - 🔵 **mavi** (#0000FF): kazıma, düşük güç, kesmeden. **İlk.**
@@ -89,6 +93,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 24-2 · Deneme kesimleri
 **Alet** kumpas, perde teli artığı, kavela, çubuk, deneme eşiği, 3,5 × 16 vida, teller.
 **Yap**
+
 1. `00-deneme-kontrplak`: **kontrplak levha 2**'nin sağ üst köşesine düşüyor (levhanın geri kalanı sonra kesilecek, aynı başlangıç noktasıyla). İçinde deneme kartı, 5 kat mini gövde ve 3 parça deneme sap var.
 2. `00-deneme-pleksi`: pleksinin sağ alt köşesine düşüyor. Deneme pleksi kartı ve deneme eşiği.
 3. **Kazıma ayarı:** karttaki çizgi, tarama, "2" dairesi ve 3 boy "Aa1" yazısına bak. Çizgiler net görünsün, derinlik 0,2 mm'yi geçmesin. Gerekirse güç/hızı değiştirip tekrar kazı. Pleksideki kazıma beyaz buzlu görünmeli.
@@ -108,6 +113,7 @@ Lazerdeki işaretlerin anlamı:
 
 ### Kart 24-3 · Bütün kesimler
 **Yap**
+
 1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2.
 2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
 3. `20-pleksi`: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak, N3/N7/N12, R6/R3, perde-terazisi-55/30.
@@ -115,6 +121,7 @@ Lazerdeki işaretlerin anlamı:
 5. Her parçayı kesildiği gibi etiketle (kurşun kalemle, yapışacak yüze).
 
 **Bitti, eğer**
+
 - Bütün parçalar tek parça çıktı.
 - A, B, 1, 2 ve 3 aynı üç pime üst üste oturuyor (kuru deneme).
 - Kuru denemede A'nın kazıma yüzü yukarıda, B'nin ve 1'in kazıma yüzü aşağıda (gitarın arkası).
@@ -129,6 +136,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 24-4 · Sap çubukları (epoksi)
 **Alet** demir testeresi, eğe, 120 zımpara, izopropil alkol, epoksi, eldiven, karton parçası, düz tahta.
 **Yap**
+
 1. Çubuktan **2 × 358 mm** kes (rapordaki değer). Uçları eğeyle düzelt.
 2. Çubukları 120 zımparayla pürüzlendir, alkolle sil, kurusun.
 3. A'yı düz tahtanın üstüne koy, kanalların altına pişirme kâğıdı ser.
@@ -142,6 +150,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 24-5 · Deneme sap ve mini gövde yapıştırma
 **Alet** tutkal, kavela + kavela-şablonu, işkence.
 **Yap**
+
 1. **Deneme sap:** deneme-sap-A + deneme-sap-B (taramalı yüz dışarıda, alta) + deneme-sap-klavye. Noktaya bir 12 mm kavela tak (kart 25-3), tutkalla, işkencele. İstersen çubuk artığından 2 × 78 mm parçayı A'nın kanallarına epoksiyle koy.
 2. **Mini gövde:** 5 kat, 2 pim (29 mm kavela).
    - Mini-gövde-1'in kazıma yüzü **aşağıda**.
@@ -157,6 +166,7 @@ Lazerdeki işaretlerin anlamı:
 
 ### Kart 25-1 · Gövde katmanlarını yapıştırma
 **Alet**
+
 - Tutkal ve karton (sürmek için).
 - 3 adet 29 mm kavela pimi.
 - 6 işkence, 2 kalın düz tahta.
@@ -164,6 +174,7 @@ Lazerdeki işaretlerin anlamı:
 - Alüminyum cetvel, nemli bez.
 
 **Yap**
+
 1. **Önce kuru dene** (tutkalsız), sırayı ezberle. Alttan üste:
    - 1: kazıma yüzü aşağı, masaya
    - 2: "2 ÖN YÜZ" yukarı
@@ -178,6 +189,7 @@ Lazerdeki işaretlerin anlamı:
 7. Taşan tutkalı nemli bezle sil, özellikle elektronik boşluğunun ve arka açıklığın içinden.
 
 **Bitti, eğer**
+
 - Kenarlarda katman kayması yok (en fazla 0,5 mm).
 - Cetvelle sap arasında ışık yok ya da aynı inceliğe sahip bir ışık var.
 
@@ -187,6 +199,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 25-2 · Klavyeyi boyama
 **Alet** su bazlı venge/abanoz ahşap boyası, bez ya da fırça, 320 zımpara, eldiven.
 **Yap**
+
 1. Klavyeyi (gevşek, perdesiz) 240 ile hafifçe zımparala, tozunu al.
 2. Üstüne ve iki uzun kenarına ince bir kat boya sür, 1 dk sonra fazlasını bezle al. Alt yüzü boyama (tutkal tutmaz).
 3. 1 saat kurusun. Su lifleri kabartır: 320 ile **çok hafif** geç, tozunu al. Gerekirse 2. kat.
@@ -198,6 +211,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 25-3 · Kavelaları kesme
 **Alet** kavela-şablonu (3 parça), demir testeresi, 6 mm kavela.
 **Yap**
+
 1. Şablonu kur, alttan üste: **alt** (dolu, "TABAN") → **orta** (2 delikli) → **üst** (4 delikli).
    - Böylece soldaki 2 delik 2 kat derin olur (12 mm).
    - Sağdaki 2 delik 1 kat derin olur (6 mm).
@@ -211,12 +225,14 @@ Lazerdeki işaretlerin anlamı:
 
 ### Kart 25-4 · Perde tellerini kesme ve klavyeye çakma
 **Alet**
+
 - Perde teli, tepe keski, plastik tokmak.
 - İnce metal eğe, japon yapıştırıcısı (ince).
 - 1 işkence + küçük tahta takoz, düz tahta.
 - `cut/RAPOR.md` içindeki **perde boyları** tablosu.
 
 **Yap**
+
 1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 40,0 mm'den 20. perde 51,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 2 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
 2. Kavisli telse elle hafifçe düzelt.
 3. Teli yuvanın üstüne koy, iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
@@ -226,6 +242,7 @@ Lazerdeki işaretlerin anlamı:
 7. Perde uçlarını eğeyle 45° pahla ve yuvarla. Elini kenar boyunca kaydırdığında takılmasın.
 
 **Bitti, eğer**
+
 - Hiçbir perdenin altında ışık yok, uçlar kalkık değil, kenarda keskin uç yok.
 - perde-terazisi-55 ile (alçak perdelerde) ve perde-terazisi-30 ile (üst perdelerde) üç perdeye birden koyduğunda sallanmıyor.
 
@@ -235,6 +252,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 25-5 · Mini gövdede yuvarlatma denemesi
 **Alet** raspa, 120 zımpara + zımpara takozu, R6 mastarı.
 **Yap**
+
 1. Kart 28-1'i (bölge 1) mini gövdenin iki yüzünde birebir uygula: kenarı mavi çizgiye kadar 6 mm yuvarlat.
 2. R6 mastarını kenara oturt: iç köşesi kenara tam yaslanmalı, ışık sızmamalı.
 
@@ -247,6 +265,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 26-1 · Gövdeyi çıkarma ve düzlük kontrolü
 **Alet** alüminyum cetvel, bir A4 kâğıt.
 **Yap**
+
 1. İşkenceleri sök, taşmış tutkalı keski ya da kartonla kazı.
 2. Cetveli sapın üstüne (A yüzüne) kafadan gövdeye boylu boyunca koy. Ortada kâğıdın altına girip girmediğine bak (kâğıt ≈ 0,1 mm).
 
@@ -256,6 +275,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 26-2 · Perdeli klavyeyi yapıştırma
 **Alet** tutkal, 6 × 12 mm + 2 × 6 mm kavela, takoz1 (perde yuvalı), takoz2 (düz), 5–6 işkence, 18 mm düz tahta, nemli bez.
 **Yap**
+
 1. **Kuru dene:**
    - 6 uzun kavelayı klavyenin nokta deliklerinden A'ya geçir.
    - Klavyenin sıfır perdesi kafaya doğru olsun.
@@ -267,6 +287,7 @@ Lazerdeki işaretlerin anlamı:
 5. Yanlardan taşan tutkalı nemli bezle sil.
 
 **Bitti, eğer**
+
 - Klavye kenarları sapın kenarlarıyla aynı hizada.
 - Nokta kavelalarının tepesi klavyeyle aynı hizada, açık renkli daireler.
 - Kenarda boşluk yok.
@@ -277,6 +298,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 26-3 · Mini gövde: mühür, maske, dolgu astarı
 Kart 28-3 ve 28-4'ün provası.
 **Yap**
+
 1. Elipsin içini 240 zımparala, ince mat vernikle mühürle, 1 saat bekle.
 2. Maske-deneme'yi elipsin kazınmış çizgisine oturt. Harf-deneme'yi ("ABC") bir köşeye yapıştır, kenarlarını tırnakla bastır.
 3. Dolgu astarı 2 ince kat. Kart 30-1 kuralları geçerli.
@@ -291,6 +313,7 @@ Kart 27-1'i deneme sapta birebir yap. N3 mastarı deneme sapın 3. perdesine den
 ### Kart 27-1 · Bölge 2 · Sap arkası
 **Alet** raspanın düz yüzü, 120 zımpara + zımpara takozu, 180 zımpara, N3, N7, N12 mastarları.
 **Yap**
+
 1. Sapın arkasında (B'nin yüzü) iki kenarda **tarama**, ortada **orta çizgi** var. Orta çizgi sapın en derin noktası: **dokunma.**
 2. Raspayı sap **boyunca** sür, asla enine değil. Önce B'nin taralı köşelerini yaklaşık 45° pahla al.
 3. Tarama kaybolunca pahı yuvarlat. A'nın kenarına doğru devam et. A/B tutkal çizgisi sapın yanında **düzgün bir şerit** olarak görünmeye başlar. Bu şerit ilerleme çubuğun: her yerde aynı genişlikte ve aynı yükseklikte olmalı.
@@ -300,6 +323,7 @@ Kart 27-1'i deneme sapta birebir yap. N3 mastarı deneme sapın 3. perdesine den
 7. 120 ile bitir, sonra 180.
 
 **Bitti, eğer**
+
 - Hiç tarama kalmadı, orta çizgi hâlâ görünüyor.
 - A/B şeridi düzgün.
 - Üç mastar da ışık göstermeden oturuyor.
@@ -310,6 +334,7 @@ Kart 27-1'i deneme sapta birebir yap. N3 mastarı deneme sapın 3. perdesine den
 ### Kart 27-2 · Bölge 3 · Topuk
 **Alet** raspa, eğe, 120/180 zımpara.
 **Yap**
+
 1. 1. katmanın arkasında, sapın gövdeye girdiği yerde taralı bir bant ve topuktan 30 mm önde bir **durma çizgisi** var.
 2. Durma çizgisinden sapın arkasına doğru bir **rampa** yap: çizgide gövdenin arka yüzü, sap tarafında sapın arkası. 1, 2 ve 3. katmanların uçları bu rampada eğimli görünecek.
 3. Rampanın yanlarını sap profiline yuvarlayarak bağla. Elin sap arkasından gövdeye kayarken takılmamalı.
@@ -328,12 +353,14 @@ Kart 30-1'deki kat sırasını mini gövdede uygula: 320 → gümüş → kırm�
 ### Kart 28-1 · Bölge 1 · Gövde kenarları
 **Alet** raspa, 120 zımpara + takoz, R6 mastarı.
 **Yap**
+
 1. Gövdenin ön yüzünde (A) ve arka yüzünde (1) kenara 6 mm mesafede mavi **durma çizgisi** var.
 2. Kenarı önce 45° pahla al, sonra yuvarlat. Kenardan çizgiye doğru çalış, çizgide dur. Ön yüz, arka yüz, sonra yan yüzün ortasını birleştir.
 3. Boynuzların ve kesiklerin içinde küçük, yuvarlak takozlu zımparayla çalış.
 4. R6 ile her 5–10 cm'de kontrol et.
 
 **Bitti, eğer**
+
 - Çizgi hâlâ duruyor ama yuvarlatma tam çizgide bitiyor.
 - R6 ışık göstermiyor.
 - Yan yüzde düz bir şerit kaldı (30 mm kalınlığın ortası).
@@ -349,6 +376,7 @@ Kart 30-1'deki kat sırasını mini gövdede uygula: 320 → gümüş → kırm�
 ### Kart 28-3 · Zımpara ve mühür
 **Alet** 180 + 240 zımpara, toz alma bezi, mat vernik, küçük fırça.
 **Yap**
+
 1. Bütün gövde ve kafa ön yüzü 180, sonra 240. Kazıma çizgileri boyanacak yerlerde kalsın, astar örtecek.
 2. Perde uçlarını bir daha kontrol et (kart 25-4/7).
 3. **Resim alanı A ve B** ile (isim varsa) **kafadaki isim yeri**: 240 ile temizle, tozunu al, **ince bir kat mat vernik** sür. Kazınmış çizgiyi biraz geç. Mühür, bant kenarından boyanın kontrplağa emilmesini engeller.
@@ -357,6 +385,7 @@ Kart 30-1'deki kat sırasını mini gövdede uygula: 320 → gümüş → kırm�
 ### Kart 28-4 · Maskeleme
 **Alet** maske-A, maske-B (isim-şablonu), krep bant, ince bıçak, pişirme kâğıdı.
 **Yap**
+
 1. Maskeyi pişirme kâğıdından soy, kazınmış çizgiye **tam** oturt. Kenarını tırnakla ya da kart kenarıyla iyice bastır.
 2. İsim varsa: harfleri bir parça krep bandın yapışkan yüzüne topla (transfer bandı). Çerçeve şeridinin köşelerini kafadaki iki artıya oturt, bastır, transfer bandını kaldır. Harfler kalır, çerçeveyi sök.
 3. Boyanmayacak yerleri kapat:
@@ -377,6 +406,7 @@ Bitmediyse **kart 28-Y** (yedek plan): şekillendirmeye Cuma devam edersin, Cuma
 ### Kart 28-Y · Yedek boya planı (bir gün)
 **Alet** şeffaf kırmızı su bazlı renkli vernik (Cuma alınan), fırça/bez, parlak akrilik vernik.
 **Yap**
+
 1. Maskeler ve mühür aynen (kart 28-3, 28-4). Astar **yok**.
 2. Gövdeyi 240 ile bitir, tozunu al. Şeffaf kırmızıyı ince ve eşit sür, damar yönünde. 1 saat kurusun, ikinci kat.
 3. Ertesi sabah 2–3 ince kat parlak akrilik vernik (kart 30-1 kuralları).
@@ -394,12 +424,14 @@ Atölye yok. Boya kürleniyor.
 
 ### Kart 30-1 · Boya: gümüş, şeker kırmızısı, vernik
 **Alet**
+
 - 320 zımpara, toz alma bezi.
 - Metalik gümüş, transparan kırmızı ×2, parlak akrilik vernik.
 - Maske, eldiven, askı teli.
 - Saç kurutma makinesi.
 
 **Kurallar**
+
 - **≥ 15 °C**, kuru, havalandırılan ama rüzgârsız bir **iç** oda.
 - Akşam dışarıda boyama: nem verniği sütleştirir.
 - Dört kutu **aynı marka**.
@@ -409,6 +441,7 @@ Atölye yok. Boya kürleniyor.
 - **Kat arası kutunun üstündeki süre.** Kutuda "X dk içinde ya da 24 saat sonra" yazıyorsa arada (1–24 saat) kat atma, kırışır.
 
 **Yap**
+
 1. Astarı 320 ile hafifçe zımparala, toz alma beziyle sil. Sapın tutulacağı yerden (topuk rampasındaki bant) gövdeyi askıya ya da bir sopaya bağla.
 2. **Gümüş:** 2 ince kat. Eşit gri-gümüş, alttaki astar görünmüyor.
 3. **Şeker kırmızısı:** 3–4 çok ince kat, kat arası kutudaki süre. Her kat koyulaştırır. Mini gövdede (kart 27-3) bulduğun kat sayısında dur. Kenarlar biraz koyu olur, bu şeker elmanın görüntüsü.
@@ -417,6 +450,7 @@ Atölye yok. Boya kürleniyor.
 
 **Bitti, eğer** renk eşit, akıntı yok, maske kenarları temiz, resim alanları ve isim çıplak huş.
 **Fazla gittin, eğer**
+
 - **Akıntı:** dokunma. Kuruyunca 600 zımpara + bir kat vernik.
 - **Vernik sütleşti (nem):** saç kurutma makinesiyle ılık hava tut, çoğu zaman açılır.
 - **Toz tanesi:** kuruyunca 600 ile al.
@@ -438,6 +472,7 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
 ### Kart 31-3 · Montaj
 **Alet** tornavida, matkap + 2 mm, 2,5 mm, 3 mm uçlar, bant (matkap ucuna derinlik bayrağı), kumpas, cetvel.
 **Yap**
+
 1. **Burgular:** burcu önden it, gövdeyi arkadan tak, anahtarlar dışa baksın. Gövde vidaları için 2 mm öncü delik (burgu yerindeyken). Vidaları sıkma, otursun.
 2. **Tarak:** klavyedeki yuvasına it. Tutkal yok (ters çevirme ihtimali var). Tarak-yedek kutuda dursun. Asıl tarak ters çevrilince de aynı işi görür.
 3. **Askı pimleri:** biri kuyruğun ortasında, gövde kalınlığının tam ortasında (her iki yüzden 15 mm), diğeri uzun boynuzun ucunda. 3 mm öncü delik. Kuyruktaki pim ileride elektronik jakla değişecek. Üçüncü pim kutuda: ters çevrilirse öbür boynuza.
@@ -445,11 +480,13 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
 
 ### Kart 31-4 · Köprü, teller, oktav ayarı
 **Alet**
+
 - Köprü-taban, köprü-K0 + köprü-T0, eşik+0.0 (diğer eşikler ve K/T çiftleri yanında).
 - Köprü-şablonu, işkence + yumuşak bez, teller, akort cihazı.
 - Matkap + 2,5 mm uç, 4 × 3,5 × 16 vida.
 
 **Yap**
+
 1. **Köprüyü kur:** alttan üste taban → K0 → T0. Yazılar alt yüzlerde. **Tutkal yok.** Plakaları sadece 4 vida tutacak. Eşik+0.0'ı yuvaya, en geniş çentiği **E (kalın) tel** tarafına gelecek şekilde koy.
 2. **Köprü-şablonu:** çentiğini klavyenin gövdedeki ucuna geçir, şablonun iki rayı gövdeye otursun. Köprüyü raylar arasına koy.
    - Eşiğin ortası rayların üstündeki çentiklerde **0**'a gelsin. 0 = 508 mm skala.
@@ -481,6 +518,7 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
 ### Kart 31-5 · Manyetik kapakları
 **Alet** cetvel, 2 mm uç, 4 × 2,5 × 10 vida.
 **Yap**
+
 1. Kapakları tellerin altına, sap ekseninde ortala; teller iki kapağın ortasından geçsin.
 2. Konumları **kuyruk ucundan**, orta çizgi boyunca ölç:
    - **Manyetik-kapağı-1** (köprü tarafı) **67,5 mm**'de başlar.
@@ -498,6 +536,7 @@ Gün boyu birkaç saatte bir akort et; kauçuk teller ilk günler esner. Gece ya
 
 ### Kart 1-1 · Teslim kontrolü
 Hepsi geçmeli:
+
 - [ ] **Akordu gece boyunca tutuyor:** sabah dört tel ±10 sent içinde.
 - [ ] **12. perde akortlu:** her tel ±10 sent içinde.
 - [ ] **Perde cızırtısı yok:** her teldeki her perde normal çalınınca temiz.
@@ -506,12 +545,14 @@ Hepsi geçmeli:
 - [ ] **Boya:** yapışkan değil, maske kenarları temiz, resim alanları çıplak huş.
 
 ### Kart 1-2 · Paketleme
+
 - Kutuya:
   - tarak-yedek
   - kullanılmayan eşikler ve köprü-K/T çiftleri
   - üçüncü askı pimi
   - mat vernik (resimlerinin üstüne)
   - akort cihazı
+
 - Not kartı fikri: *"Yeni teller ilk hafta her gün akort ister. Bu bas şimdilik sessiz bir pratik aleti, amfiyle çalan kısmı yakında geliyor."* Fişsiz çalınca sesi kısık olacak; bunu önceden söylemek sürprizi korur, hayal kırıklığını önler.
 - Kafa yazısı, burgu anahtarları ve köprü çarpmasın diye sapı ve kafayı bir bezle sar.
 
@@ -524,6 +565,7 @@ Her şey arka kapaktan giriyor; boyalı yüzeyde yeni dikiş yok.
 ### Kart S-1 · Jak deliği
 **Alet** jak-kılavuzu (1, 2, 3a, 3b, 4), işkence, 5 mm ve 12 mm matkap ucu, bant, yumuşak örtü.
 **Yap**
+
 1. Basın **yüzü aşağı** gelecek şekilde yumuşak örtülü masaya yatır.
 2. Kılavuz parçalarını kuyruğun etrafına sırayla üst üste diz: masada 1, üstüne 2, sonra yan yana 3a ve 3b (aralarındaki 5,2 mm yarık kuyruğun ortasına bakar), en üstte 4. Kılavuzun kavisli kenarı kuyruğa sarılmalı. İşkenceyle tut.
 3. Askı pimini sök. Kuyruğa bant yapıştır (boya kırılmasın).
@@ -534,12 +576,14 @@ Her şey arka kapaktan giriyor; boyalı yüzeyde yeni dikiş yok.
 ### Kart S-2 · Ses düğmesi deliği
 **Alet** düğme-deliği-kılavuzu, bant, 3 mm uç, kademeli matkap ucu.
 **Yap**
+
 1. Kılavuzun penceresini köprü tarafındaki manyetik kapağına (manyetik-kapağı-1) geçir, düz otursun.
 2. Kılavuzun küçük deliğinden 3 mm öncü delik. Gövdenin üstü burada sadece A katmanı (6 mm), altında boşluk var.
 3. Bant yapıştır, kademeli uçla düğme miline göre büyüt.
 4. Potu içeriden arka açıklıktan yerleştir.
 
 ### Kart S-3 · Piezo
+
 1. Piezo şeridin kalınlığını ölç, `olcumler.toml` içinde `piezo = …` yaz, dosyaları yeniden üret.
 2. Yeni eşikler piezo kadar kısa çıkar, sadece eşik setini kes.
 3. Teller gevşer, köprü vidaları açılır, plakalar kalkar.

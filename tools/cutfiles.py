@@ -402,8 +402,8 @@ def layer_a(clip=None):
     zone_mark(p, 4, hx, 0)
     cx = (G["pickups"][1]["x0"] + G["pickups"][1]["x1"]) / 2
     p.label("A ÖN", cx, 0, 4.5, angle=90)
-    if NAME:
-        x0, y0, x1, y1 = name_box()
+    x0, y0, x1, y1 = name_box()                   # alignment crosses, so the name can be decided later
+    if True:
         for x, y in ((x0, y0), (x1, y1)):
             p.etch += [LineString([(x - 2, y), (x + 2, y)]), LineString([(x, y - 2), (x, y + 2)])]
     if clip is not None:

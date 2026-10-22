@@ -22,7 +22,7 @@ Günaydın. Gece boyunca incelemedeki maddeler üzerinde çalıştım. Hiçbir �
 1. **Bu notu oku ve aşağıdaki kararlara "tamam" ya da "şunu değiştir" de.** (10 dakika)
 2. **DORE'yi ara** (0850 955 77 77): Kala Pahoehoe U-Bass tel seti stokta mı.
 3. **Annenle konuş:** Cumartesi 24 uzun bir atölye günü olabilir mi? Ayarları bilen kişi sabah orada olabilir mi? Bir de **lazer programı RDWorks mü LightBurn mü?** (DXF ve SVG ikisi de hazır, sadece hangisini açacağımızı bilelim.)
-4. **Kafadaki isim:** karar verdiysen söyle, şablonu üreteyim. Acele değil, Çarşamba'ya kadar yeter.
+4. **Kafadaki isim:** karar verince söyle, şablonu üreteyim. Acele değil, Çarşamba sabahına kadar yeter; kafadaki hizalama artıları her durumda kazınıyor.
 5. Alışverişe bugün çıkabilirsen her şey bir gün öne kayar, ama şart değil.
 
 ## Senin onayını bekleyen kararlar
