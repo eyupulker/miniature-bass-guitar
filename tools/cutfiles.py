@@ -45,6 +45,7 @@ FRET_W = S["perde_teli"]["tac_genisligi"]
 ROD = S["cubuk"]["cap"]
 DOWEL = S["kavela"]["cap"]
 BUSHING = S["burgu"]["burc_capi"]
+BUSHING_DRAWN = S["burgu"].get("burc_deligi", 0.0)
 ACTION = S["ayar"]["aksiyon_12"]
 PIEZO = S["ayar"]["piezo"]
 
@@ -54,7 +55,7 @@ DOWEL_HOLE = LK["kavela_deligi"] + KP
 ROD_SLOT = LK["cubuk_kanali"] + KP
 SADDLE_SLOT = LA["esik_yuvasi"] + KA
 SCREW_HOLE = LA["vida_deligi"] + KA
-STRING_GAP = LA["tel_payi"] + KA
+STRING_GAP = LA["tel_payi"]                                 # the card already shows finished widths
 
 # ---------------------------------------------------------------- base geometry (right-handed)
 NUT, SADDLE, SCALE = G["nut_x"], G["saddle_x"], G["scale"]
@@ -71,16 +72,20 @@ NUT_Y = [-15, -5, 5, 15]                # string centres at the zero fret, E A D
 BR_Y = [-24, -8, 8, 24]                 # string centres at the saddle
 COMB_X = NUT + 3.5                      # front face of the comb mortise, 3.3 mm of wood after the zero-fret slot
 FB_TAIL = COMB_X + TA + 0.1 + 2.5       # fretboard runs past the comb mortise
-COMB_LEN = 2 * NK["nut_half"] - 4
 DOT_FRETS = [3, 5, 7, 9, 15, 17]        # no 19th dot: it would leave 1.7 mm walls to the fret slots
-ROD_Y, ROD_X0, ROD_X1 = 11.0, 190.0, NUT - 6
-DOWELS = [(35, -26), (85, -28), (140, 26)]
+ROD_Y, ROD_X0, ROD_X1 = 11.0, FB_END + 2, NUT - 6  # rods start under the fretboard, never on the body top
+DOWELS = [(35, -26), (85, -20), (140, 20)]   # under the bridge and the two pickup covers, clear of their screws
 WIRE_SLOT = box(34, 26.5, 50, 31.5)     # piezo wire, under the treble end of the saddle
 STOP_BODY, STOP_HEAD = 6.0, 3.0         # roundover widths, mm
+SLOT_EDGE = 3.0                         # fret slots stop this far from the fretboard edge
+BRIDGE_BACK, BRIDGE_FWD = 10.0, 1.3     # how far the bridge may move from nominal, toward the tail / the neck
 
 
 def hw(x):
     return NK["nut_half"] + (NUT - x) / (NUT - HEEL_X) * (NK["heel_half"] - NK["nut_half"])
+
+
+COMB_LEN = 2 * (hw(COMB_X) - 3.5)       # 3.5 mm side walls around the comb mortise
 
 
 def hw_b(x):
@@ -292,14 +297,14 @@ class Part:
 # ---------------------------------------------------------------- shared shapes
 NECK_ZONE = strip(HEEL_X - 12, NUT + 20, lambda x: hw(x) + 6)
 HEAD_ONLY = HEAD.difference(box(0, -200, NUT + 12, 200))
-A_OUT = smooth(unary_union([BODY, strip(190, NUT + 1, hw), HEAD]), 3)
-B_OUT = smooth(unary_union([BODY, strip(190, NUT + 1, hw_b), HEAD]), 3)
+A_OUT = smooth(unary_union([BODY, strip(190, FB_TAIL + 2, hw), HEAD]), 3)
+B_OUT = smooth(unary_union([BODY, strip(190, FB_TAIL + 2, hw_b), HEAD]), 3)
 
 # Electronics cavity (hidden in layers 2 and 3) under a back opening in layer 1.
-OPENING = rrect(18, -8, 112, 58, 6).intersection(BODY.buffer(-13.5)).buffer(-1).buffer(1)
+OPENING = rrect(18, -8, 112, 58, 6).intersection(BODY.buffer(-16.5)).buffer(-1).buffer(1)
 CAVITY = unary_union([OPENING, circle(*KNOB, 15), box(17, -8, 62, 8), box(30, 20, 54, 38)])
 CAVITY = CAVITY.intersection(BODY.buffer(-10)).buffer(-1.5).buffer(1.5)
-COVER = OPENING.buffer(6, quad_segs=16)
+COVER = OPENING.buffer(9, quad_segs=16)
 B_POCKETS = unary_union([rrect(68, -2, 100, 50, 4), circle(*KNOB, 15),
                          box(17, -8, 75, 8)]).intersection(CAVITY.buffer(0.01))
 
@@ -311,8 +316,8 @@ COVERS = [rrect(p["x0"], -p["half"], p["x1"], p["half"], 6) for p in G["pickups"
 
 
 def cover_screw_points():
-    """Four screw spots 3 mm outside the opening, near its corners."""
-    ring = OPENING.buffer(3).exterior
+    """Four screw spots 4.5 mm outside the opening, near its corners."""
+    ring = OPENING.buffer(4.5).exterior
     cand = [ring.interpolate(d) for d in range(0, int(ring.length), 1)]
     x0, y0, x1, y1 = OPENING.bounds
     picks = []
@@ -324,7 +329,7 @@ def cover_screw_points():
 
 COVER_SCREWS = cover_screw_points()
 # Leave a solid boss in layers 2 and 3 under each cover screw.
-CAVITY = CAVITY.difference(unary_union([circle(x, y, 4.5) for x, y in COVER_SCREWS]))
+CAVITY = CAVITY.difference(unary_union([circle(x, y, 5.5) for x, y in COVER_SCREWS]))
 B_POCKETS = B_POCKETS.intersection(CAVITY.buffer(0.01))
 
 
@@ -366,8 +371,16 @@ def dowel_holes():
     return unary_union([circle(x, y, DOWEL_HOLE / 2) for x, y in DOWELS])
 
 
+def tuner_hole_d():
+    if BUSHING_DRAWN > 0:
+        return BUSHING_DRAWN + KP            # picked on the test card
+    if BUSHING > 0:
+        return BUSHING + 0.1                 # measured, not yet tested
+    return 3.0                               # pilot only, drilled out later
+
+
 def tuner_holes():
-    d = BUSHING if BUSHING > 0 else 3.0
+    d = tuner_hole_d()
     return unary_union([circle(x, y, d / 2) for x, y in POSTS])
 
 
@@ -391,15 +404,16 @@ def layer_a(clip=None):
     body_ring = BODY.buffer(-STOP_BODY)
     p.etch += ring_lines(body_ring, NECK_ZONE)
     p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 14, 200))
-    fb = strip(FB_END, FB_TAIL, hw)
-    p.etch.append(LineString(fb.exterior.coords))
+    xe = HEEL_X - 3                   # fretboard footprint, only where A is body (the neck edge is cut anyway)
+    p.etch.append(LineString([(xe, -hw(xe)), (FB_END, -hw(FB_END)), (FB_END, hw(FB_END)), (xe, hw(xe))]))
     for k in ("A", "B"):
         p.etch.append(LineString(PANELS[k].exterior.coords))
     avoid = unary_union(list(PANELS.values()) + COVERS + [NECK_ZONE])
     for target in ((60, -80), (250, 80), (60, 85)):
         zone_mark(p, 1, *free_spot(target, BODY.buffer(-STOP_BODY - 4), avoid))
     hx = (NUT + max(c[0] for c in HEAD.exterior.coords)) / 2 + 30
-    zone_mark(p, 4, hx, 0)
+    nb = box(*name_box())
+    zone_mark(p, 4, *free_spot((hx, 0), HEAD_ONLY.buffer(-STOP_HEAD - 1), unary_union([tuner_holes().buffer(4), nb]), r=5))
     cx = (G["pickups"][1]["x0"] + G["pickups"][1]["x1"]) / 2
     p.label("A ÖN", cx, 0, 4.5, angle=90)
     x0, y0, x1, y1 = name_box()       # alignment crosses for the name stencil, etched even before the name is chosen
@@ -462,7 +476,7 @@ def fretboard(clip=None):
     holes = [dot_holes(False), box(COMB_X, -COMB_LEN / 2 - 0.1, COMB_X + TA + 0.1, COMB_LEN / 2 + 0.1)]
     p = Part("klavye", "ply", region.difference(unary_union(holes)), "front", note="klavye: 21 perde yuvası, tarak yuvası, 9 nokta")
     for n in range(0, G["frets"] + 1):
-        x, half = FX[n], hw(FX[n]) - 2
+        x, half = FX[n], hw(FX[n]) - SLOT_EDGE
         w = FRET_SLOT_DRAWN
         if w < 0.05:
             p.drawn.append(LineString([(x, -half), (x, half)]))
@@ -479,8 +493,8 @@ def caul(layer):
     region = strip(FB_END, FB_TAIL, half)
     if layer == 1:
         holes = [box(FX[n] - 2, -(hw(FX[n]) - 1), FX[n] + 2, hw(FX[n]) - 1) for n in range(G["frets"] + 1)]
-        holes += [circle(dot_x(n), 0, 5) for n in DOT_FRETS]
-        holes += [circle(dot_x(12), y, 5) for y in (-9, 9)]
+        holes += [circle(dot_x(n), 0, 4) for n in DOT_FRETS]
+        holes += [circle(dot_x(12), y, 4) for y in (-9, 9)]
         region = region.difference(unary_union(holes))
     p = Part(f"takoz{layer}", "ply", region, handed=False, note="perdeli klavyeyi yapıştırma takozu" + (" (perde yuvalı)" if layer == 1 else " (düz)"))
     p.label(f"TAKOZ {layer}", (FB_END + FB_TAIL) / 2, 0 if layer == 2 else -hw(380) - 4, 3.5)
@@ -494,7 +508,7 @@ def bridge_jig():
                           box(110, -48, 120, 48)])
     region = region.difference(box(FB_END, -nh, FB_END + 13, nh))
     p = Part("köprü-şablonu", "ply", region, handed=False, note="köprüyü ortalar; çentik klavyenin ucuna oturur")
-    for s in range(-12, 4):
+    for s in range(-int(BRIDGE_BACK), 4):
         x = SADDLE + s
         ln = 5 if s % 5 == 0 else 2.5
         for y0 in (-BRIDGE_HALF - 0.2, BRIDGE_HALF + 0.2):
@@ -528,7 +542,7 @@ def sanding_blocks():
 def knob_guide():
     c = COVERS[0]
     x0, y0, x1, y1 = c.bounds
-    region = rrect(x0 - 12, y0 - 10, x1 + 12, KNOB[1] + 18, 6).difference(c.buffer(0.3))
+    region = rrect(x0 - 5, y0 - 10, x1 + 12, KNOB[1] + 18, 5).difference(c.buffer(0.3))   # clears the bridge
     region = region.difference(circle(*KNOB, 1.5))
     p = Part("düğme-deliği-kılavuzu", "ply", region, note="SONRA: elektronikle. Pencere köprü tarafı manyetik kapağına oturur")
     p.label("SONRA: DÜĞME", (x0 + x1) / 2, KNOB[1] + 10, 3)
@@ -657,6 +671,7 @@ def back_cover():
 def neck_gauge(n):
     x = FX[n]
     h = hw(x)
+    h += 0.1                                            # 0.2 mm clearance across the neck
     opening = unary_union([box(-h, 5 * T, h, 6 * T + 9),
                            affinity.scale(Point(0, 5 * T).buffer(1, quad_segs=64), h, 2 * T)])
     opening = opening.intersection(box(-h - 1, 3 * T, h + 1, 6 * T + 9))
@@ -681,7 +696,7 @@ def roundover_gauge(r):
 
 def rockers():
     out = []
-    for w, h in ((55, 25), (30, 15)):
+    for w, h in ((60, 25), (30, 15)):
         p = Part(f"perde-terazisi-{w}", "acr", box(0, 0, w, h), handed=False, note="üç perdeye birden değen düz kenar")
         p.label(f"{w}", w / 2, h / 2, 4)
         out.append(p)
@@ -689,9 +704,27 @@ def rockers():
 
 
 # ---------------------------------------------------------------- masks (tape on baking paper)
+NAME_ZONE = HEAD_ONLY.buffer(-STOP_HEAD - 1.5)
+
+
 def name_box():
-    hx = max(c[0] for c in HEAD.exterior.coords) - 14
-    return hx - 4, -24, hx + 4, 24
+    """Strip across the headstock tip where the name goes, inside the roundover line."""
+    xc = max(c[0] for c in HEAD.exterior.coords) - 14
+    spans = []
+    for x in (xc - 4, xc, xc + 4):
+        seg = NAME_ZONE.intersection(LineString([(x, -100), (x, 100)]))
+        spans.append(seg.bounds[1::2])
+    y0 = max(a for a, b in spans) + 0.5
+    y1 = min(b for a, b in spans) - 0.5
+    return xc - 4, y0, xc + 4, y1
+
+
+def name_height():
+    """Cap height that fits the name along the strip, at most 6.5 mm."""
+    x0, y0, x1, y1 = name_box()
+    probe = unary_union([Polygon(r.coords).buffer(0) for r in text_shapes(NAME, 0, 0, 6.5)])
+    length = probe.bounds[2] - probe.bounds[0]
+    return min(6.5, 6.5 * (y1 - y0 - 3) / length)
 
 
 def masks():
@@ -700,7 +733,7 @@ def masks():
         out.append(Part(f"maske-{k}", "tape", PANELS[k], note=f"resim alanı {k} maskesi; kazınmış çizgiye oturt"))
     if NAME:
         x0, y0, x1, y1 = name_box()
-        letters = text_region(NAME, (x0 + x1) / 2, 0, 6.5, angle=-90)
+        letters = text_region(NAME, (x0 + x1) / 2, (y0 + y1) / 2, name_height(), angle=-90)
         frame = box(x0, y0, x1, y1).difference(box(x0 + 1, y0 + 1, x1 - 1, y1 - 1))
         out.append(Part("isim-şablonu", "tape", unary_union([letters, frame]), note="harfler + hizalama çerçevesi"))
     return out
@@ -708,7 +741,7 @@ def masks():
 
 # ---------------------------------------------------------------- calibration and practice
 def test_card_ply():
-    card = box(0, 0, 175, 98)
+    card = box(0, 0, 175, 110)
     p = Part("deneme-kartı", "ply", card, handed=False,
              note="kerf (düşen 20 mm kare), perde yuvası, kavela, çubuk ve kazıma denemesi")
     p.drawn.append(LineString(box(5, 5, 25, 25).exterior.coords))     # drawn at exactly 20 mm
@@ -738,10 +771,13 @@ def test_card_ply():
     zone_mark(p, 2, 122, 61)
     for i, h in enumerate((2.5, 4, 6)):
         p.label("Aa1", 145, 46 + i * 12, h)
-    p.label("KONTRPLAK DENEME", 120, 90, 4)
-    if BUSHING > 0:
-        for i, d in enumerate(BUSHING + v for v in (-0.4, -0.2, 0.0)):
-            p.drawn.append(LineString(circle(140 + i * 0, 0, d / 2).exterior.coords))
+    p.label("KONTRPLAK DENEME", 75, 104, 4)
+    if BUSHING > 0:                          # tuner bushing holes, drawn sizes around the measured diameter
+        for i, d in enumerate(BUSHING + v for v in (-0.3, -0.1, 0.1)):
+            x = 125 + i * 16
+            p.drawn.append(LineString(circle(x, 92, d / 2).exterior.coords))
+            p.label(f"{d:.1f}".replace(".", ","), x, 104, 2.6)
+        p.label("BURGU", 165, 92, 2.4, angle=90)
     return p
 
 
@@ -824,11 +860,14 @@ class Sheet:
     def put(self, part, x, y, rot=0):
         self.items.append((part, x, y, rot))
 
-    def pack(self, parts, rect, gap=4):
-        """Shelf packing into rect (x0, y0, x1, y1). Rotates a part 90 degrees when that fits better."""
-        x0, y0, x1, y1 = rect
-        x, y, shelf = x0, y0, 0
+    def pack(self, parts, rects, gap=4):
+        """Shelf packing into one rect (x0, y0, x1, y1) or a list of them, filled in order.
+        Rotates a part 90 degrees when that fits better."""
+        rects = [rects] if isinstance(rects[0], (int, float)) else list(rects)
         parts = [p for p in parts for _ in range(p.qty)]
+        ri = 0
+        x0, y0, x1, y1 = rects[ri]
+        x, y, shelf = x0, y0, 0
         for p in sorted(parts, key=lambda q: -min(q.size())):
             w, h = p.size()
             rot = 0
@@ -836,8 +875,12 @@ class Sheet:
                 rot, (w, h) = 90, p.size(90)
             if x + w > x1:
                 x, y, shelf = x0, y + shelf + gap, 0
-            if y + h > y1:
-                raise SystemExit(f"{self.name}: no room for {p.name}")
+            while y + h > y1:
+                ri += 1
+                if ri == len(rects):
+                    raise SystemExit(f"{self.name}: no room for {p.name}")
+                x0, y0, x1, y1 = rects[ri]
+                x, y, shelf = x0, y0, 0
             self.put(p, x, y, rot)
             x += w + gap
             shelf = max(shelf, h)
@@ -886,8 +929,7 @@ def build():
     parts += [saddle(o) for o in (-1.0, -0.5, 0.0, 0.5, 1.0)]
     parts += [comb(), comb(reverse=True), pickup_cover(0), pickup_cover(1), back_cover()]
     parts += [neck_gauge(n) for n in (3, 7, 12)] + [roundover_gauge(6), roundover_gauge(3)] + rockers()
-    acr.pack(parts, (10, 10, 490, 225))
-    acr.pack([], acr_test)
+    acr.pack(parts, [(10, 10, 490, 225), (10, 230, 352, 340)])
     sheets.append(acr)
 
     t2 = Sheet("00-deneme-pleksi", "DENEME: pleksinin sağ alt köşesi (önce bu)", "acr", 500, 350)
@@ -912,6 +954,8 @@ def coords(g):
 
 def sheet_paths(sheet):
     paths = {"etch": [], "inner": [], "outer": []}
+    for x, y in ((2, 2), (sheet.w - 2, sheet.h - 2)):    # same frame in every file of a sheet
+        paths["etch"] += [LineString([(x - 1.5, y), (x + 1.5, y)]), LineString([(x, y - 1.5), (x, y + 1.5)])]
     feet = []
     for part, outer, inner, drawn, etch, foot in sheet.geometry():
         paths["outer"] += outer
@@ -946,7 +990,9 @@ def write_dxf(sheet, paths):
         for g in paths[op]:
             pts = [(x, sheet.h - y) for x, y in coords(g)]      # DXF y points up
             closed = len(pts) > 2 and pts[0] == pts[-1]
-            msp.add_lwpolyline(pts[:-1] if closed else pts, close=closed, dxfattribs={"layer": name})
+            msp.add_lwpolyline(pts[:-1] if closed else pts, close=closed, dxfattribs={"layer": name, "color": aci})
+    doc.header["$EXTMIN"] = (0, 0, 0)
+    doc.header["$EXTMAX"] = (sheet.w, sheet.h, 0)
     doc.saveas(OUT / f"{sheet.name}.dxf")
 
 
@@ -989,19 +1035,33 @@ def checks(parts):
     def add(ok, text):
         out.append(("TAMAM" if ok else "SORUN", text))
 
+    def handed(x, y):
+        return (x, -y) if LEFT else (x, y)
+
+    def bridge_at(shift):
+        return rrect(BRIDGE_X0 + shift, -BRIDGE_HALF, BRIDGE_X1 + shift, BRIDGE_HALF, 4)
+
     A, B = parts["A"], parts["B"]
     add(A.region.is_valid and B.region.is_valid, "A ve B katmanlarının çizimi geçerli")
-    wall = min(BODY.exterior.distance(Polygon(r)) for r in [CAVITY.exterior.coords]) if not CAVITY.is_empty else 99
+    wall = BODY.exterior.distance(CAVITY)
     add(wall >= 9.9, f"elektronik boşluğu ile gövde kenarı arası en az {wall:.1f} mm")
     for i, (x, y) in enumerate(DOWELS):
         c = circle(x, y, DOWEL_HOLE / 2)
-        add(not c.intersects(CAVITY) and not c.intersects(OPENING) and not c.intersects(B_POCKETS),
-            f"pim {i + 1} ({x}, {y}) boşluklara değmiyor")
-    bridge_min = box(BRIDGE_X0 + 1.3, -BRIDGE_HALF, BRIDGE_X1 - 10.7, BRIDGE_HALF)
-    add(bridge_min.contains(circle(*DOWELS[0], DOWEL_HOLE / 2)), "pim 1 köprünün her konumunda köprünün altında kalıyor")
-    add(box(BRIDGE_X0 - 10.7, -BRIDGE_HALF, BRIDGE_X1 + 1.3, BRIDGE_HALF).contains(WIRE_SLOT) and
-        bridge_min.buffer(10).contains(WIRE_SLOT), "kablo yarığı köprü −10,7…+1,3 mm kaydığında da örtülü")
+        hx, hy = handed(x, y)
+        add(c.distance(CAVITY.union(OPENING).union(B_POCKETS)) >= 3,
+            f"pim {i + 1} (önden x={hx:g}, y={hy:g}) boşluklara en az 3 mm uzak")
+    back, fwd = bridge_at(-BRIDGE_BACK), bridge_at(BRIDGE_FWD)
+    add(back.intersection(fwd).contains(circle(*DOWELS[0], DOWEL_HOLE / 2)),
+        f"pim 1 köprünün −{BRIDGE_BACK:g}…+{BRIDGE_FWD:g} mm aralığının her yerinde köprünün altında")
+    add(back.contains(WIRE_SLOT.buffer(0.3)) and fwd.contains(WIRE_SLOT.buffer(0.3)),
+        f"kablo yarığı köprünün −{BRIDGE_BACK:g}…+{BRIDGE_FWD:g} mm aralığında örtülü")
+    off = back.difference(BODY.buffer(-STOP_BODY)).area
+    add(off <= 25, f"köprü −{BRIDGE_BACK:g} mm'deyken köşeleri kenar yuvarlatmasına {off:.0f} mm² biniyor (−8'e kadar 0)")
     add(not any(circle(x, y, 2).intersects(B_POCKETS) for x, y in BRIDGE_SCREWS), "köprü vidaları B'de dolu tahtaya giriyor")
+    acr_wall = min(COVER.exterior.distance(Point(x, y)) for x, y in COVER_SCREWS) - (3.4 + KA) / 2
+    wood_wall = min(OPENING.distance(Point(x, y)) for x, y in COVER_SCREWS) - 1.5
+    add(acr_wall >= 2.5 and wood_wall >= 2.5,
+        f"arka kapak vidaları: pleksi kenarına {acr_wall:.1f} mm, açıklığa {wood_wall:.1f} mm et kalıyor")
     add(all(not circle(x, y, 2).intersects(CAVITY.buffer(1)) for x, y in COVER_SCREWS), "arka kapak vidaları 2. katta dolu tahtaya giriyor")
     add(BODY.buffer(-(STOP_BODY + 1)).contains(COVER), "arka kapak yuvarlatma bölgesinin içinde, düz yüzde oturuyor")
     batt = box(68 + 1, -2 + 1, 68 + 27.5, -2 + 1 + 48.5)
@@ -1009,16 +1069,27 @@ def checks(parts):
     depth = 3 * T + T
     add(depth >= 17.5 + 1.0, f"pil derinliği {depth:.1f} mm (pil 17,5 mm)")
     add(B_POCKETS.contains(circle(*KNOB, 12)), "düğme altında B cebi var: üst kalınlık sadece A, " + f"{T:.1f} mm")
-    rod_top_ok = ROD <= T + 0.1
-    add(rod_top_ok, f"çubuk ({ROD} mm) A katmanından ({T} mm) kalın değil")
+    for i, pu in enumerate(G["pickups"]):
+        cx = (pu["x0"] + pu["x1"]) / 2
+        for y in (-pu["half"] + 4, pu["half"] - 4):
+            d = min(Point(cx, y).distance(Point(*q)) for q in DOWELS) - DOWEL_HOLE / 2 - 1.25
+            add(d >= 1.5, f"manyetik kapağı {i + 1} vidası pime {d:.1f} mm uzak")
+    add(ROD <= T - 0.1, f"çubuk {ROD:g} mm, kontrplak {T:g} mm: çubuk A'dan en az 0,1 mm ince olmalı "
+                        "(değilse 5 mm çubuk al ya da B'ye sığ kanal kazınır)")
     edge = min(0.866 * hw(x) - (ROD_Y + ROD / 2) for x in (ROD_X0 + 40, NUT - 6))
     add(edge >= 3, f"çubuklar biten sap profilinin içinde, kenara en az {edge:.1f} mm")
-    for k, (x, y) in enumerate(PANELS.items()):
-        pass
+    add(strip(FB_END, ROD_X0 + 0.5, hw).buffer(0.01).contains(box(FB_END + 0.5, -1, ROD_X0, 1)) and ROD_X0 > FB_END,
+        "çubuk kanalları klavyenin altında başlıyor, gövde üstünde görünmüyor")
+    add(A_OUT.buffer(0.05).contains(strip(FB_END, FB_TAIL, hw)), "klavye A katmanının dışına taşmıyor (kafa boğazı dahil)")
     for name, pnl in PANELS.items():
         d = min(pnl.distance(c) for c in COVERS)
         add(d >= 9.9 and BODY.buffer(-STOP_BODY - 0.9).contains(pnl),
             f"resim alanı {name}: {pnl.area / 100:.1f} cm², kapaklara {d:.1f} mm, yuvarlatma çizgisinin içinde")
+    x0, y0, x1, y1 = name_box()
+    ok = NAME_ZONE.contains(box(x0, y0, x1, y1))
+    if NAME:
+        ok = ok and NAME_ZONE.contains(text_region(NAME, (x0 + x1) / 2, (y0 + y1) / 2, name_height(), angle=-90))
+    add(ok, f"isim alanı kafanın içinde ({y1 - y0:.0f} mm uzunluk" + (f", harf boyu {name_height():.1f} mm)" if NAME else ")"))
     # string vs neighbouring post
     for a, b in ((0, 1), (3, 2)):
         px, py = POSTS[a]
@@ -1028,17 +1099,19 @@ def checks(parts):
         wrap_edge = abs(py) - r_post - STR_D[a]
         gap = wrap_edge - (abs(sy_at) + STR_D[b] / 2)
         add(gap >= 1.0, f"{'EADG'[b]} teli {'EADG'[a]} burgusunun sargısını {gap:.1f} mm ile geçiyor")
-    walls = []
-    for n in DOT_FRETS + [12]:
-        walls.append(min(abs(dot_x(n) - FX[n - 1]), abs(dot_x(n) - FX[n])) - DOWEL_HOLE / 2 - FRET_SLOT_DRAWN / 2)
-    walls.append(COMB_X - NUT - FRET_SLOT_DRAWN / 2)
-    add(min(walls) >= 2.0, f"klavyede delik ile perde yuvası arası en az {min(walls):.1f} mm tahta")
+    slot = FRET_SLOT_DRAWN + KP                      # finished slot width
+    walls = {"nokta ile perde yuvası": min(min(abs(dot_x(n) - FX[n - 1]), abs(dot_x(n) - FX[n])) - DOWEL_HOLE / 2 - slot / 2
+                                           for n in DOT_FRETS + [12]),
+             "sıfır perde ile tarak yuvası": COMB_X - NUT - slot / 2 - KP / 2,
+             "tarak yuvasının yanları": hw(COMB_X) - COMB_LEN / 2 - 0.1 - KP / 2,
+             "yuva uçlarındaki kenar şeridi": SLOT_EDGE - KP / 2}
+    worst = min(walls, key=walls.get)
+    add(walls[worst] >= 2.0, "klavyede en ince tahta " + f"{walls[worst]:.1f} mm ({worst}); "
+        + ", ".join(f"{k} {v:.1f}" for k, v in walls.items()))
     zs = 6 * T + FRET_H + 2 * ACTION
     drop = zs - (5 * T + 3 * TA)
     ang = math.degrees(math.atan2(drop, 14))
     add(ang >= 15, f"köprüde telin arkaya kırılma açısı ~{ang:.0f}° (piezo için ≥15°)")
-    comb_floor = 6 * T + FRET_H - 0.8
-    add(True, f"tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda (tel sıfır perdeye bastırır)")
     add(saddle_height() + 0.6 - 1.0 > 2 * TA + 1.5, f"en kısa eşik yuvadan {saddle_height() + 0.6 - 1.0 - 2 * TA:.1f} mm çıkıyor")
     return out
 
@@ -1059,7 +1132,9 @@ def report(sheets, parts, results):
           "| 🟣 mor `#FF00FF` | iç kesimler (delik, yuva, kanal) | 2 |",
           "| 🔴 kırmızı `#FF0000` | dış kesim (parçanın kenarı) | 3, en son |", "",
           "Her dosyanın SVG ve DXF hali var, ikisi de aynı. RDWorks DXF'i, LightBurn ikisini de rahat açar. "
-          "Ölçek **mm, 1:1**. İçeri alınca bir parçanın ölçüsünü kumpasla kontrol et (örneğin deneme kartı 175 × 98 mm).", "",
+          "Ölçek **mm, 1:1**. İçeri alınca bir parçanın ölçüsünü kumpasla kontrol et (örneğin deneme kartı 175 × 110 mm).", "",
+          "**Levha çerçevesi:** her dosyanın sol üst ve sağ alt köşesinde küçük birer artı var; aynı levhanın bütün dosyalarında aynı yerde. "
+          "Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde sol üst artıya al. Böylece deneme dosyası, levhanın sonra kesilecek parçalarının üstüne düşmez.", "",
           f"Kullanılan kerf: kontrplak **{KP:.2f} mm**, pleksi **{KA:.2f} mm**. Parçalar bu kadar büyük çizildi, delikler bu kadar küçük.", ""]
     L += ["## Dosyalar ve kesim sırası", ""]
     for sh in sheets:
@@ -1087,14 +1162,17 @@ def report(sheets, parts, results):
     L += ["## Sayılar", "",
           f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {2 * T:.1f} mm.",
           f"- Sap çubukları: **2 × {ROD_X1 - ROD_X0 - 1:.0f} mm** kes (kanal {ROD_X1 - ROD_X0:.0f} mm), çap {ROD} mm, merkezleri sap ekseninden ±{ROD_Y:g} mm.",
-          f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm; klavye noktası {len(DOT_FRETS)} × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Kavela şablonu bu boyları verir.",
+          f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm (kumpasla işaretle); klavye noktası {len(DOT_FRETS)} × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.",
+          f"- Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).",
+          f"- Köprü ayar aralığı: kuyruğa doğru {BRIDGE_BACK:g} mm, sapa doğru {BRIDGE_FWD:g} mm (şablondaki çentikler).",
+          f"- Burgu deliği: {tuner_hole_d():.1f} mm" + (" (öncü delik, burgu ölçülünce büyür)" if tuner_hole_d() == 3.0 else "") + ".",
           f"- Eşik yüksekliği (aksiyon {ACTION:.2f} mm için): {saddle_height() + 0.6:.2f} mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.",
           f"- Tel altı yüksekliği eşikte {zs:.1f} mm (gövde üstünden {zs - 5 * T:.1f} mm).",
           f"- Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).",
           f"- Klavye {FB_TAIL - FB_END:.0f} mm, sıfır perde ile tarak yuvası arası {COMB_X - NUT:.1f} mm.", ""]
     L += ["### Perde boyları (yuva boyu = perde teli boyu)", "", "| Perde | Sıfırdan uzaklık (mm) | Tel boyu (mm) |", "|---|---|---|"]
     for n in range(G["frets"] + 1):
-        L.append(f"| {n} | {NUT - FX[n]:.2f} | {2 * (hw(FX[n]) - 2):.1f} |")
+        L.append(f"| {n} | {NUT - FX[n]:.2f} | {2 * (hw(FX[n]) - SLOT_EDGE):.1f} |")
     L += ["", "## Kontroller", ""]
     for status, text in results:
         L.append(f"- {'✅' if status == 'TAMAM' else '❌'} {text}")

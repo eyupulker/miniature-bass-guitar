@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461336.209224537
+2461336.220509259
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461336.209224537
+2461336.220509259
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-3E
+42
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{8D13A685-0C25-4542-8EB8-B9562C4ADD42}
+{3D2A77F1-B088-4008-82A3-A9F9DCC713AF}
   9
 $VERSIONGUID
   2
-{F1308309-AEF6-421D-B3FE-742933CE72D0}
+{87F674A9-0EB3-4BE6-B659-47B8F6A910F2}
   9
 $EXTNAMES
 290
@@ -1627,7 +1627,7 @@ Continuous
   0
 LAYER
   5
-30
+34
 330
 1
 100
@@ -1651,7 +1651,7 @@ Continuous
   0
 LAYER
   5
-34
+38
 330
 1
 100
@@ -1773,7 +1773,7 @@ ACAD
   0
 APPID
   5
-3B
+3F
 330
 3
 100
@@ -1787,7 +1787,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-3C
+40
 330
 3
 100
@@ -2097,13 +2097,119 @@ ENTITIES
   0
 LWPOLYLINE
   5
+30
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+0.5
+ 20
+198.0
+ 10
+3.5
+ 20
+198.0
+  0
+LWPOLYLINE
+  5
 31
 330
 17
 100
 AcDbEntity
   8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+2.0
+ 20
+199.5
+ 10
+2.0
+ 20
+196.5
+  0
+LWPOLYLINE
+  5
+32
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+296.5
+ 20
+2.0
+ 10
+299.5
+ 20
+2.0
+  0
+LWPOLYLINE
+  5
+33
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+298.0
+ 20
+3.5
+ 10
+298.0
+ 20
+0.5
+  0
+LWPOLYLINE
+  5
+35
+330
+17
+100
+AcDbEntity
+  8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -2221,13 +2327,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32
+36
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -2345,13 +2453,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33
+37
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -2373,13 +2483,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35
+39
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -3485,13 +3597,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36
+3A
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -5233,13 +5347,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37
+3B
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -5761,13 +5877,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38
+3C
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -6177,13 +6295,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39
+3D
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -6397,13 +6517,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A
+3E
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -7433,7 +7555,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-3D
+41
   0
 DICTIONARYVAR
   5
@@ -7445,11 +7567,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-10-22T02:01:17.818275+00:00
+1.4.5 @ 2026-10-22T02:17:32.198349+00:00
   0
 DICTIONARYVAR
   5
-3D
+41
 330
 2D
 100
@@ -7457,7 +7579,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-10-22T02:01:17.823827+00:00
+1.4.5 @ 2026-10-22T02:17:32.203644+00:00
   0
 ENDSEC
   0

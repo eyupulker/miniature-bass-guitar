@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461336.209212963
+2461336.220497685
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461336.209212963
+2461336.220497685
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-171
+177
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{FB8D4CAA-79EF-4E02-A1DF-0A1B53245166}
+{A3C83AD3-7688-4A8B-AA22-05FE1A9D5EBF}
   9
 $VERSIONGUID
   2
-{1C161FAA-D7DC-45E8-AC41-322DCA975CB7}
+{80204613-2F8E-4F49-8C2C-BE8562F0E9CA}
   9
 $EXTNAMES
 290
@@ -1627,7 +1627,7 @@ Continuous
   0
 LAYER
   5
-112
+116
 330
 1
 100
@@ -1651,7 +1651,7 @@ Continuous
   0
 LAYER
   5
-167
+16D
 330
 1
 100
@@ -1773,7 +1773,7 @@ ACAD
   0
 APPID
   5
-16E
+174
 330
 3
 100
@@ -1787,7 +1787,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-16F
+175
 330
 3
 100
@@ -2104,6 +2104,112 @@ LWPOLYLINE
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+0.5
+ 20
+748.0
+ 10
+3.5
+ 20
+748.0
+  0
+LWPOLYLINE
+  5
+31
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+2.0
+ 20
+749.5
+ 10
+2.0
+ 20
+746.5
+  0
+LWPOLYLINE
+  5
+32
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+796.5
+ 20
+2.0
+ 10
+799.5
+ 20
+2.0
+  0
+LWPOLYLINE
+  5
+33
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+798.0
+ 20
+3.5
+ 10
+798.0
+ 20
+0.5
+  0
+LWPOLYLINE
+  5
+34
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -4077,13 +4183,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31
+35
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -6449,13 +6557,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32
+36
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -8977,45 +9087,49 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33
+37
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
 4
  70
-1
+0
+ 10
+229.963
+ 20
+601.85
  10
 208.763
  20
 601.496
  10
-571.863
- 20
-607.552
- 10
-571.863
- 20
-651.248
- 10
 208.763
  20
 657.304
+ 10
+229.963
+ 20
+656.95
   0
 LWPOLYLINE
   5
-34
+38
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10137,13 +10251,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35
+39
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -11913,13 +12029,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36
+3A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -12441,13 +12559,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37
+3B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -12969,13 +13089,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38
+3C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -13497,13 +13619,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39
+3D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14025,13 +14149,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A
+3E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14041,21 +14167,23 @@ AcDbPolyline
  10
 699.163
  20
-605.4
+613.9
  10
 703.163
  20
-605.4
+613.9
   0
 LWPOLYLINE
   5
-3B
+3F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14065,21 +14193,23 @@ AcDbPolyline
  10
 701.163
  20
-603.4
+611.9
  10
 701.163
  20
-607.4
+615.9
   0
 LWPOLYLINE
   5
-3C
+40
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14089,21 +14219,23 @@ AcDbPolyline
  10
 707.163
  20
-653.4
+638.678
  10
 711.163
  20
-653.4
+638.678
   0
 LWPOLYLINE
   5
-3D
+41
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14113,21 +14245,23 @@ AcDbPolyline
  10
 709.163
  20
-651.4
+636.678
  10
 709.163
  20
-655.4
+640.678
   0
 LWPOLYLINE
   5
-3E
+42
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14181,13 +14315,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3F
+43
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14241,13 +14377,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-40
+44
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14301,13 +14439,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-41
+45
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14329,13 +14469,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-42
+46
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14389,13 +14531,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-43
+47
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14437,13 +14581,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-44
+48
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14465,13 +14611,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-45
+49
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14677,13 +14825,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-46
+4A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14889,13 +15039,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-47
+4B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14921,13 +15073,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-48
+4C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14953,13 +15107,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-49
+4D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15009,13 +15165,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4A
+4E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15033,13 +15191,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4B
+4F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15057,13 +15217,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4C
+50
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15081,13 +15243,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4D
+51
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15105,13 +15269,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4E
+52
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15129,13 +15295,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4F
+53
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15153,13 +15321,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-50
+54
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15177,13 +15347,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-51
+55
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15201,13 +15373,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-52
+56
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15225,13 +15399,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-53
+57
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15249,13 +15425,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-54
+58
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15273,13 +15451,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-55
+59
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15297,13 +15477,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-56
+5A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15321,13 +15503,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-57
+5B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15345,13 +15529,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-58
+5C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15369,13 +15555,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-59
+5D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15393,13 +15581,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5A
+5E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15417,13 +15607,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5B
+5F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15441,13 +15633,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5C
+60
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15465,13 +15659,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5D
+61
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15489,13 +15685,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5E
+62
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15513,13 +15711,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5F
+63
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15537,13 +15737,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-60
+64
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15561,13 +15763,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-61
+65
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15585,13 +15789,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-62
+66
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15609,13 +15815,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-63
+67
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15633,13 +15841,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-64
+68
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15657,13 +15867,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-65
+69
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15681,13 +15893,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-66
+6A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15705,13 +15919,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-67
+6B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15729,13 +15945,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-68
+6C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15753,13 +15971,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-69
+6D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15777,13 +15997,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6A
+6E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15801,13 +16023,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6B
+6F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15825,13 +16049,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6C
+70
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15849,13 +16075,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6D
+71
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15873,13 +16101,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6E
+72
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15897,13 +16127,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6F
+73
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15921,13 +16153,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-70
+74
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15945,13 +16179,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-71
+75
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15969,13 +16205,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-72
+76
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15993,13 +16231,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-73
+77
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16017,13 +16257,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-74
+78
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16041,13 +16283,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-75
+79
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16065,13 +16309,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-76
+7A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16089,13 +16335,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-77
+7B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16113,13 +16361,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-78
+7C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16137,13 +16387,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-79
+7D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16161,13 +16413,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7A
+7E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16185,13 +16439,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7B
+7F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16209,13 +16465,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7C
+80
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16233,13 +16491,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7D
+81
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16257,13 +16517,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7E
+82
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16281,13 +16543,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7F
+83
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16305,13 +16569,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-80
+84
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16329,13 +16595,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-81
+85
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16353,13 +16621,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-82
+86
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16377,13 +16647,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-83
+87
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16401,13 +16673,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-84
+88
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16425,13 +16699,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-85
+89
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16449,13 +16725,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-86
+8A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16473,13 +16751,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-87
+8B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16497,13 +16777,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-88
+8C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16521,13 +16803,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-89
+8D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16545,13 +16829,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8A
+8E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16569,13 +16855,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8B
+8F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16593,13 +16881,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8C
+90
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16617,13 +16907,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8D
+91
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16641,13 +16933,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8E
+92
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16665,13 +16959,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8F
+93
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16689,13 +16985,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-90
+94
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16713,13 +17011,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-91
+95
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16737,13 +17037,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-92
+96
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16761,13 +17063,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-93
+97
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16785,13 +17089,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-94
+98
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16809,13 +17115,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-95
+99
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16833,13 +17141,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-96
+9A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16857,13 +17167,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-97
+9B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16881,13 +17193,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-98
+9C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16905,13 +17219,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-99
+9D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16929,13 +17245,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9A
+9E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16953,13 +17271,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9B
+9F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16977,13 +17297,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9C
+A0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17001,13 +17323,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9D
+A1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17025,13 +17349,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9E
+A2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17049,13 +17375,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9F
+A3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17073,13 +17401,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A0
+A4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17097,13 +17427,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A1
+A5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17121,13 +17453,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A2
+A6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17145,13 +17479,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A3
+A7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17169,13 +17505,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A4
+A8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17193,13 +17531,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A5
+A9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17217,13 +17557,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A6
+AA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17241,13 +17583,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A7
+AB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17265,13 +17609,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A8
+AC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17289,13 +17635,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A9
+AD
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17313,13 +17661,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AA
+AE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17337,13 +17687,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AB
+AF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17361,13 +17713,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AC
+B0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17385,13 +17739,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AD
+B1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17409,13 +17765,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AE
+B2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17433,13 +17791,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AF
+B3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17457,13 +17817,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B0
+B4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17481,13 +17843,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B1
+B5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17505,13 +17869,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B2
+B6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17529,13 +17895,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B3
+B7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17553,13 +17921,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B4
+B8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17577,13 +17947,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B5
+B9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17601,13 +17973,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B6
+BA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17625,13 +17999,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B7
+BB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17649,13 +18025,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B8
+BC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17673,13 +18051,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B9
+BD
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17697,13 +18077,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BA
+BE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17721,13 +18103,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BB
+BF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17745,13 +18129,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BC
+C0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17769,13 +18155,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BD
+C1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17793,13 +18181,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BE
+C2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17817,13 +18207,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BF
+C3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17841,13 +18233,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C0
+C4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17865,13 +18259,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C1
+C5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17889,13 +18285,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C2
+C6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17913,13 +18311,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C3
+C7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17937,13 +18337,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C4
+C8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17961,13 +18363,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C5
+C9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17985,13 +18389,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C6
+CA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18009,13 +18415,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C7
+CB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18033,13 +18441,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C8
+CC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18057,13 +18467,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C9
+CD
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18081,13 +18493,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CA
+CE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18105,13 +18519,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CB
+CF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18129,13 +18545,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CC
+D0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18153,13 +18571,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CD
+D1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18177,13 +18597,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CE
+D2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18201,13 +18623,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CF
+D3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18225,13 +18649,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D0
+D4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18249,13 +18675,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D1
+D5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18273,13 +18701,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D2
+D6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18297,13 +18727,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D3
+D7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18321,13 +18753,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D4
+D8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18345,13 +18779,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D5
+D9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18369,13 +18805,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D6
+DA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18393,13 +18831,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D7
+DB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18417,13 +18857,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D8
+DC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18441,13 +18883,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-D9
+DD
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18465,13 +18909,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DA
+DE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18489,13 +18935,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DB
+DF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18513,13 +18961,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DC
+E0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18537,13 +18987,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DD
+E1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18561,13 +19013,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DE
+E2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18585,13 +19039,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-DF
+E3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18609,13 +19065,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E0
+E4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18633,13 +19091,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E1
+E5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18657,13 +19117,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E2
+E6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18681,13 +19143,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E3
+E7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18705,13 +19169,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E4
+E8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18729,13 +19195,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E5
+E9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18753,13 +19221,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E6
+EA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18777,13 +19247,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E7
+EB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18801,13 +19273,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E8
+EC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19329,13 +19803,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-E9
+ED
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19857,13 +20333,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EA
+EE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22385,13 +22863,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EB
+EF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22717,13 +23197,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EC
+F0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23049,13 +23531,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-ED
+F1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23173,13 +23657,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EE
+F2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23297,13 +23783,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-EF
+F3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23521,13 +24009,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F0
+F4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23569,13 +24059,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F1
+F5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23597,13 +24089,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F2
+F6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23721,13 +24215,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F3
+F7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23961,13 +24457,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F4
+F8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24021,13 +24519,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F5
+F9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24069,13 +24569,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F6
+FA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24097,13 +24599,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F7
+FB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24713,13 +25217,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F8
+FC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24925,13 +25431,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F9
+FD
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25137,13 +25645,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FA
+FE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25169,13 +25679,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FB
+FF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25201,13 +25713,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FC
+100
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25257,13 +25771,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FD
+101
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25309,13 +25825,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FE
+102
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25541,13 +26059,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FF
+103
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25573,13 +26093,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-100
+104
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25605,13 +26127,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-101
+105
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25661,13 +26185,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-102
+106
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25709,13 +26235,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-103
+107
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25757,13 +26285,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-104
+108
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25785,13 +26315,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-105
+109
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25845,13 +26377,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-106
+10A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26057,13 +26591,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-107
+10B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26269,13 +26805,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-108
+10C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26325,13 +26863,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-109
+10D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26385,13 +26925,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10A
+10E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26433,13 +26975,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10B
+10F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26481,13 +27025,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10C
+110
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26509,13 +27055,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10D
+111
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26569,13 +27117,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10E
+112
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26781,13 +27331,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-10F
+113
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26993,13 +27545,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-110
+114
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -27049,13 +27603,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-111
+115
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -27381,13 +27937,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-113
+117
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -27909,13 +28467,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-114
+118
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -28437,13 +28997,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-115
+119
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -28965,13 +29527,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-116
+11A
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -29493,13 +30057,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-117
+11B
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -29515,23 +30081,25 @@ AcDbPolyline
  20
 643.35
  10
-198.163
+210.863
  20
 643.35
  10
-198.163
+210.863
  20
 637.45
   0
 LWPOLYLINE
   5
-118
+11C
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -29547,23 +30115,25 @@ AcDbPolyline
  20
 621.35
  10
-198.163
+210.863
  20
 621.35
  10
-198.163
+210.863
  20
 615.45
   0
 LWPOLYLINE
   5
-119
+11D
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -30085,13 +30655,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11A
+11E
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -30613,13 +31185,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11B
+11F
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -31141,13 +31715,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11C
+120
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -31669,13 +32245,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11D
+121
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -32197,13 +32775,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11E
+122
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -32725,13 +33305,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-11F
+123
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -32741,525 +33323,527 @@ AcDbPolyline
  10
 150.876
  20
-654.6949999999999
+648.6949999999999
  10
 150.907
  20
-654.8340000000001
+648.8340000000001
  10
 150.931
  20
-654.974
+648.974
  10
 150.949
  20
-655.116
+649.116
  10
 150.959
  20
-655.258
+649.258
  10
 150.963
  20
-655.4
+649.4
  10
 150.959
  20
-655.542
+649.542
  10
 150.949
  20
-655.684
+649.684
  10
 150.931
  20
-655.826
+649.826
  10
 150.907
  20
-655.966
+649.966
  10
 150.876
  20
-656.105
+650.105
  10
 150.838
  20
-656.242
+650.242
  10
 150.793
  20
-656.377
+650.377
  10
 150.742
  20
-656.51
+650.51
  10
 150.684
  20
-656.64
+650.64
  10
 150.62
  20
-656.767
+650.767
  10
 150.55
  20
-656.891
+650.891
  10
 150.474
  20
-657.011
+651.011
  10
 150.392
  20
-657.128
+651.128
  10
 150.304
  20
-657.24
+651.24
  10
 150.211
  20
-657.347
+651.347
  10
 150.113
  20
-657.451
+651.451
  10
 150.01
  20
-657.549
+651.549
  10
 149.902
  20
-657.642
+651.642
  10
 149.79
  20
-657.729
+651.729
  10
 149.674
  20
-657.811
+651.811
  10
 149.554
  20
-657.887
+651.887
  10
 149.43
  20
-657.958
+651.958
  10
 149.303
  20
-658.022
+652.022
  10
 149.172
  20
-658.079
+652.079
  10
 149.04
  20
-658.13
+652.13
  10
 148.905
  20
-658.175
+652.175
  10
 148.767
  20
-658.213
+652.213
  10
 148.628
  20
-658.244
+652.244
  10
 148.488
  20
-658.269
+652.269
  10
 148.347
  20
-658.2860000000001
+652.2860000000001
  10
 148.205
  20
-658.296
+652.296
  10
 148.063
  20
-658.3
+652.3
  10
 147.92
  20
-658.296
+652.296
  10
 147.778
  20
-658.2860000000001
+652.2860000000001
  10
 147.637
  20
-658.269
+652.269
  10
 147.497
  20
-658.244
+652.244
  10
 147.358
  20
-658.213
+652.213
  10
 147.221
  20
-658.175
+652.175
  10
 147.086
  20
-658.13
+652.13
  10
 146.953
  20
-658.079
+652.079
  10
 146.823
  20
-658.022
+652.022
  10
 146.696
  20
-657.958
+651.958
  10
 146.572
  20
-657.887
+651.887
  10
 146.452
  20
-657.811
+651.811
  10
 146.335
  20
-657.729
+651.729
  10
 146.223
  20
-657.642
+651.642
  10
 146.115
  20
-657.549
+651.549
  10
 146.012
  20
-657.451
+651.451
  10
 145.914
  20
-657.347
+651.347
  10
 145.821
  20
-657.24
+651.24
  10
 145.733
  20
-657.128
+651.128
  10
 145.651
  20
-657.011
+651.011
  10
 145.575
  20
-656.891
+650.891
  10
 145.505
  20
-656.767
+650.767
  10
 145.441
  20
-656.64
+650.64
  10
 145.383
  20
-656.51
+650.51
  10
 145.332
  20
-656.377
+650.377
  10
 145.288
  20
-656.242
+650.242
  10
 145.25
  20
-656.105
+650.105
  10
 145.218
  20
-655.966
+649.966
  10
 145.194
  20
-655.826
+649.826
  10
 145.177
  20
-655.684
+649.684
  10
 145.166
  20
-655.542
+649.542
  10
 145.163
  20
-655.4
+649.4
  10
 145.166
  20
-655.258
+649.258
  10
 145.177
  20
-655.116
+649.116
  10
 145.194
  20
-654.974
+648.974
  10
 145.218
  20
-654.8340000000001
+648.8340000000001
  10
 145.25
  20
-654.6949999999999
+648.6949999999999
  10
 145.288
  20
-654.558
+648.558
  10
 145.332
  20
-654.423
+648.423
  10
 145.383
  20
-654.29
+648.29
  10
 145.441
  20
-654.16
+648.16
  10
 145.505
  20
-654.033
+648.033
  10
 145.575
  20
-653.909
+647.909
  10
 145.651
  20
-653.789
+647.789
  10
 145.733
  20
-653.672
+647.672
  10
 145.821
  20
-653.56
+647.56
  10
 145.914
  20
-653.452
+647.452
  10
 146.012
  20
-653.349
+647.349
  10
 146.115
  20
-653.251
+647.251
  10
 146.223
  20
-653.158
+647.158
  10
 146.335
  20
-653.071
+647.071
  10
 146.452
  20
-652.989
+646.989
  10
 146.572
  20
-652.913
+646.913
  10
 146.696
  20
-652.842
+646.842
  10
 146.823
  20
-652.778
+646.778
  10
 146.953
  20
-652.721
+646.721
  10
 147.086
  20
-652.67
+646.67
  10
 147.221
  20
-652.625
+646.625
  10
 147.358
  20
-652.587
+646.587
  10
 147.497
  20
-652.556
+646.556
  10
 147.637
  20
-652.531
+646.531
  10
 147.778
  20
-652.514
+646.514
  10
 147.92
  20
-652.504
+646.504
  10
 148.063
  20
-652.5
+646.5
  10
 148.205
  20
-652.504
+646.504
  10
 148.347
  20
-652.514
+646.514
  10
 148.488
  20
-652.531
+646.531
  10
 148.628
  20
-652.556
+646.556
  10
 148.767
  20
-652.587
+646.587
  10
 148.905
  20
-652.625
+646.625
  10
 149.04
  20
-652.67
+646.67
  10
 149.172
  20
-652.721
+646.721
  10
 149.303
  20
-652.778
+646.778
  10
 149.43
  20
-652.842
+646.842
  10
 149.554
  20
-652.913
+646.913
  10
 149.674
  20
-652.989
+646.989
  10
 149.79
  20
-653.071
+647.071
  10
 149.902
  20
-653.158
+647.158
  10
 150.01
  20
-653.251
+647.251
  10
 150.113
  20
-653.349
+647.349
  10
 150.211
  20
-653.452
+647.452
  10
 150.304
  20
-653.56
+647.56
  10
 150.392
  20
-653.672
+647.672
  10
 150.474
  20
-653.789
+647.789
  10
 150.55
  20
-653.909
+647.909
  10
 150.62
  20
-654.033
+648.033
  10
 150.684
  20
-654.16
+648.16
  10
 150.742
  20
-654.29
+648.29
  10
 150.793
  20
-654.423
+648.423
  10
 150.838
  20
-654.558
+648.558
   0
 LWPOLYLINE
   5
-120
+124
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -33267,527 +33851,529 @@ AcDbPolyline
  70
 1
  10
+95.876
+ 20
+608.6949999999999
+ 10
 95.907
  20
-600.8340000000001
+608.8340000000001
  10
 95.931
  20
-600.9739999999999
+608.9739999999999
  10
 95.949
  20
-601.116
+609.116
  10
 95.959
  20
-601.258
+609.258
  10
 95.963
  20
-601.4
+609.4
  10
 95.959
  20
-601.542
+609.542
  10
 95.949
  20
-601.684
+609.684
  10
 95.931
  20
-601.826
+609.826
  10
 95.907
  20
-601.966
+609.966
  10
 95.876
  20
-602.105
+610.105
  10
 95.838
  20
-602.242
+610.242
  10
 95.793
  20
-602.377
+610.377
  10
 95.742
  20
-602.51
+610.51
  10
 95.684
  20
-602.64
+610.64
  10
 95.62
  20
-602.767
+610.767
  10
 95.55
  20
-602.891
+610.891
  10
 95.474
  20
-603.011
+611.011
  10
 95.392
  20
-603.1279999999999
+611.1279999999999
  10
 95.304
  20
-603.24
+611.24
  10
 95.211
  20
-603.347
+611.347
  10
 95.113
  20
-603.451
+611.451
  10
 95.01
  20
-603.549
+611.549
  10
 94.902
  20
-603.642
+611.642
  10
 94.79
  20
-603.729
+611.729
  10
 94.674
  20
-603.811
+611.811
  10
 94.554
  20
-603.887
+611.887
  10
 94.43
  20
-603.958
+611.958
  10
 94.303
  20
-604.0219999999999
+612.0219999999999
  10
 94.172
  20
-604.079
+612.079
  10
 94.04
  20
-604.13
+612.13
  10
 93.905
  20
-604.175
+612.175
  10
 93.767
  20
-604.213
+612.213
  10
 93.628
  20
-604.244
+612.244
  10
 93.488
  20
-604.269
+612.269
  10
 93.347
  20
-604.2860000000001
+612.2860000000001
  10
 93.205
  20
-604.296
+612.296
  10
 93.063
  20
-604.3
+612.3
  10
 92.92
  20
-604.296
+612.296
  10
 92.778
  20
-604.2860000000001
+612.2860000000001
  10
 92.637
  20
-604.269
+612.269
  10
 92.497
  20
-604.244
+612.244
  10
 92.358
  20
-604.213
+612.213
  10
 92.221
  20
-604.175
+612.175
  10
 92.086
  20
-604.13
+612.13
  10
 91.953
  20
-604.079
+612.079
  10
 91.823
  20
-604.0219999999999
+612.0219999999999
  10
 91.696
  20
-603.958
+611.958
  10
 91.572
  20
-603.887
+611.887
  10
 91.452
  20
-603.811
+611.811
  10
 91.335
  20
-603.729
+611.729
  10
 91.223
  20
-603.642
+611.642
  10
 91.115
  20
-603.549
+611.549
  10
 91.012
  20
-603.451
+611.451
  10
 90.914
  20
-603.347
+611.347
  10
 90.821
  20
-603.24
+611.24
  10
 90.733
  20
-603.1279999999999
+611.1279999999999
  10
 90.651
  20
-603.011
+611.011
  10
 90.575
  20
-602.891
+610.891
  10
 90.505
  20
-602.767
+610.767
  10
 90.441
  20
-602.64
+610.64
  10
 90.383
  20
-602.51
+610.51
  10
 90.332
  20
-602.377
+610.377
  10
 90.288
  20
-602.242
+610.242
  10
 90.25
  20
-602.105
+610.105
  10
 90.218
  20
-601.966
+609.966
  10
 90.194
  20
-601.826
+609.826
  10
 90.177
  20
-601.684
+609.684
  10
 90.166
  20
-601.542
+609.542
  10
 90.163
  20
-601.4
+609.4
  10
 90.166
  20
-601.258
+609.258
  10
 90.177
  20
-601.116
+609.116
  10
 90.194
  20
-600.9739999999999
+608.9739999999999
  10
 90.218
  20
-600.8340000000001
+608.8340000000001
  10
 90.25
  20
-600.6949999999999
+608.6949999999999
  10
 90.288
  20
-600.558
+608.558
  10
 90.332
  20
-600.423
+608.423
  10
 90.383
  20
-600.29
+608.29
  10
 90.441
  20
-600.16
+608.16
  10
 90.505
  20
-600.033
+608.033
  10
 90.575
  20
-599.909
+607.909
  10
 90.651
  20
-599.789
+607.789
  10
 90.733
  20
-599.672
+607.672
  10
 90.821
  20
-599.56
+607.56
  10
 90.914
  20
-599.452
+607.452
  10
 91.012
  20
-599.3489999999999
+607.3489999999999
  10
 91.115
  20
-599.251
+607.251
  10
 91.223
  20
-599.158
+607.158
  10
 91.335
  20
-599.071
+607.071
  10
 91.452
  20
-598.989
+606.989
  10
 91.572
  20
-598.913
+606.913
  10
 91.696
  20
-598.842
+606.842
  10
 91.823
  20
-598.778
+606.778
  10
 91.953
  20
-598.721
+606.721
  10
 92.086
  20
-598.67
+606.67
  10
 92.221
  20
-598.625
+606.625
  10
 92.358
  20
-598.587
+606.587
  10
 92.497
  20
-598.556
+606.556
  10
 92.637
  20
-598.531
+606.531
  10
 92.778
  20
-598.514
+606.514
  10
 92.92
  20
-598.504
+606.504
  10
 93.063
  20
-598.5
+606.5
  10
 93.205
  20
-598.504
+606.504
  10
 93.347
  20
-598.514
+606.514
  10
 93.488
  20
-598.531
+606.531
  10
 93.628
  20
-598.556
+606.556
  10
 93.767
  20
-598.587
+606.587
  10
 93.905
  20
-598.625
+606.625
  10
 94.04
  20
-598.67
+606.67
  10
 94.172
  20
-598.721
+606.721
  10
 94.303
  20
-598.778
+606.778
  10
 94.43
  20
-598.842
+606.842
  10
 94.554
  20
-598.913
+606.913
  10
 94.674
  20
-598.989
+606.989
  10
 94.79
  20
-599.071
+607.071
  10
 94.902
  20
-599.158
+607.158
  10
 95.01
  20
-599.251
+607.251
  10
 95.113
  20
-599.3489999999999
+607.3489999999999
  10
 95.211
  20
-599.452
+607.452
  10
 95.304
  20
-599.56
+607.56
  10
 95.392
  20
-599.672
+607.672
  10
 95.474
  20
-599.789
+607.789
  10
 95.55
  20
-599.909
+607.909
  10
 95.62
  20
-600.033
+608.033
  10
 95.684
  20
-600.16
+608.16
  10
 95.742
  20
-600.29
+608.29
  10
 95.793
  20
-600.423
+608.423
  10
 95.838
  20
-600.558
- 10
-95.876
- 20
-600.6949999999999
+608.558
   0
 LWPOLYLINE
   5
-121
+125
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -33813,23 +34399,21 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-122
+126
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
 128
  70
 1
- 10
-45.876
- 20
-602.6949999999999
  10
 45.907
  20
@@ -34338,16 +34922,22 @@ AcDbPolyline
 45.838
  20
 602.558
+ 10
+45.876
+ 20
+602.6949999999999
   0
 LWPOLYLINE
   5
-123
+127
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -34869,13 +35459,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-124
+128
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -35397,13 +35989,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-125
+129
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -35925,13 +36519,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-126
+12A
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -36453,13 +37049,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-127
+12B
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -36469,669 +37067,655 @@ AcDbPolyline
  10
 150.907
  20
-369.066
+375.066
  10
 150.931
  20
-368.926
+374.926
  10
 150.949
  20
-368.784
+374.784
  10
 150.959
  20
-368.642
+374.642
  10
 150.963
  20
-368.5
+374.5
  10
 150.959
  20
-368.358
+374.358
  10
 150.949
  20
-368.216
+374.216
  10
 150.931
  20
-368.074
+374.074
  10
 150.907
  20
-367.934
+373.934
  10
 150.876
  20
-367.795
+373.795
  10
 150.838
  20
-367.658
+373.658
  10
 150.793
  20
-367.523
+373.523
  10
 150.742
  20
-367.39
+373.39
  10
 150.684
  20
-367.26
+373.26
  10
 150.62
  20
-367.133
+373.133
  10
 150.55
  20
-367.009
+373.009
  10
 150.474
  20
-366.889
+372.889
  10
 150.392
  20
-366.772
+372.772
  10
 150.304
  20
-366.66
+372.66
  10
 150.211
  20
-366.552
+372.552
  10
 150.113
  20
-366.449
+372.449
  10
 150.01
  20
-366.351
+372.351
  10
 149.902
  20
-366.258
+372.258
  10
 149.79
  20
-366.171
+372.171
  10
 149.674
  20
-366.089
+372.089
  10
 149.554
  20
-366.013
+372.013
  10
 149.43
  20
-365.942
+371.942
  10
 149.303
  20
-365.878
+371.878
  10
 149.172
  20
-365.821
+371.821
  10
 149.04
  20
-365.77
+371.77
  10
 148.905
  20
-365.725
+371.725
  10
 148.767
  20
-365.687
+371.687
  10
 148.628
  20
-365.656
+371.656
  10
 148.488
  20
-365.631
+371.631
  10
 148.347
  20
-365.614
+371.614
  10
 148.205
  20
-365.604
+371.604
  10
 148.063
  20
-365.6
+371.6
  10
 147.92
  20
-365.604
+371.604
  10
 147.778
  20
-365.614
+371.614
  10
 147.637
  20
-365.631
+371.631
  10
 147.497
  20
-365.656
+371.656
  10
 147.358
  20
-365.687
+371.687
  10
 147.221
  20
-365.725
+371.725
  10
 147.086
  20
-365.77
+371.77
  10
 146.953
  20
-365.821
+371.821
  10
 146.823
  20
-365.878
+371.878
  10
 146.696
  20
-365.942
+371.942
  10
 146.572
  20
-366.013
+372.013
  10
 146.452
  20
-366.089
+372.089
  10
 146.335
  20
-366.171
+372.171
  10
 146.223
  20
-366.258
+372.258
  10
 146.115
  20
-366.351
+372.351
  10
 146.012
  20
-366.449
+372.449
  10
 145.914
  20
-366.552
+372.552
  10
 145.821
  20
-366.66
+372.66
  10
 145.733
  20
-366.772
+372.772
  10
 145.651
  20
-366.889
+372.889
  10
 145.575
  20
-367.009
+373.009
  10
 145.505
  20
-367.133
+373.133
  10
 145.441
  20
-367.26
+373.26
  10
 145.383
  20
-367.39
+373.39
  10
 145.332
  20
-367.523
+373.523
  10
 145.288
  20
-367.658
+373.658
  10
 145.25
  20
-367.795
+373.795
  10
 145.218
  20
-367.934
+373.934
  10
 145.194
  20
-368.074
+374.074
  10
 145.177
  20
-368.216
+374.216
  10
 145.166
  20
-368.358
+374.358
  10
 145.163
  20
-368.5
+374.5
  10
 145.166
  20
-368.642
+374.642
  10
 145.177
  20
-368.784
+374.784
  10
 145.194
  20
-368.926
+374.926
  10
 145.218
  20
-369.066
+375.066
  10
 145.25
  20
-369.205
+375.205
  10
 145.288
  20
-369.342
+375.342
  10
 145.332
  20
-369.477
+375.477
  10
 145.383
  20
-369.61
+375.61
  10
 145.441
  20
-369.74
+375.74
  10
 145.505
  20
-369.867
+375.867
  10
 145.575
  20
-369.991
+375.991
  10
 145.651
  20
-370.111
+376.111
  10
 145.733
  20
-370.228
+376.228
  10
 145.821
  20
-370.34
+376.34
  10
 145.914
  20
-370.447
+376.447
  10
 146.012
  20
-370.551
+376.551
  10
 146.115
  20
-370.649
+376.649
  10
 146.223
  20
-370.742
+376.742
  10
 146.335
  20
-370.829
+376.829
  10
 146.452
  20
-370.911
+376.911
  10
 146.572
  20
-370.987
+376.987
  10
 146.696
  20
-371.058
+377.058
  10
 146.823
  20
-371.122
+377.122
  10
 146.953
  20
-371.179
+377.179
  10
 147.086
  20
-371.23
+377.23
  10
 147.221
  20
-371.275
+377.275
  10
 147.358
  20
-371.313
+377.313
  10
 147.497
  20
-371.344
+377.344
  10
 147.637
  20
-371.369
+377.369
  10
 147.778
  20
-371.386
+377.386
  10
 147.92
  20
-371.396
+377.396
  10
 148.063
  20
-371.4
+377.4
  10
 148.205
  20
-371.396
+377.396
  10
 148.347
  20
-371.386
+377.386
  10
 148.488
  20
-371.369
+377.369
  10
 148.628
  20
-371.344
+377.344
  10
 148.767
  20
-371.313
+377.313
  10
 148.905
  20
-371.275
+377.275
  10
 149.04
  20
-371.23
+377.23
  10
 149.172
  20
-371.179
+377.179
  10
 149.303
  20
-371.122
+377.122
  10
 149.43
  20
-371.058
+377.058
  10
 149.554
  20
-370.987
+376.987
  10
 149.674
  20
-370.911
+376.911
  10
 149.79
  20
-370.829
+376.829
  10
 149.902
  20
-370.742
+376.742
  10
 150.01
  20
-370.649
+376.649
  10
 150.113
  20
-370.551
+376.551
  10
 150.211
  20
-370.447
+376.447
  10
 150.304
  20
-370.34
+376.34
  10
 150.392
  20
-370.228
+376.228
  10
 150.474
  20
-370.111
+376.111
  10
 150.55
  20
-369.991
+375.991
  10
 150.62
  20
-369.867
+375.867
  10
 150.684
  20
-369.74
+375.74
  10
 150.742
  20
-369.61
+375.61
  10
 150.793
  20
-369.477
+375.477
  10
 150.838
  20
-369.342
+375.342
  10
 150.876
  20
-369.205
+375.205
   0
 LWPOLYLINE
   5
-128
+12C
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-197
+193
  70
 1
  10
 25.163
  20
-398.464
+398.456
  10
-25.189
+25.315
  20
-398.46
+398.437
  10
-25.413
+25.588
  20
-398.432
- 10
-25.637
- 20
-398.415
+398.417
  10
 25.863
  20
 398.41
  10
-26.088
+26.137
  20
-398.415
+398.417
  10
-26.313
+26.411
  20
-398.432
+398.437
  10
-26.536
+26.683
  20
-398.46
+398.47
  10
-26.758
+26.953
  20
-398.498
+398.517
  10
-26.978
+27.221
  20
-398.548
+398.577
  10
-27.195
+27.485
  20
-398.608
+398.651
  10
-27.409
+27.746
  20
-398.678
+398.737
  10
-27.619
+28.002
  20
-398.759
+398.835
  10
-27.825
+28.253
  20
-398.851
+398.947
  10
-28.026
+28.498
  20
-398.952
+399.07
  10
-28.222
+28.737
  20
-399.063
+399.205
  10
-28.413
+28.968
  20
-399.184
+399.352
  10
-28.597
+29.193
  20
-399.313
+399.51
  10
-28.775
+29.409
  20
-399.452
+399.679
  10
-28.945
+29.617
  20
-399.599
+399.858
  10
-29.108
+29.815
  20
-399.754
+400.047
  10
-29.264
+30.005
  20
-399.918
- 10
-29.411
- 20
-400.088
- 10
-29.549
- 20
-400.266
- 10
-29.679
- 20
-400.45
- 10
-29.8
- 20
-400.64
- 10
-29.911
- 20
-400.836
- 10
-30.012
- 20
-401.038
- 10
-30.103
- 20
-401.243
+400.246
  10
 30.184
  20
-401.454
+400.454
  10
-30.255
+30.353
  20
-401.668
+400.67
  10
-30.315
+30.511
  20
-401.885
+400.894
  10
-30.365
+30.657
  20
-402.105
+401.126
  10
-30.403
+30.793
  20
-402.326
+401.365
  10
-30.412
+30.916
+ 20
+401.61
+ 10
+31.027
+ 20
+401.861
+ 10
+31.126
+ 20
+402.117
+ 10
+31.212
+ 20
+402.377
+ 10
+31.218
  20
 402.4
  10
@@ -37723,75 +38307,77 @@ AcDbPolyline
  20
 386.6
  10
-26.359
+26.404
  20
 386.6
  10
-26.229
+26.288
  20
-386.625
+386.617
  10
-26.1
+26.154
  20
-386.663
+386.651
  10
-25.976
+26.024
  20
-386.713
+386.697
  10
-25.857
+25.899
  20
-386.775
+386.756
  10
-25.744
+25.78
  20
-386.847
+386.827
  10
-25.639
+25.669
  20
-386.93
+386.91
  10
-25.542
+25.566
  20
-387.023
+387.003
  10
-25.454
+25.473
  20
-387.124
+387.105
  10
-25.376
+25.391
  20
-387.233
+387.216
  10
-25.309
+25.32
  20
-387.349
+387.335
  10
-25.254
+25.26
  20
-387.471
+387.46
  10
-25.21
+25.214
  20
-387.598
+387.591
  10
-25.178
+25.18
  20
-387.728
+387.724
  10
 25.163
  20
-387.837
+387.841
   0
 LWPOLYLINE
   5
-129
+12D
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -37799,527 +38385,529 @@ AcDbPolyline
  70
 1
  10
+95.907
+ 20
+415.066
+ 10
 95.931
  20
-422.926
+414.926
  10
 95.949
  20
-422.784
+414.784
  10
 95.959
  20
-422.642
+414.642
  10
 95.963
  20
-422.5
+414.5
  10
 95.959
  20
-422.358
+414.358
  10
 95.949
  20
-422.216
+414.216
  10
 95.931
  20
-422.074
+414.074
  10
 95.907
  20
-421.934
+413.934
  10
 95.876
  20
-421.795
+413.795
  10
 95.838
  20
-421.658
+413.658
  10
 95.793
  20
-421.523
+413.523
  10
 95.742
  20
-421.39
+413.39
  10
 95.684
  20
-421.26
+413.26
  10
 95.62
  20
-421.133
+413.133
  10
 95.55
  20
-421.009
+413.009
  10
 95.474
  20
-420.889
+412.889
  10
 95.392
  20
-420.772
+412.772
  10
 95.304
  20
-420.66
+412.66
  10
 95.211
  20
-420.552
+412.552
  10
 95.113
  20
-420.449
+412.449
  10
 95.01
  20
-420.351
+412.351
  10
 94.902
  20
-420.258
+412.258
  10
 94.79
  20
-420.171
+412.171
  10
 94.674
  20
-420.089
+412.089
  10
 94.554
  20
-420.013
+412.013
  10
 94.43
  20
-419.942
+411.942
  10
 94.303
  20
-419.878
+411.878
  10
 94.172
  20
-419.821
+411.821
  10
 94.04
  20
-419.77
+411.77
  10
 93.905
  20
-419.725
+411.725
  10
 93.767
  20
-419.687
+411.687
  10
 93.628
  20
-419.656
+411.656
  10
 93.488
  20
-419.631
+411.631
  10
 93.347
  20
-419.614
+411.614
  10
 93.205
  20
-419.604
+411.604
  10
 93.063
  20
-419.6
+411.6
  10
 92.92
  20
-419.604
+411.604
  10
 92.778
  20
-419.614
+411.614
  10
 92.637
  20
-419.631
+411.631
  10
 92.497
  20
-419.656
+411.656
  10
 92.358
  20
-419.687
+411.687
  10
 92.221
  20
-419.725
+411.725
  10
 92.086
  20
-419.77
+411.77
  10
 91.953
  20
-419.821
+411.821
  10
 91.823
  20
-419.878
+411.878
  10
 91.696
  20
-419.942
+411.942
  10
 91.572
  20
-420.013
+412.013
  10
 91.452
  20
-420.089
+412.089
  10
 91.335
  20
-420.171
+412.171
  10
 91.223
  20
-420.258
+412.258
  10
 91.115
  20
-420.351
+412.351
  10
 91.012
  20
-420.449
+412.449
  10
 90.914
  20
-420.552
+412.552
  10
 90.821
  20
-420.66
+412.66
  10
 90.733
  20
-420.772
+412.772
  10
 90.651
  20
-420.889
+412.889
  10
 90.575
  20
-421.009
+413.009
  10
 90.505
  20
-421.133
+413.133
  10
 90.441
  20
-421.26
+413.26
  10
 90.383
  20
-421.39
+413.39
  10
 90.332
  20
-421.523
+413.523
  10
 90.288
  20
-421.658
+413.658
  10
 90.25
  20
-421.795
+413.795
  10
 90.218
  20
-421.934
+413.934
  10
 90.194
  20
-422.074
+414.074
  10
 90.177
  20
-422.216
+414.216
  10
 90.166
  20
-422.358
+414.358
  10
 90.163
  20
-422.5
+414.5
  10
 90.166
  20
-422.642
+414.642
  10
 90.177
  20
-422.784
+414.784
  10
 90.194
  20
-422.926
+414.926
  10
 90.218
  20
-423.066
+415.066
  10
 90.25
  20
-423.205
+415.205
  10
 90.288
  20
-423.342
+415.342
  10
 90.332
  20
-423.477
+415.477
  10
 90.383
  20
-423.61
+415.61
  10
 90.441
  20
-423.74
+415.74
  10
 90.505
  20
-423.867
+415.867
  10
 90.575
  20
-423.991
+415.991
  10
 90.651
  20
-424.111
+416.111
  10
 90.733
  20
-424.228
+416.228
  10
 90.821
  20
-424.34
+416.34
  10
 90.914
  20
-424.447
+416.447
  10
 91.012
  20
-424.551
+416.551
  10
 91.115
  20
-424.649
+416.649
  10
 91.223
  20
-424.742
+416.742
  10
 91.335
  20
-424.829
+416.829
  10
 91.452
  20
-424.911
+416.911
  10
 91.572
  20
-424.987
+416.987
  10
 91.696
  20
-425.058
+417.058
  10
 91.823
  20
-425.122
+417.122
  10
 91.953
  20
-425.179
+417.179
  10
 92.086
  20
-425.23
+417.23
  10
 92.221
  20
-425.275
+417.275
  10
 92.358
  20
-425.313
+417.313
  10
 92.497
  20
-425.344
+417.344
  10
 92.637
  20
-425.369
+417.369
  10
 92.778
  20
-425.386
+417.386
  10
 92.92
  20
-425.396
+417.396
  10
 93.063
  20
-425.4
+417.4
  10
 93.205
  20
-425.396
+417.396
  10
 93.347
  20
-425.386
+417.386
  10
 93.488
  20
-425.369
+417.369
  10
 93.628
  20
-425.344
+417.344
  10
 93.767
  20
-425.313
+417.313
  10
 93.905
  20
-425.275
+417.275
  10
 94.04
  20
-425.23
+417.23
  10
 94.172
  20
-425.179
+417.179
  10
 94.303
  20
-425.122
+417.122
  10
 94.43
  20
-425.058
+417.058
  10
 94.554
  20
-424.987
+416.987
  10
 94.674
  20
-424.911
+416.911
  10
 94.79
  20
-424.829
+416.829
  10
 94.902
  20
-424.742
+416.742
  10
 95.01
  20
-424.649
+416.649
  10
 95.113
  20
-424.551
+416.551
  10
 95.211
  20
-424.447
+416.447
  10
 95.304
  20
-424.34
+416.34
  10
 95.392
  20
-424.228
+416.228
  10
 95.474
  20
-424.111
+416.111
  10
 95.55
  20
-423.991
+415.991
  10
 95.62
  20
-423.867
+415.867
  10
 95.684
  20
-423.74
+415.74
  10
 95.742
  20
-423.61
+415.61
  10
 95.793
  20
-423.477
+415.477
  10
 95.838
  20
-423.342
+415.342
  10
 95.876
  20
-423.205
- 10
-95.907
- 20
-423.066
+415.205
   0
 LWPOLYLINE
   5
-12A
+12E
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -38345,23 +38933,21 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-12B
+12F
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
 128
  70
 1
- 10
-45.907
- 20
-421.066
  10
 45.931
  20
@@ -38870,16 +39456,22 @@ AcDbPolyline
 45.876
  20
 421.205
+ 10
+45.907
+ 20
+421.066
   0
 LWPOLYLINE
   5
-12C
+130
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -38889,681 +39481,735 @@ AcDbPolyline
  10
 150.97
  20
-184.97400000000005
+178.97400000000005
  10
 150.987
  20
-185.11599999999999
+179.11599999999999
  10
 150.998
  20
-185.25800000000004
+179.25800000000004
  10
 151.001
  20
-185.39999999999998
+179.39999999999998
  10
 150.998
  20
-185.54200000000003
+179.54200000000003
  10
 150.987
  20
-185.68399999999997
+179.68399999999997
  10
 150.97
  20
-185.82600000000002
+179.82600000000002
  10
 150.945
  20
-185.966
+179.966
  10
 150.914
  20
-186.10500000000002
+180.10500000000002
  10
 150.876
  20
-186.24199999999996
+180.24199999999996
  10
 150.832
  20
-186.37699999999995
+180.37699999999995
  10
 150.78
  20
-186.51
+180.51
  10
 150.723
  20
-186.64
+180.64
  10
 150.659
  20
-186.76700000000005
+180.76700000000005
  10
 150.588
  20
-186.89099999999996
+180.89099999999996
  10
 150.512
  20
-187.01099999999997
+181.01099999999997
  10
 150.43
  20
-187.12800000000004
+181.12800000000004
  10
 150.343
  20
-187.24
+181.24
  10
 150.25
  20
-187.34799999999996
+181.34799999999996
  10
 150.152
  20
-187.45100000000002
+181.45100000000002
  10
 150.049
  20
-187.54899999999998
+181.54899999999998
  10
 149.941
  20
-187.64200000000005
+181.64200000000005
  10
 149.829
  20
-187.72900000000004
+181.72900000000004
  10
 149.712
  20
-187.81100000000004
+181.81100000000004
  10
 149.592
  20
-187.88699999999994
+181.88699999999994
  10
 149.468
  20
-187.95799999999997
+181.95799999999997
  10
 149.341
  20
-188.02200000000005
+182.02200000000005
  10
 149.211
  20
-188.07899999999995
+182.07899999999995
  10
 149.078
  20
-188.13
+182.13
  10
 148.943
  20
-188.17499999999995
+182.17499999999995
  10
 148.806
  20
-188.21299999999997
+182.21299999999997
  10
 148.667
  20
-188.24400000000003
+182.24400000000003
  10
 148.527
  20
-188.269
+182.269
  10
 148.385
  20
-188.28599999999994
+182.28599999999994
  10
 148.243
  20
-188.29600000000005
+182.29600000000005
  10
 148.101
  20
-188.29999999999995
+182.29999999999995
  10
 147.959
  20
-188.29600000000005
+182.29600000000005
  10
 147.817
  20
-188.28599999999994
+182.28599999999994
  10
 147.676
  20
-188.269
+182.269
  10
 147.535
  20
-188.24400000000003
+182.24400000000003
  10
 147.396
  20
-188.21299999999997
+182.21299999999997
  10
 147.259
  20
-188.17499999999995
+182.17499999999995
  10
 147.124
  20
-188.13
+182.13
  10
 146.991
  20
-188.07899999999995
+182.07899999999995
  10
 146.861
  20
-188.02200000000005
+182.02200000000005
  10
 146.734
  20
-187.95799999999997
+181.95799999999997
  10
 146.61
  20
-187.88699999999994
+181.88699999999994
  10
 146.49
  20
-187.81100000000004
+181.81100000000004
  10
 146.374
  20
-187.72900000000004
+181.72900000000004
  10
 146.261
  20
-187.64200000000005
+181.64200000000005
  10
 146.154
  20
-187.54899999999998
+181.54899999999998
  10
 146.051
  20
-187.45100000000002
+181.45100000000002
  10
 145.952
  20
-187.34799999999996
+181.34799999999996
  10
 145.859
  20
-187.24
+181.24
  10
 145.772
  20
-187.12800000000004
+181.12800000000004
  10
 145.69
  20
-187.01099999999997
+181.01099999999997
  10
 145.614
  20
-186.89099999999996
+180.89099999999996
  10
 145.544
  20
-186.76700000000005
+180.76700000000005
  10
 145.48
  20
-186.64
+180.64
  10
 145.422
  20
-186.51
+180.51
  10
 145.371
  20
-186.37699999999995
+180.37699999999995
  10
 145.326
  20
-186.24199999999996
+180.24199999999996
  10
 145.288
  20
-186.10500000000002
+180.10500000000002
  10
 145.257
  20
-185.966
+179.966
  10
 145.233
  20
-185.82600000000002
+179.82600000000002
  10
 145.215
  20
-185.68399999999997
+179.68399999999997
  10
 145.205
  20
-185.54200000000003
+179.54200000000003
  10
 145.201
  20
-185.39999999999998
+179.39999999999998
  10
 145.205
  20
-185.25800000000004
+179.25800000000004
  10
 145.215
  20
-185.11599999999999
+179.11599999999999
  10
 145.233
  20
-184.97400000000005
+178.97400000000005
  10
 145.257
  20
-184.83399999999995
+178.83399999999995
  10
 145.288
  20
-184.69500000000005
+178.69500000000005
  10
 145.326
  20
-184.558
+178.558
  10
 145.371
  20
-184.423
+178.423
  10
 145.422
  20
-184.28999999999996
+178.28999999999996
  10
 145.48
  20
-184.15999999999997
+178.15999999999997
  10
 145.544
  20
-184.03300000000002
+178.03300000000002
  10
 145.614
  20
-183.909
+177.909
  10
 145.69
  20
-183.789
+177.789
  10
 145.772
  20
-183.67200000000003
+177.67200000000003
  10
 145.859
  20
-183.55999999999995
+177.55999999999995
  10
 145.952
  20
-183.452
+177.452
  10
 146.051
  20
-183.34900000000005
+177.34900000000005
  10
 146.154
  20
-183.25099999999998
+177.25099999999998
  10
 146.261
  20
-183.15800000000002
+177.15800000000002
  10
 146.374
  20
-183.07100000000003
+177.07100000000003
  10
 146.49
  20
-182.98900000000003
+176.98900000000003
  10
 146.61
  20
-182.913
+176.913
  10
 146.734
  20
-182.84199999999998
+176.84199999999998
  10
 146.861
  20
-182.77800000000002
+176.77800000000002
  10
 146.991
  20
-182.721
+176.721
  10
 147.124
  20
-182.66999999999996
+176.66999999999996
  10
 147.259
  20
-182.625
+176.625
  10
 147.396
  20
-182.587
+176.587
  10
 147.535
  20
-182.55600000000004
+176.55600000000004
  10
 147.676
  20
-182.53099999999995
+176.53099999999995
  10
 147.817
  20
-182.514
+176.514
  10
 147.959
  20
-182.50400000000002
+176.50400000000002
  10
 148.101
  20
-182.5
+176.5
  10
 148.243
  20
-182.50400000000002
+176.50400000000002
  10
 148.385
  20
-182.514
+176.514
  10
 148.527
  20
-182.53099999999995
+176.53099999999995
  10
 148.667
  20
-182.55600000000004
+176.55600000000004
  10
 148.806
  20
-182.587
+176.587
  10
 148.943
  20
-182.625
+176.625
  10
 149.078
  20
-182.66999999999996
+176.66999999999996
  10
 149.211
  20
-182.721
+176.721
  10
 149.341
  20
-182.77800000000002
+176.77800000000002
  10
 149.468
  20
-182.84199999999998
+176.84199999999998
  10
 149.592
  20
-182.913
+176.913
  10
 149.712
  20
-182.98900000000003
+176.98900000000003
  10
 149.829
  20
-183.07100000000003
+177.07100000000003
  10
 149.941
  20
-183.15800000000002
+177.15800000000002
  10
 150.049
  20
-183.25099999999998
+177.25099999999998
  10
 150.152
  20
-183.34900000000005
+177.34900000000005
  10
 150.25
  20
-183.452
+177.452
  10
 150.343
  20
-183.55999999999995
+177.55999999999995
  10
 150.43
  20
-183.67200000000003
+177.67200000000003
  10
 150.512
  20
-183.789
+177.789
  10
 150.588
  20
-183.909
+177.909
  10
 150.659
  20
-184.03300000000002
+178.03300000000002
  10
 150.723
  20
-184.15999999999997
+178.15999999999997
  10
 150.78
  20
-184.28999999999996
+178.28999999999996
  10
 150.832
  20
-184.423
+178.423
  10
 150.876
  20
-184.558
+178.558
  10
 150.914
  20
-184.69500000000005
+178.69500000000005
  10
 150.945
  20
-184.83399999999995
+178.83399999999995
   0
 LWPOLYLINE
   5
-12D
+131
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-506
+492
  70
 1
  10
-25.226
+29.601
  20
-166.16999999999996
+167.43399999999997
+ 10
+29.595
+ 20
+167.30600000000004
+ 10
+29.467
+ 20
+167.29999999999995
+ 10
+26.604
+ 20
+167.29999999999995
+ 10
+26.464
+ 20
+167.293
+ 10
+26.328
+ 20
+167.27300000000002
+ 10
+26.195
+ 20
+167.24
+ 10
+26.065
+ 20
+167.19299999999998
+ 10
+25.941
+ 20
+167.135
+ 10
+25.823
+ 20
+167.06399999999996
+ 10
+25.713
+ 20
+166.98199999999997
+ 10
+25.611
+ 20
+166.89
+ 10
+25.519
+ 20
+166.788
+ 10
+25.437
+ 20
+166.678
+ 10
+25.367
+ 20
+166.55999999999995
+ 10
+25.308
+ 20
+166.43600000000004
+ 10
+25.261
+ 20
+166.30600000000004
+ 10
+25.228
+ 20
+166.173
  10
 25.208
  20
-166.038
+166.03700000000003
  10
 25.201
  20
-165.90300000000002
+165.89800000000002
  10
 25.201
  20
-155.44600000000003
+155.45399999999995
  10
-25.226
+25.352
  20
-155.45000000000005
+155.47299999999996
  10
-25.45
+25.626
  20
-155.47799999999995
- 10
-25.675
- 20
-155.49400000000003
+155.49300000000005
  10
 25.901
  20
 155.5
  10
-26.127
+26.176
  20
-155.49400000000003
+155.49300000000005
  10
-26.352
+26.45
  20
-155.47799999999995
+155.47299999999996
  10
-26.576
+26.723
  20
-155.45000000000005
+155.43899999999996
  10
-26.799
+26.994
  20
-155.41200000000003
+155.39200000000005
  10
-27.019
+27.262
  20
-155.36199999999997
+155.332
  10
-27.236
+27.527
  20
-155.30200000000002
+155.25900000000001
  10
-27.451
+27.788
  20
-155.231
+155.173
  10
-27.661
+28.044
  20
-155.14999999999998
+155.07399999999996
  10
-27.868
+28.295
  20
-155.058
+154.962
  10
-28.07
+28.541
  20
-154.957
+154.83900000000006
  10
-28.266
+28.78
  20
-154.846
+154.70299999999997
  10
-28.457
+29.012
  20
-154.72500000000002
+154.55600000000004
  10
-28.641
+29.237
  20
-154.59500000000003
+154.39800000000002
  10
-28.819
+29.454
  20
-154.45600000000002
+154.22900000000004
  10
-28.99
+29.662
  20
-154.308
+154.04899999999998
  10
-29.154
+29.861
  20
-154.15300000000002
+153.86
  10
-29.309
+30.05
  20
-153.98900000000003
+153.66099999999994
  10
-29.457
+30.23
  20
-153.81799999999998
+153.45299999999997
  10
-29.596
+30.399
  20
-153.64
+153.236
  10
-29.726
+30.557
  20
-153.45600000000002
+153.01099999999997
  10
-29.847
+30.704
  20
-153.265
+152.779
  10
-29.958
+30.84
  20
-153.06799999999998
+152.53999999999996
  10
-30.059
+30.963
  20
-152.86699999999996
+152.29399999999998
  10
-30.151
+31.075
  20
-152.65999999999997
+152.043
  10
-30.232
+31.174
  20
-152.45000000000005
+151.78700000000003
  10
-30.303
+31.26
  20
-152.235
+151.52599999999995
  10
-30.363
- 20
-152.01800000000003
- 10
-30.413
- 20
-151.79700000000003
- 10
-30.451
- 20
-151.57500000000005
- 10
-30.461
+31.267
  20
 151.5
  10
@@ -39631,113 +40277,101 @@ AcDbPolyline
  20
 151.78200000000004
  10
-115.956
+116.073
  20
-151.80499999999995
+151.84699999999998
  10
-115.989
+116.139
  20
-151.99699999999996
+151.99400000000003
  10
-116.039
+116.262
  20
-152.21799999999996
+152.24
  10
-116.099
+116.398
  20
-152.43499999999995
+152.47900000000004
  10
-116.17
+116.545
  20
-152.64999999999998
+152.711
  10
-116.251
+116.703
  20
-152.86
+152.93600000000004
  10
-116.343
+116.872
  20
-153.067
+153.15300000000002
  10
-116.444
+117.052
  20
-153.26800000000003
+153.361
  10
-116.556
+117.241
  20
-153.46500000000003
+153.55999999999995
  10
-116.676
+117.44
  20
-153.65599999999995
+153.74900000000002
  10
-116.806
+117.648
  20
-153.84000000000003
+153.92899999999997
  10
-116.945
+117.865
  20
-154.01800000000003
+154.09799999999996
  10
-117.093
+118.09
  20
-154.18899999999996
+154.25599999999997
  10
-117.248
+118.322
  20
-154.35299999999995
+154.40300000000002
  10
-117.412
+118.561
  20
-154.50800000000004
+154.539
  10
-117.583
+118.807
  20
-154.65599999999995
+154.66200000000003
  10
-117.761
+119.058
  20
-154.79499999999996
+154.774
  10
-117.945
+119.315
  20
-154.92499999999995
+154.87300000000005
  10
-118.136
+119.445
  20
-155.04600000000005
+154.91600000000005
  10
-118.333
+119.517
  20
-155.15700000000004
+155.06799999999998
  10
-118.534
+119.546
  20
-155.25800000000004
+155.13300000000004
  10
-118.741
+119.554
  20
-155.35000000000002
+155.15300000000002
  10
-118.951
+119.58
  20
-155.43100000000004
+155.22000000000003
  10
-119.166
+119.719
  20
-155.50199999999995
- 10
-119.383
- 20
-155.562
- 10
-119.604
- 20
-155.61199999999997
- 10
-119.727
- 20
-155.63300000000004
+155.61
  10
 119.742
  20
@@ -39859,113 +40493,85 @@ AcDbPolyline
  20
 213.12300000000005
  10
-119.727
+119.719
  20
-213.16700000000003
+213.19000000000005
  10
-119.604
+119.596
  20
-213.188
+213.534
  10
-119.383
+119.358
  20
-213.23800000000006
+213.62599999999998
  10
-119.166
+119.107
  20
-213.298
+213.73800000000006
  10
-118.951
+118.861
  20
-213.36900000000003
+213.861
  10
-118.741
+118.622
  20
-213.45000000000005
+213.99699999999996
  10
-118.534
- 20
-213.54200000000003
- 10
-118.333
- 20
-213.64300000000003
- 10
-118.136
- 20
-213.75400000000002
- 10
-117.945
- 20
-213.875
- 10
-117.761
- 20
-214.005
- 10
-117.583
+118.39
  20
 214.144
  10
-117.412
+118.165
  20
-214.29200000000003
+214.30200000000002
  10
-117.248
+117.948
  20
-214.447
+214.471
  10
-117.093
+117.74
  20
-214.611
+214.65099999999995
  10
-116.945
+117.541
  20
-214.78200000000004
+214.84000000000003
  10
-116.806
+117.352
  20
-214.96000000000004
+215.039
  10
-116.676
+117.172
  20
-215.144
+215.24699999999996
  10
-116.556
+117.003
  20
-215.33500000000004
+215.46400000000006
  10
-116.444
+116.845
  20
-215.53200000000004
+215.68899999999996
  10
-116.343
+116.698
  20
-215.73299999999995
+215.92100000000005
  10
-116.251
+116.562
  20
-215.94000000000005
+216.15999999999997
  10
-116.17
+116.439
  20
-216.14999999999998
+216.40599999999995
  10
-116.099
+116.327
  20
-216.365
+216.65700000000004
  10
-116.039
+116.236
  20
-216.582
- 10
-115.989
- 20
-216.803
- 10
-115.956
- 20
-216.995
+216.89499999999998
  10
 115.891
  20
@@ -40623,831 +41229,765 @@ AcDbPolyline
  20
 217.29999999999995
  10
-36.785
+40.05
  20
 217.29999999999995
  10
-36.648
+39.909
  20
 217.293
  10
-36.515
+39.772
  20
-217.274
+217.27200000000005
  10
-36.385
+39.637
  20
-217.24199999999996
+217.23800000000006
  10
-36.258
+39.507
  20
-217.19799999999998
+217.19100000000003
  10
-36.136
+39.382
  20
-217.14200000000005
+217.13099999999997
  10
-36.135
+39.263
  20
-217.14099999999996
+217.05899999999997
  10
-36.203
+39.152
  20
-216.93499999999995
+216.976
  10
-36.263
+39.05
  20
-216.71799999999996
+216.88199999999995
  10
-36.313
+39.004
  20
-216.49699999999996
+216.83100000000002
  10
-36.351
+39.041
  20
-216.27499999999998
+216.62199999999996
  10
-36.379
+39.074
  20
-216.05100000000004
+216.34900000000005
  10
-36.396
+39.094
  20
-215.82600000000002
+216.07500000000005
  10
-36.401
+39.101
  20
-215.60000000000002
+215.79999999999995
  10
-36.396
+39.094
  20
-215.37400000000002
+215.52499999999998
  10
-36.379
+39.074
  20
-215.149
+215.25099999999998
  10
-36.351
+39.041
  20
-214.92499999999995
+214.97799999999995
  10
-36.313
+38.994
  20
-214.70299999999997
+214.707
  10
-36.263
+38.933
  20
-214.48199999999997
+214.43899999999996
  10
-36.203
+38.86
  20
-214.265
+214.17399999999998
  10
-36.132
+38.774
  20
-214.04999999999995
+213.913
  10
-36.051
+38.675
  20
-213.84000000000003
+213.65700000000004
  10
-35.959
+38.563
  20
-213.63300000000004
+213.40599999999995
  10
-35.858
+38.44
  20
-213.43200000000002
+213.15999999999997
  10
-35.747
+38.304
  20
-213.235
+212.92100000000005
  10
-35.626
+38.157
  20
-213.04399999999998
+212.68899999999996
  10
-35.496
+37.999
  20
-212.86
+212.46400000000006
  10
-35.357
+37.83
  20
-212.68200000000002
+212.24699999999996
  10
-35.209
+37.65
  20
-212.51099999999997
+212.039
  10
-35.054
+37.461
  20
-212.34699999999998
+211.84000000000003
  10
-34.89
+37.262
  20
-212.192
+211.65099999999995
  10
-34.719
+37.054
  20
-212.04399999999998
+211.471
  10
-34.541
+36.837
  20
-211.90499999999997
+211.30200000000002
  10
-34.357
+36.675
  20
-211.77499999999998
+211.188
  10
-34.166
+36.613
  20
-211.654
+211.034
  10
-33.97
+36.598
  20
-211.543
+210.99400000000003
  10
-33.768
+36.593
  20
-211.442
+210.981
  10
-33.565
+36.579
  20
-211.35199999999998
+210.94100000000003
  10
-33.433
+36.537
  20
-210.90999999999997
+210.813
  10
-33.428
+36.53
  20
-210.89300000000003
+210.79200000000003
  10
-33.426
+36.528
  20
-210.88699999999994
+210.78599999999994
  10
-33.42
+36.521
  20
-210.87
+210.765
  10
-33.036
+36.306
  20
-209.77099999999996
+210.048
  10
-33.03
+36.301
  20
-209.75400000000002
+210.03099999999995
  10
-33.028
+36.299
  20
-209.74800000000005
+210.02499999999998
  10
-33.021
+36.293
  20
-209.73199999999997
+210.00800000000004
  10
-32.881
+35.822
  20
-209.38099999999997
+208.65700000000004
  10
-32.858
+35.816
  20
-209.32100000000003
+208.64
  10
-32.852
+35.813
  20
-209.30200000000002
+208.63400000000001
  10
-32.832
+35.807
  20
-209.24
+208.61699999999996
  10
-32.728
+35.716
  20
-208.89200000000005
+208.39099999999996
  10
-32.428
+35.694
  20
-207.89200000000005
+208.33000000000004
  10
-32.034
+35.687
  20
-206.58100000000002
+208.312
  10
-32.016
+35.667
  20
-206.515
+208.25
  10
-32.011
+35.601
  20
-206.49400000000003
+208.02999999999997
  10
-31.996
+35.301
  20
-206.428
+207.02999999999997
  10
-31.741
+34.948
  20
-205.15200000000004
+205.85400000000004
  10
-31.737
+34.93
  20
-205.13400000000001
+205.788
  10
-31.735
+34.925
  20
-205.12699999999995
+205.76800000000003
  10
-31.731
+34.91
  20
-205.10900000000004
+205.70100000000002
  10
-31.434
+34.683
  20
-203.91600000000005
+204.56399999999996
  10
-31.429
+34.679
  20
-203.89800000000002
+204.54600000000005
  10
-31.427
+34.677
  20
-203.89099999999996
+204.539
  10
-31.422
+34.673
  20
-203.87300000000005
+204.51999999999998
  10
-31.334
+34.307
  20
-203.58100000000002
+203.05399999999997
  10
-31.316
+34.302
  20
-203.515
+203.03599999999994
  10
-31.311
+34.3
  20
-203.49400000000003
+203.029
  10
-31.296
+34.295
  20
-203.428
+203.01099999999997
  10
-31.241
+34.248
  20
-203.15200000000004
+202.85400000000004
  10
-31.237
+34.23
  20
-203.13400000000001
+202.788
  10
-31.235
+34.225
  20
-203.12699999999995
+202.76800000000003
  10
-31.231
+34.21
  20
-203.10900000000004
+202.70100000000002
  10
-30.934
+34.183
  20
-201.91600000000005
+202.56399999999996
  10
-30.929
+34.179
  20
-201.89800000000002
+202.54600000000005
  10
-30.927
+34.177
  20
-201.89099999999996
+202.539
  10
-30.922
+34.173
  20
-201.87300000000005
+202.51999999999998
  10
-30.534
+33.807
  20
-200.58100000000002
+201.05399999999997
  10
-30.516
+33.802
  20
-200.515
+201.03599999999994
  10
-30.511
+33.8
  20
-200.49400000000003
+201.029
  10
-30.496
+33.795
  20
-200.428
+201.01099999999997
  10
-30.237
+33.448
  20
-199.13300000000004
+199.85400000000004
  10
-30.037
+33.43
  20
-198.13300000000004
+199.788
  10
-29.863
+33.425
  20
-197.264
+199.76800000000003
  10
-29.861
+33.41
  20
-197.25199999999995
+199.70100000000002
  10
-29.86
+33.179
  20
-197.24800000000005
+198.54399999999998
  10
-29.858
+32.979
  20
-197.235
+197.54399999999998
  10
-29.682
+32.81
  20
-196.26599999999996
+196.702
  10
-29.679
+32.808
  20
-196.25599999999997
+196.68899999999996
  10
-29.577
+32.807
  20
-195.75099999999998
+196.68499999999995
  10
-29.575
+32.805
  20
-195.74
+196.673
  10
-29.412
+32.633
  20
-195.00800000000004
+195.73000000000002
  10
-29.409
+32.631
  20
-194.99300000000005
+195.71900000000005
  10
-29.408
+32.506
  20
-194.98900000000003
+195.10000000000002
  10
-29.405
+32.504
  20
-194.97299999999996
+195.09000000000003
  10
-29.183
+32.348
  20
-193.865
+194.389
  10
-29.171
+32.345
  20
-193.79499999999996
+194.37400000000002
  10
-29.168
+32.344
  20
-193.774
+194.36900000000003
  10
-29.159
+32.341
  20
-193.70299999999997
+194.35400000000004
  10
-29.136
- 20
-193.46699999999998
- 10
-29.133
- 20
-193.44799999999998
- 10
-29.133
- 20
-193.44100000000003
- 10
-29.13
+32.154
  20
 193.42100000000005
  10
-28.941
+32.142
  20
-192.15800000000002
+193.351
  10
-28.938
+32.139
  20
-192.139
+193.32899999999995
  10
-28.937
+32.13
  20
-192.13199999999995
+193.25900000000001
  10
-28.933
+32.121
  20
-192.11199999999997
+193.16899999999998
  10
-28.535
+32.119
  20
-190.12199999999996
+193.149
  10
-28.477
+32.118
  20
-189.84699999999998
+193.14200000000005
  10
-28.474
+32.115
  20
-189.836
+193.12300000000005
  10
-28.458
+31.883
  20
-189.75300000000004
+191.57000000000005
  10
-28.454
+31.88
  20
-189.72699999999998
+191.55100000000004
  10
-28.443
+31.878
  20
-189.64099999999996
+191.543
  10
-28.436
+31.875
  20
-189.567
+191.524
  10
-28.433
+31.476
  20
-189.548
+189.534
  10
-28.433
+31.436
  20
-189.54100000000005
+189.34400000000005
  10
-28.43
+31.425
  20
-189.52099999999996
+189.28200000000004
  10
-28.241
+31.418
  20
-188.25800000000004
+189.24199999999996
  10
-28.238
+31.414
  20
-188.23900000000003
+189.21900000000005
  10
-28.237
+31.183
  20
-188.23199999999997
+187.66999999999996
  10
-28.233
+31.18
  20
-188.212
+187.65099999999995
  10
-28.183
+31.178
  20
-187.96500000000003
+187.64300000000003
  10
-28.171
+31.175
  20
-187.89499999999998
+187.62400000000002
  10
-28.168
+31.154
  20
-187.87400000000002
+187.52099999999996
  10
-28.159
+31.142
  20
-187.803
+187.45100000000002
  10
-28.14
+31.139
  20
-187.61
+187.42999999999995
  10
-28.139
+31.13
  20
-187.59699999999998
+187.35900000000004
  10
-28.045
+31.126
  20
-186.563
+187.32399999999996
  10
-28.033
+31.125
  20
-186.442
+187.312
  10
-27.936
+31.032
  20
-185.46699999999998
+186.29100000000005
  10
-27.933
+31.018
  20
-185.44799999999998
+186.14300000000003
  10
-27.933
+30.921
  20
-185.44100000000003
+185.16899999999998
  10
-27.93
+30.919
  20
-185.42100000000005
+185.149
  10
-27.741
+30.918
  20
-184.15800000000002
+185.14200000000005
  10
-27.738
+30.915
  20
-184.139
+185.12300000000005
  10
-27.737
+30.683
  20
-184.13199999999995
+183.57000000000005
  10
-27.733
+30.68
  20
-184.11199999999997
+183.55100000000004
  10
-27.683
+30.678
  20
-183.865
+183.543
  10
-27.671
+30.675
  20
-183.79499999999996
+183.524
  10
-27.668
+30.654
  20
-183.774
+183.42100000000005
  10
-27.659
+30.642
  20
-183.70299999999997
+183.351
  10
-27.535
+30.639
  20
-182.46400000000006
+183.32899999999995
  10
-27.534
+30.63
  20
-182.44799999999998
+183.25900000000001
  10
-27.533
+30.52
  20
-182.442
+182.16499999999996
  10
-27.531
+30.519
  20
-182.42600000000004
+182.149
  10
-27.397
+30.518
  20
-181.47299999999996
+182.14300000000003
  10
-27.389
+30.516
  20
-181.40800000000002
+182.12699999999995
  10
-27.387
+30.382
  20
-181.38800000000003
+181.17399999999998
  10
-27.382
+30.374
  20
-181.32299999999998
+181.10900000000004
  10
-27.335
+30.372
  20
-180.37300000000005
+181.08900000000006
  10
-27.334
+30.368
  20
-180.35299999999995
+181.024
  10
-27.333
+30.32
  20
-180.346
+180.07399999999996
  10
-27.332
+30.319
  20
-180.32600000000002
+180.05399999999997
  10
-27.24
+30.318
  20
-179.40999999999997
+180.04700000000003
  10
-27.239
+30.317
  20
-179.39700000000005
+180.02700000000004
  10
-27.145
+30.226
  20
-178.36300000000006
+179.125
  10
-27.133
+30.225
  20
-178.24199999999996
+179.11199999999997
  10
-27.034
+30.132
  20
-177.24699999999996
+178.091
  10
-26.934
+30.118
  20
-176.24699999999996
+177.94299999999998
  10
-26.909
+30.019
  20
-176.005
+176.94799999999998
  10
-26.904
+29.919
  20
-175.933
+175.94799999999998
  10
-26.903
+29.909
  20
-175.90999999999997
+175.85500000000002
  10
-26.901
+29.904
  20
-175.83799999999997
+175.78300000000002
  10
-26.901
+29.903
+ 20
+175.76099999999997
+ 10
+29.901
+ 20
+175.68899999999996
+ 10
+29.901
  20
 175.61900000000003
  10
-26.901
+29.901
  20
 175.601
  10
-26.901
+29.901
  20
 175.59400000000005
  10
-26.9
+29.9
  20
 175.57600000000002
  10
-26.846
+29.834
  20
-174.39200000000005
+174.12099999999998
  10
-26.845
+29.833
  20
-174.37400000000002
+174.10299999999995
  10
-26.845
+29.833
  20
-174.36800000000005
+174.096
  10
-26.844
+29.831
  20
-174.35000000000002
+174.07799999999997
  10
-26.745
+29.732
  20
-173.26300000000003
+172.99099999999999
  10
-26.733
+29.718
  20
-173.14200000000005
+172.84299999999996
  10
-26.709
+29.709
  20
-172.90499999999997
+172.755
  10
-26.704
+29.704
  20
-172.83299999999997
+172.683
  10
-26.703
+29.703
  20
-172.80999999999995
+172.66099999999994
  10
-26.701
+29.701
  20
-172.73800000000006
+172.58900000000006
  10
-26.701
+29.701
  20
 172.52099999999996
  10
-26.701
+29.701
  20
 172.50099999999998
  10
-26.701
+29.701
  20
 172.49400000000003
  10
-26.7
+29.7
  20
 172.47400000000005
  10
-26.635
+29.62
  20
-171.173
+170.87400000000002
  10
-26.634
+29.619
  20
-171.15300000000002
+170.85400000000004
  10
-26.633
+29.618
  20
-171.14599999999996
+170.84699999999998
  10
-26.631
+29.617
  20
-171.12599999999998
+170.827
  10
-26.609
+29.609
  20
-170.90499999999997
+170.755
  10
-26.604
+29.604
  20
-170.83299999999997
+170.683
  10
-26.603
+29.603
  20
-170.80999999999995
+170.66099999999994
  10
-26.601
+29.601
  20
-170.73800000000006
- 10
-26.601
- 20
-167.43399999999997
- 10
-26.595
- 20
-167.31500000000005
- 10
-26.488
- 20
-167.29899999999998
- 10
-26.4
- 20
-167.28999999999996
- 10
-26.269
- 20
-167.265
- 10
-26.142
- 20
-167.22699999999998
- 10
-26.018
- 20
-167.178
- 10
-25.9
- 20
-167.11699999999996
- 10
-25.788
- 20
-167.04399999999998
- 10
-25.683
- 20
-166.962
- 10
-25.587
- 20
-166.87
- 10
-25.5
- 20
-166.76999999999998
- 10
-25.423
- 20
-166.66099999999994
- 10
-25.357
- 20
-166.54600000000005
- 10
-25.301
- 20
-166.42499999999995
- 10
-25.258
- 20
-166.29899999999998
+170.58900000000006
   0
 LWPOLYLINE
   5
-12E
+132
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -41455,537 +41995,535 @@ AcDbPolyline
  70
 1
  10
+95.97
+ 20
+138.97400000000005
+ 10
 95.987
  20
-131.11599999999999
+139.11599999999999
  10
 95.998
  20
-131.25800000000004
+139.25800000000004
  10
 96.001
  20
-131.39999999999998
+139.39999999999998
  10
 95.998
  20
-131.54200000000003
+139.54200000000003
  10
 95.987
  20
-131.68399999999997
+139.68399999999997
  10
 95.97
  20
-131.82600000000002
+139.82600000000002
  10
 95.945
  20
-131.966
+139.966
  10
 95.914
  20
-132.10500000000002
+140.10500000000002
  10
 95.876
  20
-132.24199999999996
+140.24199999999996
  10
 95.832
  20
-132.37699999999995
+140.37699999999995
  10
 95.78
  20
-132.51
+140.51
  10
 95.723
  20
-132.64
+140.64
  10
 95.659
  20
-132.76700000000005
+140.76700000000005
  10
 95.588
  20
-132.89099999999996
+140.89099999999996
  10
 95.512
  20
-133.01099999999997
+141.01099999999997
  10
 95.43
  20
-133.12800000000004
+141.12800000000004
  10
 95.343
  20
-133.24
+141.24
  10
 95.25
  20
-133.34799999999996
+141.34799999999996
  10
 95.152
  20
-133.45100000000002
+141.45100000000002
  10
 95.049
  20
-133.54899999999998
+141.54899999999998
  10
 94.941
  20
-133.64200000000005
+141.64200000000005
  10
 94.829
  20
-133.72900000000004
+141.72900000000004
  10
 94.712
  20
-133.81100000000004
+141.81100000000004
  10
 94.592
  20
-133.88699999999994
+141.88699999999994
  10
 94.468
  20
-133.95799999999997
+141.95799999999997
  10
 94.341
  20
-134.02200000000005
+142.02200000000005
  10
 94.211
  20
-134.07899999999995
+142.07899999999995
  10
 94.078
  20
-134.13
+142.13
  10
 93.943
  20
-134.17499999999995
+142.17499999999995
  10
 93.806
  20
-134.21299999999997
+142.21299999999997
  10
 93.667
  20
-134.24400000000003
+142.24400000000003
  10
 93.527
  20
-134.269
+142.269
  10
 93.385
  20
-134.28599999999994
+142.28599999999994
  10
 93.243
  20
-134.29600000000005
+142.29600000000005
  10
 93.101
  20
-134.29999999999995
+142.29999999999995
  10
 92.959
  20
-134.29600000000005
+142.29600000000005
  10
 92.817
  20
-134.28599999999994
+142.28599999999994
  10
 92.676
  20
-134.269
+142.269
  10
 92.535
  20
-134.24400000000003
+142.24400000000003
  10
 92.396
  20
-134.21299999999997
+142.21299999999997
  10
 92.259
  20
-134.17499999999995
+142.17499999999995
  10
 92.124
  20
-134.13
+142.13
  10
 91.991
  20
-134.07899999999995
+142.07899999999995
  10
 91.861
  20
-134.02200000000005
+142.02200000000005
  10
 91.734
  20
-133.95799999999997
+141.95799999999997
  10
 91.61
  20
-133.88699999999994
+141.88699999999994
  10
 91.49
  20
-133.81100000000004
+141.81100000000004
  10
 91.374
  20
-133.72900000000004
+141.72900000000004
  10
 91.261
  20
-133.64200000000005
+141.64200000000005
  10
 91.154
  20
-133.54899999999998
+141.54899999999998
  10
 91.051
  20
-133.45100000000002
+141.45100000000002
  10
 90.952
  20
-133.34799999999996
+141.34799999999996
  10
 90.859
  20
-133.24
+141.24
  10
 90.772
  20
-133.12800000000004
+141.12800000000004
  10
 90.69
  20
-133.01099999999997
+141.01099999999997
  10
 90.614
  20
-132.89099999999996
+140.89099999999996
  10
 90.544
  20
-132.76700000000005
+140.76700000000005
  10
 90.48
  20
-132.64
+140.64
  10
 90.422
  20
-132.51
+140.51
  10
 90.371
  20
-132.37699999999995
+140.37699999999995
  10
 90.326
  20
-132.24199999999996
+140.24199999999996
  10
 90.288
  20
-132.10500000000002
+140.10500000000002
  10
 90.257
  20
-131.966
+139.966
  10
 90.233
  20
-131.82600000000002
+139.82600000000002
  10
 90.215
  20
-131.68399999999997
+139.68399999999997
  10
 90.205
  20
-131.54200000000003
+139.54200000000003
  10
 90.201
  20
-131.39999999999998
+139.39999999999998
  10
 90.205
  20
-131.25800000000004
+139.25800000000004
  10
 90.215
  20
-131.11599999999999
+139.11599999999999
  10
 90.233
  20
-130.97400000000005
+138.97400000000005
  10
 90.257
  20
-130.83399999999995
+138.83399999999995
  10
 90.288
  20
-130.69500000000005
+138.69500000000005
  10
 90.326
  20
-130.558
+138.558
  10
 90.371
  20
-130.423
+138.423
  10
 90.422
  20
-130.28999999999996
+138.28999999999996
  10
 90.48
  20
-130.15999999999997
+138.15999999999997
  10
 90.544
  20
-130.03300000000002
+138.03300000000002
  10
 90.614
  20
-129.909
+137.909
  10
 90.69
  20
-129.789
+137.789
  10
 90.772
  20
-129.67200000000003
+137.67200000000003
  10
 90.859
  20
-129.55999999999995
+137.55999999999995
  10
 90.952
  20
-129.452
+137.452
  10
 91.051
  20
-129.34900000000005
+137.34900000000005
  10
 91.154
  20
-129.25099999999998
+137.25099999999998
  10
 91.261
  20
-129.15800000000002
+137.15800000000002
  10
 91.374
  20
-129.07100000000003
+137.07100000000003
  10
 91.49
  20
-128.98900000000003
+136.98900000000003
  10
 91.61
  20
-128.913
+136.913
  10
 91.734
  20
-128.84199999999998
+136.84199999999998
  10
 91.861
  20
-128.77800000000002
+136.77800000000002
  10
 91.991
  20
-128.721
+136.721
  10
 92.124
  20
-128.66999999999996
+136.66999999999996
  10
 92.259
  20
-128.625
+136.625
  10
 92.396
  20
-128.587
+136.587
  10
 92.535
  20
-128.55600000000004
+136.55600000000004
  10
 92.676
  20
-128.53099999999995
+136.53099999999995
  10
 92.817
  20
-128.514
+136.514
  10
 92.959
  20
-128.50400000000002
+136.50400000000002
  10
 93.101
  20
-128.5
+136.5
  10
 93.243
  20
-128.50400000000002
+136.50400000000002
  10
 93.385
  20
-128.514
+136.514
  10
 93.527
  20
-128.53099999999995
+136.53099999999995
  10
 93.667
  20
-128.55600000000004
+136.55600000000004
  10
 93.806
  20
-128.587
+136.587
  10
 93.943
  20
-128.625
+136.625
  10
 94.078
  20
-128.66999999999996
+136.66999999999996
  10
 94.211
  20
-128.721
+136.721
  10
 94.341
  20
-128.77800000000002
+136.77800000000002
  10
 94.468
  20
-128.84199999999998
+136.84199999999998
  10
 94.592
  20
-128.913
+136.913
  10
 94.712
  20
-128.98900000000003
+136.98900000000003
  10
 94.829
  20
-129.07100000000003
+137.07100000000003
  10
 94.941
  20
-129.15800000000002
+137.15800000000002
  10
 95.049
  20
-129.25099999999998
+137.25099999999998
  10
 95.152
  20
-129.34900000000005
+137.34900000000005
  10
 95.25
  20
-129.452
+137.452
  10
 95.343
  20
-129.55999999999995
+137.55999999999995
  10
 95.43
  20
-129.67200000000003
+137.67200000000003
  10
 95.512
  20
-129.789
+137.789
  10
 95.588
  20
-129.909
+137.909
  10
 95.659
  20
-130.03300000000002
+138.03300000000002
  10
 95.723
  20
-130.15999999999997
+138.15999999999997
  10
 95.78
  20
-130.28999999999996
+138.28999999999996
  10
 95.832
  20
-130.423
+138.423
  10
 95.876
  20
-130.558
+138.558
  10
 95.914
  20
-130.69500000000005
+138.69500000000005
  10
 95.945
  20
-130.83399999999995
- 10
-95.97
- 20
-130.97400000000005
+138.83399999999995
   0
 LWPOLYLINE
   5
-12F
+133
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
 128
  70
 1
- 10
-45.97
- 20
-132.97400000000005
  10
 45.987
  20
@@ -42494,16 +43032,22 @@ AcDbPolyline
 45.945
  20
 132.83399999999995
+ 10
+45.97
+ 20
+132.97400000000005
   0
 LWPOLYLINE
   5
-130
+134
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -42513,29 +43057,31 @@ AcDbPolyline
  10
 745.6
  20
-256.995
+255.43599999999998
  10
 742.7
  20
-256.995
+255.43599999999998
  10
 742.7
  20
-216.995
+218.553
  10
 745.6
  20
-216.995
+218.553
   0
 LWPOLYLINE
   5
-131
+135
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -43057,13 +43603,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-132
+136
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -43585,13 +44133,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-133
+137
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -44113,13 +44663,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-134
+138
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -44641,13 +45193,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-135
+139
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -45169,13 +45723,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-136
+13A
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -45697,13 +46253,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-137
+13B
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -46225,13 +46783,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-138
+13C
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -46753,134 +47313,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-139
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-739.25
- 20
-216.995
- 10
-739.25
- 20
-256.995
- 10
-738.95
- 20
-256.995
- 10
-738.95
- 20
-216.995
-  0
-LWPOLYLINE
-  5
-13A
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-710.74
- 20
-216.519
- 10
-710.74
- 20
-257.47
- 10
-710.44
- 20
-257.47
- 10
-710.44
- 20
-216.519
-  0
-LWPOLYLINE
-  5
-13B
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-683.83
- 20
-216.07100000000003
- 10
-683.83
- 20
-257.919
- 10
-683.53
- 20
-257.919
- 10
-683.53
- 20
-216.07100000000003
-  0
-LWPOLYLINE
-  5
-13C
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-658.43
- 20
-215.64700000000005
- 10
-658.43
- 20
-258.343
- 10
-658.13
- 20
-258.343
- 10
-658.13
- 20
-215.64700000000005
-  0
-LWPOLYLINE
-  5
 13D
 330
 17
@@ -46888,6 +47320,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -46895,21 +47329,21 @@ AcDbPolyline
  70
 1
  10
-634.45
+739.25
  20
-215.24699999999996
+217.995
  10
-634.45
+739.25
  20
-258.742
+255.995
  10
-634.15
+738.95
  20
-258.742
+255.995
  10
-634.15
+738.95
  20
-215.24699999999996
+217.995
   0
 LWPOLYLINE
   5
@@ -46920,6 +47354,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -46927,21 +47363,21 @@ AcDbPolyline
  70
 1
  10
-611.82
+710.74
  20
-214.87
+217.519
  10
-611.82
+710.74
  20
-259.12
+256.47
  10
-611.52
+710.44
  20
-259.12
+256.47
  10
-611.52
+710.44
  20
-214.87
+217.519
   0
 LWPOLYLINE
   5
@@ -46952,6 +47388,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -46959,21 +47397,21 @@ AcDbPolyline
  70
 1
  10
-590.46
+683.83
  20
-214.51300000000003
+217.07100000000003
  10
-590.46
+683.83
  20
-259.476
+256.919
  10
-590.16
+683.53
  20
-259.476
+256.919
  10
-590.16
+683.53
  20
-214.51300000000003
+217.07100000000003
   0
 LWPOLYLINE
   5
@@ -46984,6 +47422,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -46991,21 +47431,21 @@ AcDbPolyline
  70
 1
  10
-570.3
+658.43
  20
-214.17700000000002
+216.64700000000005
  10
-570.3
+658.43
  20
-259.812
+257.343
  10
-570.0
+658.13
  20
-259.812
+257.343
  10
-570.0
+658.13
  20
-214.17700000000002
+216.64700000000005
   0
 LWPOLYLINE
   5
@@ -47016,6 +47456,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47023,21 +47465,21 @@ AcDbPolyline
  70
 1
  10
-551.27
+634.45
  20
-213.86
+216.24699999999996
  10
-551.27
+634.45
  20
-260.13
+257.742
  10
-550.97
+634.15
  20
-260.13
+257.742
  10
-550.97
+634.15
  20
-213.86
+216.24699999999996
   0
 LWPOLYLINE
   5
@@ -47048,6 +47490,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47055,21 +47499,21 @@ AcDbPolyline
  70
 1
  10
-533.31
+611.82
  20
-213.55999999999995
+215.87
  10
-533.31
+611.82
  20
-260.429
+258.12
  10
-533.01
+611.52
  20
-260.429
+258.12
  10
-533.01
+611.52
  20
-213.55999999999995
+215.87
   0
 LWPOLYLINE
   5
@@ -47080,6 +47524,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47087,21 +47533,21 @@ AcDbPolyline
  70
 1
  10
-516.36
+590.46
  20
-213.27800000000002
+215.51300000000003
  10
-516.36
+590.46
  20
-260.712
+258.476
  10
-516.06
+590.16
  20
-260.712
+258.476
  10
-516.06
+590.16
  20
-213.27800000000002
+215.51300000000003
   0
 LWPOLYLINE
   5
@@ -47112,6 +47558,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47119,21 +47567,21 @@ AcDbPolyline
  70
 1
  10
-500.35
+570.3
  20
-213.01099999999997
+215.17700000000002
  10
-500.35
+570.3
  20
-260.979
+258.812
  10
-500.05
+570.0
  20
-260.979
+258.812
  10
-500.05
+570.0
  20
-213.01099999999997
+215.17700000000002
   0
 LWPOLYLINE
   5
@@ -47144,6 +47592,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47151,21 +47601,21 @@ AcDbPolyline
  70
 1
  10
-485.25
+551.27
  20
-212.75900000000001
+214.86
  10
-485.25
+551.27
  20
-261.231
+259.13
  10
-484.95
+550.97
  20
-261.231
+259.13
  10
-484.95
+550.97
  20
-212.75900000000001
+214.86
   0
 LWPOLYLINE
   5
@@ -47176,6 +47626,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47183,21 +47635,21 @@ AcDbPolyline
  70
 1
  10
-470.99
+533.31
  20
-212.52099999999996
+214.55999999999995
  10
-470.99
+533.31
  20
-261.468
+259.429
  10
-470.69
+533.01
  20
-261.468
+259.429
  10
-470.69
+533.01
  20
-212.52099999999996
+214.55999999999995
   0
 LWPOLYLINE
   5
@@ -47208,6 +47660,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47215,21 +47669,21 @@ AcDbPolyline
  70
 1
  10
-457.54
+516.36
  20
-212.29700000000003
+214.27800000000002
  10
-457.54
+516.36
  20
-261.693
+259.712
  10
-457.24
+516.06
  20
-261.693
+259.712
  10
-457.24
+516.06
  20
-212.29700000000003
+214.27800000000002
   0
 LWPOLYLINE
   5
@@ -47240,6 +47694,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47247,21 +47703,21 @@ AcDbPolyline
  70
 1
  10
-444.84
+500.35
  20
-212.08500000000004
+214.01099999999997
  10
-444.84
+500.35
  20
-261.905
+259.979
  10
-444.54
+500.05
  20
-261.905
+259.979
  10
-444.54
+500.05
  20
-212.08500000000004
+214.01099999999997
   0
 LWPOLYLINE
   5
@@ -47272,6 +47728,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47279,21 +47737,21 @@ AcDbPolyline
  70
 1
  10
-432.85
+485.25
  20
-211.885
+213.75900000000001
  10
-432.85
+485.25
  20
-262.105
+260.231
  10
-432.55
+484.95
  20
-262.105
+260.231
  10
-432.55
+484.95
  20
-211.885
+213.75900000000001
   0
 LWPOLYLINE
   5
@@ -47304,6 +47762,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47311,21 +47771,21 @@ AcDbPolyline
  70
 1
  10
-421.53
+470.99
  20
-211.69600000000003
+213.52099999999996
  10
-421.53
+470.99
  20
-262.293
+260.468
  10
-421.23
+470.69
  20
-262.293
+260.468
  10
-421.23
+470.69
  20
-211.69600000000003
+213.52099999999996
   0
 LWPOLYLINE
   5
@@ -47336,6 +47796,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47343,21 +47805,21 @@ AcDbPolyline
  70
 1
  10
-410.86
+457.54
  20
-211.51800000000003
+213.29700000000003
  10
-410.86
+457.54
  20
-262.471
+260.693
  10
-410.56
+457.24
  20
-262.471
+260.693
  10
-410.56
+457.24
  20
-211.51800000000003
+213.29700000000003
   0
 LWPOLYLINE
   5
@@ -47368,6 +47830,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47375,21 +47839,21 @@ AcDbPolyline
  70
 1
  10
-400.77
+444.84
  20
-211.35000000000002
+213.08500000000004
  10
-400.77
+444.84
  20
-262.639
+260.905
  10
-400.47
+444.54
  20
-262.639
+260.905
  10
-400.47
+444.54
  20
-211.35000000000002
+213.08500000000004
   0
 LWPOLYLINE
   5
@@ -47400,6 +47864,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47407,21 +47873,21 @@ AcDbPolyline
  70
 1
  10
-391.26
+432.85
  20
-211.19100000000003
+212.885
  10
-391.26
+432.85
  20
-262.798
+261.105
  10
-390.96
+432.55
  20
-262.798
+261.105
  10
-390.96
+432.55
  20
-211.19100000000003
+212.885
   0
 LWPOLYLINE
   5
@@ -47432,6 +47898,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47439,21 +47907,21 @@ AcDbPolyline
  70
 1
  10
-741.0
+421.53
  20
-184.89499999999998
+212.69600000000003
  10
-741.0
+421.53
  20
-143.09500000000003
+261.293
  10
-737.2
+421.23
  20
-143.09500000000003
+261.293
  10
-737.2
+421.23
  20
-184.89499999999998
+212.69600000000003
   0
 LWPOLYLINE
   5
@@ -47464,6 +47932,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47471,21 +47941,21 @@ AcDbPolyline
  70
 1
  10
-712.49
+410.86
  20
-185.37
+212.51800000000003
  10
-712.49
+410.86
  20
-142.61900000000003
+261.471
  10
-708.69
+410.56
  20
-142.61900000000003
+261.471
  10
-708.69
+410.56
  20
-185.37
+212.51800000000003
   0
 LWPOLYLINE
   5
@@ -47496,6 +47966,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -47503,21 +47975,21 @@ AcDbPolyline
  70
 1
  10
-685.58
+400.77
  20
-185.81899999999996
+212.35000000000002
  10
-685.58
+400.77
  20
-142.17100000000005
+261.639
  10
-681.78
+400.47
  20
-142.17100000000005
+261.639
  10
-681.78
+400.47
  20
-185.81899999999996
+212.35000000000002
   0
 LWPOLYLINE
   5
@@ -47528,524 +48000,30 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-128
+4
  70
 1
  10
-675.786
+391.26
  20
-164.95100000000002
+212.19100000000003
  10
-675.827
+391.26
  20
-164.71400000000006
+261.798
  10
-675.856
+390.96
  20
-164.47500000000002
+261.798
  10
-675.874
+390.96
  20
-164.235
- 10
-675.88
- 20
-163.995
- 10
-675.874
- 20
-163.75400000000002
- 10
-675.856
- 20
-163.514
- 10
-675.827
- 20
-163.27599999999995
- 10
-675.786
- 20
-163.039
- 10
-675.733
- 20
-162.80399999999997
- 10
-675.669
- 20
-162.572
- 10
-675.594
- 20
-162.34400000000005
- 10
-675.507
- 20
-162.12
- 10
-675.41
- 20
-161.89999999999998
- 10
-675.301
- 20
-161.68499999999995
- 10
-675.183
- 20
-161.476
- 10
-675.054
- 20
-161.27200000000005
- 10
-674.916
- 20
-161.07600000000002
- 10
-674.768
- 20
-160.88599999999997
- 10
-674.611
- 20
-160.70399999999995
- 10
-674.445
- 20
-160.52999999999997
- 10
-674.271
- 20
-160.36400000000003
- 10
-674.089
- 20
-160.207
- 10
-673.899
- 20
-160.05899999999997
- 10
-673.702
- 20
-159.92100000000005
- 10
-673.499
- 20
-159.79200000000003
- 10
-673.29
- 20
-159.673
- 10
-673.075
- 20
-159.56500000000005
- 10
-672.855
- 20
-159.46799999999996
- 10
-672.631
- 20
-159.38099999999997
- 10
-672.402
- 20
-159.30600000000004
- 10
-672.171
- 20
-159.24199999999996
- 10
-671.936
- 20
-159.18899999999996
- 10
-671.699
- 20
-159.14800000000002
- 10
-671.46
- 20
-159.11800000000005
- 10
-671.22
- 20
-159.101
- 10
-670.98
- 20
-159.09500000000003
- 10
-670.74
- 20
-159.101
- 10
-670.5
- 20
-159.11800000000005
- 10
-670.261
- 20
-159.14800000000002
- 10
-670.024
- 20
-159.18899999999996
- 10
-669.789
- 20
-159.24199999999996
- 10
-669.558
- 20
-159.30600000000004
- 10
-669.329
- 20
-159.38099999999997
- 10
-669.105
- 20
-159.46799999999996
- 10
-668.885
- 20
-159.56500000000005
- 10
-668.67
- 20
-159.673
- 10
-668.461
- 20
-159.79200000000003
- 10
-668.258
- 20
-159.92100000000005
- 10
-668.061
- 20
-160.05899999999997
- 10
-667.871
- 20
-160.207
- 10
-667.689
- 20
-160.36400000000003
- 10
-667.515
- 20
-160.52999999999997
- 10
-667.349
- 20
-160.70399999999995
- 10
-667.192
- 20
-160.88599999999997
- 10
-667.044
- 20
-161.07600000000002
- 10
-666.906
- 20
-161.27200000000005
- 10
-666.777
- 20
-161.476
- 10
-666.659
- 20
-161.68499999999995
- 10
-666.55
- 20
-161.89999999999998
- 10
-666.453
- 20
-162.12
- 10
-666.366
- 20
-162.34400000000005
- 10
-666.291
- 20
-162.572
- 10
-666.227
- 20
-162.80399999999997
- 10
-666.174
- 20
-163.039
- 10
-666.133
- 20
-163.27599999999995
- 10
-666.104
- 20
-163.514
- 10
-666.086
- 20
-163.75400000000002
- 10
-666.08
- 20
-163.995
- 10
-666.086
- 20
-164.235
- 10
-666.104
- 20
-164.47500000000002
- 10
-666.133
- 20
-164.71400000000006
- 10
-666.174
- 20
-164.95100000000002
- 10
-666.227
- 20
-165.18499999999995
- 10
-666.291
- 20
-165.41700000000003
- 10
-666.366
- 20
-165.64499999999998
- 10
-666.453
- 20
-165.87
- 10
-666.55
- 20
-166.09000000000003
- 10
-666.659
- 20
-166.30499999999995
- 10
-666.777
- 20
-166.514
- 10
-666.906
- 20
-166.71699999999998
- 10
-667.044
- 20
-166.914
- 10
-667.192
- 20
-167.10299999999995
- 10
-667.349
- 20
-167.28499999999997
- 10
-667.515
- 20
-167.46000000000004
- 10
-667.689
- 20
-167.625
- 10
-667.871
- 20
-167.78200000000004
- 10
-668.061
- 20
-167.92999999999995
- 10
-668.258
- 20
-168.06899999999996
- 10
-668.461
- 20
-168.19799999999998
- 10
-668.67
- 20
-168.31600000000003
- 10
-668.885
- 20
-168.42399999999998
- 10
-669.105
- 20
-168.52200000000005
- 10
-669.329
- 20
-168.60799999999995
- 10
-669.558
- 20
-168.68399999999997
- 10
-669.789
- 20
-168.74800000000005
- 10
-670.024
- 20
-168.80100000000004
- 10
-670.261
- 20
-168.84199999999998
- 10
-670.5
- 20
-168.87099999999998
- 10
-670.74
- 20
-168.889
- 10
-670.98
- 20
-168.89499999999998
- 10
-671.22
- 20
-168.889
- 10
-671.46
- 20
-168.87099999999998
- 10
-671.699
- 20
-168.84199999999998
- 10
-671.936
- 20
-168.80100000000004
- 10
-672.171
- 20
-168.74800000000005
- 10
-672.402
- 20
-168.68399999999997
- 10
-672.631
- 20
-168.60799999999995
- 10
-672.855
- 20
-168.52200000000005
- 10
-673.075
- 20
-168.42399999999998
- 10
-673.29
- 20
-168.31600000000003
- 10
-673.499
- 20
-168.19799999999998
- 10
-673.702
- 20
-168.06899999999996
- 10
-673.899
- 20
-167.92999999999995
- 10
-674.089
- 20
-167.78200000000004
- 10
-674.271
- 20
-167.625
- 10
-674.445
- 20
-167.46000000000004
- 10
-674.611
- 20
-167.28499999999997
- 10
-674.768
- 20
-167.10299999999995
- 10
-674.916
- 20
-166.914
- 10
-675.054
- 20
-166.71699999999998
- 10
-675.183
- 20
-166.514
- 10
-675.301
- 20
-166.30499999999995
- 10
-675.41
- 20
-166.09000000000003
- 10
-675.507
- 20
-165.87
- 10
-675.594
- 20
-165.64499999999998
- 10
-675.669
- 20
-165.41700000000003
- 10
-675.733
- 20
-165.18499999999995
+212.19100000000003
   0
 LWPOLYLINE
   5
@@ -48056,6 +48034,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -48063,21 +48043,21 @@ AcDbPolyline
  70
 1
  10
-660.18
+741.0
  20
-186.24300000000005
+184.89499999999998
  10
-660.18
+741.0
  20
-141.74699999999996
+143.09500000000003
  10
-656.38
+737.2
  20
-141.74699999999996
+143.09500000000003
  10
-656.38
+737.2
  20
-186.24300000000005
+184.89499999999998
   0
 LWPOLYLINE
   5
@@ -48088,6 +48068,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -48095,21 +48077,21 @@ AcDbPolyline
  70
 1
  10
-636.2
+712.49
  20
-186.64200000000005
+185.37
  10
-636.2
+712.49
  20
-141.34699999999998
+142.61900000000003
  10
-632.4
+708.69
  20
-141.34699999999998
+142.61900000000003
  10
-632.4
+708.69
  20
-186.64200000000005
+185.37
   0
 LWPOLYLINE
   5
@@ -48120,524 +48102,30 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-128
+4
  70
 1
  10
-627.791
+685.58
  20
-164.95100000000002
+185.81899999999996
  10
-627.832
+685.58
  20
-164.71400000000006
+142.17100000000005
  10
-627.861
+681.78
  20
-164.47500000000002
+142.17100000000005
  10
-627.879
+681.78
  20
-164.235
- 10
-627.885
- 20
-163.995
- 10
-627.879
- 20
-163.75400000000002
- 10
-627.861
- 20
-163.514
- 10
-627.832
- 20
-163.27599999999995
- 10
-627.791
- 20
-163.039
- 10
-627.738
- 20
-162.80399999999997
- 10
-627.674
- 20
-162.572
- 10
-627.599
- 20
-162.34400000000005
- 10
-627.512
- 20
-162.12
- 10
-627.415
- 20
-161.89999999999998
- 10
-627.306
- 20
-161.68499999999995
- 10
-627.188
- 20
-161.476
- 10
-627.059
- 20
-161.27200000000005
- 10
-626.921
- 20
-161.07600000000002
- 10
-626.773
- 20
-160.88599999999997
- 10
-626.616
- 20
-160.70399999999995
- 10
-626.45
- 20
-160.52999999999997
- 10
-626.276
- 20
-160.36400000000003
- 10
-626.094
- 20
-160.207
- 10
-625.904
- 20
-160.05899999999997
- 10
-625.707
- 20
-159.92100000000005
- 10
-625.504
- 20
-159.79200000000003
- 10
-625.295
- 20
-159.673
- 10
-625.08
- 20
-159.56500000000005
- 10
-624.86
- 20
-159.46799999999996
- 10
-624.636
- 20
-159.38099999999997
- 10
-624.407
- 20
-159.30600000000004
- 10
-624.176
- 20
-159.24199999999996
- 10
-623.941
- 20
-159.18899999999996
- 10
-623.704
- 20
-159.14800000000002
- 10
-623.465
- 20
-159.11800000000005
- 10
-623.225
- 20
-159.101
- 10
-622.985
- 20
-159.09500000000003
- 10
-622.745
- 20
-159.101
- 10
-622.505
- 20
-159.11800000000005
- 10
-622.266
- 20
-159.14800000000002
- 10
-622.029
- 20
-159.18899999999996
- 10
-621.794
- 20
-159.24199999999996
- 10
-621.563
- 20
-159.30600000000004
- 10
-621.334
- 20
-159.38099999999997
- 10
-621.11
- 20
-159.46799999999996
- 10
-620.89
- 20
-159.56500000000005
- 10
-620.675
- 20
-159.673
- 10
-620.466
- 20
-159.79200000000003
- 10
-620.263
- 20
-159.92100000000005
- 10
-620.066
- 20
-160.05899999999997
- 10
-619.876
- 20
-160.207
- 10
-619.694
- 20
-160.36400000000003
- 10
-619.52
- 20
-160.52999999999997
- 10
-619.354
- 20
-160.70399999999995
- 10
-619.197
- 20
-160.88599999999997
- 10
-619.049
- 20
-161.07600000000002
- 10
-618.911
- 20
-161.27200000000005
- 10
-618.782
- 20
-161.476
- 10
-618.664
- 20
-161.68499999999995
- 10
-618.555
- 20
-161.89999999999998
- 10
-618.458
- 20
-162.12
- 10
-618.371
- 20
-162.34400000000005
- 10
-618.296
- 20
-162.572
- 10
-618.232
- 20
-162.80399999999997
- 10
-618.179
- 20
-163.039
- 10
-618.138
- 20
-163.27599999999995
- 10
-618.109
- 20
-163.514
- 10
-618.091
- 20
-163.75400000000002
- 10
-618.085
- 20
-163.995
- 10
-618.091
- 20
-164.235
- 10
-618.109
- 20
-164.47500000000002
- 10
-618.138
- 20
-164.71400000000006
- 10
-618.179
- 20
-164.95100000000002
- 10
-618.232
- 20
-165.18499999999995
- 10
-618.296
- 20
-165.41700000000003
- 10
-618.371
- 20
-165.64499999999998
- 10
-618.458
- 20
-165.87
- 10
-618.555
- 20
-166.09000000000003
- 10
-618.664
- 20
-166.30499999999995
- 10
-618.782
- 20
-166.514
- 10
-618.911
- 20
-166.71699999999998
- 10
-619.049
- 20
-166.914
- 10
-619.197
- 20
-167.10299999999995
- 10
-619.354
- 20
-167.28499999999997
- 10
-619.52
- 20
-167.46000000000004
- 10
-619.694
- 20
-167.625
- 10
-619.876
- 20
-167.78200000000004
- 10
-620.066
- 20
-167.92999999999995
- 10
-620.263
- 20
-168.06899999999996
- 10
-620.466
- 20
-168.19799999999998
- 10
-620.675
- 20
-168.31600000000003
- 10
-620.89
- 20
-168.42399999999998
- 10
-621.11
- 20
-168.52200000000005
- 10
-621.334
- 20
-168.60799999999995
- 10
-621.563
- 20
-168.68399999999997
- 10
-621.794
- 20
-168.74800000000005
- 10
-622.029
- 20
-168.80100000000004
- 10
-622.266
- 20
-168.84199999999998
- 10
-622.505
- 20
-168.87099999999998
- 10
-622.745
- 20
-168.889
- 10
-622.985
- 20
-168.89499999999998
- 10
-623.225
- 20
-168.889
- 10
-623.465
- 20
-168.87099999999998
- 10
-623.704
- 20
-168.84199999999998
- 10
-623.941
- 20
-168.80100000000004
- 10
-624.176
- 20
-168.74800000000005
- 10
-624.407
- 20
-168.68399999999997
- 10
-624.636
- 20
-168.60799999999995
- 10
-624.86
- 20
-168.52200000000005
- 10
-625.08
- 20
-168.42399999999998
- 10
-625.295
- 20
-168.31600000000003
- 10
-625.504
- 20
-168.19799999999998
- 10
-625.707
- 20
-168.06899999999996
- 10
-625.904
- 20
-167.92999999999995
- 10
-626.094
- 20
-167.78200000000004
- 10
-626.276
- 20
-167.625
- 10
-626.45
- 20
-167.46000000000004
- 10
-626.616
- 20
-167.28499999999997
- 10
-626.773
- 20
-167.10299999999995
- 10
-626.921
- 20
-166.914
- 10
-627.059
- 20
-166.71699999999998
- 10
-627.188
- 20
-166.514
- 10
-627.306
- 20
-166.30499999999995
- 10
-627.415
- 20
-166.09000000000003
- 10
-627.512
- 20
-165.87
- 10
-627.599
- 20
-165.64499999999998
- 10
-627.674
- 20
-165.41700000000003
- 10
-627.738
- 20
-165.18499999999995
+185.81899999999996
   0
 LWPOLYLINE
   5
@@ -48648,28 +48136,526 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-4
+128
  70
 1
  10
-613.57
+674.805
  20
-187.01999999999998
+164.75599999999997
  10
-613.57
+674.838
  20
-140.97000000000003
+164.567
  10
-609.77
+674.861
  20
-140.97000000000003
+164.37699999999995
  10
-609.77
+674.875
  20
-187.01999999999998
+164.18600000000004
+ 10
+674.88
+ 20
+163.995
+ 10
+674.875
+ 20
+163.803
+ 10
+674.861
+ 20
+163.61199999999997
+ 10
+674.838
+ 20
+163.42200000000003
+ 10
+674.805
+ 20
+163.23400000000004
+ 10
+674.763
+ 20
+163.04700000000003
+ 10
+674.712
+ 20
+162.86300000000006
+ 10
+674.652
+ 20
+162.68100000000004
+ 10
+674.583
+ 20
+162.50199999999995
+ 10
+674.506
+ 20
+162.327
+ 10
+674.419
+ 20
+162.15599999999995
+ 10
+674.325
+ 20
+161.99
+ 10
+674.223
+ 20
+161.82799999999997
+ 10
+674.112
+ 20
+161.67200000000003
+ 10
+673.995
+ 20
+161.52099999999996
+ 10
+673.87
+ 20
+161.37599999999998
+ 10
+673.738
+ 20
+161.23699999999997
+ 10
+673.599
+ 20
+161.10500000000002
+ 10
+673.454
+ 20
+160.98000000000002
+ 10
+673.303
+ 20
+160.86199999999997
+ 10
+673.147
+ 20
+160.75199999999995
+ 10
+672.985
+ 20
+160.64999999999998
+ 10
+672.818
+ 20
+160.55499999999995
+ 10
+672.647
+ 20
+160.46900000000005
+ 10
+672.472
+ 20
+160.39200000000005
+ 10
+672.294
+ 20
+160.32299999999998
+ 10
+672.112
+ 20
+160.26300000000003
+ 10
+671.928
+ 20
+160.212
+ 10
+671.741
+ 20
+160.16999999999996
+ 10
+671.552
+ 20
+160.13699999999994
+ 10
+671.362
+ 20
+160.11400000000003
+ 10
+671.171
+ 20
+160.09900000000005
+ 10
+670.98
+ 20
+160.09500000000003
+ 10
+670.789
+ 20
+160.09900000000005
+ 10
+670.598
+ 20
+160.11400000000003
+ 10
+670.408
+ 20
+160.13699999999994
+ 10
+670.219
+ 20
+160.16999999999996
+ 10
+670.032
+ 20
+160.212
+ 10
+669.848
+ 20
+160.26300000000003
+ 10
+669.666
+ 20
+160.32299999999998
+ 10
+669.488
+ 20
+160.39200000000005
+ 10
+669.313
+ 20
+160.46900000000005
+ 10
+669.142
+ 20
+160.55499999999995
+ 10
+668.975
+ 20
+160.64999999999998
+ 10
+668.813
+ 20
+160.75199999999995
+ 10
+668.657
+ 20
+160.86199999999997
+ 10
+668.506
+ 20
+160.98000000000002
+ 10
+668.361
+ 20
+161.10500000000002
+ 10
+668.222
+ 20
+161.23699999999997
+ 10
+668.09
+ 20
+161.37599999999998
+ 10
+667.965
+ 20
+161.52099999999996
+ 10
+667.848
+ 20
+161.67200000000003
+ 10
+667.737
+ 20
+161.82799999999997
+ 10
+667.635
+ 20
+161.99
+ 10
+667.541
+ 20
+162.15599999999995
+ 10
+667.454
+ 20
+162.327
+ 10
+667.377
+ 20
+162.50199999999995
+ 10
+667.308
+ 20
+162.68100000000004
+ 10
+667.248
+ 20
+162.86300000000006
+ 10
+667.197
+ 20
+163.04700000000003
+ 10
+667.155
+ 20
+163.23400000000004
+ 10
+667.122
+ 20
+163.42200000000003
+ 10
+667.099
+ 20
+163.61199999999997
+ 10
+667.085
+ 20
+163.803
+ 10
+667.08
+ 20
+163.995
+ 10
+667.085
+ 20
+164.18600000000004
+ 10
+667.099
+ 20
+164.37699999999995
+ 10
+667.122
+ 20
+164.567
+ 10
+667.155
+ 20
+164.75599999999997
+ 10
+667.197
+ 20
+164.942
+ 10
+667.248
+ 20
+165.12699999999995
+ 10
+667.308
+ 20
+165.30899999999997
+ 10
+667.377
+ 20
+165.48699999999997
+ 10
+667.454
+ 20
+165.66200000000003
+ 10
+667.541
+ 20
+165.83299999999997
+ 10
+667.635
+ 20
+166.0
+ 10
+667.737
+ 20
+166.16099999999994
+ 10
+667.848
+ 20
+166.31799999999998
+ 10
+667.965
+ 20
+166.46900000000005
+ 10
+668.09
+ 20
+166.61400000000003
+ 10
+668.222
+ 20
+166.75199999999995
+ 10
+668.361
+ 20
+166.88400000000001
+ 10
+668.506
+ 20
+167.00900000000001
+ 10
+668.657
+ 20
+167.12699999999995
+ 10
+668.813
+ 20
+167.23699999999997
+ 10
+668.975
+ 20
+167.34000000000003
+ 10
+669.142
+ 20
+167.43399999999997
+ 10
+669.313
+ 20
+167.51999999999998
+ 10
+669.488
+ 20
+167.59799999999996
+ 10
+669.666
+ 20
+167.66700000000003
+ 10
+669.848
+ 20
+167.72699999999998
+ 10
+670.032
+ 20
+167.77800000000002
+ 10
+670.219
+ 20
+167.82000000000005
+ 10
+670.408
+ 20
+167.85199999999998
+ 10
+670.598
+ 20
+167.87599999999998
+ 10
+670.789
+ 20
+167.89
+ 10
+670.98
+ 20
+167.89499999999998
+ 10
+671.171
+ 20
+167.89
+ 10
+671.362
+ 20
+167.87599999999998
+ 10
+671.552
+ 20
+167.85199999999998
+ 10
+671.741
+ 20
+167.82000000000005
+ 10
+671.928
+ 20
+167.77800000000002
+ 10
+672.112
+ 20
+167.72699999999998
+ 10
+672.294
+ 20
+167.66700000000003
+ 10
+672.472
+ 20
+167.59799999999996
+ 10
+672.647
+ 20
+167.51999999999998
+ 10
+672.818
+ 20
+167.43399999999997
+ 10
+672.985
+ 20
+167.34000000000003
+ 10
+673.147
+ 20
+167.23699999999997
+ 10
+673.303
+ 20
+167.12699999999995
+ 10
+673.454
+ 20
+167.00900000000001
+ 10
+673.599
+ 20
+166.88400000000001
+ 10
+673.738
+ 20
+166.75199999999995
+ 10
+673.87
+ 20
+166.61400000000003
+ 10
+673.995
+ 20
+166.46900000000005
+ 10
+674.112
+ 20
+166.31799999999998
+ 10
+674.223
+ 20
+166.16099999999994
+ 10
+674.325
+ 20
+166.0
+ 10
+674.419
+ 20
+165.83299999999997
+ 10
+674.506
+ 20
+165.66200000000003
+ 10
+674.583
+ 20
+165.48699999999997
+ 10
+674.652
+ 20
+165.30899999999997
+ 10
+674.712
+ 20
+165.12699999999995
+ 10
+674.763
+ 20
+164.942
   0
 LWPOLYLINE
   5
@@ -48680,6 +48666,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -48687,21 +48675,21 @@ AcDbPolyline
  70
 1
  10
-592.21
+660.18
  20
-187.37599999999998
+186.24300000000005
  10
-592.21
+660.18
  20
-140.61300000000006
+141.74699999999996
  10
-588.41
+656.38
  20
-140.61300000000006
+141.74699999999996
  10
-588.41
+656.38
  20
-187.37599999999998
+186.24300000000005
   0
 LWPOLYLINE
   5
@@ -48712,524 +48700,30 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-128
+4
  70
 1
  10
-585.036
+636.2
  20
-164.95100000000002
+186.64200000000005
  10
-585.077
+636.2
  20
-164.71400000000006
+141.34699999999998
  10
-585.106
+632.4
  20
-164.47500000000002
+141.34699999999998
  10
-585.124
+632.4
  20
-164.235
- 10
-585.13
- 20
-163.995
- 10
-585.124
- 20
-163.75400000000002
- 10
-585.106
- 20
-163.514
- 10
-585.077
- 20
-163.27599999999995
- 10
-585.036
- 20
-163.039
- 10
-584.983
- 20
-162.80399999999997
- 10
-584.919
- 20
-162.572
- 10
-584.844
- 20
-162.34400000000005
- 10
-584.757
- 20
-162.12
- 10
-584.66
- 20
-161.89999999999998
- 10
-584.551
- 20
-161.68499999999995
- 10
-584.433
- 20
-161.476
- 10
-584.304
- 20
-161.27200000000005
- 10
-584.166
- 20
-161.07600000000002
- 10
-584.018
- 20
-160.88599999999997
- 10
-583.861
- 20
-160.70399999999995
- 10
-583.695
- 20
-160.52999999999997
- 10
-583.521
- 20
-160.36400000000003
- 10
-583.339
- 20
-160.207
- 10
-583.149
- 20
-160.05899999999997
- 10
-582.952
- 20
-159.92100000000005
- 10
-582.749
- 20
-159.79200000000003
- 10
-582.54
- 20
-159.673
- 10
-582.325
- 20
-159.56500000000005
- 10
-582.105
- 20
-159.46799999999996
- 10
-581.881
- 20
-159.38099999999997
- 10
-581.652
- 20
-159.30600000000004
- 10
-581.421
- 20
-159.24199999999996
- 10
-581.186
- 20
-159.18899999999996
- 10
-580.949
- 20
-159.14800000000002
- 10
-580.71
- 20
-159.11800000000005
- 10
-580.47
- 20
-159.101
- 10
-580.23
- 20
-159.09500000000003
- 10
-579.99
- 20
-159.101
- 10
-579.75
- 20
-159.11800000000005
- 10
-579.511
- 20
-159.14800000000002
- 10
-579.274
- 20
-159.18899999999996
- 10
-579.039
- 20
-159.24199999999996
- 10
-578.808
- 20
-159.30600000000004
- 10
-578.579
- 20
-159.38099999999997
- 10
-578.355
- 20
-159.46799999999996
- 10
-578.135
- 20
-159.56500000000005
- 10
-577.92
- 20
-159.673
- 10
-577.711
- 20
-159.79200000000003
- 10
-577.508
- 20
-159.92100000000005
- 10
-577.311
- 20
-160.05899999999997
- 10
-577.121
- 20
-160.207
- 10
-576.939
- 20
-160.36400000000003
- 10
-576.765
- 20
-160.52999999999997
- 10
-576.599
- 20
-160.70399999999995
- 10
-576.442
- 20
-160.88599999999997
- 10
-576.294
- 20
-161.07600000000002
- 10
-576.156
- 20
-161.27200000000005
- 10
-576.027
- 20
-161.476
- 10
-575.909
- 20
-161.68499999999995
- 10
-575.8
- 20
-161.89999999999998
- 10
-575.703
- 20
-162.12
- 10
-575.616
- 20
-162.34400000000005
- 10
-575.541
- 20
-162.572
- 10
-575.477
- 20
-162.80399999999997
- 10
-575.424
- 20
-163.039
- 10
-575.383
- 20
-163.27599999999995
- 10
-575.354
- 20
-163.514
- 10
-575.336
- 20
-163.75400000000002
- 10
-575.33
- 20
-163.995
- 10
-575.336
- 20
-164.235
- 10
-575.354
- 20
-164.47500000000002
- 10
-575.383
- 20
-164.71400000000006
- 10
-575.424
- 20
-164.95100000000002
- 10
-575.477
- 20
-165.18499999999995
- 10
-575.541
- 20
-165.41700000000003
- 10
-575.616
- 20
-165.64499999999998
- 10
-575.703
- 20
-165.87
- 10
-575.8
- 20
-166.09000000000003
- 10
-575.909
- 20
-166.30499999999995
- 10
-576.027
- 20
-166.514
- 10
-576.156
- 20
-166.71699999999998
- 10
-576.294
- 20
-166.914
- 10
-576.442
- 20
-167.10299999999995
- 10
-576.599
- 20
-167.28499999999997
- 10
-576.765
- 20
-167.46000000000004
- 10
-576.939
- 20
-167.625
- 10
-577.121
- 20
-167.78200000000004
- 10
-577.311
- 20
-167.92999999999995
- 10
-577.508
- 20
-168.06899999999996
- 10
-577.711
- 20
-168.19799999999998
- 10
-577.92
- 20
-168.31600000000003
- 10
-578.135
- 20
-168.42399999999998
- 10
-578.355
- 20
-168.52200000000005
- 10
-578.579
- 20
-168.60799999999995
- 10
-578.808
- 20
-168.68399999999997
- 10
-579.039
- 20
-168.74800000000005
- 10
-579.274
- 20
-168.80100000000004
- 10
-579.511
- 20
-168.84199999999998
- 10
-579.75
- 20
-168.87099999999998
- 10
-579.99
- 20
-168.889
- 10
-580.23
- 20
-168.89499999999998
- 10
-580.47
- 20
-168.889
- 10
-580.71
- 20
-168.87099999999998
- 10
-580.949
- 20
-168.84199999999998
- 10
-581.186
- 20
-168.80100000000004
- 10
-581.421
- 20
-168.74800000000005
- 10
-581.652
- 20
-168.68399999999997
- 10
-581.881
- 20
-168.60799999999995
- 10
-582.105
- 20
-168.52200000000005
- 10
-582.325
- 20
-168.42399999999998
- 10
-582.54
- 20
-168.31600000000003
- 10
-582.749
- 20
-168.19799999999998
- 10
-582.952
- 20
-168.06899999999996
- 10
-583.149
- 20
-167.92999999999995
- 10
-583.339
- 20
-167.78200000000004
- 10
-583.521
- 20
-167.625
- 10
-583.695
- 20
-167.46000000000004
- 10
-583.861
- 20
-167.28499999999997
- 10
-584.018
- 20
-167.10299999999995
- 10
-584.166
- 20
-166.914
- 10
-584.304
- 20
-166.71699999999998
- 10
-584.433
- 20
-166.514
- 10
-584.551
- 20
-166.30499999999995
- 10
-584.66
- 20
-166.09000000000003
- 10
-584.757
- 20
-165.87
- 10
-584.844
- 20
-165.64499999999998
- 10
-584.919
- 20
-165.41700000000003
- 10
-584.983
- 20
-165.18499999999995
+186.64200000000005
   0
 LWPOLYLINE
   5
@@ -49240,28 +48734,526 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-4
+128
  70
 1
  10
-572.05
+626.81
  20
-187.712
+164.75599999999997
  10
-572.05
+626.843
  20
-140.27700000000004
+164.567
  10
-568.25
+626.866
  20
-140.27700000000004
+164.37699999999995
  10
-568.25
+626.88
  20
-187.712
+164.18600000000004
+ 10
+626.885
+ 20
+163.995
+ 10
+626.88
+ 20
+163.803
+ 10
+626.866
+ 20
+163.61199999999997
+ 10
+626.843
+ 20
+163.42200000000003
+ 10
+626.81
+ 20
+163.23400000000004
+ 10
+626.768
+ 20
+163.04700000000003
+ 10
+626.717
+ 20
+162.86300000000006
+ 10
+626.657
+ 20
+162.68100000000004
+ 10
+626.588
+ 20
+162.50199999999995
+ 10
+626.511
+ 20
+162.327
+ 10
+626.424
+ 20
+162.15599999999995
+ 10
+626.33
+ 20
+161.99
+ 10
+626.228
+ 20
+161.82799999999997
+ 10
+626.117
+ 20
+161.67200000000003
+ 10
+626.0
+ 20
+161.52099999999996
+ 10
+625.875
+ 20
+161.37599999999998
+ 10
+625.743
+ 20
+161.23699999999997
+ 10
+625.604
+ 20
+161.10500000000002
+ 10
+625.459
+ 20
+160.98000000000002
+ 10
+625.308
+ 20
+160.86199999999997
+ 10
+625.152
+ 20
+160.75199999999995
+ 10
+624.99
+ 20
+160.64999999999998
+ 10
+624.823
+ 20
+160.55499999999995
+ 10
+624.652
+ 20
+160.46900000000005
+ 10
+624.477
+ 20
+160.39200000000005
+ 10
+624.299
+ 20
+160.32299999999998
+ 10
+624.117
+ 20
+160.26300000000003
+ 10
+623.933
+ 20
+160.212
+ 10
+623.746
+ 20
+160.16999999999996
+ 10
+623.557
+ 20
+160.13699999999994
+ 10
+623.367
+ 20
+160.11400000000003
+ 10
+623.176
+ 20
+160.09900000000005
+ 10
+622.985
+ 20
+160.09500000000003
+ 10
+622.794
+ 20
+160.09900000000005
+ 10
+622.603
+ 20
+160.11400000000003
+ 10
+622.413
+ 20
+160.13699999999994
+ 10
+622.224
+ 20
+160.16999999999996
+ 10
+622.037
+ 20
+160.212
+ 10
+621.853
+ 20
+160.26300000000003
+ 10
+621.671
+ 20
+160.32299999999998
+ 10
+621.493
+ 20
+160.39200000000005
+ 10
+621.318
+ 20
+160.46900000000005
+ 10
+621.147
+ 20
+160.55499999999995
+ 10
+620.98
+ 20
+160.64999999999998
+ 10
+620.818
+ 20
+160.75199999999995
+ 10
+620.662
+ 20
+160.86199999999997
+ 10
+620.511
+ 20
+160.98000000000002
+ 10
+620.366
+ 20
+161.10500000000002
+ 10
+620.227
+ 20
+161.23699999999997
+ 10
+620.095
+ 20
+161.37599999999998
+ 10
+619.97
+ 20
+161.52099999999996
+ 10
+619.853
+ 20
+161.67200000000003
+ 10
+619.742
+ 20
+161.82799999999997
+ 10
+619.64
+ 20
+161.99
+ 10
+619.546
+ 20
+162.15599999999995
+ 10
+619.459
+ 20
+162.327
+ 10
+619.382
+ 20
+162.50199999999995
+ 10
+619.313
+ 20
+162.68100000000004
+ 10
+619.253
+ 20
+162.86300000000006
+ 10
+619.202
+ 20
+163.04700000000003
+ 10
+619.16
+ 20
+163.23400000000004
+ 10
+619.127
+ 20
+163.42200000000003
+ 10
+619.104
+ 20
+163.61199999999997
+ 10
+619.09
+ 20
+163.803
+ 10
+619.085
+ 20
+163.995
+ 10
+619.09
+ 20
+164.18600000000004
+ 10
+619.104
+ 20
+164.37699999999995
+ 10
+619.127
+ 20
+164.567
+ 10
+619.16
+ 20
+164.75599999999997
+ 10
+619.202
+ 20
+164.942
+ 10
+619.253
+ 20
+165.12699999999995
+ 10
+619.313
+ 20
+165.30899999999997
+ 10
+619.382
+ 20
+165.48699999999997
+ 10
+619.459
+ 20
+165.66200000000003
+ 10
+619.546
+ 20
+165.83299999999997
+ 10
+619.64
+ 20
+166.0
+ 10
+619.742
+ 20
+166.16099999999994
+ 10
+619.853
+ 20
+166.31799999999998
+ 10
+619.97
+ 20
+166.46900000000005
+ 10
+620.095
+ 20
+166.61400000000003
+ 10
+620.227
+ 20
+166.75199999999995
+ 10
+620.366
+ 20
+166.88400000000001
+ 10
+620.511
+ 20
+167.00900000000001
+ 10
+620.662
+ 20
+167.12699999999995
+ 10
+620.818
+ 20
+167.23699999999997
+ 10
+620.98
+ 20
+167.34000000000003
+ 10
+621.147
+ 20
+167.43399999999997
+ 10
+621.318
+ 20
+167.51999999999998
+ 10
+621.493
+ 20
+167.59799999999996
+ 10
+621.671
+ 20
+167.66700000000003
+ 10
+621.853
+ 20
+167.72699999999998
+ 10
+622.037
+ 20
+167.77800000000002
+ 10
+622.224
+ 20
+167.82000000000005
+ 10
+622.413
+ 20
+167.85199999999998
+ 10
+622.603
+ 20
+167.87599999999998
+ 10
+622.794
+ 20
+167.89
+ 10
+622.985
+ 20
+167.89499999999998
+ 10
+623.176
+ 20
+167.89
+ 10
+623.367
+ 20
+167.87599999999998
+ 10
+623.557
+ 20
+167.85199999999998
+ 10
+623.746
+ 20
+167.82000000000005
+ 10
+623.933
+ 20
+167.77800000000002
+ 10
+624.117
+ 20
+167.72699999999998
+ 10
+624.299
+ 20
+167.66700000000003
+ 10
+624.477
+ 20
+167.59799999999996
+ 10
+624.652
+ 20
+167.51999999999998
+ 10
+624.823
+ 20
+167.43399999999997
+ 10
+624.99
+ 20
+167.34000000000003
+ 10
+625.152
+ 20
+167.23699999999997
+ 10
+625.308
+ 20
+167.12699999999995
+ 10
+625.459
+ 20
+167.00900000000001
+ 10
+625.604
+ 20
+166.88400000000001
+ 10
+625.743
+ 20
+166.75199999999995
+ 10
+625.875
+ 20
+166.61400000000003
+ 10
+626.0
+ 20
+166.46900000000005
+ 10
+626.117
+ 20
+166.31799999999998
+ 10
+626.228
+ 20
+166.16099999999994
+ 10
+626.33
+ 20
+166.0
+ 10
+626.424
+ 20
+165.83299999999997
+ 10
+626.511
+ 20
+165.66200000000003
+ 10
+626.588
+ 20
+165.48699999999997
+ 10
+626.657
+ 20
+165.30899999999997
+ 10
+626.717
+ 20
+165.12699999999995
+ 10
+626.768
+ 20
+164.942
   0
 LWPOLYLINE
   5
@@ -49272,6 +49264,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -49279,21 +49273,21 @@ AcDbPolyline
  70
 1
  10
-553.02
+613.57
  20
-188.02999999999997
+187.01999999999998
  10
-553.02
+613.57
  20
-139.96000000000004
+140.97000000000003
  10
-549.22
+609.77
  20
-139.96000000000004
+140.97000000000003
  10
-549.22
+609.77
  20
-188.02999999999997
+187.01999999999998
   0
 LWPOLYLINE
   5
@@ -49304,524 +49298,30 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-128
+4
  70
 1
  10
-546.946
+592.21
  20
-164.95100000000002
+187.37599999999998
  10
-546.987
+592.21
  20
-164.71400000000006
+140.61300000000006
  10
-547.016
+588.41
  20
-164.47500000000002
+140.61300000000006
  10
-547.034
+588.41
  20
-164.235
- 10
-547.04
- 20
-163.995
- 10
-547.034
- 20
-163.75400000000002
- 10
-547.016
- 20
-163.514
- 10
-546.987
- 20
-163.27599999999995
- 10
-546.946
- 20
-163.039
- 10
-546.893
- 20
-162.80399999999997
- 10
-546.829
- 20
-162.572
- 10
-546.754
- 20
-162.34400000000005
- 10
-546.667
- 20
-162.12
- 10
-546.57
- 20
-161.89999999999998
- 10
-546.461
- 20
-161.68499999999995
- 10
-546.343
- 20
-161.476
- 10
-546.214
- 20
-161.27200000000005
- 10
-546.076
- 20
-161.07600000000002
- 10
-545.928
- 20
-160.88599999999997
- 10
-545.771
- 20
-160.70399999999995
- 10
-545.605
- 20
-160.52999999999997
- 10
-545.431
- 20
-160.36400000000003
- 10
-545.249
- 20
-160.207
- 10
-545.059
- 20
-160.05899999999997
- 10
-544.862
- 20
-159.92100000000005
- 10
-544.659
- 20
-159.79200000000003
- 10
-544.45
- 20
-159.673
- 10
-544.235
- 20
-159.56500000000005
- 10
-544.015
- 20
-159.46799999999996
- 10
-543.791
- 20
-159.38099999999997
- 10
-543.562
- 20
-159.30600000000004
- 10
-543.331
- 20
-159.24199999999996
- 10
-543.096
- 20
-159.18899999999996
- 10
-542.859
- 20
-159.14800000000002
- 10
-542.62
- 20
-159.11800000000005
- 10
-542.38
- 20
-159.101
- 10
-542.14
- 20
-159.09500000000003
- 10
-541.9
- 20
-159.101
- 10
-541.66
- 20
-159.11800000000005
- 10
-541.421
- 20
-159.14800000000002
- 10
-541.184
- 20
-159.18899999999996
- 10
-540.949
- 20
-159.24199999999996
- 10
-540.718
- 20
-159.30600000000004
- 10
-540.489
- 20
-159.38099999999997
- 10
-540.265
- 20
-159.46799999999996
- 10
-540.045
- 20
-159.56500000000005
- 10
-539.83
- 20
-159.673
- 10
-539.621
- 20
-159.79200000000003
- 10
-539.418
- 20
-159.92100000000005
- 10
-539.221
- 20
-160.05899999999997
- 10
-539.031
- 20
-160.207
- 10
-538.849
- 20
-160.36400000000003
- 10
-538.675
- 20
-160.52999999999997
- 10
-538.509
- 20
-160.70399999999995
- 10
-538.352
- 20
-160.88599999999997
- 10
-538.204
- 20
-161.07600000000002
- 10
-538.066
- 20
-161.27200000000005
- 10
-537.937
- 20
-161.476
- 10
-537.819
- 20
-161.68499999999995
- 10
-537.71
- 20
-161.89999999999998
- 10
-537.613
- 20
-162.12
- 10
-537.526
- 20
-162.34400000000005
- 10
-537.451
- 20
-162.572
- 10
-537.387
- 20
-162.80399999999997
- 10
-537.334
- 20
-163.039
- 10
-537.293
- 20
-163.27599999999995
- 10
-537.264
- 20
-163.514
- 10
-537.246
- 20
-163.75400000000002
- 10
-537.24
- 20
-163.995
- 10
-537.246
- 20
-164.235
- 10
-537.264
- 20
-164.47500000000002
- 10
-537.293
- 20
-164.71400000000006
- 10
-537.334
- 20
-164.95100000000002
- 10
-537.387
- 20
-165.18499999999995
- 10
-537.451
- 20
-165.41700000000003
- 10
-537.526
- 20
-165.64499999999998
- 10
-537.613
- 20
-165.87
- 10
-537.71
- 20
-166.09000000000003
- 10
-537.819
- 20
-166.30499999999995
- 10
-537.937
- 20
-166.514
- 10
-538.066
- 20
-166.71699999999998
- 10
-538.204
- 20
-166.914
- 10
-538.352
- 20
-167.10299999999995
- 10
-538.509
- 20
-167.28499999999997
- 10
-538.675
- 20
-167.46000000000004
- 10
-538.849
- 20
-167.625
- 10
-539.031
- 20
-167.78200000000004
- 10
-539.221
- 20
-167.92999999999995
- 10
-539.418
- 20
-168.06899999999996
- 10
-539.621
- 20
-168.19799999999998
- 10
-539.83
- 20
-168.31600000000003
- 10
-540.045
- 20
-168.42399999999998
- 10
-540.265
- 20
-168.52200000000005
- 10
-540.489
- 20
-168.60799999999995
- 10
-540.718
- 20
-168.68399999999997
- 10
-540.949
- 20
-168.74800000000005
- 10
-541.184
- 20
-168.80100000000004
- 10
-541.421
- 20
-168.84199999999998
- 10
-541.66
- 20
-168.87099999999998
- 10
-541.9
- 20
-168.889
- 10
-542.14
- 20
-168.89499999999998
- 10
-542.38
- 20
-168.889
- 10
-542.62
- 20
-168.87099999999998
- 10
-542.859
- 20
-168.84199999999998
- 10
-543.096
- 20
-168.80100000000004
- 10
-543.331
- 20
-168.74800000000005
- 10
-543.562
- 20
-168.68399999999997
- 10
-543.791
- 20
-168.60799999999995
- 10
-544.015
- 20
-168.52200000000005
- 10
-544.235
- 20
-168.42399999999998
- 10
-544.45
- 20
-168.31600000000003
- 10
-544.659
- 20
-168.19799999999998
- 10
-544.862
- 20
-168.06899999999996
- 10
-545.059
- 20
-167.92999999999995
- 10
-545.249
- 20
-167.78200000000004
- 10
-545.431
- 20
-167.625
- 10
-545.605
- 20
-167.46000000000004
- 10
-545.771
- 20
-167.28499999999997
- 10
-545.928
- 20
-167.10299999999995
- 10
-546.076
- 20
-166.914
- 10
-546.214
- 20
-166.71699999999998
- 10
-546.343
- 20
-166.514
- 10
-546.461
- 20
-166.30499999999995
- 10
-546.57
- 20
-166.09000000000003
- 10
-546.667
- 20
-165.87
- 10
-546.754
- 20
-165.64499999999998
- 10
-546.829
- 20
-165.41700000000003
- 10
-546.893
- 20
-165.18499999999995
+187.37599999999998
   0
 LWPOLYLINE
   5
@@ -49832,28 +49332,526 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-4
+128
  70
 1
  10
-535.06
+584.055
  20
-188.32899999999995
+164.75599999999997
  10
-535.06
+584.088
  20
-139.65999999999997
+164.567
  10
-531.26
+584.111
  20
-139.65999999999997
+164.37699999999995
  10
-531.26
+584.125
  20
-188.32899999999995
+164.18600000000004
+ 10
+584.13
+ 20
+163.995
+ 10
+584.125
+ 20
+163.803
+ 10
+584.111
+ 20
+163.61199999999997
+ 10
+584.088
+ 20
+163.42200000000003
+ 10
+584.055
+ 20
+163.23400000000004
+ 10
+584.013
+ 20
+163.04700000000003
+ 10
+583.962
+ 20
+162.86300000000006
+ 10
+583.902
+ 20
+162.68100000000004
+ 10
+583.833
+ 20
+162.50199999999995
+ 10
+583.756
+ 20
+162.327
+ 10
+583.669
+ 20
+162.15599999999995
+ 10
+583.575
+ 20
+161.99
+ 10
+583.473
+ 20
+161.82799999999997
+ 10
+583.362
+ 20
+161.67200000000003
+ 10
+583.245
+ 20
+161.52099999999996
+ 10
+583.12
+ 20
+161.37599999999998
+ 10
+582.988
+ 20
+161.23699999999997
+ 10
+582.849
+ 20
+161.10500000000002
+ 10
+582.704
+ 20
+160.98000000000002
+ 10
+582.553
+ 20
+160.86199999999997
+ 10
+582.397
+ 20
+160.75199999999995
+ 10
+582.235
+ 20
+160.64999999999998
+ 10
+582.068
+ 20
+160.55499999999995
+ 10
+581.897
+ 20
+160.46900000000005
+ 10
+581.722
+ 20
+160.39200000000005
+ 10
+581.544
+ 20
+160.32299999999998
+ 10
+581.362
+ 20
+160.26300000000003
+ 10
+581.178
+ 20
+160.212
+ 10
+580.991
+ 20
+160.16999999999996
+ 10
+580.802
+ 20
+160.13699999999994
+ 10
+580.612
+ 20
+160.11400000000003
+ 10
+580.421
+ 20
+160.09900000000005
+ 10
+580.23
+ 20
+160.09500000000003
+ 10
+580.039
+ 20
+160.09900000000005
+ 10
+579.848
+ 20
+160.11400000000003
+ 10
+579.658
+ 20
+160.13699999999994
+ 10
+579.469
+ 20
+160.16999999999996
+ 10
+579.282
+ 20
+160.212
+ 10
+579.098
+ 20
+160.26300000000003
+ 10
+578.916
+ 20
+160.32299999999998
+ 10
+578.738
+ 20
+160.39200000000005
+ 10
+578.563
+ 20
+160.46900000000005
+ 10
+578.392
+ 20
+160.55499999999995
+ 10
+578.225
+ 20
+160.64999999999998
+ 10
+578.063
+ 20
+160.75199999999995
+ 10
+577.907
+ 20
+160.86199999999997
+ 10
+577.756
+ 20
+160.98000000000002
+ 10
+577.611
+ 20
+161.10500000000002
+ 10
+577.472
+ 20
+161.23699999999997
+ 10
+577.34
+ 20
+161.37599999999998
+ 10
+577.215
+ 20
+161.52099999999996
+ 10
+577.098
+ 20
+161.67200000000003
+ 10
+576.987
+ 20
+161.82799999999997
+ 10
+576.885
+ 20
+161.99
+ 10
+576.791
+ 20
+162.15599999999995
+ 10
+576.704
+ 20
+162.327
+ 10
+576.627
+ 20
+162.50199999999995
+ 10
+576.558
+ 20
+162.68100000000004
+ 10
+576.498
+ 20
+162.86300000000006
+ 10
+576.447
+ 20
+163.04700000000003
+ 10
+576.405
+ 20
+163.23400000000004
+ 10
+576.372
+ 20
+163.42200000000003
+ 10
+576.349
+ 20
+163.61199999999997
+ 10
+576.335
+ 20
+163.803
+ 10
+576.33
+ 20
+163.995
+ 10
+576.335
+ 20
+164.18600000000004
+ 10
+576.349
+ 20
+164.37699999999995
+ 10
+576.372
+ 20
+164.567
+ 10
+576.405
+ 20
+164.75599999999997
+ 10
+576.447
+ 20
+164.942
+ 10
+576.498
+ 20
+165.12699999999995
+ 10
+576.558
+ 20
+165.30899999999997
+ 10
+576.627
+ 20
+165.48699999999997
+ 10
+576.704
+ 20
+165.66200000000003
+ 10
+576.791
+ 20
+165.83299999999997
+ 10
+576.885
+ 20
+166.0
+ 10
+576.987
+ 20
+166.16099999999994
+ 10
+577.098
+ 20
+166.31799999999998
+ 10
+577.215
+ 20
+166.46900000000005
+ 10
+577.34
+ 20
+166.61400000000003
+ 10
+577.472
+ 20
+166.75199999999995
+ 10
+577.611
+ 20
+166.88400000000001
+ 10
+577.756
+ 20
+167.00900000000001
+ 10
+577.907
+ 20
+167.12699999999995
+ 10
+578.063
+ 20
+167.23699999999997
+ 10
+578.225
+ 20
+167.34000000000003
+ 10
+578.392
+ 20
+167.43399999999997
+ 10
+578.563
+ 20
+167.51999999999998
+ 10
+578.738
+ 20
+167.59799999999996
+ 10
+578.916
+ 20
+167.66700000000003
+ 10
+579.098
+ 20
+167.72699999999998
+ 10
+579.282
+ 20
+167.77800000000002
+ 10
+579.469
+ 20
+167.82000000000005
+ 10
+579.658
+ 20
+167.85199999999998
+ 10
+579.848
+ 20
+167.87599999999998
+ 10
+580.039
+ 20
+167.89
+ 10
+580.23
+ 20
+167.89499999999998
+ 10
+580.421
+ 20
+167.89
+ 10
+580.612
+ 20
+167.87599999999998
+ 10
+580.802
+ 20
+167.85199999999998
+ 10
+580.991
+ 20
+167.82000000000005
+ 10
+581.178
+ 20
+167.77800000000002
+ 10
+581.362
+ 20
+167.72699999999998
+ 10
+581.544
+ 20
+167.66700000000003
+ 10
+581.722
+ 20
+167.59799999999996
+ 10
+581.897
+ 20
+167.51999999999998
+ 10
+582.068
+ 20
+167.43399999999997
+ 10
+582.235
+ 20
+167.34000000000003
+ 10
+582.397
+ 20
+167.23699999999997
+ 10
+582.553
+ 20
+167.12699999999995
+ 10
+582.704
+ 20
+167.00900000000001
+ 10
+582.849
+ 20
+166.88400000000001
+ 10
+582.988
+ 20
+166.75199999999995
+ 10
+583.12
+ 20
+166.61400000000003
+ 10
+583.245
+ 20
+166.46900000000005
+ 10
+583.362
+ 20
+166.31799999999998
+ 10
+583.473
+ 20
+166.16099999999994
+ 10
+583.575
+ 20
+166.0
+ 10
+583.669
+ 20
+165.83299999999997
+ 10
+583.756
+ 20
+165.66200000000003
+ 10
+583.833
+ 20
+165.48699999999997
+ 10
+583.902
+ 20
+165.30899999999997
+ 10
+583.962
+ 20
+165.12699999999995
+ 10
+584.013
+ 20
+164.942
   0
 LWPOLYLINE
   5
@@ -49864,6 +49862,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -49871,21 +49871,21 @@ AcDbPolyline
  70
 1
  10
-518.11
+572.05
  20
-188.61199999999997
+187.712
  10
-518.11
+572.05
  20
-139.37800000000004
+140.27700000000004
  10
-514.31
+568.25
  20
-139.37800000000004
+140.27700000000004
  10
-514.31
+568.25
  20
-188.61199999999997
+187.712
   0
 LWPOLYLINE
   5
@@ -49896,6 +49896,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -49903,21 +49905,21 @@ AcDbPolyline
  70
 1
  10
-502.1
+553.02
  20
-188.87900000000002
+188.02999999999997
  10
-502.1
+553.02
  20
-139.111
+139.96000000000004
  10
-498.3
+549.22
  20
-139.111
+139.96000000000004
  10
-498.3
+549.22
  20
-188.87900000000002
+188.02999999999997
   0
 LWPOLYLINE
   5
@@ -49928,6 +49930,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -49935,517 +49939,517 @@ AcDbPolyline
  70
 1
  10
-497.497
+545.965
  20
-155.71400000000006
+164.75599999999997
  10
-497.526
+545.998
  20
-155.47500000000002
+164.567
  10
-497.544
+546.021
  20
-155.235
+164.37699999999995
  10
-497.55
+546.035
  20
-154.995
+164.18600000000004
  10
-497.544
+546.04
  20
-154.75400000000002
+163.995
  10
-497.526
+546.035
  20
-154.514
+163.803
  10
-497.497
+546.021
  20
-154.27599999999995
+163.61199999999997
  10
-497.456
+545.998
  20
-154.039
+163.42200000000003
  10
-497.403
+545.965
  20
-153.80399999999997
+163.23400000000004
  10
-497.339
+545.923
  20
-153.572
+163.04700000000003
  10
-497.264
+545.872
  20
-153.34400000000005
+162.86300000000006
  10
-497.177
+545.812
  20
-153.12
+162.68100000000004
  10
-497.08
+545.743
  20
-152.89999999999998
+162.50199999999995
  10
-496.971
+545.666
  20
-152.68499999999995
+162.327
  10
-496.853
+545.579
  20
-152.476
+162.15599999999995
  10
-496.724
+545.485
  20
-152.27200000000005
+161.99
  10
-496.586
+545.383
  20
-152.07600000000002
+161.82799999999997
  10
-496.438
+545.272
  20
-151.88599999999997
+161.67200000000003
  10
-496.281
+545.155
  20
-151.70399999999995
+161.52099999999996
  10
-496.115
+545.03
  20
-151.52999999999997
+161.37599999999998
  10
-495.941
+544.898
  20
-151.36400000000003
+161.23699999999997
  10
-495.759
+544.759
  20
-151.207
+161.10500000000002
  10
-495.569
+544.614
  20
-151.05899999999997
+160.98000000000002
  10
-495.372
+544.463
  20
-150.92100000000005
+160.86199999999997
  10
-495.169
+544.307
  20
-150.79200000000003
+160.75199999999995
  10
-494.96
+544.145
  20
-150.673
+160.64999999999998
  10
-494.745
+543.978
  20
-150.56500000000005
+160.55499999999995
  10
-494.525
+543.807
  20
-150.46799999999996
+160.46900000000005
  10
-494.301
+543.632
  20
-150.38099999999997
+160.39200000000005
  10
-494.072
+543.454
  20
-150.30600000000004
+160.32299999999998
  10
-493.841
+543.272
  20
-150.24199999999996
+160.26300000000003
  10
-493.606
+543.088
  20
-150.18899999999996
+160.212
  10
-493.369
+542.901
  20
-150.14800000000002
+160.16999999999996
  10
-493.13
+542.712
  20
-150.11800000000005
+160.13699999999994
  10
-492.89
+542.522
  20
-150.101
+160.11400000000003
  10
-492.65
+542.331
  20
-150.09500000000003
+160.09900000000005
  10
-492.41
+542.14
  20
-150.101
+160.09500000000003
  10
-492.17
+541.949
  20
-150.11800000000005
+160.09900000000005
  10
-491.931
+541.758
  20
-150.14800000000002
+160.11400000000003
  10
-491.694
+541.568
  20
-150.18899999999996
+160.13699999999994
  10
-491.459
+541.379
  20
-150.24199999999996
+160.16999999999996
  10
-491.228
+541.192
  20
-150.30600000000004
+160.212
  10
-490.999
+541.008
  20
-150.38099999999997
+160.26300000000003
  10
-490.775
+540.826
  20
-150.46799999999996
+160.32299999999998
  10
-490.555
+540.648
  20
-150.56500000000005
+160.39200000000005
  10
-490.34
+540.473
  20
-150.673
+160.46900000000005
  10
-490.131
+540.302
  20
-150.79200000000003
+160.55499999999995
  10
-489.928
+540.135
  20
-150.92100000000005
+160.64999999999998
  10
-489.731
+539.973
  20
-151.05899999999997
+160.75199999999995
  10
-489.541
+539.817
  20
-151.207
+160.86199999999997
  10
-489.359
+539.666
  20
-151.36400000000003
+160.98000000000002
  10
-489.185
+539.521
  20
-151.52999999999997
+161.10500000000002
  10
-489.019
+539.382
  20
-151.70399999999995
+161.23699999999997
  10
-488.862
+539.25
  20
-151.88599999999997
+161.37599999999998
  10
-488.714
+539.125
  20
-152.07600000000002
+161.52099999999996
  10
-488.576
+539.008
  20
-152.27200000000005
+161.67200000000003
  10
-488.447
+538.897
  20
-152.476
+161.82799999999997
  10
-488.329
+538.795
  20
-152.68499999999995
+161.99
  10
-488.22
+538.701
  20
-152.89999999999998
+162.15599999999995
  10
-488.123
+538.614
  20
-153.12
+162.327
  10
-488.036
+538.537
  20
-153.34400000000005
+162.50199999999995
  10
-487.961
+538.468
  20
-153.572
+162.68100000000004
  10
-487.897
+538.408
  20
-153.80399999999997
+162.86300000000006
  10
-487.844
+538.357
  20
-154.039
+163.04700000000003
  10
-487.803
+538.315
  20
-154.27599999999995
+163.23400000000004
  10
-487.774
+538.282
  20
-154.514
+163.42200000000003
  10
-487.756
+538.259
  20
-154.75400000000002
+163.61199999999997
  10
-487.75
+538.245
  20
-154.995
+163.803
  10
-487.756
+538.24
  20
-155.235
+163.995
  10
-487.774
+538.245
  20
-155.47500000000002
+164.18600000000004
  10
-487.803
+538.259
  20
-155.71400000000006
+164.37699999999995
  10
-487.844
+538.282
  20
-155.95100000000002
+164.567
  10
-487.897
+538.315
  20
-156.18499999999995
+164.75599999999997
  10
-487.961
+538.357
  20
-156.41700000000003
+164.942
  10
-488.036
+538.408
  20
-156.64499999999998
+165.12699999999995
  10
-488.123
+538.468
  20
-156.87
+165.30899999999997
  10
-488.22
+538.537
  20
-157.09000000000003
+165.48699999999997
  10
-488.329
+538.614
  20
-157.30499999999995
+165.66200000000003
  10
-488.447
+538.701
  20
-157.514
+165.83299999999997
  10
-488.576
+538.795
  20
-157.71699999999998
+166.0
  10
-488.714
+538.897
  20
-157.914
+166.16099999999994
  10
-488.862
+539.008
  20
-158.10299999999995
+166.31799999999998
  10
-489.019
+539.125
  20
-158.28499999999997
+166.46900000000005
  10
-489.185
+539.25
  20
-158.46000000000004
+166.61400000000003
  10
-489.359
+539.382
  20
-158.625
+166.75199999999995
  10
-489.541
+539.521
  20
-158.78200000000004
+166.88400000000001
  10
-489.731
+539.666
  20
-158.92999999999995
+167.00900000000001
  10
-489.928
+539.817
  20
-159.06899999999996
+167.12699999999995
  10
-490.131
+539.973
  20
-159.19799999999998
+167.23699999999997
  10
-490.34
+540.135
  20
-159.31600000000003
+167.34000000000003
  10
-490.555
+540.302
  20
-159.42399999999998
+167.43399999999997
  10
-490.775
+540.473
  20
-159.52200000000005
+167.51999999999998
  10
-490.999
+540.648
  20
-159.60799999999995
+167.59799999999996
  10
-491.228
+540.826
  20
-159.68399999999997
+167.66700000000003
  10
-491.459
+541.008
  20
-159.74800000000005
+167.72699999999998
  10
-491.694
+541.192
  20
-159.80100000000004
+167.77800000000002
  10
-491.931
+541.379
  20
-159.84199999999998
+167.82000000000005
  10
-492.17
+541.568
  20
-159.87099999999998
+167.85199999999998
  10
-492.41
+541.758
  20
-159.889
+167.87599999999998
  10
-492.65
+541.949
  20
-159.89499999999998
+167.89
  10
-492.89
+542.14
  20
-159.889
+167.89499999999998
  10
-493.13
+542.331
  20
-159.87099999999998
+167.89
  10
-493.369
+542.522
  20
-159.84199999999998
+167.87599999999998
  10
-493.606
+542.712
  20
-159.80100000000004
+167.85199999999998
  10
-493.841
+542.901
  20
-159.74800000000005
+167.82000000000005
  10
-494.072
+543.088
  20
-159.68399999999997
+167.77800000000002
  10
-494.301
+543.272
  20
-159.60799999999995
+167.72699999999998
  10
-494.525
+543.454
  20
-159.52200000000005
+167.66700000000003
  10
-494.745
+543.632
  20
-159.42399999999998
+167.59799999999996
  10
-494.96
+543.807
  20
-159.31600000000003
+167.51999999999998
  10
-495.169
+543.978
  20
-159.19799999999998
+167.43399999999997
  10
-495.372
+544.145
  20
-159.06899999999996
+167.34000000000003
  10
-495.569
+544.307
  20
-158.92999999999995
+167.23699999999997
  10
-495.759
+544.463
  20
-158.78200000000004
+167.12699999999995
  10
-495.941
+544.614
  20
-158.625
+167.00900000000001
  10
-496.115
+544.759
  20
-158.46000000000004
+166.88400000000001
  10
-496.281
+544.898
  20
-158.28499999999997
+166.75199999999995
  10
-496.438
+545.03
  20
-158.10299999999995
+166.61400000000003
  10
-496.586
+545.155
  20
-157.914
+166.46900000000005
  10
-496.724
+545.272
  20
-157.71699999999998
+166.31799999999998
  10
-496.853
+545.383
  20
-157.514
+166.16099999999994
  10
-496.971
+545.485
  20
-157.30499999999995
+166.0
  10
-497.08
+545.579
  20
-157.09000000000003
+165.83299999999997
  10
-497.177
+545.666
  20
-156.87
+165.66200000000003
  10
-497.264
+545.743
  20
-156.64499999999998
+165.48699999999997
  10
-497.339
+545.812
  20
-156.41700000000003
+165.30899999999997
  10
-497.403
+545.872
  20
-156.18499999999995
+165.12699999999995
  10
-497.456
+545.923
  20
-155.95100000000002
+164.942
   0
 LWPOLYLINE
   5
@@ -50456,524 +50460,30 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-128
+4
  70
 1
  10
-497.497
+535.06
  20
-173.71400000000006
+188.32899999999995
  10
-497.526
+535.06
  20
-173.47500000000002
+139.65999999999997
  10
-497.544
+531.26
  20
-173.235
+139.65999999999997
  10
-497.55
+531.26
  20
-172.995
- 10
-497.544
- 20
-172.75400000000002
- 10
-497.526
- 20
-172.514
- 10
-497.497
- 20
-172.27599999999995
- 10
-497.456
- 20
-172.039
- 10
-497.403
- 20
-171.80399999999997
- 10
-497.339
- 20
-171.572
- 10
-497.264
- 20
-171.34400000000005
- 10
-497.177
- 20
-171.12
- 10
-497.08
- 20
-170.89999999999998
- 10
-496.971
- 20
-170.68499999999995
- 10
-496.853
- 20
-170.476
- 10
-496.724
- 20
-170.27200000000005
- 10
-496.586
- 20
-170.07600000000002
- 10
-496.438
- 20
-169.88599999999997
- 10
-496.281
- 20
-169.70399999999995
- 10
-496.115
- 20
-169.52999999999997
- 10
-495.941
- 20
-169.36400000000003
- 10
-495.759
- 20
-169.207
- 10
-495.569
- 20
-169.05899999999997
- 10
-495.372
- 20
-168.92100000000005
- 10
-495.169
- 20
-168.79200000000003
- 10
-494.96
- 20
-168.673
- 10
-494.745
- 20
-168.56500000000005
- 10
-494.525
- 20
-168.46799999999996
- 10
-494.301
- 20
-168.38099999999997
- 10
-494.072
- 20
-168.30600000000004
- 10
-493.841
- 20
-168.24199999999996
- 10
-493.606
- 20
-168.18899999999996
- 10
-493.369
- 20
-168.14800000000002
- 10
-493.13
- 20
-168.11800000000005
- 10
-492.89
- 20
-168.101
- 10
-492.65
- 20
-168.09500000000003
- 10
-492.41
- 20
-168.101
- 10
-492.17
- 20
-168.11800000000005
- 10
-491.931
- 20
-168.14800000000002
- 10
-491.694
- 20
-168.18899999999996
- 10
-491.459
- 20
-168.24199999999996
- 10
-491.228
- 20
-168.30600000000004
- 10
-490.999
- 20
-168.38099999999997
- 10
-490.775
- 20
-168.46799999999996
- 10
-490.555
- 20
-168.56500000000005
- 10
-490.34
- 20
-168.673
- 10
-490.131
- 20
-168.79200000000003
- 10
-489.928
- 20
-168.92100000000005
- 10
-489.731
- 20
-169.05899999999997
- 10
-489.541
- 20
-169.207
- 10
-489.359
- 20
-169.36400000000003
- 10
-489.185
- 20
-169.52999999999997
- 10
-489.019
- 20
-169.70399999999995
- 10
-488.862
- 20
-169.88599999999997
- 10
-488.714
- 20
-170.07600000000002
- 10
-488.576
- 20
-170.27200000000005
- 10
-488.447
- 20
-170.476
- 10
-488.329
- 20
-170.68499999999995
- 10
-488.22
- 20
-170.89999999999998
- 10
-488.123
- 20
-171.12
- 10
-488.036
- 20
-171.34400000000005
- 10
-487.961
- 20
-171.572
- 10
-487.897
- 20
-171.80399999999997
- 10
-487.844
- 20
-172.039
- 10
-487.803
- 20
-172.27599999999995
- 10
-487.774
- 20
-172.514
- 10
-487.756
- 20
-172.75400000000002
- 10
-487.75
- 20
-172.995
- 10
-487.756
- 20
-173.235
- 10
-487.774
- 20
-173.47500000000002
- 10
-487.803
- 20
-173.71400000000006
- 10
-487.844
- 20
-173.95100000000002
- 10
-487.897
- 20
-174.18499999999995
- 10
-487.961
- 20
-174.41700000000003
- 10
-488.036
- 20
-174.64499999999998
- 10
-488.123
- 20
-174.87
- 10
-488.22
- 20
-175.09000000000003
- 10
-488.329
- 20
-175.30499999999995
- 10
-488.447
- 20
-175.514
- 10
-488.576
- 20
-175.71699999999998
- 10
-488.714
- 20
-175.914
- 10
-488.862
- 20
-176.10299999999995
- 10
-489.019
- 20
-176.28499999999997
- 10
-489.185
- 20
-176.46000000000004
- 10
-489.359
- 20
-176.625
- 10
-489.541
- 20
-176.78200000000004
- 10
-489.731
- 20
-176.92999999999995
- 10
-489.928
- 20
-177.06899999999996
- 10
-490.131
- 20
-177.19799999999998
- 10
-490.34
- 20
-177.31600000000003
- 10
-490.555
- 20
-177.42399999999998
- 10
-490.775
- 20
-177.52200000000005
- 10
-490.999
- 20
-177.60799999999995
- 10
-491.228
- 20
-177.68399999999997
- 10
-491.459
- 20
-177.74800000000005
- 10
-491.694
- 20
-177.80100000000004
- 10
-491.931
- 20
-177.84199999999998
- 10
-492.17
- 20
-177.87099999999998
- 10
-492.41
- 20
-177.889
- 10
-492.65
- 20
-177.89499999999998
- 10
-492.89
- 20
-177.889
- 10
-493.13
- 20
-177.87099999999998
- 10
-493.369
- 20
-177.84199999999998
- 10
-493.606
- 20
-177.80100000000004
- 10
-493.841
- 20
-177.74800000000005
- 10
-494.072
- 20
-177.68399999999997
- 10
-494.301
- 20
-177.60799999999995
- 10
-494.525
- 20
-177.52200000000005
- 10
-494.745
- 20
-177.42399999999998
- 10
-494.96
- 20
-177.31600000000003
- 10
-495.169
- 20
-177.19799999999998
- 10
-495.372
- 20
-177.06899999999996
- 10
-495.569
- 20
-176.92999999999995
- 10
-495.759
- 20
-176.78200000000004
- 10
-495.941
- 20
-176.625
- 10
-496.115
- 20
-176.46000000000004
- 10
-496.281
- 20
-176.28499999999997
- 10
-496.438
- 20
-176.10299999999995
- 10
-496.586
- 20
-175.914
- 10
-496.724
- 20
-175.71699999999998
- 10
-496.853
- 20
-175.514
- 10
-496.971
- 20
-175.30499999999995
- 10
-497.08
- 20
-175.09000000000003
- 10
-497.177
- 20
-174.87
- 10
-497.264
- 20
-174.64499999999998
- 10
-497.339
- 20
-174.41700000000003
- 10
-497.403
- 20
-174.18499999999995
- 10
-497.456
- 20
-173.95100000000002
+188.32899999999995
   0
 LWPOLYLINE
   5
@@ -50984,6 +50494,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -50991,21 +50503,21 @@ AcDbPolyline
  70
 1
  10
-487.0
+518.11
  20
-189.13099999999997
+188.61199999999997
  10
-487.0
+518.11
  20
-138.85900000000004
+139.37800000000004
  10
-483.2
+514.31
  20
-138.85900000000004
+139.37800000000004
  10
-483.2
+514.31
  20
-189.13099999999997
+188.61199999999997
   0
 LWPOLYLINE
   5
@@ -51016,6 +50528,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -51023,21 +50537,21 @@ AcDbPolyline
  70
 1
  10
-472.74
+502.1
  20
-189.36800000000005
+188.87900000000002
  10
-472.74
+502.1
  20
-138.62099999999998
+139.111
  10
-468.94
+498.3
  20
-138.62099999999998
+139.111
  10
-468.94
+498.3
  20
-189.36800000000005
+188.87900000000002
   0
 LWPOLYLINE
   5
@@ -51048,420 +50562,526 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-102
+128
  70
 1
  10
-442.79
+496.508
  20
-138.18499999999995
+155.567
  10
-442.79
+496.531
  20
-189.80499999999995
+155.37699999999995
  10
-446.59
+496.545
  20
-189.80499999999995
+155.18600000000004
  10
-446.59
+496.55
  20
-166.27599999999995
+154.995
  10
-446.688
+496.545
  20
-166.25099999999998
+154.803
  10
-446.837
+496.531
  20
-166.514
+154.61199999999997
  10
-446.966
+496.508
  20
-166.71699999999998
+154.42200000000003
  10
-447.104
+496.475
  20
-166.914
+154.23400000000004
  10
-447.252
+496.433
  20
-167.10299999999995
+154.04700000000003
  10
-447.409
+496.382
  20
-167.28499999999997
+153.86300000000006
  10
-447.575
+496.322
  20
-167.46000000000004
+153.68100000000004
  10
-447.749
+496.253
  20
-167.625
+153.50199999999995
  10
-447.931
+496.176
  20
-167.78200000000004
+153.327
  10
-448.121
+496.089
  20
-167.92999999999995
+153.15599999999995
  10
-448.318
+495.995
  20
-168.06899999999996
+152.99
  10
-448.521
+495.893
  20
-168.19799999999998
+152.82799999999997
  10
-448.73
+495.782
  20
-168.31600000000003
+152.67200000000003
  10
-448.945
+495.665
  20
-168.42399999999998
+152.52099999999996
  10
-449.165
+495.54
  20
-168.52200000000005
+152.37599999999998
  10
-449.389
+495.408
  20
-168.60799999999995
+152.23699999999997
  10
-449.618
+495.269
  20
-168.68399999999997
+152.10500000000002
  10
-449.849
+495.124
  20
-168.74800000000005
+151.98000000000002
  10
-450.084
+494.973
  20
-168.80100000000004
+151.86199999999997
  10
-450.321
+494.817
  20
-168.84199999999998
+151.75199999999995
  10
-450.56
+494.655
  20
-168.87099999999998
+151.64999999999998
  10
-450.8
+494.488
  20
-168.889
+151.55499999999995
  10
-451.04
+494.317
  20
-168.89499999999998
+151.46900000000005
  10
-451.28
+494.142
  20
-168.889
+151.39200000000005
  10
-451.52
+493.964
  20
-168.87099999999998
+151.32299999999998
  10
-451.759
+493.782
  20
-168.84199999999998
+151.26300000000003
  10
-451.996
+493.598
  20
-168.80100000000004
+151.212
  10
-452.231
+493.411
  20
-168.74800000000005
+151.16999999999996
  10
-452.462
+493.222
  20
-168.68399999999997
+151.13699999999994
  10
-452.691
+493.032
  20
-168.60799999999995
+151.11400000000003
  10
-452.915
+492.841
  20
-168.52200000000005
+151.09900000000005
  10
-453.135
+492.65
  20
-168.42399999999998
+151.09500000000003
  10
-453.35
+492.459
  20
-168.31600000000003
+151.09900000000005
  10
-453.559
+492.268
  20
-168.19799999999998
+151.11400000000003
  10
-453.762
+492.078
  20
-168.06899999999996
+151.13699999999994
  10
-453.959
+491.889
  20
-167.92999999999995
+151.16999999999996
  10
-454.149
+491.702
  20
-167.78200000000004
+151.212
  10
-454.331
+491.518
  20
-167.625
+151.26300000000003
  10
-454.505
+491.336
  20
-167.46000000000004
+151.32299999999998
  10
-454.671
+491.158
  20
-167.28499999999997
+151.39200000000005
  10
-454.828
+490.983
  20
-167.10299999999995
+151.46900000000005
  10
-454.976
+490.812
  20
-166.914
+151.55499999999995
  10
-455.114
+490.645
  20
-166.71699999999998
+151.64999999999998
  10
-455.243
+490.483
  20
-166.514
+151.75199999999995
  10
-455.392
+490.327
  20
-166.25099999999998
+151.86199999999997
  10
-455.49
+490.176
  20
-166.27599999999995
+151.98000000000002
  10
-455.49
+490.031
  20
-189.59299999999996
+152.10500000000002
  10
-459.29
+489.892
  20
-189.59299999999996
+152.23699999999997
  10
-459.29
+489.76
  20
-138.39700000000005
+152.37599999999998
  10
-455.49
+489.635
  20
-138.39700000000005
+152.52099999999996
  10
-455.49
+489.518
  20
-161.71299999999997
+152.67200000000003
  10
-455.392
+489.407
  20
-161.73900000000003
+152.82799999999997
  10
-455.243
+489.305
  20
-161.476
+152.99
  10
-455.114
+489.211
  20
-161.27200000000005
+153.15599999999995
  10
-454.976
+489.124
  20
-161.07600000000002
+153.327
  10
-454.828
+489.047
  20
-160.88599999999997
+153.50199999999995
  10
-454.671
+488.978
  20
-160.70399999999995
+153.68100000000004
  10
-454.505
+488.918
  20
-160.52999999999997
+153.86300000000006
  10
-454.331
+488.867
  20
-160.36400000000003
+154.04700000000003
  10
-454.149
+488.825
  20
-160.207
+154.23400000000004
  10
-453.959
+488.792
  20
-160.05899999999997
+154.42200000000003
  10
-453.762
+488.769
  20
-159.92100000000005
+154.61199999999997
  10
-453.559
+488.755
  20
-159.79200000000003
+154.803
  10
-453.35
+488.75
  20
-159.673
+154.995
  10
-453.135
+488.755
  20
-159.56500000000005
+155.18600000000004
  10
-452.915
+488.769
  20
-159.46799999999996
+155.37699999999995
  10
-452.691
+488.792
  20
-159.38099999999997
+155.567
  10
-452.462
+488.825
  20
-159.30600000000004
+155.75599999999997
  10
-452.231
+488.867
  20
-159.24199999999996
+155.942
  10
-451.996
+488.918
  20
-159.18899999999996
+156.12699999999995
  10
-451.759
+488.978
  20
-159.14800000000002
+156.30899999999997
  10
-451.52
+489.047
  20
-159.11800000000005
+156.48699999999997
  10
-451.28
+489.124
  20
-159.101
+156.66200000000003
  10
-451.04
+489.211
  20
-159.09500000000003
+156.83299999999997
  10
-450.8
+489.305
  20
-159.101
+157.0
  10
-450.56
+489.407
  20
-159.11800000000005
+157.16099999999994
  10
-450.321
+489.518
  20
-159.14800000000002
+157.31799999999998
  10
-450.084
+489.635
  20
-159.18899999999996
+157.46900000000005
  10
-449.849
+489.76
  20
-159.24199999999996
+157.61400000000003
  10
-449.618
+489.892
  20
-159.30600000000004
+157.75199999999995
  10
-449.389
+490.031
  20
-159.38099999999997
+157.88400000000001
  10
-449.165
+490.176
  20
-159.46799999999996
+158.00900000000001
  10
-448.945
+490.327
  20
-159.56500000000005
+158.12699999999995
  10
-448.73
+490.483
  20
-159.673
+158.23699999999997
  10
-448.521
+490.645
  20
-159.79200000000003
+158.34000000000003
  10
-448.318
+490.812
  20
-159.92100000000005
+158.43399999999997
  10
-448.121
+490.983
  20
-160.05899999999997
+158.51999999999998
  10
-447.931
+491.158
  20
-160.207
+158.59799999999996
  10
-447.749
+491.336
  20
-160.36400000000003
+158.66700000000003
  10
-447.575
+491.518
  20
-160.52999999999997
+158.72699999999998
  10
-447.409
+491.702
  20
-160.70399999999995
+158.77800000000002
  10
-447.252
+491.889
  20
-160.88599999999997
+158.82000000000005
  10
-447.104
+492.078
  20
-161.07600000000002
+158.85199999999998
  10
-446.966
+492.268
  20
-161.27200000000005
+158.87599999999998
  10
-446.837
+492.459
  20
-161.476
+158.89
  10
-446.688
+492.65
  20
-161.73900000000003
+158.89499999999998
  10
-446.59
+492.841
  20
-161.71299999999997
+158.89
  10
-446.59
+493.032
  20
-138.18499999999995
+158.87599999999998
+ 10
+493.222
+ 20
+158.85199999999998
+ 10
+493.411
+ 20
+158.82000000000005
+ 10
+493.598
+ 20
+158.77800000000002
+ 10
+493.782
+ 20
+158.72699999999998
+ 10
+493.964
+ 20
+158.66700000000003
+ 10
+494.142
+ 20
+158.59799999999996
+ 10
+494.317
+ 20
+158.51999999999998
+ 10
+494.488
+ 20
+158.43399999999997
+ 10
+494.655
+ 20
+158.34000000000003
+ 10
+494.817
+ 20
+158.23699999999997
+ 10
+494.973
+ 20
+158.12699999999995
+ 10
+495.124
+ 20
+158.00900000000001
+ 10
+495.269
+ 20
+157.88400000000001
+ 10
+495.408
+ 20
+157.75199999999995
+ 10
+495.54
+ 20
+157.61400000000003
+ 10
+495.665
+ 20
+157.46900000000005
+ 10
+495.782
+ 20
+157.31799999999998
+ 10
+495.893
+ 20
+157.16099999999994
+ 10
+495.995
+ 20
+157.0
+ 10
+496.089
+ 20
+156.83299999999997
+ 10
+496.176
+ 20
+156.66200000000003
+ 10
+496.253
+ 20
+156.48699999999997
+ 10
+496.322
+ 20
+156.30899999999997
+ 10
+496.382
+ 20
+156.12699999999995
+ 10
+496.433
+ 20
+155.942
+ 10
+496.475
+ 20
+155.75599999999997
   0
 LWPOLYLINE
   5
@@ -51472,340 +51092,526 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
-82
+128
  70
 1
  10
-423.331
+496.508
  20
-160.78599999999994
+173.567
  10
-423.28
+496.531
  20
-160.765
+173.37699999999995
  10
-423.28
+496.545
  20
-137.79600000000005
+173.18600000000004
  10
-419.48
+496.55
  20
-137.79600000000005
+172.995
  10
-419.48
+496.545
  20
-190.19299999999998
+172.803
  10
-423.28
+496.531
  20
-190.19299999999998
+172.61199999999997
  10
-423.28
+496.508
  20
-167.22400000000005
+172.42200000000003
  10
-423.331
+496.475
  20
-167.20399999999995
+172.23400000000004
  10
-423.575
+496.433
  20
-167.46000000000004
+172.04700000000003
  10
-423.749
+496.382
  20
-167.625
+171.86300000000006
  10
-423.931
+496.322
  20
-167.78200000000004
+171.68100000000004
  10
-424.121
+496.253
  20
-167.92999999999995
+171.50199999999995
  10
-424.318
+496.176
  20
-168.06899999999996
+171.327
  10
-424.521
+496.089
  20
-168.19799999999998
+171.15599999999995
  10
-424.73
+495.995
  20
-168.31600000000003
+170.99
  10
-424.945
+495.893
  20
-168.42399999999998
+170.82799999999997
  10
-425.165
+495.782
  20
-168.52200000000005
+170.67200000000003
  10
-425.389
+495.665
  20
-168.60799999999995
+170.52099999999996
  10
-425.618
+495.54
  20
-168.68399999999997
+170.37599999999998
  10
-425.849
+495.408
  20
-168.74800000000005
+170.23699999999997
  10
-426.084
+495.269
  20
-168.80100000000004
+170.10500000000002
  10
-426.321
+495.124
  20
-168.84199999999998
+169.98000000000002
  10
-426.56
+494.973
  20
-168.87099999999998
+169.86199999999997
  10
-426.8
+494.817
  20
-168.889
+169.75199999999995
  10
-427.04
+494.655
  20
-168.89499999999998
+169.64999999999998
  10
-427.28
+494.488
  20
-168.889
+169.55499999999995
  10
-427.52
+494.317
  20
-168.87099999999998
+169.46900000000005
  10
-427.759
+494.142
  20
-168.84199999999998
+169.39200000000005
  10
-427.996
+493.964
  20
-168.80100000000004
+169.32299999999998
  10
-428.231
+493.782
  20
-168.74800000000005
+169.26300000000003
  10
-428.462
+493.598
  20
-168.68399999999997
+169.212
  10
-428.691
+493.411
  20
-168.60799999999995
+169.16999999999996
  10
-428.915
+493.222
  20
-168.52200000000005
+169.13699999999994
  10
-429.135
+493.032
  20
-168.42399999999998
+169.11400000000003
  10
-429.35
+492.841
  20
-168.31600000000003
+169.09900000000005
  10
-429.559
+492.65
  20
-168.19799999999998
+169.09500000000003
  10
-429.762
+492.459
  20
-168.06899999999996
+169.09900000000005
  10
-429.959
+492.268
  20
-167.92999999999995
+169.11400000000003
  10
-430.149
+492.078
  20
-167.78200000000004
+169.13699999999994
  10
-430.331
+491.889
  20
-167.625
+169.16999999999996
  10
-430.505
+491.702
  20
-167.46000000000004
+169.212
  10
-430.749
+491.518
  20
-167.20399999999995
+169.26300000000003
  10
-430.8
+491.336
  20
-167.22400000000005
+169.32299999999998
  10
-430.8
+491.158
  20
-190.005
+169.39200000000005
  10
-434.6
+490.983
  20
-190.005
+169.46900000000005
  10
-434.6
+490.812
  20
-137.985
+169.55499999999995
  10
-430.8
+490.645
  20
-137.985
+169.64999999999998
  10
-430.8
+490.483
  20
-160.765
+169.75199999999995
  10
-430.749
+490.327
  20
-160.78599999999994
+169.86199999999997
  10
-430.505
+490.176
  20
-160.52999999999997
+169.98000000000002
  10
-430.331
+490.031
  20
-160.36400000000003
+170.10500000000002
  10
-430.149
+489.892
  20
-160.207
+170.23699999999997
  10
-429.959
+489.76
  20
-160.05899999999997
+170.37599999999998
  10
-429.762
+489.635
  20
-159.92100000000005
+170.52099999999996
  10
-429.559
+489.518
  20
-159.79200000000003
+170.67200000000003
  10
-429.35
+489.407
  20
-159.673
+170.82799999999997
  10
-429.135
+489.305
  20
-159.56500000000005
+170.99
  10
-428.915
+489.211
  20
-159.46799999999996
+171.15599999999995
  10
-428.691
+489.124
  20
-159.38099999999997
+171.327
  10
-428.462
+489.047
  20
-159.30600000000004
+171.50199999999995
  10
-428.231
+488.978
  20
-159.24199999999996
+171.68100000000004
  10
-427.996
+488.918
  20
-159.18899999999996
+171.86300000000006
  10
-427.759
+488.867
  20
-159.14800000000002
+172.04700000000003
  10
-427.52
+488.825
  20
-159.11800000000005
+172.23400000000004
  10
-427.28
+488.792
  20
-159.101
+172.42200000000003
  10
-427.04
+488.769
  20
-159.09500000000003
+172.61199999999997
  10
-426.8
+488.755
  20
-159.101
+172.803
  10
-426.56
+488.75
  20
-159.11800000000005
+172.995
  10
-426.321
+488.755
  20
-159.14800000000002
+173.18600000000004
  10
-426.084
+488.769
  20
-159.18899999999996
+173.37699999999995
  10
-425.849
+488.792
  20
-159.24199999999996
+173.567
  10
-425.618
+488.825
  20
-159.30600000000004
+173.75599999999997
  10
-425.389
+488.867
  20
-159.38099999999997
+173.942
  10
-425.165
+488.918
  20
-159.46799999999996
+174.12699999999995
  10
-424.945
+488.978
  20
-159.56500000000005
+174.30899999999997
  10
-424.73
+489.047
  20
-159.673
+174.48699999999997
  10
-424.521
+489.124
  20
-159.79200000000003
+174.66200000000003
  10
-424.318
+489.211
  20
-159.92100000000005
+174.83299999999997
  10
-424.121
+489.305
  20
-160.05899999999997
+175.0
  10
-423.931
+489.407
  20
-160.207
+175.16099999999994
  10
-423.749
+489.518
  20
-160.36400000000003
+175.31799999999998
  10
-423.575
+489.635
  20
-160.52999999999997
+175.46900000000005
+ 10
+489.76
+ 20
+175.61400000000003
+ 10
+489.892
+ 20
+175.75199999999995
+ 10
+490.031
+ 20
+175.88400000000001
+ 10
+490.176
+ 20
+176.00900000000001
+ 10
+490.327
+ 20
+176.12699999999995
+ 10
+490.483
+ 20
+176.23699999999997
+ 10
+490.645
+ 20
+176.34000000000003
+ 10
+490.812
+ 20
+176.43399999999997
+ 10
+490.983
+ 20
+176.51999999999998
+ 10
+491.158
+ 20
+176.59799999999996
+ 10
+491.336
+ 20
+176.66700000000003
+ 10
+491.518
+ 20
+176.72699999999998
+ 10
+491.702
+ 20
+176.77800000000002
+ 10
+491.889
+ 20
+176.82000000000005
+ 10
+492.078
+ 20
+176.85199999999998
+ 10
+492.268
+ 20
+176.87599999999998
+ 10
+492.459
+ 20
+176.89
+ 10
+492.65
+ 20
+176.89499999999998
+ 10
+492.841
+ 20
+176.89
+ 10
+493.032
+ 20
+176.87599999999998
+ 10
+493.222
+ 20
+176.85199999999998
+ 10
+493.411
+ 20
+176.82000000000005
+ 10
+493.598
+ 20
+176.77800000000002
+ 10
+493.782
+ 20
+176.72699999999998
+ 10
+493.964
+ 20
+176.66700000000003
+ 10
+494.142
+ 20
+176.59799999999996
+ 10
+494.317
+ 20
+176.51999999999998
+ 10
+494.488
+ 20
+176.43399999999997
+ 10
+494.655
+ 20
+176.34000000000003
+ 10
+494.817
+ 20
+176.23699999999997
+ 10
+494.973
+ 20
+176.12699999999995
+ 10
+495.124
+ 20
+176.00900000000001
+ 10
+495.269
+ 20
+175.88400000000001
+ 10
+495.408
+ 20
+175.75199999999995
+ 10
+495.54
+ 20
+175.61400000000003
+ 10
+495.665
+ 20
+175.46900000000005
+ 10
+495.782
+ 20
+175.31799999999998
+ 10
+495.893
+ 20
+175.16099999999994
+ 10
+495.995
+ 20
+175.0
+ 10
+496.089
+ 20
+174.83299999999997
+ 10
+496.176
+ 20
+174.66200000000003
+ 10
+496.253
+ 20
+174.48699999999997
+ 10
+496.322
+ 20
+174.30899999999997
+ 10
+496.382
+ 20
+174.12699999999995
+ 10
+496.433
+ 20
+173.942
+ 10
+496.475
+ 20
+173.75599999999997
   0
 LWPOLYLINE
   5
@@ -51816,6 +51622,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -51823,21 +51631,21 @@ AcDbPolyline
  70
 1
  10
-412.61
+487.0
  20
-190.37099999999998
+189.13099999999997
  10
-412.61
+487.0
  20
-137.61800000000005
+138.85900000000004
  10
-408.81
+483.2
  20
-137.61800000000005
+138.85900000000004
  10
-408.81
+483.2
  20
-190.37099999999998
+189.13099999999997
   0
 LWPOLYLINE
   5
@@ -51848,6 +51656,8 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -51855,21 +51665,21 @@ AcDbPolyline
  70
 1
  10
-402.52
+472.74
  20
-190.539
+189.36800000000005
  10
-402.52
+472.74
  20
-137.45000000000005
+138.62099999999998
  10
-398.72
+468.94
  20
-137.45000000000005
+138.62099999999998
  10
-398.72
+468.94
  20
-190.539
+189.36800000000005
   0
 LWPOLYLINE
   5
@@ -51880,6 +51690,1132 @@ LWPOLYLINE
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+459.29
+ 20
+189.59299999999996
+ 10
+459.29
+ 20
+138.39700000000005
+ 10
+455.49
+ 20
+138.39700000000005
+ 10
+455.49
+ 20
+189.59299999999996
+  0
+LWPOLYLINE
+  5
+167
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+128
+ 70
+1
+ 10
+454.865
+ 20
+164.75599999999997
+ 10
+454.898
+ 20
+164.567
+ 10
+454.921
+ 20
+164.37699999999995
+ 10
+454.935
+ 20
+164.18600000000004
+ 10
+454.94
+ 20
+163.995
+ 10
+454.935
+ 20
+163.803
+ 10
+454.921
+ 20
+163.61199999999997
+ 10
+454.898
+ 20
+163.42200000000003
+ 10
+454.865
+ 20
+163.23400000000004
+ 10
+454.823
+ 20
+163.04700000000003
+ 10
+454.772
+ 20
+162.86300000000006
+ 10
+454.712
+ 20
+162.68100000000004
+ 10
+454.643
+ 20
+162.50199999999995
+ 10
+454.566
+ 20
+162.327
+ 10
+454.479
+ 20
+162.15599999999995
+ 10
+454.385
+ 20
+161.99
+ 10
+454.283
+ 20
+161.82799999999997
+ 10
+454.172
+ 20
+161.67200000000003
+ 10
+454.055
+ 20
+161.52099999999996
+ 10
+453.93
+ 20
+161.37599999999998
+ 10
+453.798
+ 20
+161.23699999999997
+ 10
+453.659
+ 20
+161.10500000000002
+ 10
+453.514
+ 20
+160.98000000000002
+ 10
+453.363
+ 20
+160.86199999999997
+ 10
+453.207
+ 20
+160.75199999999995
+ 10
+453.045
+ 20
+160.64999999999998
+ 10
+452.878
+ 20
+160.55499999999995
+ 10
+452.707
+ 20
+160.46900000000005
+ 10
+452.532
+ 20
+160.39200000000005
+ 10
+452.354
+ 20
+160.32299999999998
+ 10
+452.172
+ 20
+160.26300000000003
+ 10
+451.988
+ 20
+160.212
+ 10
+451.801
+ 20
+160.16999999999996
+ 10
+451.612
+ 20
+160.13699999999994
+ 10
+451.422
+ 20
+160.11400000000003
+ 10
+451.231
+ 20
+160.09900000000005
+ 10
+451.04
+ 20
+160.09500000000003
+ 10
+450.849
+ 20
+160.09900000000005
+ 10
+450.658
+ 20
+160.11400000000003
+ 10
+450.468
+ 20
+160.13699999999994
+ 10
+450.279
+ 20
+160.16999999999996
+ 10
+450.092
+ 20
+160.212
+ 10
+449.908
+ 20
+160.26300000000003
+ 10
+449.726
+ 20
+160.32299999999998
+ 10
+449.548
+ 20
+160.39200000000005
+ 10
+449.373
+ 20
+160.46900000000005
+ 10
+449.202
+ 20
+160.55499999999995
+ 10
+449.035
+ 20
+160.64999999999998
+ 10
+448.873
+ 20
+160.75199999999995
+ 10
+448.717
+ 20
+160.86199999999997
+ 10
+448.566
+ 20
+160.98000000000002
+ 10
+448.421
+ 20
+161.10500000000002
+ 10
+448.282
+ 20
+161.23699999999997
+ 10
+448.15
+ 20
+161.37599999999998
+ 10
+448.025
+ 20
+161.52099999999996
+ 10
+447.908
+ 20
+161.67200000000003
+ 10
+447.797
+ 20
+161.82799999999997
+ 10
+447.695
+ 20
+161.99
+ 10
+447.601
+ 20
+162.15599999999995
+ 10
+447.514
+ 20
+162.327
+ 10
+447.437
+ 20
+162.50199999999995
+ 10
+447.368
+ 20
+162.68100000000004
+ 10
+447.308
+ 20
+162.86300000000006
+ 10
+447.257
+ 20
+163.04700000000003
+ 10
+447.215
+ 20
+163.23400000000004
+ 10
+447.182
+ 20
+163.42200000000003
+ 10
+447.159
+ 20
+163.61199999999997
+ 10
+447.145
+ 20
+163.803
+ 10
+447.14
+ 20
+163.995
+ 10
+447.145
+ 20
+164.18600000000004
+ 10
+447.159
+ 20
+164.37699999999995
+ 10
+447.182
+ 20
+164.567
+ 10
+447.215
+ 20
+164.75599999999997
+ 10
+447.257
+ 20
+164.942
+ 10
+447.308
+ 20
+165.12699999999995
+ 10
+447.368
+ 20
+165.30899999999997
+ 10
+447.437
+ 20
+165.48699999999997
+ 10
+447.514
+ 20
+165.66200000000003
+ 10
+447.601
+ 20
+165.83299999999997
+ 10
+447.695
+ 20
+166.0
+ 10
+447.797
+ 20
+166.16099999999994
+ 10
+447.908
+ 20
+166.31799999999998
+ 10
+448.025
+ 20
+166.46900000000005
+ 10
+448.15
+ 20
+166.61400000000003
+ 10
+448.282
+ 20
+166.75199999999995
+ 10
+448.421
+ 20
+166.88400000000001
+ 10
+448.566
+ 20
+167.00900000000001
+ 10
+448.717
+ 20
+167.12699999999995
+ 10
+448.873
+ 20
+167.23699999999997
+ 10
+449.035
+ 20
+167.34000000000003
+ 10
+449.202
+ 20
+167.43399999999997
+ 10
+449.373
+ 20
+167.51999999999998
+ 10
+449.548
+ 20
+167.59799999999996
+ 10
+449.726
+ 20
+167.66700000000003
+ 10
+449.908
+ 20
+167.72699999999998
+ 10
+450.092
+ 20
+167.77800000000002
+ 10
+450.279
+ 20
+167.82000000000005
+ 10
+450.468
+ 20
+167.85199999999998
+ 10
+450.658
+ 20
+167.87599999999998
+ 10
+450.849
+ 20
+167.89
+ 10
+451.04
+ 20
+167.89499999999998
+ 10
+451.231
+ 20
+167.89
+ 10
+451.422
+ 20
+167.87599999999998
+ 10
+451.612
+ 20
+167.85199999999998
+ 10
+451.801
+ 20
+167.82000000000005
+ 10
+451.988
+ 20
+167.77800000000002
+ 10
+452.172
+ 20
+167.72699999999998
+ 10
+452.354
+ 20
+167.66700000000003
+ 10
+452.532
+ 20
+167.59799999999996
+ 10
+452.707
+ 20
+167.51999999999998
+ 10
+452.878
+ 20
+167.43399999999997
+ 10
+453.045
+ 20
+167.34000000000003
+ 10
+453.207
+ 20
+167.23699999999997
+ 10
+453.363
+ 20
+167.12699999999995
+ 10
+453.514
+ 20
+167.00900000000001
+ 10
+453.659
+ 20
+166.88400000000001
+ 10
+453.798
+ 20
+166.75199999999995
+ 10
+453.93
+ 20
+166.61400000000003
+ 10
+454.055
+ 20
+166.46900000000005
+ 10
+454.172
+ 20
+166.31799999999998
+ 10
+454.283
+ 20
+166.16099999999994
+ 10
+454.385
+ 20
+166.0
+ 10
+454.479
+ 20
+165.83299999999997
+ 10
+454.566
+ 20
+165.66200000000003
+ 10
+454.643
+ 20
+165.48699999999997
+ 10
+454.712
+ 20
+165.30899999999997
+ 10
+454.772
+ 20
+165.12699999999995
+ 10
+454.823
+ 20
+164.942
+  0
+LWPOLYLINE
+  5
+168
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+446.59
+ 20
+138.18499999999995
+ 10
+442.79
+ 20
+138.18499999999995
+ 10
+442.79
+ 20
+189.80499999999995
+ 10
+446.59
+ 20
+189.80499999999995
+  0
+LWPOLYLINE
+  5
+169
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+110
+ 70
+1
+ 10
+423.397
+ 20
+162.59199999999998
+ 10
+423.28
+ 20
+162.567
+ 10
+423.28
+ 20
+137.79600000000005
+ 10
+419.48
+ 20
+137.79600000000005
+ 10
+419.48
+ 20
+190.19299999999998
+ 10
+423.28
+ 20
+190.19299999999998
+ 10
+423.28
+ 20
+165.42200000000003
+ 10
+423.397
+ 20
+165.39800000000002
+ 10
+423.514
+ 20
+165.66200000000003
+ 10
+423.601
+ 20
+165.83299999999997
+ 10
+423.695
+ 20
+166.0
+ 10
+423.797
+ 20
+166.16099999999994
+ 10
+423.908
+ 20
+166.31799999999998
+ 10
+424.025
+ 20
+166.46900000000005
+ 10
+424.15
+ 20
+166.61400000000003
+ 10
+424.282
+ 20
+166.75199999999995
+ 10
+424.421
+ 20
+166.88400000000001
+ 10
+424.566
+ 20
+167.00900000000001
+ 10
+424.717
+ 20
+167.12699999999995
+ 10
+424.873
+ 20
+167.23699999999997
+ 10
+425.035
+ 20
+167.34000000000003
+ 10
+425.202
+ 20
+167.43399999999997
+ 10
+425.373
+ 20
+167.51999999999998
+ 10
+425.548
+ 20
+167.59799999999996
+ 10
+425.726
+ 20
+167.66700000000003
+ 10
+425.908
+ 20
+167.72699999999998
+ 10
+426.092
+ 20
+167.77800000000002
+ 10
+426.279
+ 20
+167.82000000000005
+ 10
+426.468
+ 20
+167.85199999999998
+ 10
+426.658
+ 20
+167.87599999999998
+ 10
+426.849
+ 20
+167.89
+ 10
+427.04
+ 20
+167.89499999999998
+ 10
+427.231
+ 20
+167.89
+ 10
+427.422
+ 20
+167.87599999999998
+ 10
+427.612
+ 20
+167.85199999999998
+ 10
+427.801
+ 20
+167.82000000000005
+ 10
+427.988
+ 20
+167.77800000000002
+ 10
+428.172
+ 20
+167.72699999999998
+ 10
+428.354
+ 20
+167.66700000000003
+ 10
+428.532
+ 20
+167.59799999999996
+ 10
+428.707
+ 20
+167.51999999999998
+ 10
+428.878
+ 20
+167.43399999999997
+ 10
+429.045
+ 20
+167.34000000000003
+ 10
+429.207
+ 20
+167.23699999999997
+ 10
+429.363
+ 20
+167.12699999999995
+ 10
+429.514
+ 20
+167.00900000000001
+ 10
+429.659
+ 20
+166.88400000000001
+ 10
+429.798
+ 20
+166.75199999999995
+ 10
+429.93
+ 20
+166.61400000000003
+ 10
+430.055
+ 20
+166.46900000000005
+ 10
+430.172
+ 20
+166.31799999999998
+ 10
+430.283
+ 20
+166.16099999999994
+ 10
+430.385
+ 20
+166.0
+ 10
+430.479
+ 20
+165.83299999999997
+ 10
+430.566
+ 20
+165.66200000000003
+ 10
+430.683
+ 20
+165.39800000000002
+ 10
+430.8
+ 20
+165.42200000000003
+ 10
+430.8
+ 20
+190.005
+ 10
+434.6
+ 20
+190.005
+ 10
+434.6
+ 20
+137.985
+ 10
+430.8
+ 20
+137.985
+ 10
+430.8
+ 20
+162.567
+ 10
+430.683
+ 20
+162.59199999999998
+ 10
+430.566
+ 20
+162.327
+ 10
+430.479
+ 20
+162.15599999999995
+ 10
+430.385
+ 20
+161.99
+ 10
+430.283
+ 20
+161.82799999999997
+ 10
+430.172
+ 20
+161.67200000000003
+ 10
+430.055
+ 20
+161.52099999999996
+ 10
+429.93
+ 20
+161.37599999999998
+ 10
+429.798
+ 20
+161.23699999999997
+ 10
+429.659
+ 20
+161.10500000000002
+ 10
+429.514
+ 20
+160.98000000000002
+ 10
+429.363
+ 20
+160.86199999999997
+ 10
+429.207
+ 20
+160.75199999999995
+ 10
+429.045
+ 20
+160.64999999999998
+ 10
+428.878
+ 20
+160.55499999999995
+ 10
+428.707
+ 20
+160.46900000000005
+ 10
+428.532
+ 20
+160.39200000000005
+ 10
+428.354
+ 20
+160.32299999999998
+ 10
+428.172
+ 20
+160.26300000000003
+ 10
+427.988
+ 20
+160.212
+ 10
+427.801
+ 20
+160.16999999999996
+ 10
+427.612
+ 20
+160.13699999999994
+ 10
+427.422
+ 20
+160.11400000000003
+ 10
+427.231
+ 20
+160.09900000000005
+ 10
+427.04
+ 20
+160.09500000000003
+ 10
+426.849
+ 20
+160.09900000000005
+ 10
+426.658
+ 20
+160.11400000000003
+ 10
+426.468
+ 20
+160.13699999999994
+ 10
+426.279
+ 20
+160.16999999999996
+ 10
+426.092
+ 20
+160.212
+ 10
+425.908
+ 20
+160.26300000000003
+ 10
+425.726
+ 20
+160.32299999999998
+ 10
+425.548
+ 20
+160.39200000000005
+ 10
+425.373
+ 20
+160.46900000000005
+ 10
+425.202
+ 20
+160.55499999999995
+ 10
+425.035
+ 20
+160.64999999999998
+ 10
+424.873
+ 20
+160.75199999999995
+ 10
+424.717
+ 20
+160.86199999999997
+ 10
+424.566
+ 20
+160.98000000000002
+ 10
+424.421
+ 20
+161.10500000000002
+ 10
+424.282
+ 20
+161.23699999999997
+ 10
+424.15
+ 20
+161.37599999999998
+ 10
+424.025
+ 20
+161.52099999999996
+ 10
+423.908
+ 20
+161.67200000000003
+ 10
+423.797
+ 20
+161.82799999999997
+ 10
+423.695
+ 20
+161.99
+ 10
+423.601
+ 20
+162.15599999999995
+ 10
+423.514
+ 20
+162.327
+  0
+LWPOLYLINE
+  5
+16A
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+412.61
+ 20
+190.37099999999998
+ 10
+412.61
+ 20
+137.61800000000005
+ 10
+408.81
+ 20
+137.61800000000005
+ 10
+408.81
+ 20
+190.37099999999998
+  0
+LWPOLYLINE
+  5
+16B
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+402.52
+ 20
+190.539
+ 10
+402.52
+ 20
+137.45000000000005
+ 10
+398.72
+ 20
+137.45000000000005
+ 10
+398.72
+ 20
+190.539
+  0
+LWPOLYLINE
+  5
+16C
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -51905,17 +52841,19 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-168
+16E
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
-2411
+2383
  70
 1
  10
@@ -54615,157 +55553,81 @@ AcDbPolyline
  20
 657.096
  10
-562.725
+572.358
  20
-651.501
+651.34
  10
-563.021
+572.657
  20
-651.481
+651.3199999999999
  10
-563.316
+572.954
  20
-651.433
+651.272
  10
-563.605
+573.246
  20
-651.357
+651.194
  10
-563.886
+573.528
  20
-651.253
+651.0889999999999
  10
-564.155
+573.799
  20
-651.123
+650.956
  10
-564.408
+574.056
  20
-650.969
+650.798
  10
-564.478
+574.296
  20
-650.921
+650.616
  10
-564.73
+574.515
  20
-650.785
+650.413
  10
-564.993
+574.647
  20
-650.674
+650.279
  10
-565.266
+574.862
  20
-650.59
+650.099
  10
-565.547
+575.093
  20
-650.533
+649.94
  10
-565.831
+575.338
  20
-650.504
+649.8050000000001
  10
-566.071
+575.595
  20
-650.503
+649.694
  10
-567.507
+575.862
  20
-650.5
+649.608
  10
-567.836
+576.136
  20
-650.481
+649.548
  10
-568.377
+576.414
  20
-650.421
+649.515
  10
-568.78
+576.694
  20
-650.349
+649.51
  10
-569.387
+577.048
  20
-650.197
- 10
-570.187
- 20
-649.997
- 10
-570.72
- 20
-649.864
- 10
-571.248
- 20
-649.765
- 10
-571.744
- 20
-649.703
- 10
-571.805
- 20
-649.696
- 10
-572.423
- 20
-649.627
- 10
-572.915
- 20
-649.6
- 10
-573.299
- 20
-649.6
- 10
-573.636
- 20
-649.581
- 10
-574.335
- 20
-649.504
- 10
-574.375
- 20
-649.499
- 10
-574.741
- 20
-649.453
- 10
-575.044
- 20
-649.428
- 10
-575.283
- 20
-649.429
- 10
-575.586
- 20
-649.454
- 10
-575.768
- 20
-649.476
- 10
-576.147
- 20
-649.5
- 10
-576.48
- 20
-649.5
- 10
-577.031
- 20
-649.534
+649.5360000000001
  10
 577.202
  20
@@ -58167,77 +59029,57 @@ AcDbPolyline
  20
 607.7
  10
-574.746
+575.039
  20
 607.7
  10
-574.368
+574.712
  20
-607.7239999999999
+607.685
  10
-574.031
+574.456
  20
-607.766
+607.6510000000001
  10
-573.48
+574.079
  20
-607.8
+607.565
  10
-573.146
+574.012
  20
-607.8
+607.547
  10
-572.767
+573.711
  20
-607.8240000000001
+607.4970000000001
  10
-572.754
+573.409
  20
-607.825
+607.4780000000001
  10
-572.335
+569.626
  20
-607.8530000000001
+607.414
  10
-572.005
+569.208
  20
-607.838
+607.384
  10
-571.591
+569.008
  20
-607.77
+607.346
  10
-571.42
+568.92
  20
-607.733
+607.33
  10
-571.137
+568.719
  20
-607.683
+607.298
  10
-570.514
+568.575
  20
-607.606
- 10
-570.474
- 20
-607.601
- 10
-569.876
- 20
-607.534
- 10
-569.29
- 20
-607.429
- 10
-568.979
- 20
-607.351
- 10
-568.576
- 20
-607.279
+607.278
  10
 567.905
  20
@@ -58263,41 +59105,25 @@ AcDbPolyline
  20
 607.124
  10
-565.71
+565.63
  20
-607.168
+607.178
  10
-565.437
+565.349
  20
-607.215
+607.227
  10
-565.168
+565.088
  20
-607.287
+607.285
  10
-565.142
+564.819
  20
-607.295
+607.318
  10
-564.842
+564.475
  20
-607.355
- 10
-564.537
- 20
-607.384
- 10
-564.23
- 20
-607.38
- 10
-563.839
- 20
-607.3340000000001
- 10
-563.53
- 20
-607.313
+607.329
  10
 270.606
  20
@@ -61565,13 +62391,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-169
+16F
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -71341,13 +72169,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16A
+170
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -74669,13 +75499,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16B
+171
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -74701,13 +75533,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16C
+172
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -74733,13 +75567,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-16D
+173
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -75753,7 +76589,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-170
+176
   0
 DICTIONARYVAR
   5
@@ -75765,11 +76601,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-10-22T02:01:16.797021+00:00
+1.4.5 @ 2026-10-22T02:17:31.206906+00:00
   0
 DICTIONARYVAR
   5
-170
+176
 330
 2D
 100
@@ -75777,7 +76613,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-10-22T02:01:16.881369+00:00
+1.4.5 @ 2026-10-22T02:17:31.291145+00:00
   0
 ENDSEC
   0

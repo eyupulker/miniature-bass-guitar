@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461336.209224537
+2461336.220509259
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461336.209224537
+2461336.220509259
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-CE
+D2
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{AA19B2D5-C161-4C77-97F9-9E903010111C}
+{BD7D6C3D-CAF2-445C-A95E-52F8A93BDDD4}
   9
 $VERSIONGUID
   2
-{7C8EDCCA-E2D0-4D13-9904-1CBD3346B18B}
+{477300D4-61C4-4F1C-9590-10D8C00E407F}
   9
 $EXTNAMES
 290
@@ -1627,7 +1627,7 @@ Continuous
   0
 LAYER
   5
-BE
+C2
 330
 1
 100
@@ -1651,7 +1651,7 @@ Continuous
   0
 LAYER
   5
-C8
+CC
 330
 1
 100
@@ -1773,7 +1773,7 @@ ACAD
   0
 APPID
   5
-CB
+CF
 330
 3
 100
@@ -1787,7 +1787,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-CC
+D0
 330
 3
 100
@@ -2104,6 +2104,112 @@ LWPOLYLINE
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+0.5
+ 20
+348.0
+ 10
+3.5
+ 20
+348.0
+  0
+LWPOLYLINE
+  5
+31
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+2.0
+ 20
+349.5
+ 10
+2.0
+ 20
+346.5
+  0
+LWPOLYLINE
+  5
+32
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+496.5
+ 20
+2.0
+ 10
+499.5
+ 20
+2.0
+  0
+LWPOLYLINE
+  5
+33
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+498.0
+ 20
+3.5
+ 10
+498.0
+ 20
+0.5
+  0
+LWPOLYLINE
+  5
+34
+330
+17
+100
+AcDbEntity
+  8
+1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -2625,13 +2731,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-31
+35
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -3153,13 +3261,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32
+36
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -3681,13 +3791,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-33
+37
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -4013,13 +4125,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-34
+38
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -4225,13 +4339,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-35
+39
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -4437,13 +4553,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-36
+3A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -4769,13 +4887,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-37
+3B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -4809,13 +4929,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-38
+3C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -5021,13 +5143,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-39
+3D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -5429,13 +5553,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3A
+3E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -5761,13 +5887,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3B
+3F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -5801,13 +5929,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3C
+40
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -5845,13 +5975,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3D
+41
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -6177,13 +6309,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3E
+42
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -6217,13 +6351,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-3F
+43
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -6429,13 +6565,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-40
+44
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -6833,13 +6971,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-41
+45
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -7045,13 +7185,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-42
+46
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -7377,13 +7519,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-43
+47
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -7417,13 +7561,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-44
+48
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -7825,13 +7971,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-45
+49
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -8037,13 +8185,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-46
+4A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -8653,13 +8803,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-47
+4B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -8693,13 +8845,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-48
+4C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -8905,13 +9059,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-49
+4D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -9117,13 +9273,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4A
+4E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -9181,13 +9339,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4B
+4F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -9793,13 +9953,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4C
+50
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10105,13 +10267,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4D
+51
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10137,13 +10301,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4E
+52
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10169,13 +10335,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-4F
+53
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10229,13 +10397,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-50
+54
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10281,13 +10451,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-51
+55
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10513,13 +10685,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-52
+56
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10557,13 +10731,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-53
+57
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10605,13 +10781,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-54
+58
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -10633,13 +10811,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-55
+59
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -11245,13 +11425,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-56
+5A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -11277,13 +11459,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-57
+5B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -11893,13 +12077,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-58
+5C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -11933,13 +12119,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-59
+5D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -11961,13 +12149,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5A
+5E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -12021,13 +12211,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5B
+5F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -12637,13 +12829,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5C
+60
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -12677,13 +12871,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5D
+61
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -12889,13 +13085,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5E
+62
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -13297,13 +13495,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-5F
+63
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -13913,13 +14113,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-60
+64
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -13953,13 +14155,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-61
+65
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14165,13 +14369,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-62
+66
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14569,13 +14775,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-63
+67
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14781,13 +14989,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-64
+68
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14825,13 +15035,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-65
+69
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14857,13 +15069,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-66
+6A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -14889,13 +15103,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-67
+6B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15013,13 +15229,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-68
+6C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15233,13 +15451,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-69
+6D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15281,13 +15501,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6A
+6E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15309,13 +15531,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6B
+6F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15521,13 +15745,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6C
+70
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15733,13 +15959,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6D
+71
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15773,13 +16001,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6E
+72
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -15985,13 +16215,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-6F
+73
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16197,13 +16429,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-70
+74
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16409,13 +16643,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-71
+75
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16621,13 +16857,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-72
+76
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16661,13 +16899,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-73
+77
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -16993,13 +17233,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-74
+78
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17205,13 +17447,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-75
+79
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17417,13 +17661,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-76
+7A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17457,13 +17703,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-77
+7B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17485,13 +17733,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-78
+7C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17545,13 +17795,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-79
+7D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17609,13 +17861,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7A
+7E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -17821,13 +18075,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7B
+7F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18033,13 +18289,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7C
+80
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18073,13 +18331,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7D
+81
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18285,13 +18545,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7E
+82
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18497,13 +18759,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-7F
+83
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18709,13 +18973,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-80
+84
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18921,13 +19187,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-81
+85
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -18961,13 +19229,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-82
+86
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19293,13 +19563,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-83
+87
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19505,13 +19777,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-84
+88
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19717,13 +19991,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-85
+89
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19757,13 +20033,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-86
+8A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19785,13 +20063,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-87
+8B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19845,13 +20125,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-88
+8C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19893,13 +20175,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-89
+8D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -19921,13 +20205,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8A
+8E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -20133,13 +20419,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8B
+8F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -20345,13 +20633,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8C
+90
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -20385,13 +20675,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8D
+91
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -20597,13 +20889,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8E
+92
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -20809,13 +21103,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-8F
+93
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -21021,13 +21317,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-90
+94
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -21233,13 +21531,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-91
+95
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -21273,13 +21573,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-92
+96
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -21605,13 +21907,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-93
+97
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -21817,13 +22121,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-94
+98
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22029,13 +22335,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-95
+99
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22069,13 +22377,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-96
+9A
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22097,13 +22407,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-97
+9B
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22157,13 +22469,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-98
+9C
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22281,13 +22595,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-99
+9D
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22501,13 +22817,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9A
+9E
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22713,13 +23031,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9B
+9F
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22925,13 +23245,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9C
+A0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -22965,13 +23287,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9D
+A1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23177,13 +23501,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9E
+A2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23389,13 +23715,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-9F
+A3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23601,13 +23929,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A0
+A4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23813,13 +24143,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A1
+A5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -23853,13 +24185,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A2
+A6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24185,13 +24519,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A3
+A7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24397,13 +24733,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A4
+A8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24609,13 +24947,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A5
+A9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24649,13 +24989,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A6
+AA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24677,13 +25019,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A7
+AB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -24737,13 +25081,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A8
+AC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25161,13 +25507,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-A9
+AD
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25293,13 +25641,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AA
+AE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25417,13 +25767,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AB
+AF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25457,13 +25809,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AC
+B0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25521,13 +25875,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AD
+B1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -25581,13 +25937,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AE
+B2
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26193,13 +26551,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-AF
+B3
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26225,13 +26585,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B0
+B4
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26257,13 +26619,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B1
+B5
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26381,13 +26745,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B2
+B6
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26601,13 +26967,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B3
+B7
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26665,13 +27033,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B4
+B8
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26721,13 +27091,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B5
+B9
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26785,13 +27157,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B6
+BA
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26853,13 +27227,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B7
+BB
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26917,13 +27293,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B8
+BC
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -26981,13 +27359,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-B9
+BD
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -27593,13 +27973,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BA
+BE
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -27905,13 +28287,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BB
+BF
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -27937,13 +28321,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BC
+C0
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -27969,13 +28355,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BD
+C1
 330
 17
 100
 AcDbEntity
   8
 1_KAZIMA_mavi
+ 62
+5
 100
 AcDbPolyline
  90
@@ -28029,134 +28417,6 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BF
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-385.075
- 20
-114.92500000000001
- 10
-385.075
- 20
-94.92500000000001
- 10
-365.075
- 20
-94.92500000000001
- 10
-365.075
- 20
-114.92500000000001
-  0
-LWPOLYLINE
-  5
-C0
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-397.375
- 20
-114.92500000000001
- 10
-397.375
- 20
-94.92500000000001
- 10
-394.775
- 20
-94.92500000000001
- 10
-394.775
- 20
-114.92500000000001
-  0
-LWPOLYLINE
-  5
-C1
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-406.425
- 20
-114.92500000000001
- 10
-406.425
- 20
-94.92500000000001
- 10
-403.725
- 20
-94.92500000000001
- 10
-403.725
- 20
-114.92500000000001
-  0
-LWPOLYLINE
-  5
-C2
-330
-17
-100
-AcDbEntity
-  8
-2_IC_KESIM_mor
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-415.475
- 20
-114.92500000000001
- 10
-415.475
- 20
-94.92500000000001
- 10
-412.675
- 20
-94.92500000000001
- 10
-412.675
- 20
-114.92500000000001
-  0
-LWPOLYLINE
-  5
 C3
 330
 17
@@ -28164,6 +28424,8 @@ C3
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -28171,19 +28433,19 @@ AcDbPolyline
  70
 1
  10
-424.525
+385.075
  20
 114.92500000000001
  10
-424.525
+385.075
  20
 94.92500000000001
  10
-421.625
+365.075
  20
 94.92500000000001
  10
-421.625
+365.075
  20
 114.92500000000001
   0
@@ -28196,6 +28458,144 @@ C4
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+397.375
+ 20
+114.92500000000001
+ 10
+397.375
+ 20
+94.92500000000001
+ 10
+394.775
+ 20
+94.92500000000001
+ 10
+394.775
+ 20
+114.92500000000001
+  0
+LWPOLYLINE
+  5
+C5
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+406.425
+ 20
+114.92500000000001
+ 10
+406.425
+ 20
+94.92500000000001
+ 10
+403.725
+ 20
+94.92500000000001
+ 10
+403.725
+ 20
+114.92500000000001
+  0
+LWPOLYLINE
+  5
+C6
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+415.475
+ 20
+114.92500000000001
+ 10
+415.475
+ 20
+94.92500000000001
+ 10
+412.675
+ 20
+94.92500000000001
+ 10
+412.675
+ 20
+114.92500000000001
+  0
+LWPOLYLINE
+  5
+C7
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+424.525
+ 20
+114.92500000000001
+ 10
+424.525
+ 20
+94.92500000000001
+ 10
+421.625
+ 20
+94.92500000000001
+ 10
+421.625
+ 20
+114.92500000000001
+  0
+LWPOLYLINE
+  5
+C8
+330
+17
+100
+AcDbEntity
+  8
+2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -28221,13 +28621,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C5
+C9
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -28749,13 +29151,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C6
+CA
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -29277,13 +29681,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C7
+CB
 330
 17
 100
 AcDbEntity
   8
 2_IC_KESIM_mor
+ 62
+6
 100
 AcDbPolyline
  90
@@ -29805,13 +30211,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C9
+CD
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -33053,13 +33461,15 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-CA
+CE
 330
 17
 100
 AcDbEntity
   8
 3_DIS_KESIM_kirmizi
+ 62
+1
 100
 AcDbPolyline
  90
@@ -34073,7 +34483,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-CD
+D1
   0
 DICTIONARYVAR
   5
@@ -34085,11 +34495,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-10-22T02:01:17.725058+00:00
+1.4.5 @ 2026-10-22T02:17:32.106270+00:00
   0
 DICTIONARYVAR
   5
-CD
+D1
 330
 2D
 100
@@ -34097,7 +34507,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-10-22T02:01:17.761099+00:00
+1.4.5 @ 2026-10-22T02:17:32.141242+00:00
   0
 ENDSEC
   0

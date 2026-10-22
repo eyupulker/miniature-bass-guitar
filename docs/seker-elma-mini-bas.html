@@ -412,7 +412,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       <div><dt>Hizalama pimleri</dt><dd>Her katmanda üç tane 6 mm kavela deliği var, düzeni simetrik değil: ters konan katman pimlere oturmaz. Üstte köprünün ve manyetik kapaklarının altında kalıyorlar.</dd></div>
       <div><dt>Noktalar aynı zamanda pim</dt><dd>Klavyedeki noktalar 6 mm kavela tıpalar. Klavyeden A katmanına geçip klavyeyi yapıştırırken kaymasını engelliyor, sonra açık renkli nokta olarak kalıyor.</dd></div>
       <div><dt>Basamaklı sap</dt><dd>B katmanı A'dan dar kesiliyor. Böylece sen törpüye dokunmadan katmanlar sapın yuvarlak arkasını kabaca vermiş oluyor.</dd></div>
-      <div><dt>Lazerle perde yuvaları</dt><dd>Klavye kenarına 2 mm kala biten yirmi yuva. Klavye tek parça kalıyor ve her perde formüldeki yerine oturuyor.</dd></div>
+      <div><dt>Lazerle perde yuvaları</dt><dd>Klavye kenarına 3 mm kala biten yirmi bir yuva (sıfır perde dahil). Klavye tek parça kalıyor ve her perde formüldeki yerine oturuyor.</dd></div>
       <div><dt>Sıfır perde</dt><dd>Üst eşikteki perde oradaki tel yüksekliğini belirliyor. Arkasındaki lazer kesim tarak sadece telleri aralıyor, yani eşik eğelemek yok.</dd></div>
       <div><dt>Pleksi alt eşikler</dt><dd>Sert siyah pleksiden beş alt eşik, 0,5 mm yükseklik farkıyla: 12. perdede 2,5 ile 3,5 mm arası tel yüksekliği. Sert malzeme piezonun sesini net tutacak.</dd></div>
       <div><dt>Katları değişen vidalı köprü</dt><dd>Taban, düğüm katı ve üst kat sadece dört vidayla tutuluyor, yapıştırılmıyor. Eşik yuvası farklı eğimde beş kat çifti var: oktav ayarı ve ters çevirme için uygun olanı takılır. Köprü şablonla ortalanır, 12. perdede kontrol edilip vidalanır.</dd></div>
@@ -561,7 +561,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     <div class="sec-head">
       <span class="kicker">Tasarım §4 · Kesim dosyaları</span>
       <h2>Lazere giden dosyalar hazır</h2>
-      <p>Hepsi <code>cut/</code> klasöründe, SVG ve DXF olarak. Ölçüler <code>olcumler.toml</code> dosyasından geliyor; ölçünce dosyalar bir komutla yeniden üretiliyor. Raporda her levhanın önizlemesi, parça listesi ve 22 kontrol var: <a href="../cut/RAPOR.md">cut/RAPOR.md</a>. Adım adım yapım: <a href="yapim-kilavuzu.md">yapim-kilavuzu.md</a>.</p>
+      <p>Hepsi <code>cut/</code> klasöründe, SVG ve DXF olarak. Ölçüler <code>olcumler.toml</code> dosyasından geliyor; ölçünce dosyalar bir komutla yeniden üretiliyor. Raporda her levhanın önizlemesi, parça listesi ve otomatik kontroller var: <a href="../cut/RAPOR.md">cut/RAPOR.md</a>. Adım adım yapım: <a href="yapim-kilavuzu.md">yapim-kilavuzu.md</a>.</p>
     </div>
     <figure class="fig shot wide">
       <img src="../cut/onizleme-montaj.png" alt="Solak mini basın önden görünümü: resim alanları, köprü, kapaklar, düğme yeri ve gizli boşluk" loading="lazy">
@@ -724,7 +724,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   el('path', { d: poly(G.body), 'class': 's-cut' }, L);
   el('path', { d: poly(G.head), 'class': 's-cut' }, L);
   el('path', { d: poly(fbPts), 'class': 's-cut' }, L);
-  for (var m = 1; m <= NF; m++){ var xm = fx(m), hm = hw(xm) - 2; el('line', { x1: f(xm), y1: f(-hm), x2: f(xm), y2: f(hm), 'class': 's-cut', style: 'stroke-width:.8' }, L); }
+  for (var m = 1; m <= NF; m++){ var xm = fx(m), hm = hw(xm) - 3; el('line', { x1: f(xm), y1: f(-hm), x2: f(xm), y2: f(hm), 'class': 's-cut', style: 'stroke-width:.8' }, L); }
   el('line', { x1: NUT, y1: -NK.nut_half + 2, x2: NUT, y2: NK.nut_half - 2, 'class': 's-cut', style: 'stroke-width:.8' }, L);
   el('rect', { x: NUT + 2, y: -NK.nut_half + 1, width: 4, height: 2 * NK.nut_half - 2, 'class': 's-cut', style: 'stroke-width:.6' }, L);
   DOTS.forEach(function(n){ el('circle', { cx: f((fx(n - 1) + fx(n)) / 2), cy: 0, r: 2.4, 'class': 's-etch' }, L); });
@@ -748,7 +748,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   lead(L, 0, -142, tailPt[0], -6); text(L, -8, -146, 'Çıkış jakı, aynı zamanda askı pimi', 't-lab');
   lead(L, 34, -124, SADDLE, -37); text(L, 20, -128, 'Alt eşiğin altında piezo yuvası, 70-72 mm', 't-lab');
   lead(L, 215, -142, stopPt[0], stopPt[1]); text(L, 190, -146, 'Durma çizgisi: kenarları buraya kadar yuvarla', 't-lab');
-  lead(L, 350, -124, x9, -(hw(x9) - 2)); text(L, 330, -128, 'Perde yuvaları kenara 2 mm kala biter', 't-lab');
+  lead(L, 350, -124, x9, -(hw(x9) - 3)); text(L, 330, -128, 'Perde yuvaları kenara 3 mm kala biter', 't-lab');
   lead(L, 520, -142, NUT, -NK.nut_half); text(L, 500, -146, 'Sıfır perde ve tel tarağı', 't-lab');
   lead(L, 690, -124, G.posts[1][0], G.posts[1][1] - 5); text(L, 722, -128, 'Burgu delikleri, tellere göre', 't-lab', 'end');
   lead(L, 30, 128, BH.x0 + 10, BH.y1); text(L, -8, 132, 'Pil yuvası (arka)', 't-lab');

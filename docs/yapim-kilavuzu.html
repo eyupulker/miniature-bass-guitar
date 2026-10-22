@@ -142,7 +142,7 @@ Lazerdeki işaretlerin anlamı:</p>
 <ol>
 <li>Listenin sonundaki "Eve gelince ölç ve yaz" maddelerini ölç.</li>
 <li><code>olcumler.toml</code>'a yaz, ölçtüğün bölümde <code>olculdu = true</code> yap. Ya da sayıları bana yaz, ben girerim.</li>
-<li>Dosyaları üret: <code>.venv/bin/python tools/cutfiles.py</code>. Çıktıdaki <strong>kontroller</strong> satırı "0 sorun" demeli.</li>
+<li>Dosyaları üret: <code>.venv/bin/python tools/cutfiles.py</code>. Çıktıdaki <strong>kontroller</strong> satırı "0 sorun" demeli. (Ölçmeden önce 1 sorun görünür: çubuk ile kontrplak kalınlığı. Ölçünce düzelir.)</li>
 <li><code>cut/onizleme-montaj.png</code>'yi aç: başlıkta <strong>SOLAK · bas tarafı altta</strong> yazmalı, uzun boynuz altta olmalı.</li>
 <li><code>cut/</code> klasörünü USB belleğe kopyala. Dizüstünü de Cumartesi atölyeye götür; deneme sonrası sayılar değişecek.</li>
 </ol>
@@ -160,8 +160,8 @@ Lazerdeki işaretlerin anlamı:</p>
    - 🔵 <strong>mavi</strong> (#0000FF): kazıma, düşük güç, kesmeden. <strong>İlk.</strong>
    - 🟣 <strong>mor</strong> (#FF00FF): iç kesimler (delik, yuva, kanal). <strong>İkinci.</strong>
    - 🔴 <strong>kırmızı</strong> (#FF0000): dış kesim. <strong>En son.</strong> (Parça düşmeden önce delikleri kesilmiş olmalı.)</li>
-<li>Her dosya bir <strong>levha</strong> ölçüsünde çizildi (kontrplak 800 × 750, pleksi 500 × 350). Başlangıç noktasını levhanın <strong>sol üst köşesine</strong> al. Kontrplağın damarı <strong>yatay</strong> (800 mm'lik kenar boyunca) olsun.</li>
-<li>İçeri alınca deneme kartını kumpasla kontrol et: <strong>175 × 98 mm</strong> olmalı. Değilse ölçek yanlış, kesme.</li>
+<li>Her dosya bir <strong>levha</strong> ölçüsünde çizildi (kontrplak 800 × 750, pleksi 500 × 350). Her dosyanın <strong>sol üst ve sağ alt köşesinde küçük bir artı</strong> var (levha çerçevesi). Lazerde <strong>mutlak koordinat</strong> kullan ya da başlangıcı her seferinde <strong>sol üst artıya</strong> al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı <strong>yatay</strong> (800 mm'lik kenar boyunca) olsun.</li>
+<li>İçeri alınca deneme kartını kumpasla kontrol et: <strong>175 × 110 mm</strong> olmalı. Değilse ölçek yanlış, kesme.</li>
 </ol>
 <h3>Kart 24-2 · Deneme kesimleri</h3>
 <p><strong>Alet</strong> kumpas, perde teli artığı, kavela, çubuk, deneme eşiği, 3,5 × 16 vida, teller.
@@ -177,7 +177,8 @@ Lazerdeki işaretlerin anlamı:</p>
 <li><strong>Pleksi kartı:</strong>
    - Deneme eşiği oynamadan oturuyor → <code>esik_yuvasi</code>.
    - 3,5 vida rahat geçiyor → <code>vida_deligi</code>.
-   - Her tel için 3 tarak yuvasından teli sıkmadan tutanın payı (0,0 / 0,2 / 0,4) → <code>tel_payi</code>.</li>
+   - Her tel için 3 tarak yuvasından teli sıkmadan tutanın payı (0,0 / 0,2 / 0,4) → <code>tel_payi</code>.
+   - Burgular ölçüldüyse kontrplak kartında "BURGU" diye 3 delik daha var: burcun elle sıkıca girdiği delik → <code>[burgu]</code> altına <code>burc_deligi = …</code>.</li>
 <li>Seçtiğin sayıları <code>olcumler.toml</code>'a yaz (<code>lazer_kontrplak</code> ve <code>lazer_pleksi</code>), <code>olculdu = true</code> yap, dosyaları yeniden üret. Kontroller "0 sorun" demeli.</li>
 </ol>
 <p><strong>Bitti, eğer</strong> rapordaki "Tahmini değerler" listesi boş.
@@ -209,7 +210,7 @@ Lazerdeki işaretlerin anlamı:</p>
 <p><strong>Alet</strong> demir testeresi, eğe, 120 zımpara, izopropil alkol, epoksi, eldiven, karton parçası, düz tahta.
 <strong>Yap</strong></p>
 <ol>
-<li>Çubuktan <strong>2 × 358 mm</strong> kes (rapordaki değer). Uçları eğeyle düzelt.</li>
+<li>Çubuktan <strong>2 × 345 mm</strong> kes (rapordaki değer; ölçümle biraz değişebilir). Uçları eğeyle düzelt.</li>
 <li>Çubukları 120 zımparayla pürüzlendir, alkolle sil, kurusun.</li>
 <li>A'yı düz tahtanın üstüne koy, kanalların altına pişirme kâğıdı ser.</li>
 <li>Epoksiyi karıştır, kanala ve çubuğa sür, çubuğu bastır. Çubuk A'nın <strong>iki yüzünden de dışarı taşmasın</strong>. Cetveli kanal boyunca koy, çubuğa değiyor ama cetvel kalkmıyorsa doğru.</li>
@@ -297,10 +298,10 @@ Lazerdeki işaretlerin anlamı:</p>
 </ul>
 <p><strong>Yap</strong></p>
 <ol>
-<li>Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 40,0 mm'den 20. perde 51,6 mm'ye. Perde <strong>yuvanın boyu kadar</strong> kesilir. Yuva klavye kenarına 2 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.</li>
+<li>Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 38,0 mm'den 20. perde 49,6 mm'ye. Perde <strong>yuvanın boyu kadar</strong> kesilir. Yuva klavye kenarına 3 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.</li>
 <li>Kavisli telse elle hafifçe düzelt.</li>
 <li>Teli yuvanın üstüne koy, iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.</li>
-<li>Klavye düz tahtanın üstünde, boyalı yüz yukarıda. Perdeyi yuvaya elle yerleştir. Önce ortasına, sonra iki ucuna tokmakla vur. İstersen işkence + takozla bastır.</li>
+<li>Klavye düz tahtanın üstünde, boyalı yüz yukarıda. Perdeyi yuvaya elle yerleştir, <strong>işkence + küçük takozla bastırarak</strong> oturt (önce orta, sonra iki uç). Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.</li>
 <li>Ucu kalkarsa uca bir damla ince japon yapıştırıcısı, 1 dk takozla bastır. Taşanı hemen sil.</li>
 <li>21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak.</li>
 <li>Perde uçlarını eğeyle 45° pahla ve yuvarla. Elini kenar boyunca kaydırdığında takılmasın.</li>
@@ -529,7 +530,7 @@ Bitmediyse <strong>kart 28-Y</strong> (yedek plan): şekillendirmeye Cuma devam 
 <li><strong>Köprüyü kur:</strong> alttan üste taban → K0 → T0. Yazılar alt yüzlerde. <strong>Tutkal yok.</strong> Plakaları sadece 4 vida tutacak. Eşik+0.0'ı yuvaya, en geniş çentiği <strong>E (kalın) tel</strong> tarafına gelecek şekilde koy.</li>
 <li><strong>Köprü-şablonu:</strong> çentiğini klavyenin gövdedeki ucuna geçir, şablonun iki rayı gövdeye otursun. Köprüyü raylar arasına koy.
    - Eşiğin ortası rayların üstündeki çentiklerde <strong>0</strong>'a gelsin. 0 = 508 mm skala.
-   - Eksi (−) çentikler kuyruğa doğru.</li>
+   - Eksi (−) çentikler kuyruğa doğru, en fazla −10. −8'den sonra köprünün arka köşeleri kenar yuvarlatmasına biraz biner; −10'a kadar sorun değil.</li>
 <li>Köprüyü işkenceyle tut (gövdenin altına ve üstüne yumuşak bez).</li>
 <li><strong>Teller:</strong>
    - Telin ucundaki düğüm ya da top, K plakasının arka kenarındaki cebe girer; tel T plakasındaki yarıktan yukarı çıkar.
@@ -553,10 +554,10 @@ Bitmediyse <strong>kart 28-Y</strong> (yedek plan): şekillendirmeye Cuma devam 
 </li>
 </ol>
 <p><strong>Bitti, eğer</strong> dört telin 12. perdesi ±10 sent içinde, cızırtı yok, köprü vidalı ve sapın orta çizgisinde.
-<strong>Fazla gittin, eğer</strong> şablondaki −12 çentiğine geldin ve hâlâ tiz: bana yaz (eşik kalınlığı ve tel ölçüsünü kontrol ederiz).
+<strong>Fazla gittin, eğer</strong> şablondaki −10 çentiğine geldin ve hâlâ tiz: bana yaz (eşik kalınlığı ve tel ölçüsünü kontrol ederiz).
 <strong>Süre</strong> 1,5–2 saat.</p>
 <h3>Kart 31-5 · Manyetik kapakları</h3>
-<p><strong>Alet</strong> cetvel, 2 mm uç, 4 × 2,5 × 10 vida.
+<p><strong>Alet</strong> cetvel, 2 mm uç, 4 × 2,5 × 8 vida (kapak 1'in altında pil cebi var, 10 mm vida içeri taşar).
 <strong>Yap</strong></p>
 <ol>
 <li>Kapakları tellerin altına, sap ekseninde ortala; teller iki kapağın ortasından geçsin.</li>
@@ -671,7 +672,7 @@ Bitmediyse <strong>kart 28-Y</strong> (yedek plan): şekillendirmeye Cuma devam 
 </tr>
 <tr>
 <td>Oktav ayarı tutmuyor (köprü yetmiyor)</td>
-<td>Önce eşiğin oturduğunu ve telin eşikteki çentikte durduğunu kontrol et. Tek tel kaçıyorsa eğimli K/T çifti. Hepsi çok tizse ve şablonda −12'desin: bana yaz.</td>
+<td>Önce eşiğin oturduğunu ve telin eşikteki çentikte durduğunu kontrol et. Tek tel kaçıyorsa eğimli K/T çifti. Hepsi çok tizse ve şablonda −10'dasın: bana yaz.</td>
 </tr>
 <tr>
 <td>Cızırtı</td>

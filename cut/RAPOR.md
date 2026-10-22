@@ -16,7 +16,9 @@ Bu bölümler henüz ölçülmedi (`olcumler.toml` içinde `olculdu = false`). D
 | 🟣 mor `#FF00FF` | iç kesimler (delik, yuva, kanal) | 2 |
 | 🔴 kırmızı `#FF0000` | dış kesim (parçanın kenarı) | 3, en son |
 
-Her dosyanın SVG ve DXF hali var, ikisi de aynı. RDWorks DXF'i, LightBurn ikisini de rahat açar. Ölçek **mm, 1:1**. İçeri alınca bir parçanın ölçüsünü kumpasla kontrol et (örneğin deneme kartı 175 × 98 mm).
+Her dosyanın SVG ve DXF hali var, ikisi de aynı. RDWorks DXF'i, LightBurn ikisini de rahat açar. Ölçek **mm, 1:1**. İçeri alınca bir parçanın ölçüsünü kumpasla kontrol et (örneğin deneme kartı 175 × 110 mm).
+
+**Levha çerçevesi:** her dosyanın sol üst ve sağ alt köşesinde küçük birer artı var; aynı levhanın bütün dosyalarında aynı yerde. Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde sol üst artıya al. Böylece deneme dosyası, levhanın sonra kesilecek parçalarının üstüne düşmez.
 
 Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar büyük çizildi, delikler bu kadar küçük.
 
@@ -99,7 +101,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | N12 | 1 | sap mastarı, 12. perdede | — |
 | manyetik-kapağı-1 | 1 | süs kapağı, kazınmış manyetik başları | — |
 | manyetik-kapağı-2 | 1 | süs kapağı, kazınmış manyetik başları | — |
-| perde-terazisi-55 | 1 | üç perdeye birden değen düz kenar | — |
+| perde-terazisi-60 | 1 | üç perdeye birden değen düz kenar | — |
 | perde-terazisi-30 | 1 | üç perdeye birden değen düz kenar | — |
 | eşik+1.0 | 1 | alt eşik, 12. perdede ~3.50 mm aksiyon | — |
 | eşik+0.5 | 1 | alt eşik, 12. perdede ~3.25 mm aksiyon | — |
@@ -132,8 +134,11 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 ## Sayılar
 
 - Kontrplak 6.00 mm → gövde 30.0 mm, sap derinliği 18.0 mm (klavye dahil, perdesiz), kafa 12.0 mm.
-- Sap çubukları: **2 × 358 mm** kes (kanal 359 mm), çap 6.0 mm, merkezleri sap ekseninden ±11 mm.
-- Kavela: gövde pimi 3 × 29 mm; klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Kavela şablonu bu boyları verir.
+- Sap çubukları: **2 × 345 mm** kes (kanal 346 mm), çap 6.0 mm, merkezleri sap ekseninden ±11 mm.
+- Kavela: gövde pimi 3 × 29 mm (kumpasla işaretle); klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.
+- Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).
+- Köprü ayar aralığı: kuyruğa doğru 10 mm, sapa doğru 1.3 mm (şablondaki çentikler).
+- Burgu deliği: 3.0 mm (öncü delik, burgu ölçülünce büyür).
 - Eşik yüksekliği (aksiyon 3.00 mm için): 10.90 mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.
 - Tel altı yüksekliği eşikte 43.3 mm (gövde üstünden 13.3 mm).
 - Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).
@@ -143,50 +148,58 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 | Perde | Sıfırdan uzaklık (mm) | Tel boyu (mm) |
 |---|---|---|
-| 0 | 0.00 | 40.0 |
-| 1 | 28.51 | 41.0 |
-| 2 | 55.42 | 41.8 |
-| 3 | 80.82 | 42.7 |
-| 4 | 104.80 | 43.5 |
-| 5 | 127.43 | 44.3 |
-| 6 | 148.79 | 45.0 |
-| 7 | 168.95 | 45.6 |
-| 8 | 187.98 | 46.3 |
-| 9 | 205.94 | 46.9 |
-| 10 | 222.89 | 47.4 |
-| 11 | 238.90 | 48.0 |
-| 12 | 254.00 | 48.5 |
-| 13 | 268.26 | 48.9 |
-| 14 | 281.71 | 49.4 |
-| 15 | 294.41 | 49.8 |
-| 16 | 306.40 | 50.2 |
-| 17 | 317.72 | 50.6 |
-| 18 | 328.39 | 51.0 |
-| 19 | 338.48 | 51.3 |
-| 20 | 347.99 | 51.6 |
+| 0 | 0.00 | 38.0 |
+| 1 | 28.51 | 39.0 |
+| 2 | 55.42 | 39.8 |
+| 3 | 80.82 | 40.7 |
+| 4 | 104.80 | 41.5 |
+| 5 | 127.43 | 42.3 |
+| 6 | 148.79 | 43.0 |
+| 7 | 168.95 | 43.6 |
+| 8 | 187.98 | 44.3 |
+| 9 | 205.94 | 44.9 |
+| 10 | 222.89 | 45.4 |
+| 11 | 238.90 | 46.0 |
+| 12 | 254.00 | 46.5 |
+| 13 | 268.26 | 46.9 |
+| 14 | 281.71 | 47.4 |
+| 15 | 294.41 | 47.8 |
+| 16 | 306.40 | 48.2 |
+| 17 | 317.72 | 48.6 |
+| 18 | 328.39 | 49.0 |
+| 19 | 338.48 | 49.3 |
+| 20 | 347.99 | 49.6 |
 
 ## Kontroller
 
 - ✅ A ve B katmanlarının çizimi geçerli
 - ✅ elektronik boşluğu ile gövde kenarı arası en az 12.1 mm
-- ✅ pim 1 (35, -26) boşluklara değmiyor
-- ✅ pim 2 (85, -28) boşluklara değmiyor
-- ✅ pim 3 (140, 26) boşluklara değmiyor
-- ✅ pim 1 köprünün her konumunda köprünün altında kalıyor
-- ✅ kablo yarığı köprü −10,7…+1,3 mm kaydığında da örtülü
+- ✅ pim 1 (önden x=35, y=26) boşluklara en az 3 mm uzak
+- ✅ pim 2 (önden x=85, y=20) boşluklara en az 3 mm uzak
+- ✅ pim 3 (önden x=140, y=-20) boşluklara en az 3 mm uzak
+- ✅ pim 1 köprünün −10…+1.3 mm aralığının her yerinde köprünün altında
+- ✅ kablo yarığı köprünün −10…+1.3 mm aralığında örtülü
+- ✅ köprü −10 mm'deyken köşeleri kenar yuvarlatmasına 5 mm² biniyor (−8'e kadar 0)
 - ✅ köprü vidaları B'de dolu tahtaya giriyor
+- ✅ arka kapak vidaları: pleksi kenarına 2.7 mm, açıklığa 3.0 mm et kalıyor
 - ✅ arka kapak vidaları 2. katta dolu tahtaya giriyor
 - ✅ arka kapak yuvarlatma bölgesinin içinde, düz yüzde oturuyor
 - ✅ 9V pil arka açıklıktan giriyor ve B cebine oturuyor
 - ✅ pil derinliği 24.0 mm (pil 17,5 mm)
 - ✅ düğme altında B cebi var: üst kalınlık sadece A, 6.0 mm
-- ✅ çubuk (6.0 mm) A katmanından (6.0 mm) kalın değil
+- ✅ manyetik kapağı 1 vidası pime 8.2 mm uzak
+- ✅ manyetik kapağı 1 vidası pime 48.2 mm uzak
+- ✅ manyetik kapağı 2 vidası pime 47.8 mm uzak
+- ✅ manyetik kapağı 2 vidası pime 7.8 mm uzak
+- ❌ çubuk 6 mm, kontrplak 6 mm: çubuk A'dan en az 0,1 mm ince olmalı (değilse 5 mm çubuk al ya da B'ye sığ kanal kazınır)
 - ✅ çubuklar biten sap profilinin içinde, kenara en az 5.1 mm
+- ✅ çubuk kanalları klavyenin altında başlıyor, gövde üstünde görünmüyor
+- ✅ klavye A katmanının dışına taşmıyor (kafa boğazı dahil)
 - ✅ resim alanı A: 34.6 cm², kapaklara 10.0 mm, yuvarlatma çizgisinin içinde
 - ✅ resim alanı B: 39.4 cm², kapaklara 20.8 mm, yuvarlatma çizgisinin içinde
+- ✅ isim alanı kafanın içinde (25 mm uzunluk)
 - ✅ A teli E burgusunun sargısını 2.9 mm ile geçiyor
 - ✅ D teli G burgusunun sargısını 3.1 mm ile geçiyor
-- ✅ klavyede delik ile perde yuvası arası en az 2.5 mm tahta
+- ✅ klavyede en ince tahta 2.4 mm (nokta ile perde yuvası); nokta ile perde yuvası 2.4, sıfır perde ile tarak yuvası 3.1, tarak yuvasının yanları 3.3, yuva uçlarındaki kenar şeridi 2.9
 - ✅ köprüde telin arkaya kırılma açısı ~17° (piezo için ≥15°)
-- ✅ tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda (tel sıfır perdeye bastırır)
 - ✅ en kısa eşik yuvadan 3.9 mm çıkıyor

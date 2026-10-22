@@ -67,7 +67,7 @@ Lazerdeki işaretlerin anlamı:
 
 1. Listenin sonundaki "Eve gelince ölç ve yaz" maddelerini ölç.
 2. `olcumler.toml`'a yaz, ölçtüğün bölümde `olculdu = true` yap. Ya da sayıları bana yaz, ben girerim.
-3. Dosyaları üret: `.venv/bin/python tools/cutfiles.py`. Çıktıdaki **kontroller** satırı "0 sorun" demeli.
+3. Dosyaları üret: `.venv/bin/python tools/cutfiles.py`. Çıktıdaki **kontroller** satırı "0 sorun" demeli. (Ölçmeden önce 1 sorun görünür: çubuk ile kontrplak kalınlığı. Ölçünce düzelir.)
 4. `cut/onizleme-montaj.png`'yi aç: başlıkta **SOLAK · bas tarafı altta** yazmalı, uzun boynuz altta olmalı.
 5. `cut/` klasörünü USB belleğe kopyala. Dizüstünü de Cumartesi atölyeye götür; deneme sonrası sayılar değişecek.
 
@@ -87,8 +87,8 @@ Lazerdeki işaretlerin anlamı:
    - 🔵 **mavi** (#0000FF): kazıma, düşük güç, kesmeden. **İlk.**
    - 🟣 **mor** (#FF00FF): iç kesimler (delik, yuva, kanal). **İkinci.**
    - 🔴 **kırmızı** (#FF0000): dış kesim. **En son.** (Parça düşmeden önce delikleri kesilmiş olmalı.)
-3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 800 × 750, pleksi 500 × 350). Başlangıç noktasını levhanın **sol üst köşesine** al. Kontrplağın damarı **yatay** (800 mm'lik kenar boyunca) olsun.
-4. İçeri alınca deneme kartını kumpasla kontrol et: **175 × 98 mm** olmalı. Değilse ölçek yanlış, kesme.
+3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 800 × 750, pleksi 500 × 350). Her dosyanın **sol üst ve sağ alt köşesinde küçük bir artı** var (levha çerçevesi). Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde **sol üst artıya** al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı **yatay** (800 mm'lik kenar boyunca) olsun.
+4. İçeri alınca deneme kartını kumpasla kontrol et: **175 × 110 mm** olmalı. Değilse ölçek yanlış, kesme.
 
 ### Kart 24-2 · Deneme kesimleri
 **Alet** kumpas, perde teli artığı, kavela, çubuk, deneme eşiği, 3,5 × 16 vida, teller.
@@ -105,6 +105,7 @@ Lazerdeki işaretlerin anlamı:
    - Deneme eşiği oynamadan oturuyor → `esik_yuvasi`.
    - 3,5 vida rahat geçiyor → `vida_deligi`.
    - Her tel için 3 tarak yuvasından teli sıkmadan tutanın payı (0,0 / 0,2 / 0,4) → `tel_payi`.
+   - Burgular ölçüldüyse kontrplak kartında "BURGU" diye 3 delik daha var: burcun elle sıkıca girdiği delik → `[burgu]` altına `burc_deligi = …`.
 9. Seçtiğin sayıları `olcumler.toml`'a yaz (`lazer_kontrplak` ve `lazer_pleksi`), `olculdu = true` yap, dosyaları yeniden üret. Kontroller "0 sorun" demeli.
 
 **Bitti, eğer** rapordaki "Tahmini değerler" listesi boş.
@@ -137,7 +138,7 @@ Lazerdeki işaretlerin anlamı:
 **Alet** demir testeresi, eğe, 120 zımpara, izopropil alkol, epoksi, eldiven, karton parçası, düz tahta.
 **Yap**
 
-1. Çubuktan **2 × 358 mm** kes (rapordaki değer). Uçları eğeyle düzelt.
+1. Çubuktan **2 × 345 mm** kes (rapordaki değer; ölçümle biraz değişebilir). Uçları eğeyle düzelt.
 2. Çubukları 120 zımparayla pürüzlendir, alkolle sil, kurusun.
 3. A'yı düz tahtanın üstüne koy, kanalların altına pişirme kâğıdı ser.
 4. Epoksiyi karıştır, kanala ve çubuğa sür, çubuğu bastır. Çubuk A'nın **iki yüzünden de dışarı taşmasın**. Cetveli kanal boyunca koy, çubuğa değiyor ama cetvel kalkmıyorsa doğru.
@@ -233,10 +234,10 @@ Lazerdeki işaretlerin anlamı:
 
 **Yap**
 
-1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 40,0 mm'den 20. perde 51,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 2 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
+1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 38,0 mm'den 20. perde 49,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 3 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
 2. Kavisli telse elle hafifçe düzelt.
 3. Teli yuvanın üstüne koy, iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
-4. Klavye düz tahtanın üstünde, boyalı yüz yukarıda. Perdeyi yuvaya elle yerleştir. Önce ortasına, sonra iki ucuna tokmakla vur. İstersen işkence + takozla bastır.
+4. Klavye düz tahtanın üstünde, boyalı yüz yukarıda. Perdeyi yuvaya elle yerleştir, **işkence + küçük takozla bastırarak** oturt (önce orta, sonra iki uç). Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
 5. Ucu kalkarsa uca bir damla ince japon yapıştırıcısı, 1 dk takozla bastır. Taşanı hemen sil.
 6. 21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak.
 7. Perde uçlarını eğeyle 45° pahla ve yuvarla. Elini kenar boyunca kaydırdığında takılmasın.
@@ -490,7 +491,7 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
 1. **Köprüyü kur:** alttan üste taban → K0 → T0. Yazılar alt yüzlerde. **Tutkal yok.** Plakaları sadece 4 vida tutacak. Eşik+0.0'ı yuvaya, en geniş çentiği **E (kalın) tel** tarafına gelecek şekilde koy.
 2. **Köprü-şablonu:** çentiğini klavyenin gövdedeki ucuna geçir, şablonun iki rayı gövdeye otursun. Köprüyü raylar arasına koy.
    - Eşiğin ortası rayların üstündeki çentiklerde **0**'a gelsin. 0 = 508 mm skala.
-   - Eksi (−) çentikler kuyruğa doğru.
+   - Eksi (−) çentikler kuyruğa doğru, en fazla −10. −8'den sonra köprünün arka köşeleri kenar yuvarlatmasına biraz biner; −10'a kadar sorun değil.
 3. Köprüyü işkenceyle tut (gövdenin altına ve üstüne yumuşak bez).
 4. **Teller:**
    - Telin ucundaki düğüm ya da top, K plakasının arka kenarındaki cebe girer; tel T plakasındaki yarıktan yukarı çıkar.
@@ -512,11 +513,11 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
     - Vidaları tak, **elle sıkı, fazla değil**. Pleksi çatlar.
 
 **Bitti, eğer** dört telin 12. perdesi ±10 sent içinde, cızırtı yok, köprü vidalı ve sapın orta çizgisinde.
-**Fazla gittin, eğer** şablondaki −12 çentiğine geldin ve hâlâ tiz: bana yaz (eşik kalınlığı ve tel ölçüsünü kontrol ederiz).
+**Fazla gittin, eğer** şablondaki −10 çentiğine geldin ve hâlâ tiz: bana yaz (eşik kalınlığı ve tel ölçüsünü kontrol ederiz).
 **Süre** 1,5–2 saat.
 
 ### Kart 31-5 · Manyetik kapakları
-**Alet** cetvel, 2 mm uç, 4 × 2,5 × 10 vida.
+**Alet** cetvel, 2 mm uç, 4 × 2,5 × 8 vida (kapak 1'in altında pil cebi var, 10 mm vida içeri taşar).
 **Yap**
 
 1. Kapakları tellerin altına, sap ekseninde ortala; teller iki kapağın ortasından geçsin.
@@ -605,6 +606,6 @@ Her şey arka kapaktan giriyor; boyalı yüzeyde yeni dikiş yok.
 | Vernik sütleşti | Nem. Saç kurutma makinesiyle ılık hava. Açılmazsa kuruyunca 600 + sıcak odada bir kat. |
 | Maske kenarından boya sızdı | Mühür atlanmış ya da kenar bastırılmamış. Kuruyunca kenarı kazıma çizgisinden ince bıçakla hafifçe kazı. Resim alanı zaten onun çizeceği alan; küçük taşma çizimle örtülür. |
 | Tel taraktan çıkıyor | Sargı burguda yukarıda kalmış: teli gevşet, sargıları aşağı doğru yeniden sar. Yuva çok genişse tarak-yedek'i dene. |
-| Oktav ayarı tutmuyor (köprü yetmiyor) | Önce eşiğin oturduğunu ve telin eşikteki çentikte durduğunu kontrol et. Tek tel kaçıyorsa eğimli K/T çifti. Hepsi çok tizse ve şablonda −12'desin: bana yaz. |
+| Oktav ayarı tutmuyor (köprü yetmiyor) | Önce eşiğin oturduğunu ve telin eşikteki çentikte durduğunu kontrol et. Tek tel kaçıyorsa eğimli K/T çifti. Hepsi çok tizse ve şablonda −10'dasın: bana yaz. |
 | Cızırtı | Hangi perde ve tel? Tek perdede ise o perde yüksek (perde terazisi). Her yerde ise bir üst eşik. |
 | Sap kafa tarafında aşağı düşüyor | Askı tak, ön kolunu gövdeye koy. Burgu sargısı fazla uzunsa kısalt. |

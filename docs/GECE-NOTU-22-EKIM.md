@@ -10,7 +10,7 @@ Günaydın. Gece boyunca incelemedeki maddeler üzerinde çalıştım. Hiçbir �
 | Ölçüm dosyası | [`olcumler.toml`](../olcumler.toml) | Sayılar tahmin; Cuma akşamı ölçünce dolacak. |
 | Kesim dosyası üreticisi | [`tools/cutfiles.py`](../tools/cutfiles.py) | Çalışıyor. Ölçümleri okuyup bütün levhaları yeniden çiziyor. |
 | Kesim dosyaları (SVG + DXF + önizleme) | [`cut/`](../cut/) | 6 dosya: 2 deneme kartı, 2 kontrplak levha, pleksi, maske. Solak. |
-| Kesim raporu | [`cut/RAPOR.md`](../cut/RAPOR.md) | Parça listesi, lazer renkleri, sayılar, perde boyları, 23 kontrol (hepsi geçiyor). |
+| Kesim raporu | [`cut/RAPOR.md`](../cut/RAPOR.md) | Parça listesi, lazer renkleri, sayılar, perde boyları, 31 kontrol. Biri ölçüm bekliyor: çubuk A katmanından ince mi (kontrplak ölçülünce düzelir). |
 | Önden görünüm | [`cut/onizleme-montaj.png`](../cut/onizleme-montaj.png) | Solak hali bir bakışta. |
 | Yapım kılavuzu (adım kartları) | [`docs/yapim-kilavuzu.md`](yapim-kilavuzu.md) | Gün gün, her iş için kart. |
 | Türkçe sayfa | [`docs/seker-elma-mini-bas.html`](seker-elma-mini-bas.html) | Yeni 10 günlük takvim, kesim önizlemesi, 1 Kasım testleri, açık maddeler. |
@@ -38,7 +38,7 @@ Günaydın. Gece boyunca incelemedeki maddeler üzerinde çalıştım. Hiçbir �
 | 5 | **Tarak kafada değil, klavyedeki yuvada** | Kafaya yuva açmak boğazı 6 mm'ye düşürüyordu; düşerse oradan kırılırdı. | Yeni. |
 | 6 | **Önce perdeler, sonra klavye yapıştırma** | Perdeler düz masada gevşek klavyeye çok daha kolay ve düzgün çakılıyor, yuvalara tutkal kaçmıyor. | Eskiden tersiydi. |
 | 7 | **Klavye noktaları = hizalama pimleri** (6 mm kavela tıpalar) | Yapıştırırken klavye kaymıyor; sonra açık renkli nokta olarak kalıyor. Çivi gerekmiyor. | Yeni. 19. perde noktası yok: perde yuvalarına 1,7 mm kalıyordu, çatlardı. |
-| 8 | **Perdeler klavye kenarına 2 mm kala bitiyor** | Diş (tang) kesme işi yok, perde uçları ele batmaz. Tel boyları raporda tablo halinde. | Yeni. |
+| 8 | **Perdeler klavye kenarına 3 mm kala bitiyor** | Diş (tang) kesme işi yok, perde uçları ele batmaz. Tel boyları raporda tablo halinde. | Yeni. |
 | 9 | **Köprü 3 katlı, sadece vidayla tutuluyor; 5 eğim çifti** | Kauçuk tellerin oktav ayarı tellere göre farklı olabilir. Tek düz eşik ortalamayı tutturur ama dört teli tutturamayabilir. Doğru eğimli kat çifti takılır. Ters çevirince eğim çiftinin aynası kullanılır. | Eskiden tek düz eşik + "simetrik köprü". |
 | 10 | **Tek tarak yeter**: ters çevirince aynı tarak döndürülüp takılır | Tarak simetrik bir parça. Yine de yedek bir tane kesiliyor (kırılırsa). | Eskiden "ters sıralı yedek tarak". |
 | 11 | **Resim alanları: A 34,6 cm², B 39,4 cm²** | Çizimdeki şekiller; yuvarlatma çizgisinin 1 mm içinde, kapaklara en az 10 mm. Çizimdekinden (35 + 41) biraz küçük. | Küçük kırpma. |
@@ -48,7 +48,7 @@ Günaydın. Gece boyunca incelemedeki maddeler üzerinde çalıştım. Hiçbir �
 
 - **Bütün ölçüler tahmin.** Deneme kartları tahminle de kesilebilir, ama son levhalar Cumartesi deneme kartlarından sonra kesilmeli.
 - **Lazer gücü ve hızı dosyada yok**, atölyedekiler ayarlıyor. Mavi = hafif çizgi kazıma, kesmeden.
-- **DXF ve SVG'yi gerçek RDWorks/LightBurn'de açamadım** (burada yok). Açınca deneme kartının 175 × 98 mm olduğunu kumpasla kontrol et; değilse ölçek yanlış gelmiştir.
+- **DXF ve SVG'yi gerçek RDWorks/LightBurn'de açamadım** (burada yok). Açınca deneme kartının 175 × 110 mm olduğunu kumpasla kontrol et; değilse ölçek yanlış gelmiştir.
 - **Blender görselleri ve sayfadaki çizimler sağ elle** ve 15 Ekim halinde (tek düğme vb.). Yapımı etkilemiyor.
 - **Denge burgulara bağlı.** Bas burguları ağır; dükkânda tart, hafif olanı al.
 - **Takvimde boşluk yok.** Çarşamba akşamı şekillendirme bitmediyse yedek boyaya geç: şeffaf kırmızı ahşap boyası + vernik, bir gün kazandırır. Resim alanları yine maskeli kalır.
