@@ -402,10 +402,9 @@ def layer_a(clip=None):
     zone_mark(p, 4, hx, 0)
     cx = (G["pickups"][1]["x0"] + G["pickups"][1]["x1"]) / 2
     p.label("A ÖN", cx, 0, 4.5, angle=90)
-    x0, y0, x1, y1 = name_box()                   # alignment crosses, so the name can be decided later
-    if True:
-        for x, y in ((x0, y0), (x1, y1)):
-            p.etch += [LineString([(x - 2, y), (x + 2, y)]), LineString([(x, y - 2), (x, y + 2)])]
+    x0, y0, x1, y1 = name_box()       # alignment crosses for the name stencil, etched even before the name is chosen
+    for x, y in ((x0, y0), (x1, y1)):
+        p.etch += [LineString([(x - 2, y), (x + 2, y)]), LineString([(x, y - 2), (x, y + 2)])]
     if clip is not None:
         p.region = p.region.intersection(clip)
         p.etch = [g.intersection(clip) for g in p.etch if not g.intersection(clip).is_empty]
