@@ -39,7 +39,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 | 🟠 B | Japon yapıştırıcısı | Sıvı (ince) tip, **sadece perdeler için**. 🆕 Pleksi parçalarda kullanma: siyah pleksinin üstünde beyaz buğu bırakıyor. Pleksi parçalar zaten vidalı. | 60 |
 | 🟠 B | **Maskeleme bandı** | **Kâğıt (krep) bant, keskin kenarlı/hassas tip.** 1 geniş (48–50 mm) + 1 normal. **PVC ya da vinil olmasın**, lazerde kesilecek. | 150–300 |
 | 🟠 B | Zımpara kağıdı | 120, 180, 240, 320, 400, 600 | 150–490 |
-| 🟠 B | 🆕 **Vidalar** | **Köprü:** 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). **Arka kapak:** 3 × 12 yuvarlak başlı, 4 tane. **Manyetik kapakları:** 2,5–3 × 10, 4 tane. Küçük karışık vida kutusu da olur. | 100–200 |
+| 🟠 B | 🆕 **Vidalar** | **Köprü:** 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). **Arka kapak:** 3 × 12 yuvarlak başlı, 4 tane. **Manyetik kapakları:** 2,5 × 10, 4 tane (delikleri 2,5 mm vidaya göre). Küçük karışık vida kutusu da olur. | 100–200 |
 | 🟠 B | 🆕 **Kavela, 6 mm, yivsiz (düz)** | **6 mm olsun**: hizalama pimleri ve klavyedeki açık renkli noktalar bundan çıkıyor (8 mm nokta üst perdelerde sığmıyor). **Yivsiz** olanı tercih et, noktanın kenarında yiv izi görünmez. Toplam ~20 cm lazım: uzun çubuk (20 cm) ya da 30 mm'lik pimlerden 8–10 tane. | 100 |
 | 🟠 B | 🆕 **Alüminyum düz cetvel ya da su terazisi, 40–60 cm** | Sapın ve perdelerin düzlüğünü kontrol etmek için. Kenarı düz ve çiziksiz olanı seç; iki tane yan yana koyup ışığa tut, arada boşluk görünmesin. | 150–400 |
 | 🟠 B | 🆕 **İnce metal eğe** | Yassı, ince dişli (ahşap raspası değil). Perde uçlarını yuvarlamak için. Raspa setinde metal eğe varsa gerekmez. | 100–250 |
@@ -97,6 +97,7 @@ Dört kutunun **hepsi aynı marka ve aynı seri** olsun (Motip, Bosny ya da Dupl
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
 | 🟠 B | Siyaha yakın su bazlı ahşap boyası | Klavye için, venge ya da abanoz. Cadence renkli vernik de olur. | 145 |
+| 🟡 C | 🆕 **Şeffaf kırmızı su bazlı renkli vernik / ahşap boyası**, küçük kutu | **Yedek boya planı** için (Çarşamba akşamı şekillendirme bitmezse). Kullanılmazsa dursun. | ~150 |
 | 🟠 B | Küçük boy su bazlı mat vernik | Resim alanlarını kirlenmeden korumak için. 🆕 Boya bandından **önce** sürülüyor, bant kenarından boya sızmasın diye. | 100–200 |
 
 ## 6. Pleksi atölyesi (annende yoksa)

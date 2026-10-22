@@ -69,10 +69,10 @@ KNOB = tuple(G["knob"])
 BR = G["bridge"]
 NUT_Y = [-15, -5, 5, 15]                # string centres at the zero fret, E A D G
 BR_Y = [-24, -8, 8, 24]                 # string centres at the saddle
-FB_TAIL = NUT + 8                       # fretboard runs past the zero fret to hold the comb
-COMB_X = NUT + 2.5                      # front face of the comb mortise
+COMB_X = NUT + 3.5                      # front face of the comb mortise, 3.3 mm of wood after the zero-fret slot
+FB_TAIL = COMB_X + TA + 0.1 + 2.5       # fretboard runs past the comb mortise
 COMB_LEN = 2 * NK["nut_half"] - 4
-DOT_FRETS = [3, 5, 7, 9, 15, 17, 19]
+DOT_FRETS = [3, 5, 7, 9, 15, 17]        # no 19th dot: it would leave 1.7 mm walls to the fret slots
 ROD_Y, ROD_X0, ROD_X1 = 11.0, 190.0, NUT - 6
 DOWELS = [(35, -26), (85, -28), (140, 26)]
 WIRE_SLOT = box(34, 26.5, 50, 31.5)     # piezo wire, under the treble end of the saddle
@@ -512,8 +512,8 @@ def dowel_jig():
     holes = unary_union([circle(12 + 12 * i, 15, DOWEL_HOLE / 2 + 0.1) for i in range(4)])
     left = unary_union([circle(12 + 12 * i, 15, DOWEL_HOLE / 2 + 0.1) for i in range(2)])
     a = Part("kavela-şablonu-alt", "ply", sq, handed=False, note="kavela kesme şablonu, dolu taban")
-    b = Part("kavela-şablonu-orta", "ply", sq.difference(holes), handed=False, note="4 delik")
-    c = Part("kavela-şablonu-üst", "ply", sq.difference(left), handed=False, note="soldaki 2 delik: 2 kat derin")
+    b = Part("kavela-şablonu-orta", "ply", sq.difference(left), handed=False, note="soldaki 2 delik (alt → orta → üst)")
+    c = Part("kavela-şablonu-üst", "ply", sq.difference(holes), handed=False, note="4 delik: soldakiler 2 kat (12 mm), sağdakiler 1 kat (6 mm) derin")
     a.label("TABAN", 30, 15, 4)
     return [a, b, c]
 
@@ -588,7 +588,8 @@ def bridge_plate(kind, slant):
     region = max(polys(region), key=lambda g: g.area)
     name = f"köprü-{kind}{slant:+d}" if slant else f"köprü-{kind}0"
     p = Part(name, "acr", region, "back",
-             note=("düğüm katı" if kind == "K" else "üst kat") + f", eğim {slant:+d} mm (E ucu geride)")
+             note=("düğüm katı" if kind == "K" else "üst kat") +
+             (f", eğim {slant:+d} mm ({'E' if slant > 0 else 'G'} ucu {abs(slant)} mm geride)" if slant else ", düz"))
     p.label(f"{kind} {slant:+d}" if slant else f"{kind} 0", XS + 9, 0, 3, angle=90)
     return p
 
@@ -1028,6 +1029,11 @@ def checks(parts):
         wrap_edge = abs(py) - r_post - STR_D[a]
         gap = wrap_edge - (abs(sy_at) + STR_D[b] / 2)
         add(gap >= 1.0, f"{'EADG'[b]} teli {'EADG'[a]} burgusunun sargısını {gap:.1f} mm ile geçiyor")
+    walls = []
+    for n in DOT_FRETS + [12]:
+        walls.append(min(abs(dot_x(n) - FX[n - 1]), abs(dot_x(n) - FX[n])) - DOWEL_HOLE / 2 - FRET_SLOT_DRAWN / 2)
+    walls.append(COMB_X - NUT - FRET_SLOT_DRAWN / 2)
+    add(min(walls) >= 2.0, f"klavyede delik ile perde yuvası arası en az {min(walls):.1f} mm tahta")
     zs = 6 * T + FRET_H + 2 * ACTION
     drop = zs - (5 * T + 3 * TA)
     ang = math.degrees(math.atan2(drop, 14))
@@ -1064,17 +1070,25 @@ def report(sheets, parts, results):
         L.append("")
         L.append("| Parça | Adet | Ne için | Yüz |")
         L.append("|---|---|---|---|")
+        counts, order = {}, []
         for part, x, y, rot in sh.items:
-            face = "kazıma yüzü yukarı = gitarın ARKASI" if part.face == "back" else "kazıma yüzü yukarı = ön/üst"
-            if part.material != "ply":
-                face = "—" if part.face == "front" else "yazı alt yüzde kalır"
-            L.append(f"| {part.name} | {part.qty} | {part.note} | {face} |")
+            if part.name not in counts:
+                order.append(part)
+            counts[part.name] = counts.get(part.name, 0) + 1
+        for part in order:
+            face = "—"
+            if part.etch or part.texts:
+                if part.material == "ply":
+                    face = "kazıma yüzü yukarı = gitarın ARKASI" if part.face == "back" else "kazıma yüzü yukarı = ön"
+                elif part.face == "back":
+                    face = "yazı alt yüzde kalır"
+            L.append(f"| {part.name} | {counts[part.name]} | {part.note} | {face} |")
         L.append("")
     zs = 6 * T + FRET_H + 2 * ACTION
     L += ["## Sayılar", "",
           f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {2 * T:.1f} mm.",
           f"- Sap çubukları: **2 × {ROD_X1 - ROD_X0 - 1:.0f} mm** kes (kanal {ROD_X1 - ROD_X0:.0f} mm), çap {ROD} mm, merkezleri sap ekseninden ±{ROD_Y:g} mm.",
-          f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm; klavye noktası 7 × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Kavela şablonu bu boyları verir.",
+          f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm; klavye noktası {len(DOT_FRETS)} × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Kavela şablonu bu boyları verir.",
           f"- Eşik yüksekliği (aksiyon {ACTION:.2f} mm için): {saddle_height() + 0.6:.2f} mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.",
           f"- Tel altı yüksekliği eşikte {zs:.1f} mm (gövde üstünden {zs - 5 * T:.1f} mm).",
           f"- Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).",

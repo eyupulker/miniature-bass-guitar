@@ -28,12 +28,12 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 | Parça | Adet | Ne için | Yüz |
 |---|---|---|---|
-| A | 1 | ön katman: gövde + sap + kafa, tek parça | kazıma yüzü yukarı = ön/üst |
+| A | 1 | ön katman: gövde + sap + kafa, tek parça | kazıma yüzü yukarı = ön |
 | B | 1 | ikinci katman: sap arkası, yüzü ARKAYA bakar | kazıma yüzü yukarı = gitarın ARKASI |
-| 3 | 1 | gövde katmanı 3, yazılı yüz öne (sapa) bakar | kazıma yüzü yukarı = ön/üst |
-| klavye | 1 | klavye: 21 perde yuvası, tarak yuvası, 9 nokta | kazıma yüzü yukarı = ön/üst |
-| takoz1 | 1 | perdeli klavyeyi yapıştırma takozu (perde yuvalı) | kazıma yüzü yukarı = ön/üst |
-| takoz2 | 1 | perdeli klavyeyi yapıştırma takozu (düz) | kazıma yüzü yukarı = ön/üst |
+| 3 | 1 | gövde katmanı 3, yazılı yüz öne (sapa) bakar | kazıma yüzü yukarı = ön |
+| klavye | 1 | klavye: 21 perde yuvası, tarak yuvası, 9 nokta | — |
+| takoz1 | 1 | perdeli klavyeyi yapıştırma takozu (perde yuvalı) | kazıma yüzü yukarı = ön |
+| takoz2 | 1 | perdeli klavyeyi yapıştırma takozu (düz) | kazıma yüzü yukarı = ön |
 
 ### `11-kontrplak-2` · Kontrplak levha 2 (80 × 75 cm, damar yatay)
 
@@ -42,25 +42,21 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | Parça | Adet | Ne için | Yüz |
 |---|---|---|---|
 | 1 | 1 | arka katman, kazıma yüzü ARKAYA bakar | kazıma yüzü yukarı = gitarın ARKASI |
-| 2 | 1 | gövde katmanı 2, yazılı yüz öne (sapa) bakar | kazıma yüzü yukarı = ön/üst |
-| köprü-şablonu | 1 | köprüyü ortalar; çentik klavyenin ucuna oturur | kazıma yüzü yukarı = ön/üst |
-| jak-kılavuzu-1 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | kazıma yüzü yukarı = ön/üst |
-| jak-kılavuzu-2 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | kazıma yüzü yukarı = ön/üst |
-| jak-kılavuzu-4 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | kazıma yüzü yukarı = ön/üst |
-| düğme-deliği-kılavuzu | 1 | SONRA: elektronikle. Pencere köprü tarafı manyetik kapağına oturur | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-1 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-1 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-2 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-2 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
-| jak-kılavuzu-3a | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | kazıma yüzü yukarı = ön/üst |
-| jak-kılavuzu-3b | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | kazıma yüzü yukarı = ön/üst |
-| kavela-şablonu-alt | 1 | kavela kesme şablonu, dolu taban | kazıma yüzü yukarı = ön/üst |
-| kavela-şablonu-orta | 1 | 4 delik | kazıma yüzü yukarı = ön/üst |
-| kavela-şablonu-üst | 1 | soldaki 2 delik: 2 kat derin | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-3 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-3 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-4 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
-| zımpara-takozu-4 | 2 | ikişer kat yapıştır | kazıma yüzü yukarı = ön/üst |
+| 2 | 1 | gövde katmanı 2, yazılı yüz öne (sapa) bakar | kazıma yüzü yukarı = ön |
+| köprü-şablonu | 1 | köprüyü ortalar; çentik klavyenin ucuna oturur | kazıma yüzü yukarı = ön |
+| jak-kılavuzu-1 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-2 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-4 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| düğme-deliği-kılavuzu | 1 | SONRA: elektronikle. Pencere köprü tarafı manyetik kapağına oturur | kazıma yüzü yukarı = ön |
+| zımpara-takozu-1 | 2 | ikişer kat yapıştır | — |
+| zımpara-takozu-2 | 2 | ikişer kat yapıştır | — |
+| jak-kılavuzu-3a | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-3b | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| kavela-şablonu-alt | 1 | kavela kesme şablonu, dolu taban | kazıma yüzü yukarı = ön |
+| kavela-şablonu-orta | 1 | soldaki 2 delik (alt → orta → üst) | — |
+| kavela-şablonu-üst | 1 | 4 delik: soldakiler 2 kat (12 mm), sağdakiler 1 kat (6 mm) derin | — |
+| zımpara-takozu-3 | 2 | ikişer kat yapıştır | — |
+| zımpara-takozu-4 | 2 | ikişer kat yapıştır | — |
 
 ### `00-deneme-kontrplak` · DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)
 
@@ -68,14 +64,14 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 | Parça | Adet | Ne için | Yüz |
 |---|---|---|---|
-| deneme-kartı | 1 | kerf (düşen 20 mm kare), perde yuvası, kavela, çubuk ve kazıma denemesi | kazıma yüzü yukarı = ön/üst |
+| deneme-kartı | 1 | kerf (düşen 20 mm kare), perde yuvası, kavela, çubuk ve kazıma denemesi | kazıma yüzü yukarı = ön |
 | mini-gövde-1 | 1 | boya ve yuvarlatma denemesi, 5 kat | kazıma yüzü yukarı = gitarın ARKASI |
-| mini-gövde-2 | 1 | boya ve yuvarlatma denemesi, 5 kat | kazıma yüzü yukarı = ön/üst |
-| mini-gövde-3 | 1 | boya ve yuvarlatma denemesi, 5 kat | kazıma yüzü yukarı = ön/üst |
-| mini-gövde-4 | 1 | boya ve yuvarlatma denemesi, 5 kat | kazıma yüzü yukarı = ön/üst |
-| mini-gövde-5 | 1 | boya ve yuvarlatma denemesi, 5 kat | kazıma yüzü yukarı = ön/üst |
-| deneme-sap-klavye | 1 | 10 cm sap örneği, klavye | kazıma yüzü yukarı = ön/üst |
-| deneme-sap-A | 1 | 10 cm sap örneği, A katmanı | kazıma yüzü yukarı = ön/üst |
+| mini-gövde-2 | 1 | boya ve yuvarlatma denemesi, 5 kat | — |
+| mini-gövde-3 | 1 | boya ve yuvarlatma denemesi, 5 kat | — |
+| mini-gövde-4 | 1 | boya ve yuvarlatma denemesi, 5 kat | — |
+| mini-gövde-5 | 1 | boya ve yuvarlatma denemesi, 5 kat | kazıma yüzü yukarı = ön |
+| deneme-sap-klavye | 1 | 10 cm sap örneği, klavye | — |
+| deneme-sap-A | 1 | 10 cm sap örneği, A katmanı | — |
 | deneme-sap-B | 1 | 10 cm sap örneği, B katmanı (yüzü arkaya) | kazıma yüzü yukarı = gitarın ARKASI |
 
 ### `20-pleksi` · Pleksi 3 mm siyah döküm (50 × 35 cm)
@@ -88,16 +84,16 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | R6 | 1 | 6 mm yuvarlatma mastarı | — |
 | R3 | 1 | 3 mm yuvarlatma mastarı | — |
 | köprü-taban | 1 | köprü alt plakası; telin kablosu için yarık | yazı alt yüzde kalır |
-| köprü-K-4 | 1 | düğüm katı, eğim -4 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-T-4 | 1 | üst kat, eğim -4 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-K-2 | 1 | düğüm katı, eğim -2 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-T-2 | 1 | üst kat, eğim -2 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-K0 | 1 | düğüm katı, eğim +0 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-T0 | 1 | üst kat, eğim +0 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-K+2 | 1 | düğüm katı, eğim +2 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-T+2 | 1 | üst kat, eğim +2 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-K+4 | 1 | düğüm katı, eğim +4 mm (E ucu geride) | yazı alt yüzde kalır |
-| köprü-T+4 | 1 | üst kat, eğim +4 mm (E ucu geride) | yazı alt yüzde kalır |
+| köprü-K-4 | 1 | düğüm katı, eğim -4 mm (G ucu 4 mm geride) | yazı alt yüzde kalır |
+| köprü-T-4 | 1 | üst kat, eğim -4 mm (G ucu 4 mm geride) | yazı alt yüzde kalır |
+| köprü-K-2 | 1 | düğüm katı, eğim -2 mm (G ucu 2 mm geride) | yazı alt yüzde kalır |
+| köprü-T-2 | 1 | üst kat, eğim -2 mm (G ucu 2 mm geride) | yazı alt yüzde kalır |
+| köprü-K0 | 1 | düğüm katı, düz | yazı alt yüzde kalır |
+| köprü-T0 | 1 | üst kat, düz | yazı alt yüzde kalır |
+| köprü-K+2 | 1 | düğüm katı, eğim +2 mm (E ucu 2 mm geride) | yazı alt yüzde kalır |
+| köprü-T+2 | 1 | üst kat, eğim +2 mm (E ucu 2 mm geride) | yazı alt yüzde kalır |
+| köprü-K+4 | 1 | düğüm katı, eğim +4 mm (E ucu 4 mm geride) | yazı alt yüzde kalır |
+| köprü-T+4 | 1 | üst kat, eğim +4 mm (E ucu 4 mm geride) | yazı alt yüzde kalır |
 | N3 | 1 | sap mastarı, 3. perdede | — |
 | N7 | 1 | sap mastarı, 7. perdede | — |
 | N12 | 1 | sap mastarı, 12. perdede | — |
@@ -137,11 +133,11 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 - Kontrplak 6.00 mm → gövde 30.0 mm, sap derinliği 18.0 mm (klavye dahil, perdesiz), kafa 12.0 mm.
 - Sap çubukları: **2 × 358 mm** kes (kanal 359 mm), çap 6.0 mm, merkezleri sap ekseninden ±11 mm.
-- Kavela: gövde pimi 3 × 29 mm; klavye noktası 7 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Kavela şablonu bu boyları verir.
+- Kavela: gövde pimi 3 × 29 mm; klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Kavela şablonu bu boyları verir.
 - Eşik yüksekliği (aksiyon 3.00 mm için): 10.90 mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.
 - Tel altı yüksekliği eşikte 43.3 mm (gövde üstünden 13.3 mm).
 - Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).
-- Klavye 362 mm, sıfır perde ile tarak yuvası arası 2.5 mm.
+- Klavye 363 mm, sıfır perde ile tarak yuvası arası 3.5 mm.
 
 ### Perde boyları (yuva boyu = perde teli boyu)
 
@@ -190,6 +186,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 - ✅ resim alanı B: 39.4 cm², kapaklara 20.8 mm, yuvarlatma çizgisinin içinde
 - ✅ A teli E burgusunun sargısını 2.9 mm ile geçiyor
 - ✅ D teli G burgusunun sargısını 3.1 mm ile geçiyor
+- ✅ klavyede delik ile perde yuvası arası en az 2.5 mm tahta
 - ✅ köprüde telin arkaya kırılma açısı ~17° (piezo için ≥15°)
 - ✅ tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda (tel sıfır perdeye bastırır)
 - ✅ en kısa eşik yuvadan 3.9 mm çıkıyor
