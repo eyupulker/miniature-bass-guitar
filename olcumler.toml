@@ -1,0 +1,60 @@
+# Ölçümler ve ayarlar: kesim dosyaları buradan üretiliyor.
+#
+# Kumpasla ölçtüğün değeri yaz, o bölümde "olculdu = true" yap.
+# "olculdu = false" kalan bölümler tahmindir; rapor (cut/RAPOR.md) bunları en üstte listeler.
+# Değiştirdikten sonra:  .venv/bin/python tools/cutfiles.py
+# (ya da sayıları bana yaz, ben girerim.)
+
+el = "sol"        # "sol" = solak (şu anki karar), "sag" = sağ elle
+isim = ""         # kafadaki isim; boş kalırsa isim şablonu üretilmez
+
+[kontrplak]
+olculdu = false
+kalinlik = 6.0    # mm. 3 yerden ölç, EN İNCE değeri yaz.
+
+[pleksi]
+olculdu = false
+kalinlik = 3.0    # mm
+
+[lazer_kontrplak]
+# Deneme kartından (cut/00-deneme-kontrplak.svg):
+olculdu = false
+kare = 20.0               # 20 mm'lik kare parçanın ölçülen kenarı. kerf = 20 - kare (çizimde 20.0 = bilinmiyor, 0.2 varsayılır)
+perde_yuvasi = 0.30       # perde teli sıkı oturan yuvanın ÇİZİM değeri (kartta yazan sayı)
+kavela_deligi = 5.80      # kavelanın sıkı oturduğu deliğin ÇİZİM değeri
+cubuk_kanali = 5.90       # çubuğun hafif zorla girdiği kanalın ÇİZİM değeri
+
+[lazer_pleksi]
+# Deneme kartından (cut/00-deneme-pleksi.svg):
+olculdu = false
+kare = 20.0               # 20 mm'lik pleksi karenin ölçülen kenarı (20.0 = bilinmiyor, 0.15 varsayılır)
+esik_yuvasi = 2.90        # deneme eşiğinin oynamadan oturduğu yuvanın ÇİZİM değeri
+vida_deligi = 3.60        # 3,5 mm vidanın rahat geçtiği deliğin ÇİZİM değeri
+tel_payi = 0.20           # tarak yuvası: tel çapına eklenen pay (kartta seçilen)
+
+[teller]
+olculdu = false
+cap = [3.2, 2.8, 2.4, 2.0]   # mm, sırasıyla E A D G
+uc = 6.0                      # telin ucundaki düğüm ya da topun çapı, mm
+
+[perde_teli]
+olculdu = false
+tac_yuksekligi = 1.3      # tacın klavyeden yüksekliği, mm
+tac_genisligi = 2.5       # tacın genişliği, mm
+
+[cubuk]
+olculdu = false
+cap = 6.0                 # sap çubuğunun çapı, mm
+
+[kavela]
+olculdu = false
+cap = 6.0                 # mm
+
+[burgu]
+olculdu = false
+burc_capi = 0.0           # ön yüzdeki burcun (halkanın) dış çapı. 0 = bilinmiyor: 3 mm öncü delik kesilir
+agirlik = 0               # bir burgunun ağırlığı, gram (denge hesabı için). 0 = bilinmiyor
+
+[ayar]
+aksiyon_12 = 3.0          # 12. perdede perde ile tel altı arası, mm (eşik seti bunun çevresinde)
+piezo = 0.0               # eşik altındaki piezo şerit kalınlığı. Elektronik yokken 0.

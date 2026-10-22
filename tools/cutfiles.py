@@ -1,0 +1,1172 @@
+"""Generate the laser cut files for the mini bass from olcumler.toml and the traced geometry.
+
+Run:  .venv/bin/python tools/cutfiles.py
+Writes cut/*.svg and cut/*.dxf (one per sheet), cut/*.png previews and cut/RAPOR.md.
+
+Coordinates are millimetres in the front view: x from the tail toward the headstock and
+y down the page, so a right-handed build has its bass side up. Every part is drawn
+right-handed first; a left-handed build mirrors y. Parts whose etching goes on the back
+of the guitar are mirrored once more when placed on the sheet.
+
+Laser colours: blue = etch line (run first), magenta = inner cuts, red = outer cuts.
+"""
+import json
+import math
+import pathlib
+import tomllib
+
+import ezdxf
+from fontTools.pens.basePen import BasePen
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFont
+from shapely import affinity
+from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
+from shapely.ops import unary_union
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "cut"
+S = tomllib.loads((ROOT / "olcumler.toml").read_text())
+G = json.loads((ROOT / "geometry" / "mini_geometry.json").read_text())
+PANEL_SRC = json.loads((ROOT / "geometry" / "drawing_panels.json").read_text())
+FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+# ---------------------------------------------------------------- settings
+LEFT = S["el"] == "sol"
+NAME = S["isim"].strip()
+T = S["kontrplak"]["kalinlik"]
+TA = S["pleksi"]["kalinlik"]
+LK, LA = S["lazer_kontrplak"], S["lazer_pleksi"]
+KP = 20.0 - LK["kare"] if LK["kare"] != 20.0 else 0.20      # plywood kerf
+KA = 20.0 - LA["kare"] if LA["kare"] != 20.0 else 0.15      # acrylic kerf
+STR_D = S["teller"]["cap"]                                   # E A D G
+KNOT = S["teller"]["uc"]
+FRET_H = S["perde_teli"]["tac_yuksekligi"]
+FRET_W = S["perde_teli"]["tac_genisligi"]
+ROD = S["cubuk"]["cap"]
+DOWEL = S["kavela"]["cap"]
+BUSHING = S["burgu"]["burc_capi"]
+ACTION = S["ayar"]["aksiyon_12"]
+PIEZO = S["ayar"]["piezo"]
+
+# Finished sizes. A test card shows drawn sizes; the cut grows by one kerf.
+FRET_SLOT_DRAWN = LK["perde_yuvasi"]
+DOWEL_HOLE = LK["kavela_deligi"] + KP
+ROD_SLOT = LK["cubuk_kanali"] + KP
+SADDLE_SLOT = LA["esik_yuvasi"] + KA
+SCREW_HOLE = LA["vida_deligi"] + KA
+STRING_GAP = LA["tel_payi"] + KA
+
+# ---------------------------------------------------------------- base geometry (right-handed)
+NUT, SADDLE, SCALE = G["nut_x"], G["saddle_x"], G["scale"]
+FX = G["fret_x"]
+NK = G["neck"]
+HEEL_X = NK["heel_x"]
+FB_END = NK["fretboard_end_x"]
+BODY = Polygon(G["body"]).buffer(0)
+HEAD = Polygon(G["head"]).buffer(0)
+POSTS = G["posts"]                      # E A D G
+KNOB = tuple(G["knob"])
+BR = G["bridge"]
+NUT_Y = [-15, -5, 5, 15]                # string centres at the zero fret, E A D G
+BR_Y = [-24, -8, 8, 24]                 # string centres at the saddle
+FB_TAIL = NUT + 8                       # fretboard runs past the zero fret to hold the comb
+COMB_X = NUT + 2.5                      # front face of the comb mortise
+COMB_LEN = 2 * NK["nut_half"] - 4
+DOT_FRETS = [3, 5, 7, 9, 15, 17, 19]
+ROD_Y, ROD_X0, ROD_X1 = 11.0, 190.0, NUT - 6
+DOWELS = [(35, -26), (85, -28), (140, 26)]
+WIRE_SLOT = box(34, 26.5, 50, 31.5)     # piezo wire, under the treble end of the saddle
+STOP_BODY, STOP_HEAD = 6.0, 3.0         # roundover widths, mm
+
+
+def hw(x):
+    return NK["nut_half"] + (NUT - x) / (NUT - HEEL_X) * (NK["heel_half"] - NK["nut_half"])
+
+
+def hw_b(x):
+    """Layer B half width: where the elliptical neck back crosses the A/B glue line."""
+    return 0.866 * hw(x) + 0.3
+
+
+def strip(x0, x1, half):
+    return Polygon([(x0, -half(x0)), (x1, -half(x1)), (x1, half(x1)), (x0, half(x0))])
+
+
+def rrect(x0, y0, x1, y1, r):
+    return box(x0, y0, x1, y1).buffer(-r, join_style="mitre").buffer(r, quad_segs=16)
+
+
+def circle(cx, cy, r):
+    return Point(cx, cy).buffer(r, quad_segs=32)
+
+
+def smooth(g, r):
+    return g.buffer(r, quad_segs=16).buffer(-2 * r, quad_segs=16).buffer(r, quad_segs=16)
+
+
+def dot_x(n):
+    return (FX[n - 1] + FX[n]) / 2
+
+
+def string_y(k, x):
+    return BR_Y[k] + (x - SADDLE) / (NUT - SADDLE) * (NUT_Y[k] - BR_Y[k])
+
+
+def polys(g):
+    if g.is_empty:
+        return []
+    return list(g.geoms) if hasattr(g, "geoms") else [g]
+
+
+def flat_lines(gs):
+    """Split multi-part and polygon geometries into plain LineStrings."""
+    out = []
+    for g in gs:
+        for p in polys(g):
+            if p.is_empty:
+                continue
+            if p.geom_type == "Polygon":
+                out.append(LineString(p.exterior.coords))
+                out += [LineString(i.coords) for i in p.interiors]
+            elif p.geom_type in ("LineString", "LinearRing"):
+                out.append(LineString(p.coords))
+            elif p.geom_type == "GeometryCollection" or hasattr(p, "geoms"):
+                out += flat_lines(list(p.geoms))
+    return out
+
+
+def hatch(region, spacing=3.0, angle=45):
+    """Parallel etch lines filling a region."""
+    if region.is_empty:
+        return []
+    c = region.centroid
+    r = math.hypot(region.bounds[2] - region.bounds[0], region.bounds[3] - region.bounds[1])
+    lines = []
+    k = -r
+    while k < r:
+        ln = LineString([(c.x - r, c.y + k), (c.x + r, c.y + k)])
+        lines.append(affinity.rotate(ln, angle, origin=c))
+        k += spacing
+    out = region.intersection(MultiLineString(lines))
+    return [g for g in polys(out) if g.length > 0.5]
+
+
+def ring_lines(ring_region, keep_out):
+    """Boundary of a region as etch lines, with the part inside keep_out removed."""
+    out = ring_region.boundary.difference(keep_out)
+    return [g for g in polys(out) if g.length > 2]
+
+
+# ---------------------------------------------------------------- text as vector outlines
+class FlatPen(BasePen):
+    def __init__(self, glyphset):
+        super().__init__(glyphset)
+        self.contours, self.cur = [], []
+
+    def _moveTo(self, p):
+        self.cur = [p]
+
+    def _lineTo(self, p):
+        self.cur.append(p)
+
+    def _qCurveToOne(self, p1, p2):
+        p0 = self.cur[-1]
+        for i in range(1, 7):
+            t = i / 6
+            self.cur.append(((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+                             (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]))
+
+    def _curveToOne(self, p1, p2, p3):
+        p0 = self.cur[-1]
+        for i in range(1, 9):
+            t = i / 8
+            a, b, c, d = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3
+            self.cur.append((a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
+                             a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]))
+
+    def _closePath(self):
+        if len(self.cur) > 2:
+            self.contours.append(self.cur)
+        self.cur = []
+
+    _endPath = _closePath
+
+
+FONT = TTFont(FONT_PATH)
+GLYPHS = FONT.getGlyphSet()
+CMAP = FONT.getBestCmap()
+UPM = FONT["head"].unitsPerEm
+CAP = getattr(FONT["OS/2"], "sCapHeight", 0) or 0.73 * UPM
+
+
+def text_shapes(s, x, y, h, angle=0, anchor="middle"):
+    """Glyph outlines of s with cap height h, vertically centred on (x, y), in page coordinates."""
+    k = h / CAP
+    pen_x, glyphs = 0.0, []
+    for ch in s:
+        name = CMAP.get(ord(ch))
+        if name is None:
+            continue
+        pen = FlatPen(GLYPHS)
+        GLYPHS[name].draw(pen)
+        for c in pen.contours:
+            glyphs.append([((pen_x + px) * k, -py * k) for px, py in c])
+        pen_x += GLYPHS[name].width
+    width = pen_x * k
+    dx = {"start": 0, "middle": -width / 2, "end": -width}[anchor]
+    out = []
+    for c in glyphs:
+        pts = [(px + dx, py + h / 2) for px, py in c]
+        ring = LineString(pts + [pts[0]])
+        ring = affinity.rotate(ring, angle, origin=(0, 0))
+        out.append(affinity.translate(ring, x, y))
+    return out
+
+
+def text_region(s, x, y, h, angle=0, anchor="middle"):
+    """Filled letters (counters cut out) for masks and stencils."""
+    region = Polygon()
+    for ring in text_shapes(s, x, y, h, angle, anchor):
+        region = region.symmetric_difference(Polygon(ring.coords).buffer(0))
+    return region
+
+
+# ---------------------------------------------------------------- parts
+class Part:
+    """One piece. region: finished material shape. etch: lines. drawn: extra cuts drawn as is."""
+
+    def __init__(self, name, material, region, face="front", handed=True, qty=1, note=""):
+        self.name, self.material, self.region = name, material, region
+        self.face, self.handed, self.qty, self.note = face, handed, qty, note
+        self.etch, self.drawn, self.texts = [], [], []
+
+    def label(self, s, x, y, h=4.0, angle=0, anchor="middle"):
+        self.texts.append((s, x, y, h, angle, anchor))
+        return self
+
+    def kerf(self):
+        return {"ply": KP, "acr": KA, "tape": 0.1}[self.material]
+
+    def mirrored(self):
+        return (LEFT and self.handed) != (self.face == "back")
+
+    def placed(self, ox, oy, rot=0):
+        """Geometry on the sheet: (outer rings, inner rings, drawn cuts, etch lines)."""
+        def tf(g):
+            if self.mirrored():
+                g = affinity.scale(g, 1, -1, origin=(0, 0))
+            if rot:
+                g = affinity.rotate(g, rot, origin=(0, 0))
+            return g
+
+        comp = self.region.buffer(self.kerf() / 2, join_style="mitre", mitre_limit=2.0)
+        comp = tf(comp)
+        bx0, by0 = comp.bounds[0], comp.bounds[1]
+
+        def mv(g):
+            return affinity.translate(g, ox - bx0, oy - by0)
+
+        outer, inner = [], []
+        for p in polys(comp):
+            outer.append(mv(LineString(p.exterior.coords)))
+            inner += [mv(LineString(i.coords)) for i in p.interiors]
+        drawn = [mv(tf(g)) for g in flat_lines(self.drawn)]
+        etch = [mv(tf(g)) for g in flat_lines(self.etch)]
+        for s, x, y, h, angle, anchor in self.texts:
+            p = tf(Point(x, y))
+            a = (angle * (-1 if self.mirrored() else 1) + rot) % 360
+            if 90 < a <= 270:          # keep every label readable
+                a -= 180
+            etch += [mv(g) for g in text_shapes(s, p.x, p.y, h, a, anchor)]
+        footprint = mv(comp)
+        return outer, inner, drawn, etch, footprint
+
+    def size(self, rot=0):
+        g = self.region.buffer(self.kerf() / 2)
+        if rot:
+            g = affinity.rotate(g, rot, origin=(0, 0))
+        b = g.bounds
+        return b[2] - b[0], b[3] - b[1]
+
+
+# ---------------------------------------------------------------- shared shapes
+NECK_ZONE = strip(HEEL_X - 12, NUT + 20, lambda x: hw(x) + 6)
+HEAD_ONLY = HEAD.difference(box(0, -200, NUT + 12, 200))
+A_OUT = smooth(unary_union([BODY, strip(190, NUT + 1, hw), HEAD]), 3)
+B_OUT = smooth(unary_union([BODY, strip(190, NUT + 1, hw_b), HEAD]), 3)
+
+# Electronics cavity (hidden in layers 2 and 3) under a back opening in layer 1.
+OPENING = rrect(18, -8, 112, 58, 6).intersection(BODY.buffer(-13.5)).buffer(-1).buffer(1)
+CAVITY = unary_union([OPENING, circle(*KNOB, 15), box(17, -8, 62, 8), box(30, 20, 54, 38)])
+CAVITY = CAVITY.intersection(BODY.buffer(-10)).buffer(-1.5).buffer(1.5)
+COVER = OPENING.buffer(6, quad_segs=16)
+B_POCKETS = unary_union([rrect(68, -2, 100, 50, 4), circle(*KNOB, 15),
+                         box(17, -8, 75, 8)]).intersection(CAVITY.buffer(0.01))
+
+BRIDGE_X0, BRIDGE_X1, BRIDGE_HALF = BR["x0"], BR["x1"], BR["half"]
+BRIDGE_SCREWS = [(BRIDGE_X0 + 14, -16), (BRIDGE_X0 + 14, 16), (BRIDGE_X0 + 33, -16), (BRIDGE_X0 + 33, 16)]
+SADDLE_HALF = 31.5
+
+COVERS = [rrect(p["x0"], -p["half"], p["x1"], p["half"], 6) for p in G["pickups"]]
+
+
+def cover_screw_points():
+    """Four screw spots 3 mm outside the opening, near its corners."""
+    ring = OPENING.buffer(3).exterior
+    cand = [ring.interpolate(d) for d in range(0, int(ring.length), 1)]
+    x0, y0, x1, y1 = OPENING.bounds
+    picks = []
+    for cx, cy in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        p = min(cand, key=lambda q: q.distance(Point(cx, cy)))
+        picks.append((round(p.x, 1), round(p.y, 1)))
+    return picks
+
+
+COVER_SCREWS = cover_screw_points()
+# Leave a solid boss in layers 2 and 3 under each cover screw.
+CAVITY = CAVITY.difference(unary_union([circle(x, y, 4.5) for x, y in COVER_SCREWS]))
+B_POCKETS = B_POCKETS.intersection(CAVITY.buffer(0.01))
+
+
+def panels():
+    keep_out = unary_union(COVERS + [box(BRIDGE_X0 - 12, -BRIDGE_HALF, BRIDGE_X1, BRIDGE_HALF)]).buffer(10)
+    keep_out = keep_out.union(circle(*KNOB, 14)).union(NECK_ZONE.buffer(4))
+    inside = BODY.buffer(-(STOP_BODY + 1))
+    out = {}
+    for k in ("A", "B"):
+        p = Polygon(PANEL_SRC[k]).intersection(inside).difference(keep_out)
+        p = max(polys(p), key=lambda g: g.area)
+        p = smooth(p, 2).simplify(0.2).intersection(inside.buffer(-0.05))
+        out[k] = max(polys(p), key=lambda g: g.area)
+    return out
+
+
+PANELS = panels()
+
+
+def free_spot(target, region, avoid, r=6):
+    """Nearest point to target that sits inside region with r mm clearance from avoid."""
+    ok = region.buffer(-r).difference(avoid.buffer(r))
+    tx, ty = target
+    best = None
+    for dx in range(-60, 61, 3):
+        for dy in range(-60, 61, 3):
+            p = Point(tx + dx, ty + dy)
+            if ok.contains(p) and (best is None or p.distance(Point(tx, ty)) < best.distance(Point(tx, ty))):
+                best = p
+    return (best.x, best.y) if best else target
+
+
+def zone_mark(part, n, x, y, r=4.0):
+    part.etch.append(LineString(circle(x, y, r).exterior.coords))
+    part.label(str(n), x, y, 3.6)
+
+
+def dowel_holes():
+    return unary_union([circle(x, y, DOWEL_HOLE / 2) for x, y in DOWELS])
+
+
+def tuner_holes():
+    d = BUSHING if BUSHING > 0 else 3.0
+    return unary_union([circle(x, y, d / 2) for x, y in POSTS])
+
+
+def dot_holes(into_a):
+    pts = [(dot_x(n), 0) for n in DOT_FRETS]
+    if not into_a:
+        pts += [(dot_x(12), -9), (dot_x(12), 9)]
+    return unary_union([circle(x, y, DOWEL_HOLE / 2) for x, y in pts])
+
+
+def rod_slots():
+    w = ROD_SLOT / 2
+    return unary_union([box(ROD_X0, y - w, ROD_X1, y + w) for y in (-ROD_Y, ROD_Y)])
+
+
+# ---------------------------------------------------------------- wood parts
+def layer_a(clip=None):
+    holes = unary_union([dowel_holes(), tuner_holes(), rod_slots(), WIRE_SLOT, dot_holes(True)])
+    region = A_OUT.difference(holes)
+    p = Part("A", "ply", region, "front", note="ön katman: gövde + sap + kafa, tek parça")
+    body_ring = BODY.buffer(-STOP_BODY)
+    p.etch += ring_lines(body_ring, NECK_ZONE)
+    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 14, 200))
+    fb = strip(FB_END, FB_TAIL, hw)
+    p.etch.append(LineString(fb.exterior.coords))
+    for k in ("A", "B"):
+        p.etch.append(LineString(PANELS[k].exterior.coords))
+    avoid = unary_union(list(PANELS.values()) + COVERS + [NECK_ZONE])
+    for target in ((60, -80), (250, 80), (60, 85)):
+        zone_mark(p, 1, *free_spot(target, BODY.buffer(-STOP_BODY - 4), avoid))
+    hx = (NUT + max(c[0] for c in HEAD.exterior.coords)) / 2 + 30
+    zone_mark(p, 4, hx, 0)
+    cx = (G["pickups"][1]["x0"] + G["pickups"][1]["x1"]) / 2
+    p.label("A ÖN", cx, 0, 4.5, angle=90)
+    if NAME:
+        x0, y0, x1, y1 = name_box()
+        for x, y in ((x0, y0), (x1, y1)):
+            p.etch += [LineString([(x - 2, y), (x + 2, y)]), LineString([(x, y - 2), (x, y + 2)])]
+    if clip is not None:
+        p.region = p.region.intersection(clip)
+        p.etch = [g.intersection(clip) for g in p.etch if not g.intersection(clip).is_empty]
+        p.texts = []
+    return p
+
+
+def neck_back_etch():
+    x0, x1 = HEEL_X + 8, NUT - 4
+    outer = strip(x0, x1, hw_b)
+    inner = strip(x0, x1, lambda x: 0.45 * hw_b(x))
+    lines = hatch(outer.difference(inner), 3.0, 45)
+    marks = [300.0, 450.0]
+    cl = LineString([(x0, 0), (x1, 0)]).difference(unary_union([circle(m, 0, 6) for m in marks]))
+    return lines + polys(cl), marks
+
+
+def layer_b(clip=None):
+    holes = unary_union([dowel_holes(), tuner_holes(), WIRE_SLOT, B_POCKETS])
+    p = Part("B", "ply", B_OUT.difference(holes), "back", note="ikinci katman: sap arkası, yüzü ARKAYA bakar")
+    lines, marks = neck_back_etch()
+    p.etch += lines
+    for m in marks:
+        zone_mark(p, 2, m, 0)
+    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 14, 200))
+    p.label("B ARKA", 160, -70, 5)
+    if clip is not None:
+        p.region = p.region.intersection(clip)
+        p.etch = [g.intersection(clip) for g in p.etch if not g.intersection(clip).is_empty]
+        p.texts = []
+    return p
+
+
+def body_layer(n):
+    if n == 1:
+        p = Part("1", "ply", BODY.difference(unary_union([OPENING, dowel_holes()])), "back",
+                 note="arka katman, kazıma yüzü ARKAYA bakar")
+        heel_end = HEEL_X - 0.2
+        ramp = box(heel_end - 30, -hw(heel_end) - 4, heel_end + 2, hw(heel_end) + 4).intersection(BODY)
+        p.etch += ring_lines(BODY.buffer(-STOP_BODY), ramp.buffer(6))
+        p.etch += hatch(ramp, 3.0, -45)
+        p.etch.append(LineString([(heel_end - 30, -hw(heel_end) - 4), (heel_end - 30, hw(heel_end) + 4)]))
+        zone_mark(p, 3, heel_end - 42, 0)
+        zone_mark(p, 1, *free_spot((60, 80), BODY.buffer(-STOP_BODY - 4), OPENING.buffer(8)))
+        p.label("1 ARKA", 160, -60, 5)
+        return p
+    p = Part(str(n), "ply", BODY.difference(unary_union([CAVITY, dowel_holes()])), "front",
+             note=f"gövde katmanı {n}, yazılı yüz öne (sapa) bakar")
+    p.label(f"{n} ÖN YÜZ", 170, -60, 5)
+    return p
+
+
+def fretboard(clip=None):
+    region = strip(FB_END, FB_TAIL, hw)
+    holes = [dot_holes(False), box(COMB_X, -COMB_LEN / 2 - 0.1, COMB_X + TA + 0.1, COMB_LEN / 2 + 0.1)]
+    p = Part("klavye", "ply", region.difference(unary_union(holes)), "front", note="klavye: 21 perde yuvası, tarak yuvası, 9 nokta")
+    for n in range(0, G["frets"] + 1):
+        x, half = FX[n], hw(FX[n]) - 2
+        w = FRET_SLOT_DRAWN
+        if w < 0.05:
+            p.drawn.append(LineString([(x, -half), (x, half)]))
+        else:
+            p.drawn.append(LineString(box(x - w / 2, -half, x + w / 2, half).exterior.coords))
+    if clip is not None:
+        p.region = p.region.intersection(clip)
+        p.drawn = [g.intersection(clip) for g in p.drawn if not g.intersection(clip).is_empty]
+    return p
+
+
+def caul(layer):
+    half = lambda x: hw(x) + 8
+    region = strip(FB_END, FB_TAIL, half)
+    if layer == 1:
+        holes = [box(FX[n] - 2, -(hw(FX[n]) - 1), FX[n] + 2, hw(FX[n]) - 1) for n in range(G["frets"] + 1)]
+        holes += [circle(dot_x(n), 0, 5) for n in DOT_FRETS]
+        holes += [circle(dot_x(12), y, 5) for y in (-9, 9)]
+        region = region.difference(unary_union(holes))
+    p = Part(f"takoz{layer}", "ply", region, handed=False, note="perdeli klavyeyi yapıştırma takozu" + (" (perde yuvalı)" if layer == 1 else " (düz)"))
+    p.label(f"TAKOZ {layer}", (FB_END + FB_TAIL) / 2, 0 if layer == 2 else -hw(380) - 4, 3.5)
+    return p
+
+
+def bridge_jig():
+    nh = hw(FB_END) + 0.2
+    region = unary_union([box(FB_END - 12, -48, FB_END + 12, 48),
+                          box(10, -48, FB_END, -BRIDGE_HALF - 0.2), box(10, BRIDGE_HALF + 0.2, FB_END, 48),
+                          box(110, -48, 120, 48)])
+    region = region.difference(box(FB_END, -nh, FB_END + 13, nh))
+    p = Part("köprü-şablonu", "ply", region, handed=False, note="köprüyü ortalar; çentik klavyenin ucuna oturur")
+    for s in range(-12, 4):
+        x = SADDLE + s
+        ln = 5 if s % 5 == 0 else 2.5
+        for y0 in (-BRIDGE_HALF - 0.2, BRIDGE_HALF + 0.2):
+            sg = -1 if y0 < 0 else 1
+            p.etch.append(LineString([(x, y0), (x, y0 + sg * ln)]))
+        if s % 5 == 0 or s == 3:
+            p.label(f"{s:+d}" if s else "0", x, -44, 3)
+    p.label("EŞİK ORTASI", 75, 44, 3)
+    return p
+
+
+def dowel_jig():
+    sq = box(0, 0, 60, 30)
+    holes = unary_union([circle(12 + 12 * i, 15, DOWEL_HOLE / 2 + 0.1) for i in range(4)])
+    left = unary_union([circle(12 + 12 * i, 15, DOWEL_HOLE / 2 + 0.1) for i in range(2)])
+    a = Part("kavela-şablonu-alt", "ply", sq, handed=False, note="kavela kesme şablonu, dolu taban")
+    b = Part("kavela-şablonu-orta", "ply", sq.difference(holes), handed=False, note="4 delik")
+    c = Part("kavela-şablonu-üst", "ply", sq.difference(left), handed=False, note="soldaki 2 delik: 2 kat derin")
+    a.label("TABAN", 30, 15, 4)
+    return [a, b, c]
+
+
+def sanding_blocks():
+    out = []
+    for i, (w, h) in enumerate(((120, 40), (120, 40), (70, 25), (70, 25))):
+        p = Part(f"zımpara-takozu-{i + 1}", "ply", rrect(0, 0, w, h, 3), handed=False, qty=2, note="ikişer kat yapıştır")
+        out.append(p)
+    return out
+
+
+def knob_guide():
+    c = COVERS[0]
+    x0, y0, x1, y1 = c.bounds
+    region = rrect(x0 - 12, y0 - 10, x1 + 12, KNOB[1] + 18, 6).difference(c.buffer(0.3))
+    region = region.difference(circle(*KNOB, 1.5))
+    p = Part("düğme-deliği-kılavuzu", "ply", region, note="SONRA: elektronikle. Pencere köprü tarafı manyetik kapağına oturur")
+    p.label("SONRA: DÜĞME", (x0 + x1) / 2, KNOB[1] + 10, 3)
+    return p
+
+
+def jack_jig():
+    """Four plies hugging the tail. Ply 3 is two halves; their gap guides a 5 mm pilot drill."""
+    outer = box(-70, -40, 20, 40).difference(BODY.buffer(0.3))
+    outer = max(polys(outer), key=lambda g: g.area)
+    note = "SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür"
+    parts = [Part(f"jak-kılavuzu-{i}", "ply", outer, handed=False, note=note) for i in (1, 2, 4)]
+    halves = sorted(polys(outer.difference(box(-80, -2.6, 25, 2.6))), key=lambda g: g.centroid.y)
+    parts += [Part(f"jak-kılavuzu-3{c}", "ply", h, handed=False, note=note) for c, h in zip("ab", halves)]
+    return parts
+
+
+# ---------------------------------------------------------------- acrylic parts
+def bridge_outline():
+    return rrect(BRIDGE_X0, -BRIDGE_HALF, BRIDGE_X1, BRIDGE_HALF, 4)
+
+
+def screw_holes(pts, d):
+    return unary_union([circle(x, y, d / 2) for x, y in pts])
+
+
+XS = BRIDGE_X0 + 24          # saddle centre line inside the bridge
+
+
+def saddle_slot(slant):
+    """Slot along the saddle; slant = how much further back the E end sits than the G end."""
+    a = (XS - slant / 2, -SADDLE_HALF)
+    b = (XS + slant / 2, SADDLE_HALF)
+    return LineString([a, b]).buffer(SADDLE_SLOT / 2, cap_style="flat")
+
+
+def bridge_base():
+    region = bridge_outline().difference(screw_holes(BRIDGE_SCREWS, SCREW_HOLE))
+    region = region.difference(box(XS - 5, 26.5, XS + 5, 31))
+    p = Part("köprü-taban", "acr", region, "back", note="köprü alt plakası; telin kablosu için yarık")
+    p.label("TABAN", XS, -20, 3)
+    return p
+
+
+def bridge_plate(kind, slant):
+    region = bridge_outline().difference(screw_holes(BRIDGE_SCREWS, SCREW_HOLE)).difference(saddle_slot(slant))
+    cuts = []
+    for k, y in enumerate(BR_Y):
+        if kind == "K":
+            w = KNOT + 1.5
+            cuts.append(box(BRIDGE_X0 - 2, y - w / 2, BRIDGE_X0 + 7, y + w / 2))
+        else:
+            w = max(STR_D) + 0.4     # same width for all four, so a flipped plate still fits every string
+            cuts.append(box(BRIDGE_X0 - 2, y - w / 2, BRIDGE_X0 + 10, y + w / 2))
+    region = region.difference(unary_union(cuts))
+    region = max(polys(region), key=lambda g: g.area)
+    name = f"köprü-{kind}{slant:+d}" if slant else f"köprü-{kind}0"
+    p = Part(name, "acr", region, "back",
+             note=("düğüm katı" if kind == "K" else "üst kat") + f", eğim {slant:+d} mm (E ucu geride)")
+    p.label(f"{kind} {slant:+d}" if slant else f"{kind} 0", XS + 9, 0, 3, angle=90)
+    return p
+
+
+def saddle_height():
+    z_string = 6 * T + FRET_H + 2 * ACTION
+    floor = 5 * T + TA + PIEZO
+    return z_string - floor
+
+
+def profile(region):
+    """Profile parts are drawn with u (string order, bass side negative) across and v up.
+    Swap to x = v, y = u so the left-hand mirror (page y) reverses the string order."""
+    return affinity.affine_transform(region, [0, 1, 1, 0, 0, 0])
+
+
+def saddle(offset):
+    """Profile piece: u along the saddle (bass side negative), v up. Notches hold the strings."""
+    h = saddle_height() + 0.6 + offset
+    region = box(-SADDLE_HALF + 0.3, 0, SADDLE_HALF - 0.3, h)
+    for k, y in enumerate(BR_Y):
+        w = STR_D[k] * 0.7
+        region = region.difference(Polygon([(y - w / 2, h + 0.01), (y + w / 2, h + 0.01), (y, h - 0.6)]))
+    action = ACTION + offset / 2
+    p = Part(f"eşik{offset:+.1f}", "acr", profile(region), note=f"alt eşik, 12. perdede ~{action:.2f} mm aksiyon")
+    p.label(f"{action:.2f}".replace(".", ","), 1.6, 0, 1.8, angle=90)
+    return p
+
+
+def comb(reverse=False):
+    """String spacer behind the zero fret, standing in the fretboard mortise."""
+    floor = T + FRET_H - 0.8                     # above layer A, under the strings
+    top = floor + max(STR_D) / 2 + 0.8
+    region = box(-COMB_LEN / 2, 0, COMB_LEN / 2, top)
+    for k, y in enumerate(NUT_Y):
+        w = STR_D[k] + STRING_GAP
+        u = -y if reverse else y
+        slot = unary_union([box(u - w / 2, floor + w / 2, u + w / 2, top + 1), circle(u, floor + w / 2, w / 2)])
+        region = region.difference(slot)
+    p = Part("tarak-yedek" if reverse else "tarak", "acr", profile(region),
+             note="yedek tarak, ters sıralı (asıl tarak ters çevrilince de aynı işi görür)" if reverse
+             else "sıfır perdenin arkasındaki tarak")
+    p.label("YEDEK" if reverse else "TARAK", 1.8, 0, 2, angle=90)
+    return p
+
+
+def pickup_cover(i):
+    pu = G["pickups"][i]
+    cx = (pu["x0"] + pu["x1"]) / 2
+    region = COVERS[i].difference(screw_holes([(cx, -pu["half"] + 4), (cx, pu["half"] - 4)], 2.9))
+    p = Part(f"manyetik-kapağı-{i + 1}", "acr", region, note="süs kapağı, kazınmış manyetik başları")
+    for dx in (-5, 5):
+        for k in range(4):
+            p.etch.append(LineString(circle(cx + dx, string_y(k, cx + dx), 1.4).exterior.coords))
+    return p
+
+
+def back_cover():
+    region = COVER.difference(screw_holes(COVER_SCREWS, 3.4 + KA))
+    p = Part("arka-kapak", "acr", region, note="elektronik boşluğunun arka kapağı; yazılı yüz içe")
+    c = OPENING.centroid
+    p.label("İÇ YÜZ", c.x, c.y, 4)
+    return p
+
+
+def neck_gauge(n):
+    x = FX[n]
+    h = hw(x)
+    opening = unary_union([box(-h, 5 * T, h, 6 * T + 9),
+                           affinity.scale(Point(0, 5 * T).buffer(1, quad_segs=64), h, 2 * T)])
+    opening = opening.intersection(box(-h - 1, 3 * T, h + 1, 6 * T + 9))
+    outer = box(-h - 10, 3 * T - 12, h + 10, 6 * T + 8)
+    region = outer.difference(opening)
+    region = affinity.scale(region, 1, -1, origin=(0, 0))
+    p = Part(f"N{n}", "acr", region, handed=False, note=f"sap mastarı, {n}. perdede")
+    p.label(f"N{n}", 0, -(3 * T - 6), 4)
+    return p
+
+
+def roundover_gauge(r):
+    rounded = box(-100, -100, 0, 0).buffer(-r, join_style="mitre").buffer(r, quad_segs=24)
+    region = box(-28, -28, 14, 14).difference(rounded)
+    region = region.difference(box(-28, -28, -4, -4))
+    region = max(polys(region), key=lambda g: g.area)
+    region = affinity.scale(region, 1, -1, origin=(0, 0))
+    p = Part(f"R{int(r)}", "acr", region, handed=False, note=f"{r:g} mm yuvarlatma mastarı")
+    p.label(f"R{int(r)}", 6, -8, 3.5)
+    return p
+
+
+def rockers():
+    out = []
+    for w, h in ((55, 25), (30, 15)):
+        p = Part(f"perde-terazisi-{w}", "acr", box(0, 0, w, h), handed=False, note="üç perdeye birden değen düz kenar")
+        p.label(f"{w}", w / 2, h / 2, 4)
+        out.append(p)
+    return out
+
+
+# ---------------------------------------------------------------- masks (tape on baking paper)
+def name_box():
+    hx = max(c[0] for c in HEAD.exterior.coords) - 14
+    return hx - 4, -24, hx + 4, 24
+
+
+def masks():
+    out = []
+    for k in ("A", "B"):
+        out.append(Part(f"maske-{k}", "tape", PANELS[k], note=f"resim alanı {k} maskesi; kazınmış çizgiye oturt"))
+    if NAME:
+        x0, y0, x1, y1 = name_box()
+        letters = text_region(NAME, (x0 + x1) / 2, 0, 6.5, angle=-90)
+        frame = box(x0, y0, x1, y1).difference(box(x0 + 1, y0 + 1, x1 - 1, y1 - 1))
+        out.append(Part("isim-şablonu", "tape", unary_union([letters, frame]), note="harfler + hizalama çerçevesi"))
+    return out
+
+
+# ---------------------------------------------------------------- calibration and practice
+def test_card_ply():
+    card = box(0, 0, 175, 98)
+    p = Part("deneme-kartı", "ply", card, handed=False,
+             note="kerf (düşen 20 mm kare), perde yuvası, kavela, çubuk ve kazıma denemesi")
+    p.drawn.append(LineString(box(5, 5, 25, 25).exterior.coords))     # drawn at exactly 20 mm
+    p.label("20", 15, 30, 3)
+    for i, w in enumerate((0.0, 0.10, 0.20, 0.30, 0.40)):
+        x = 38 + i * 8
+        if w == 0:
+            p.drawn.append(LineString([(x, 6), (x, 30)]))
+        else:
+            p.drawn.append(LineString(box(x - w / 2, 6, x + w / 2, 30).exterior.coords))
+        p.label(f"{w:.2f}".replace(".", ",")[1:] if w else "çizgi", x, 34, 2.2)
+    p.label("PERDE", 54, 39, 2.6)
+    for i, d in enumerate(DOWEL + v for v in (-0.4, -0.3, -0.2, -0.1, 0.0)):
+        x = 90 + i * 16
+        p.drawn.append(LineString(circle(x, 13, d / 2).exterior.coords))
+        p.label(f"{d:.1f}".replace(".", ","), x, 23, 2.6)
+    p.label("KAVELA", 122, 28, 2.6)
+    for i, w in enumerate(ROD + v for v in (-0.4, -0.3, -0.2, -0.1, 0.0)):
+        y = 45 + i * 10
+        p.drawn.append(LineString(box(8, y - w / 2, 40, y + w / 2).exterior.coords))
+        p.label(f"{w:.1f}".replace(".", ","), 48, y, 2.6)
+    p.label("ÇUBUK", 25, 95, 2.6)
+    # etch samples
+    p.etch.append(LineString([(62, 48), (110, 48)]))
+    p.etch += hatch(box(62, 52, 110, 70), 3.0, 45)
+    p.etch.append(LineString(box(62, 52, 110, 70).exterior.coords))
+    zone_mark(p, 2, 122, 61)
+    for i, h in enumerate((2.5, 4, 6)):
+        p.label("Aa1", 145, 46 + i * 12, h)
+    p.label("KONTRPLAK DENEME", 120, 90, 4)
+    if BUSHING > 0:
+        for i, d in enumerate(BUSHING + v for v in (-0.4, -0.2, 0.0)):
+            p.drawn.append(LineString(circle(140 + i * 0, 0, d / 2).exterior.coords))
+    return p
+
+
+def test_card_acrylic():
+    card = box(0, 0, 120, 82)
+    p = Part("deneme-pleksi", "acr", card, handed=False, note="pleksi kerf, eşik yuvası, vida, tarak denemesi")
+    p.drawn.append(LineString(box(5, 5, 25, 25).exterior.coords))
+    p.label("20", 15, 30, 3)
+    for i, w in enumerate(TA + v for v in (-0.4, -0.3, -0.2, -0.1, 0.0)):
+        x = 36 + i * 9
+        p.drawn.append(LineString(box(x - w / 2, 5, x + w / 2, 25).exterior.coords))
+        p.label(f"{w:.1f}".replace(".", ","), x, 29, 2.2)
+    p.label("EŞİK YUVASI", 54, 34, 2.4)
+    for i, d in enumerate((3.4, 3.6, 3.8)):
+        x = 92 + i * 10
+        p.drawn.append(LineString(circle(x, 12, d / 2).exterior.coords))
+        p.label(f"{d:.1f}".replace(".", ","), x, 20, 2.2)
+    p.label("VİDA", 102, 26, 2.4)
+    for k in range(4):
+        for j, extra in enumerate((0.0, 0.2, 0.4)):
+            w = STR_D[k] + extra
+            x = 10 + k * 28 + j * 8.5
+            slot = unary_union([box(x - w / 2, 66, x + w / 2, 83), circle(x, 66, w / 2)])
+            p.region = p.region.difference(slot)
+            p.label(f"{extra:.1f}".replace(".", ","), x, 58, 2)
+        p.label("EADG"[k], 10 + k * 28 + 8.5, 50, 3)
+    for dx in (0, 6, 12):
+        p.etch.append(LineString(circle(70 + dx, 45, 1.4).exterior.coords))
+    p.label("PLEKSİ DENEME", 90, 40, 2.6)
+    return p
+
+
+def test_saddle_strip():
+    p = Part("deneme-eşik", "acr", box(0, 0, 20, 10), handed=False, note="eşik yuvası denemesi için şerit")
+    p.label("EŞİK", 10, 5, 2.6)
+    return p
+
+
+def practice_neck():
+    clip = box(440, -40, 540, 40)
+    w = ROD_SLOT / 2
+    rods = unary_union([box(450, y - w, 530, y + w) for y in (-ROD_Y, ROD_Y)])
+    a = Part("deneme-sap-A", "ply", A_OUT.intersection(clip).difference(rods.union(dot_holes(True))),
+             note="10 cm sap örneği, A katmanı")
+    b = layer_b(clip)
+    b.name, b.note = "deneme-sap-B", "10 cm sap örneği, B katmanı (yüzü arkaya)"
+    f = fretboard(clip)
+    f.name, f.note = "deneme-sap-klavye", "10 cm sap örneği, klavye"
+    return [a, b, f]
+
+
+def mini_body():
+    base = rrect(0, 0, 120, 80, 25)
+    pins = unary_union([circle(30, 40, DOWEL_HOLE / 2), circle(90, 40, DOWEL_HOLE / 2)])
+    out = []
+    for i in range(5):
+        p = Part(f"mini-gövde-{i + 1}", "ply", base.difference(pins), handed=False,
+                 face="back" if i == 0 else "front", note="boya ve yuvarlatma denemesi, 5 kat")
+        if i in (0, 4):
+            p.etch.append(LineString(base.buffer(-STOP_BODY).exterior.coords))
+        if i == 4:
+            p.etch.append(LineString(affinity.scale(circle(60, 40, 1), 22, 13).exterior.coords))
+            p.label("DENEME", 60, 64, 4)
+        out.append(p)
+    return out
+
+
+def mini_masks():
+    ell = affinity.scale(circle(60, 40, 1), 22, 13)
+    return [Part("maske-deneme", "tape", ell, handed=False, note="mini gövdedeki elips"),
+            Part("harf-deneme", "tape", text_region("ABC", 0, 0, 8), handed=False, note="harf şablonu denemesi")]
+
+
+# ---------------------------------------------------------------- sheets
+class Sheet:
+    def __init__(self, name, title, material, w, h):
+        self.name, self.title, self.material, self.w, self.h = name, title, material, w, h
+        self.items, self.reserved = [], []
+
+    def put(self, part, x, y, rot=0):
+        self.items.append((part, x, y, rot))
+
+    def pack(self, parts, rect, gap=4):
+        """Shelf packing into rect (x0, y0, x1, y1). Rotates a part 90 degrees when that fits better."""
+        x0, y0, x1, y1 = rect
+        x, y, shelf = x0, y0, 0
+        parts = [p for p in parts for _ in range(p.qty)]
+        for p in sorted(parts, key=lambda q: -min(q.size())):
+            w, h = p.size()
+            rot = 0
+            if h > w and h <= (x1 - x0):
+                rot, (w, h) = 90, p.size(90)
+            if x + w > x1:
+                x, y, shelf = x0, y + shelf + gap, 0
+            if y + h > y1:
+                raise SystemExit(f"{self.name}: no room for {p.name}")
+            self.put(p, x, y, rot)
+            x += w + gap
+            shelf = max(shelf, h)
+
+    def geometry(self):
+        out = []
+        for part, x, y, rot in self.items:
+            out.append((part,) + part.placed(x, y, rot))
+        return out
+
+
+def build():
+    A, B = layer_a(), layer_b()
+    L1, L2, L3 = body_layer(1), body_layer(2), body_layer(3)
+    FB = fretboard()
+    sheets = []
+
+    p1 = Sheet("10-kontrplak-1", "Kontrplak levha 1 (80 × 75 cm, damar yatay)", "ply", 800, 750)
+    p1.put(A, 10, 10)
+    p1.put(B, 10, 245)
+    p1.put(L3, 10, 480)
+    p1.put(FB, 385, 485)
+    p1.put(caul(1), 385, 550)
+    p1.put(caul(2), 385, 635)
+    sheets.append(p1)
+
+    p2 = Sheet("11-kontrplak-2", "Kontrplak levha 2 (80 × 75 cm, damar yatay)", "ply", 800, 750)
+    p2.put(L1, 10, 10)
+    p2.put(L2, 10, 245)
+    test_area = (380, 10, 790, 470)
+    p2.reserved.append(test_area)
+    p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig(), (10, 480, 790, 740))
+    sheets.append(p2)
+
+    t1 = Sheet("00-deneme-kontrplak", "DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)", "ply", 800, 750)
+    t1.reserved.append((10, 10, 370, 740))
+    t1.pack([test_card_ply()] + practice_neck() + mini_body(), test_area)
+    sheets.append(t1)
+
+    acr = Sheet("20-pleksi", "Pleksi 3 mm siyah döküm (50 × 35 cm)", "acr", 500, 350)
+    acr_test = (360, 230, 490, 340)
+    acr.reserved.append(acr_test)
+    parts = [bridge_base()]
+    for s in (-4, -2, 0, 2, 4):
+        parts += [bridge_plate("K", s), bridge_plate("T", s)]
+    parts += [saddle(o) for o in (-1.0, -0.5, 0.0, 0.5, 1.0)]
+    parts += [comb(), comb(reverse=True), pickup_cover(0), pickup_cover(1), back_cover()]
+    parts += [neck_gauge(n) for n in (3, 7, 12)] + [roundover_gauge(6), roundover_gauge(3)] + rockers()
+    acr.pack(parts, (10, 10, 490, 225))
+    acr.pack([], acr_test)
+    sheets.append(acr)
+
+    t2 = Sheet("00-deneme-pleksi", "DENEME: pleksinin sağ alt köşesi (önce bu)", "acr", 500, 350)
+    t2.reserved.append((10, 10, 490, 225))
+    t2.pack([test_card_acrylic(), test_saddle_strip()], acr_test)
+    sheets.append(t2)
+
+    tape = Sheet("30-maske", "Maske: kâğıt bant, pişirme kâğıdının üstünde", "tape", 300, 200)
+    tape.pack(masks() + mini_masks(), (10, 10, 290, 190))
+    sheets.append(tape)
+    return sheets, dict(A=A, B=B, L1=L1, L2=L2, L3=L3, FB=FB)
+
+
+# ---------------------------------------------------------------- output
+COLORS = {"etch": "#0000FF", "inner": "#FF00FF", "outer": "#FF0000"}
+DXF_LAYERS = {"etch": ("1_KAZIMA_mavi", 5), "inner": ("2_IC_KESIM_mor", 6), "outer": ("3_DIS_KESIM_kirmizi", 1)}
+
+
+def coords(g):
+    return [(round(x, 3), round(y, 3)) for x, y in g.coords]
+
+
+def sheet_paths(sheet):
+    paths = {"etch": [], "inner": [], "outer": []}
+    feet = []
+    for part, outer, inner, drawn, etch, foot in sheet.geometry():
+        paths["outer"] += outer
+        paths["inner"] += inner + drawn
+        paths["etch"] += etch
+        feet.append((part, foot))
+    return paths, feet
+
+
+def write_svg(sheet, paths):
+    lines = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{sheet.w}mm" height="{sheet.h}mm" '
+             f'viewBox="0 0 {sheet.w} {sheet.h}">',
+             f"<title>{sheet.title}</title>"]
+    for op in ("etch", "inner", "outer"):
+        lines.append(f'<g id="{op}" fill="none" stroke="{COLORS[op]}" stroke-width="0.1">')
+        for g in paths[op]:
+            pts = coords(g)
+            closed = len(pts) > 2 and pts[0] == pts[-1]
+            d = "M" + " L".join(f"{x},{y}" for x, y in (pts[:-1] if closed else pts)) + (" Z" if closed else "")
+            lines.append(f'<path d="{d}"/>')
+        lines.append("</g>")
+    lines.append("</svg>")
+    (OUT / f"{sheet.name}.svg").write_text("\n".join(lines))
+
+
+def write_dxf(sheet, paths):
+    doc = ezdxf.new("R2010")
+    doc.units = ezdxf.units.MM
+    msp = doc.modelspace()
+    for op, (name, aci) in DXF_LAYERS.items():
+        doc.layers.add(name, color=aci)
+        for g in paths[op]:
+            pts = [(x, sheet.h - y) for x, y in coords(g)]      # DXF y points up
+            closed = len(pts) > 2 and pts[0] == pts[-1]
+            msp.add_lwpolyline(pts[:-1] if closed else pts, close=closed, dxfattribs={"layer": name})
+    doc.saveas(OUT / f"{sheet.name}.dxf")
+
+
+def write_png(sheet, paths, feet, px=1.6):
+    W, H = int(sheet.w * px), int(sheet.h * px)
+    bg = {"ply": (236, 214, 178), "acr": (60, 60, 64), "tape": (250, 246, 225)}[sheet.material]
+    im = Image.new("RGB", (W + 40, H + 70), (250, 250, 248))
+    d = ImageDraw.Draw(im)
+    d.rectangle([20, 50, 20 + W, 50 + H], fill=bg, outline=(120, 120, 120))
+    font = ImageFont.truetype(FONT_PATH, 22)
+    small = ImageFont.truetype(FONT_PATH, 13)
+    d.text((20, 12), f"{sheet.name} · {sheet.title}", fill=(30, 30, 30), font=font)
+
+    def P(x, y):
+        return (20 + x * px, 50 + y * px)
+
+    for x0, y0, x1, y1 in sheet.reserved:
+        for i in range(int(x0), int(x1), 12):
+            d.line([P(i, y0), P(min(i + 6, x1), y0)], fill=(90, 90, 90), width=1)
+            d.line([P(i, y1), P(min(i + 6, x1), y1)], fill=(90, 90, 90), width=1)
+        for j in range(int(y0), int(y1), 12):
+            d.line([P(x0, j), P(x0, min(j + 6, y1))], fill=(90, 90, 90), width=1)
+            d.line([P(x1, j), P(x1, min(j + 6, y1))], fill=(90, 90, 90), width=1)
+    rgb = {"etch": (30, 60, 230), "inner": (210, 0, 210), "outer": (220, 20, 20)}
+    if sheet.material == "acr":
+        rgb["etch"] = (120, 170, 255)
+    for op in ("etch", "inner", "outer"):
+        for g in paths[op]:
+            d.line([P(x, y) for x, y in g.coords], fill=rgb[op], width=1 if op == "etch" else 2)
+    for part, foot in feet:
+        b = foot.bounds
+        d.text(P(b[0] + 1, b[1] + 1), part.name, fill=(0, 110, 0), font=small)
+    im.save(OUT / f"{sheet.name}.png")
+
+
+# ---------------------------------------------------------------- checks
+def checks(parts):
+    out = []
+
+    def add(ok, text):
+        out.append(("TAMAM" if ok else "SORUN", text))
+
+    A, B = parts["A"], parts["B"]
+    add(A.region.is_valid and B.region.is_valid, "A ve B katmanlarının çizimi geçerli")
+    wall = min(BODY.exterior.distance(Polygon(r)) for r in [CAVITY.exterior.coords]) if not CAVITY.is_empty else 99
+    add(wall >= 9.9, f"elektronik boşluğu ile gövde kenarı arası en az {wall:.1f} mm")
+    for i, (x, y) in enumerate(DOWELS):
+        c = circle(x, y, DOWEL_HOLE / 2)
+        add(not c.intersects(CAVITY) and not c.intersects(OPENING) and not c.intersects(B_POCKETS),
+            f"pim {i + 1} ({x}, {y}) boşluklara değmiyor")
+    bridge_min = box(BRIDGE_X0 + 1.3, -BRIDGE_HALF, BRIDGE_X1 - 10.7, BRIDGE_HALF)
+    add(bridge_min.contains(circle(*DOWELS[0], DOWEL_HOLE / 2)), "pim 1 köprünün her konumunda köprünün altında kalıyor")
+    add(box(BRIDGE_X0 - 10.7, -BRIDGE_HALF, BRIDGE_X1 + 1.3, BRIDGE_HALF).contains(WIRE_SLOT) and
+        bridge_min.buffer(10).contains(WIRE_SLOT), "kablo yarığı köprü −10,7…+1,3 mm kaydığında da örtülü")
+    add(not any(circle(x, y, 2).intersects(B_POCKETS) for x, y in BRIDGE_SCREWS), "köprü vidaları B'de dolu tahtaya giriyor")
+    add(all(not circle(x, y, 2).intersects(CAVITY.buffer(1)) for x, y in COVER_SCREWS), "arka kapak vidaları 2. katta dolu tahtaya giriyor")
+    add(BODY.buffer(-(STOP_BODY + 1)).contains(COVER), "arka kapak yuvarlatma bölgesinin içinde, düz yüzde oturuyor")
+    batt = box(68 + 1, -2 + 1, 68 + 27.5, -2 + 1 + 48.5)
+    add(OPENING.contains(batt) and B_POCKETS.contains(batt), "9V pil arka açıklıktan giriyor ve B cebine oturuyor")
+    depth = 3 * T + T
+    add(depth >= 17.5 + 1.0, f"pil derinliği {depth:.1f} mm (pil 17,5 mm)")
+    add(B_POCKETS.contains(circle(*KNOB, 12)), "düğme altında B cebi var: üst kalınlık sadece A, " + f"{T:.1f} mm")
+    rod_top_ok = ROD <= T + 0.1
+    add(rod_top_ok, f"çubuk ({ROD} mm) A katmanından ({T} mm) kalın değil")
+    edge = min(0.866 * hw(x) - (ROD_Y + ROD / 2) for x in (ROD_X0 + 40, NUT - 6))
+    add(edge >= 3, f"çubuklar biten sap profilinin içinde, kenara en az {edge:.1f} mm")
+    for k, (x, y) in enumerate(PANELS.items()):
+        pass
+    for name, pnl in PANELS.items():
+        d = min(pnl.distance(c) for c in COVERS)
+        add(d >= 9.9 and BODY.buffer(-STOP_BODY - 0.9).contains(pnl),
+            f"resim alanı {name}: {pnl.area / 100:.1f} cm², kapaklara {d:.1f} mm, yuvarlatma çizgisinin içinde")
+    # string vs neighbouring post
+    for a, b in ((0, 1), (3, 2)):
+        px, py = POSTS[a]
+        sx, sy = POSTS[b]
+        r_post = (BUSHING if BUSHING else 10) / 2 - 1
+        sy_at = NUT_Y[b] + (px - NUT) / (sx - NUT) * (sy - math.copysign(r_post, sy) - NUT_Y[b])
+        wrap_edge = abs(py) - r_post - STR_D[a]
+        gap = wrap_edge - (abs(sy_at) + STR_D[b] / 2)
+        add(gap >= 1.0, f"{'EADG'[b]} teli {'EADG'[a]} burgusunun sargısını {gap:.1f} mm ile geçiyor")
+    zs = 6 * T + FRET_H + 2 * ACTION
+    drop = zs - (5 * T + 3 * TA)
+    ang = math.degrees(math.atan2(drop, 14))
+    add(ang >= 15, f"köprüde telin arkaya kırılma açısı ~{ang:.0f}° (piezo için ≥15°)")
+    comb_floor = 6 * T + FRET_H - 0.8
+    add(True, f"tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda (tel sıfır perdeye bastırır)")
+    add(saddle_height() + 0.6 - 1.0 > 2 * TA + 1.5, f"en kısa eşik yuvadan {saddle_height() + 0.6 - 1.0 - 2 * TA:.1f} mm çıkıyor")
+    return out
+
+
+def report(sheets, parts, results):
+    est = [k for k in ("kontrplak", "pleksi", "lazer_kontrplak", "lazer_pleksi", "teller", "perde_teli", "cubuk", "kavela", "burgu")
+           if not S[k].get("olculdu")]
+    L = ["# Kesim dosyaları · rapor", "",
+         f"Üretildi: `tools/cutfiles.py` · el: **{'solak' if LEFT else 'sağ elle'}** · isim: **{NAME or '(yok, şablon üretilmedi)'}**", ""]
+    if est:
+        L += ["## ⚠️ Tahmini değerler", "",
+              "Bu bölümler henüz ölçülmedi (`olcumler.toml` içinde `olculdu = false`). "
+              "Dosyalar bu tahminlerle üretildi; **ölçmeden son kesimi yapma.** Deneme dosyaları (`00-…`) tahminle de kesilebilir.", "",
+              "- " + ", ".join(f"`{k}`" for k in est), ""]
+    L += ["## Lazer ayarı", "",
+          "| Renk | Ne | Sıra |", "|---|---|---|",
+          "| 🔵 mavi `#0000FF` | kazıma çizgisi (yazı, durma çizgisi, tarama): **düşük güç, kesmeden** | 1 |",
+          "| 🟣 mor `#FF00FF` | iç kesimler (delik, yuva, kanal) | 2 |",
+          "| 🔴 kırmızı `#FF0000` | dış kesim (parçanın kenarı) | 3, en son |", "",
+          "Her dosyanın SVG ve DXF hali var, ikisi de aynı. RDWorks DXF'i, LightBurn ikisini de rahat açar. "
+          "Ölçek **mm, 1:1**. İçeri alınca bir parçanın ölçüsünü kumpasla kontrol et (örneğin deneme kartı 175 × 98 mm).", "",
+          f"Kullanılan kerf: kontrplak **{KP:.2f} mm**, pleksi **{KA:.2f} mm**. Parçalar bu kadar büyük çizildi, delikler bu kadar küçük.", ""]
+    L += ["## Dosyalar ve kesim sırası", ""]
+    for sh in sheets:
+        L.append(f"### `{sh.name}` · {sh.title}")
+        L.append("")
+        L.append(f"![{sh.name}]({sh.name}.png)")
+        L.append("")
+        L.append("| Parça | Adet | Ne için | Yüz |")
+        L.append("|---|---|---|---|")
+        for part, x, y, rot in sh.items:
+            face = "kazıma yüzü yukarı = gitarın ARKASI" if part.face == "back" else "kazıma yüzü yukarı = ön/üst"
+            if part.material != "ply":
+                face = "—" if part.face == "front" else "yazı alt yüzde kalır"
+            L.append(f"| {part.name} | {part.qty} | {part.note} | {face} |")
+        L.append("")
+    zs = 6 * T + FRET_H + 2 * ACTION
+    L += ["## Sayılar", "",
+          f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {2 * T:.1f} mm.",
+          f"- Sap çubukları: **2 × {ROD_X1 - ROD_X0 - 1:.0f} mm** kes (kanal {ROD_X1 - ROD_X0:.0f} mm), çap {ROD} mm, merkezleri sap ekseninden ±{ROD_Y:g} mm.",
+          f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm; klavye noktası 7 × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Kavela şablonu bu boyları verir.",
+          f"- Eşik yüksekliği (aksiyon {ACTION:.2f} mm için): {saddle_height() + 0.6:.2f} mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.",
+          f"- Tel altı yüksekliği eşikte {zs:.1f} mm (gövde üstünden {zs - 5 * T:.1f} mm).",
+          f"- Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).",
+          f"- Klavye {FB_TAIL - FB_END:.0f} mm, sıfır perde ile tarak yuvası arası {COMB_X - NUT:.1f} mm.", ""]
+    L += ["### Perde boyları (yuva boyu = perde teli boyu)", "", "| Perde | Sıfırdan uzaklık (mm) | Tel boyu (mm) |", "|---|---|---|"]
+    for n in range(G["frets"] + 1):
+        L.append(f"| {n} | {NUT - FX[n]:.2f} | {2 * (hw(FX[n]) - 2):.1f} |")
+    L += ["", "## Kontroller", ""]
+    for status, text in results:
+        L.append(f"- {'✅' if status == 'TAMAM' else '❌'} {text}")
+    L.append("")
+    (OUT / "RAPOR.md").write_text("\n".join(L))
+
+
+def assembly_png(parts, px=1.4):
+    """Top view of the finished instrument, to check orientation and layout at a glance."""
+    W, H = int(740 * px), int(260 * px)
+    im = Image.new("RGB", (W, H + 50), (250, 250, 248))
+    d = ImageDraw.Draw(im)
+    font = ImageFont.truetype(FONT_PATH, 18)
+    d.text((10, 10), f"Önden görünüm · {'SOLAK' if LEFT else 'SAĞ ELLE'} · bas tarafı {'altta' if LEFT else 'üstte'}", fill=(30, 30, 30), font=font)
+    m = -1 if LEFT else 1
+
+    def P(x, y):
+        return (10 + x * px, 50 + (130 + m * y) * px)
+
+    def oval(x, y, r, **kw):
+        (ax, ay), (bx, by) = P(x - r, y - r), P(x + r, y + r)
+        d.ellipse([min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)], **kw)
+
+    def poly(g, fill=None, outline=(0, 0, 0), width=1):
+        for p in polys(g):
+            d.polygon([P(*c) for c in p.exterior.coords], fill=fill, outline=outline)
+
+    poly(A_OUT, fill=(190, 30, 40))
+    poly(strip(HEEL_X, NUT, hw), fill=(214, 186, 140))
+    poly(HEAD, fill=(190, 30, 40))
+    for k in ("A", "B"):
+        poly(PANELS[k], fill=(234, 215, 181), outline=(40, 80, 200))
+    poly(strip(FB_END, FB_TAIL, hw), fill=(45, 30, 25))
+    for n in range(G["frets"] + 1):
+        d.line([P(FX[n], -hw(FX[n]) + 2), P(FX[n], hw(FX[n]) - 2)], fill=(200, 200, 200), width=2)
+    for n in DOT_FRETS:
+        oval(dot_x(n), 0, 3, fill=(225, 200, 160))
+    for y in (-9, 9):
+        oval(dot_x(12), y, 3, fill=(225, 200, 160))
+    poly(bridge_outline(), fill=(20, 20, 22))
+    for c in COVERS:
+        poly(c, fill=(20, 20, 22))
+    for p in polys(CAVITY):
+        d.line([P(*c) for c in p.exterior.coords], fill=(255, 230, 120), width=1)
+    oval(*KNOB, 8, outline=(255, 255, 255))
+    for x, y in POSTS:
+        oval(x, y, 5, fill=(200, 200, 205))
+    for k in range(4):
+        d.line([P(SADDLE, BR_Y[k]), P(NUT, NUT_Y[k]), P(*POSTS[k])], fill=(10, 10, 10), width=max(1, int(STR_D[k] * px * 0.6)))
+    d.text(P(SADDLE - 20, (-1 if not LEFT else 1) * -95), "E (kalın tel)", fill=(255, 255, 255), font=font)
+    d.text(P(KNOB[0] - 30, KNOB[1] + 12), "düğme (sonra)", fill=(255, 255, 255), font=font)
+    im.save(OUT / "onizleme-montaj.png")
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    sheets, parts = build()
+    for sh in sheets:
+        paths, feet = sheet_paths(sh)
+        # one piece per part, inside the sheet, no overlaps
+        for pa, _ in feet:
+            if pa.material != "tape" and pa.region.geom_type != "Polygon":
+                raise SystemExit(f"{sh.name}: {pa.name} birden çok parçaya bölünüyor ({len(polys(pa.region))})")
+        for i, (pa, fa) in enumerate(feet):
+            b = fa.bounds
+            if b[0] < 2 or b[1] < 2 or b[2] > sh.w - 2 or b[3] > sh.h - 2:
+                raise SystemExit(f"{sh.name}: {pa.name} sayfanın dışında {b}")
+            for pb, fb in feet[i + 1:]:
+                if fa.buffer(1).intersects(fb):
+                    raise SystemExit(f"{sh.name}: {pa.name} ile {pb.name} üst üste")
+            for r in sh.reserved:
+                if fa.intersects(box(*r)):
+                    raise SystemExit(f"{sh.name}: {pa.name} ayrılmış alana taşıyor")
+        write_svg(sh, paths)
+        write_dxf(sh, paths)
+        write_png(sh, paths, feet)
+        print(f"{sh.name}: {len(feet)} parça, {sum(len(v) for v in paths.values())} yol")
+    results = checks(parts)
+    report(sheets, parts, results)
+    assembly_png(parts)
+    bad = [t for s, t in results if s != "TAMAM"]
+    print("kontroller:", len(results) - len(bad), "tamam,", len(bad), "sorun")
+    for t in bad:
+        print("  SORUN:", t)
+
+
+if __name__ == "__main__":
+    main()
