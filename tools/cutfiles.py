@@ -1092,7 +1092,7 @@ def report(sheets, parts, results):
 def assembly_png(parts, px=1.4):
     """Top view of the finished instrument, to check orientation and layout at a glance."""
     W, H = int(740 * px), int(260 * px)
-    im = Image.new("RGB", (W, H + 50), (250, 250, 248))
+    im = Image.new("RGB", (W, H + 50 + 20), (250, 250, 248))
     d = ImageDraw.Draw(im)
     font = ImageFont.truetype(FONT_PATH, 18)
     d.text((10, 10), f"Önden görünüm · {'SOLAK' if LEFT else 'SAĞ ELLE'} · bas tarafı {'altta' if LEFT else 'üstte'}", fill=(30, 30, 30), font=font)
@@ -1131,8 +1131,10 @@ def assembly_png(parts, px=1.4):
         oval(x, y, 5, fill=(200, 200, 205))
     for k in range(4):
         d.line([P(SADDLE, BR_Y[k]), P(NUT, NUT_Y[k]), P(*POSTS[k])], fill=(10, 10, 10), width=max(1, int(STR_D[k] * px * 0.6)))
-    d.text(P(SADDLE - 20, (-1 if not LEFT else 1) * -95), "E (kalın tel)", fill=(255, 255, 255), font=font)
-    d.text(P(KNOB[0] - 30, KNOB[1] + 12), "düğme (sonra)", fill=(255, 255, 255), font=font)
+    small = ImageFont.truetype(FONT_PATH, 14)
+    side = "altta" if LEFT else "üstte"
+    d.text((10, H + 22), f"Bas tarafı (E, kalın tel) {side} · beyaz halka: düğme yeri (sonra) · sarı: gövdenin içindeki boşluk · bej: resim alanları",
+           fill=(60, 60, 60), font=small)
     im.save(OUT / "onizleme-montaj.png")
 
 

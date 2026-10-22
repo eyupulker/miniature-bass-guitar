@@ -16,7 +16,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 | Grup | İçinde ne var | Aralık (TL) | ~Orta |
 |---|---|---|---|
 | 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 7.170 – 9.250 | **~8.210** |
-| 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, ince çivi, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı | 5.270 – 7.440 | **~6.350** |
+| 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı | 5.230 – 7.360 | **~6.290** |
 | 🟡 C · Aletler + pleksi | işkence + tahta, raspa, tepe keski, testere, tokmak, pleksi (annende yoksa) | 2.100 – 3.280 | ~2.690 |
 | 🟡 C · Burgu deliği | HSS uçlar + havşa (gerekirse) | 150 – 300 | ~230 |
 | 🟡 C · Elektronik | piezo + preamfi, bas amfisi, pil, mıknatıs (1 Kasım'dan sonra) | 8.510 – 9.780 | ~9.150 |
@@ -24,10 +24,10 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Senaryo | Toplam (TL) |
 |---|---|
-| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~14.570** (12.440 – 16.690) |
-| + aletler ve pleksi de alınırsa | ~17.250 (14.540 – 19.970) |
-| + elektronik şimdi | ~23.710 (20.950 – 26.470) |
-| Hepsi (aletler + pleksi + elektronik) | ~26.400 (23.050 – 29.750) |
+| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~14.500** (12.400 – 16.610) |
+| + aletler ve pleksi de alınırsa | ~17.190 (14.500 – 19.890) |
+| + elektronik şimdi | ~23.650 (20.910 – 26.390) |
+| Hepsi (aletler + pleksi + elektronik) | ~26.330 (23.010 – 29.670) |
 
 ## 1. Koçtaş (ilk durak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
@@ -39,11 +39,10 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 | 🟠 B | Japon yapıştırıcısı | Sıvı (ince) tip, **sadece perdeler için**. 🆕 Pleksi parçalarda kullanma: siyah pleksinin üstünde beyaz buğu bırakıyor. Pleksi parçalar zaten vidalı. | 60 |
 | 🟠 B | **Maskeleme bandı** | **Kâğıt (krep) bant, keskin kenarlı/hassas tip.** 1 geniş (48–50 mm) + 1 normal. **PVC ya da vinil olmasın**, lazerde kesilecek. | 150–300 |
 | 🟠 B | Zımpara kağıdı | 120, 180, 240, 320, 400, 600 | 150–490 |
-| 🟠 B | 🆕 **Vidalar** | **Köprü:** 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). **Arka kapak:** 3 × 12 havşa başlı, 4 tane. **Manyetik kapakları:** 2,5–3 × 10, 4 tane. Küçük karışık vida kutusu da olur. | 100–200 |
-| 🟠 B | 🆕 **Kavela, 6 mm** | **6 mm olsun**: hizalama pimleri ve klavyedeki açık renkli noktalar bundan çıkıyor (8 mm nokta, üst perdelerde sığmıyor). **En az 30 mm boy.** | 100 |
+| 🟠 B | 🆕 **Vidalar** | **Köprü:** 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). **Arka kapak:** 3 × 12 yuvarlak başlı, 4 tane. **Manyetik kapakları:** 2,5–3 × 10, 4 tane. Küçük karışık vida kutusu da olur. | 100–200 |
+| 🟠 B | 🆕 **Kavela, 6 mm, yivsiz (düz)** | **6 mm olsun**: hizalama pimleri ve klavyedeki açık renkli noktalar bundan çıkıyor (8 mm nokta üst perdelerde sığmıyor). **Yivsiz** olanı tercih et, noktanın kenarında yiv izi görünmez. Toplam ~20 cm lazım: uzun çubuk (20 cm) ya da 30 mm'lik pimlerden 8–10 tane. | 100 |
 | 🟠 B | 🆕 **Alüminyum düz cetvel ya da su terazisi, 40–60 cm** | Sapın ve perdelerin düzlüğünü kontrol etmek için. Kenarı düz ve çiziksiz olanı seç; iki tane yan yana koyup ışığa tut, arada boşluk görünmesin. | 150–400 |
 | 🟠 B | 🆕 **İnce metal eğe** | Yassı, ince dişli (ahşap raspası değil). Perde uçlarını yuvarlamak için. Raspa setinde metal eğe varsa gerekmez. | 100–250 |
-| 🟠 B | 🆕 **İnce çivi, 1,2–1,4 mm, 25–30 mm boy** | Birkaç tane. Klavyeyi yapıştırırken kaymasın diye pim olarak kullanılıp çıkarılıyor. | 40–80 |
 | 🟠 B | 🆕 **HSS matkap ucu 2 mm + 2,5 mm** | Vida öncü delikleri ve sapın yan noktaları için. | 50–100 |
 | 🟠 B | Nitril eldiven + boya maskesi | Epoksi, boya ve sprey için. Maske organik buhar filtreli olsun. | 150–400 |
 | 🟠 B | İzopropil alkol | Çubukları ve boya öncesi yüzeyleri temizlemek için. 🆕 **Lazerle kesilmiş pleksiye sürme**, kesim kenarlarında ince çatlaklar açabiliyor. Eczanede de bulunur. | 100 |
@@ -108,7 +107,7 @@ Dört kutunun **hepsi aynı marka ve aynı seri** olsun (Motip, Bosny ya da Dupl
 ## 7. Market
 | Önem | Ürün | Not | ~TL |
 |---|---|---|---|
-| 🟠 B | Pişirme kağıdı | Lazerle kesilecek boya maskelerinin taşıyıcısı | 50 |
+| 🟠 B | Pişirme kağıdı | Lazerle kesilecek boya maskelerinin taşıyıcısı. Bant onun üstüne şerit şerit, 5 mm bindirerek yapıştırılıyor (resim alanları bandın eninden geniş). | 50 |
 
 ## Evde zaten olabilecekler
 Kürdan (sapın yan noktaları), mutfak tartısı (burgu ve parça tartmak için), saç kurutma makinesi (boya ve tutkal soğuk havada yavaş kurur), eski çarşaf ya da karton (boya yaparken toz önlemek için).
