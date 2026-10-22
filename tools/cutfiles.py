@@ -403,7 +403,7 @@ def layer_a(clip=None):
     p = Part("A", "ply", region, "front", note="ön katman: gövde + sap + kafa, tek parça")
     body_ring = BODY.buffer(-STOP_BODY)
     p.etch += ring_lines(body_ring, NECK_ZONE)
-    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 14, 200))
+    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 12 + STOP_HEAD + 2, 200))
     xe = HEEL_X - 3                   # fretboard footprint, only where A is body (the neck edge is cut anyway)
     p.etch.append(LineString([(xe, -hw(xe)), (FB_END, -hw(FB_END)), (FB_END, hw(FB_END)), (xe, hw(xe))]))
     for k in ("A", "B"):
@@ -443,7 +443,7 @@ def layer_b(clip=None):
     p.etch += lines
     for m in marks:
         zone_mark(p, 2, m, 0)
-    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 14, 200))
+    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 12 + STOP_HEAD + 2, 200))
     p.label("B ARKA", 160, -70, 5)
     if clip is not None:
         p.region = p.region.intersection(clip)

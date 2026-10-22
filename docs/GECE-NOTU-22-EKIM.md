@@ -12,10 +12,21 @@ Günaydın. Gece boyunca incelemedeki maddeler üzerinde çalıştım. Hiçbir �
 | Kesim dosyaları (SVG + DXF + önizleme) | [`cut/`](../cut/) | 6 dosya: 2 deneme kartı, 2 kontrplak levha, pleksi, maske. Solak. |
 | Kesim raporu | [`cut/RAPOR.md`](../cut/RAPOR.md) | Parça listesi, lazer renkleri, sayılar, perde boyları, 31 kontrol. Biri ölçüm bekliyor: çubuk A katmanından ince mi (kontrplak ölçülünce düzelir). |
 | Önden görünüm | [`cut/onizleme-montaj.png`](../cut/onizleme-montaj.png) | Solak hali bir bakışta. |
-| Yapım kılavuzu (adım kartları) | [`docs/yapim-kilavuzu.md`](yapim-kilavuzu.md) | Gün gün, her iş için kart. |
+| Yapım kılavuzu (adım kartları) | [`docs/yapim-kilavuzu.md`](yapim-kilavuzu.md), yazdırmak için [`.html`](yapim-kilavuzu.html) | Gün gün, her iş için kart. Atölyeye çıktısını götürebilirsin. |
 | Türkçe sayfa | [`docs/seker-elma-mini-bas.html`](seker-elma-mini-bas.html) | Yeni 10 günlük takvim, kesim önizlemesi, 1 Kasım testleri, açık maddeler. |
 
 İngilizce sayfayı 15 Ekim halinde dondurdum; güncel olan Türkçe sayfa.
+
+Kesim dosyalarını ayrıca **bağımsız bir denetimden** geçirdim. 14 sorun buldu, hepsini düzelttim. En önemlileri:
+- Deneme dosyasının levhanın yanlış köşesine düşme riski: artık her dosyada aynı köşe artıları var.
+- Klavyenin kafa boğazında 1,7 mm taşması.
+- Tarak yuvasının iki kez kerf payı alması.
+- İsim alanının kafadan taşması.
+- Arka kapak vidalarının kenara fazla yakın olması.
+- Çubuk kanallarının gövde üstünde açıkta kalması.
+- Klavyede perde yuvası uçlarında sadece 1,9 mm kenar şeridi kalması: artık 3 mm.
+
+Katmanların üst üste hizası (pim, burgu, kablo yarığı, noktalar) denetimde 0,04 mm içinde çıktı.
 
 ## Bugün (Perşembe) senden gerekenler
 
