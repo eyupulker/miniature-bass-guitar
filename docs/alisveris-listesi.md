@@ -6,6 +6,7 @@
 - 🟡 **C · Koşullu:** annende yoksa al, ya da elektronik şimdi takılacaksa al.
 - ⚪ **D · İsteğe bağlı:** olursa iyi olur.
 - 🆕 = 22 Ekim gecesi eklendi ya da değişti.
+- ✅ = alındı.
 
 Fiyatlar internette görülen yaklaşık fiyatlardır, dükkânda farklı olabilir.
 **Sıra:** Koçtaş (önce kumpas) → kontrplakçı (kalınlığı ölç) → 🆕 **çubuk, kontrplak ölçüldükten sonra** → DORE (teller) → burgucu (telle dene) → oto boyacı → hobi.
@@ -15,7 +16,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Grup | İçinde ne var | Aralık (TL) | ~Orta |
 |---|---|---|---|
-| 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 7.170 – 9.250 | **~8.210** |
+| 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 11.170 – 13.250 | **~12.210** |
 | 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı | 5.230 – 7.360 | **~6.290** |
 | 🟡 C · Aletler + pleksi | işkence + tahta, raspa, tepe keski, testere, tokmak, pleksi (annende yoksa) | 2.100 – 3.280 | ~2.690 |
 | 🟡 C · Burgu deliği | HSS uçlar + havşa (gerekirse) | 150 – 300 | ~230 |
@@ -24,19 +25,21 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Senaryo | Toplam (TL) |
 |---|---|
-| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~14.500** (12.400 – 16.610) |
-| + aletler ve pleksi de alınırsa | ~17.190 (14.500 – 19.890) |
-| + elektronik şimdi | ~23.650 (20.910 – 26.390) |
-| Hepsi (aletler + pleksi + elektronik) | ~26.330 (23.010 – 29.670) |
+| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~18.500** (16.400 – 20.610) |
+| + aletler ve pleksi de alınırsa | ~21.190 (18.500 – 23.890) |
+| + elektronik şimdi | ~27.650 (24.910 – 30.390) |
+| Hepsi (aletler + pleksi + elektronik) | ~30.330 (27.010 – 33.670) |
+
+Kontrplak tahminde 1.600 TL'ydi, gerçekte 5.600 TL tuttu (dükkân tam levha sattı, 16 plaka). Toplamlar buna göre 4.000 TL arttı.
 
 ## 1. Koçtaş (ilk durak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
-| 🔴 A | **Dijital kumpas** | 150 mm, 0,01 mm. **Önce bunu al**, sonraki her şeyi dükkânda ölçebilirsin. | 470–900 |
-| 🔴 A | **Ahşap tutkalı** | D3 PVA (Titebond varsa o). 250–500 g yeter. | 200–980 |
+| 🔴 A | ✅ **Dijital kumpas** | 150 mm, 0,01 mm. **Önce bunu al**, sonraki her şeyi dükkânda ölçebilirsin. | 470–900 |
+| 🔴 A | ✅ **Ahşap tutkalı** | D3 PVA (Titebond varsa o). 250–500 g yeter. | 200–980 |
 | 🔴 A | 🆕 **Sap çubuğu ×2 (35 cm'lik iki parça) · kontrplaktan SONRA al** | Çapı kontrplağın kalınlığına göre seçilir. Çubuk A katmanının içine gömülüyor, katmandan kalın olursa klavye düz oturmaz. **Kontrplak 3 yerde ≥ 6,1 mm ise 6 mm çubuk, daha inceyse 5 mm çubuk** al. Tercihen **dolu alüminyum çubuk, 1 m** (alüminyumcu, metalci; internette Sanayi Deposu ~220 TL). Bulamazsan Koçtaş'tan **saplama (gijon), 1 m**, aynı çap kuralıyla: çelik, biraz ağır ama daha sert. Yanlış çap alınırsa sorun değil, B katmanına sığ kanal kazırım. | 50–220 |
-| 🔴 A | **İki bileşenli epoksi** | Metali (alüminyum) de yapıştırsın. Yavaş kürlenen (çalışma süresi ≥ 30 dk) daha güçlü, 5 dakikalık da olur. Çubuklar tek tek yapıştırılır. | 160–260 |
-| 🟠 B | Japon yapıştırıcısı | Sıvı (ince) tip, **sadece perdeler için**. 🆕 Pleksi parçalarda kullanma: siyah pleksinin üstünde beyaz buğu bırakıyor. Pleksi parçalar zaten vidalı. | 60 |
+| 🔴 A | ✅ **İki bileşenli epoksi** | Metali (alüminyum) de yapıştırsın. Yavaş kürlenen (çalışma süresi ≥ 30 dk) daha güçlü, 5 dakikalık da olur. Çubuklar tek tek yapıştırılır. | 160–260 |
+| 🟠 B | ✅ Japon yapıştırıcısı | Sıvı (ince) tip, **sadece perdeler için**. 🆕 Pleksi parçalarda kullanma: siyah pleksinin üstünde beyaz buğu bırakıyor. Pleksi parçalar zaten vidalı. | 60 |
 | 🟠 B | **Maskeleme bandı** | **Kâğıt (krep) bant, keskin kenarlı/hassas tip.** 1 geniş (48–50 mm) + 1 normal. **PVC ya da vinil olmasın**, lazerde kesilecek. | 150–300 |
 | 🟠 B | Zımpara kağıdı | 120, 180, 240, 320, 400, 600 | 150–490 |
 | 🟠 B | 🆕 **Vidalar** | **Köprü:** 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). **Arka kapak:** 3 × 12 yuvarlak başlı, 4 tane. **Manyetik kapakları:** 2,5 × 8, 4 tane (delikleri 2,5 mm vidaya göre; 10 mm'lik içerideki pil cebine taşar). Küçük karışık vida kutusu da olur. | 100–200 |
@@ -58,7 +61,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 ## 2. Kontrplakçı / ahşap levha satıcısı
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
-| 🔴 A | **6 mm (ya da 6,5 mm) huş kontrplak** | 🆕 **İki parça 80 × 75 cm, damar 80'lik kenar boyunca** (+ yedek şerit 80 × 25, damar yine 80 boyunca). Kesimde eksik gelirse **her parça en az 76 × 72 cm** olsun, 76'lık kenar damar boyunca. Damarı bulmak için yüzeye ışığa karşı yandan bak: ince uzun çizgiler damar yönüdür. Kenarda en üstteki ince katman pürüzsüz bir şerit gibiyse damar o kenara paraleldir, noktalı ve pürüzlüyse diktir. Kesen kişiden her parçaya kurşun kalemle damar oku çizmesini iste. İç mekân (FK) tutkallı, **filmsiz**. Düz, yüzü temiz, kenarında boşluk yok. **Hepsi aynı levhadan.** Dükkânda kalınlığını 3 yerden ölç. 🆕 **Ölçtüğün en ince değeri not al:** sap çubuğunun çapı buna göre seçiliyor (yukarıda). Levhayı düz bir yere koy, **kavisli (çanak gibi) olanı alma**: sap bu levhadan çıkıyor. | ~1.600 |
+| 🔴 A | ✅ **6 mm huş kontrplak** | **Alındı (23 Ekim): 16 plaka, 76 × 76 cm, iç mekân tutkallı (marin değil).** Kesim için 2 plaka yetiyor, gerisi yedek ve deneme. **En düz plakayı 1. levhaya ayır** (A, B, klavye): plakayı dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku çiz. Plakaları üst üste, düz sakla. 🆕 **Kalınlığı 3 yerden ölç, en ince değeri not al:** sap çubuğunun çapı buna göre seçiliyor (yukarıda). | **5.600** (gerçek) |
 
 ## 3. Müzik mağazaları (Tünel, Galipdede Caddesi)
 | Önem | Ürün | Nereden / dikkat | ~TL |
