@@ -116,7 +116,7 @@ Lazerdeki işaretlerin anlamı:
 **Yap**
 
 1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2.
-2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
+2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA), 🆕 ses düğmesi başlığı düğme-1/2/3 (2 takım, SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
 3. `20-pleksi`: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak. 🆕 Pleksi annende yok, satın alınıyor. Bu parçalar ancak Cumartesi 31'deki montajda lazım: pleksi gelince hafta içi bir akşam (ya da Cuma) kes. Mastarlar artık kontrplakta.
 4. `30-maske`: krep bandı pişirme kâğıdına **5 mm üst üste bindirerek şerit şerit** yapıştır (bant 50 mm, maskeler daha geniş), sonra kes. Maske-A, maske-B, maske-deneme, harf-deneme (ve isim yazdıysan isim-şablonu).
 5. Her parçayı kesildiği gibi etiketle (kurşun kalemle, yapışacak yüze).
@@ -575,13 +575,22 @@ Her şey arka kapaktan giriyor; boyalı yüzeyde yeni dikiş yok.
 6. Jakı (uç pimli preamfi) takarken iç somunu arka kapak açıklığından tut. Uç pimli jak askı piminin yerini alır.
 
 ### Kart S-2 · Ses düğmesi deliği
-**Alet** düğme-deliği-kılavuzu, bant, 3 mm uç, kademeli matkap ucu.
+**Alet** düğme-deliği-kılavuzu, bant, 3 mm uç, kademeli matkap ucu. 🆕 Düğme başlığı için: düğme-1, düğme-2, düğme-3 (levha 2'den, bir takım yeter), pot milinin çapında matkap ucu, tutkal, 180 zımpara, klavye boyası, mat vernik.
 **Yap**
 
 1. Kılavuzun penceresini köprü tarafındaki manyetik kapağına (manyetik-kapağı-1) geçir, düz otursun.
 2. Kılavuzun küçük deliğinden 3 mm öncü delik. Gövdenin üstü burada sadece A katmanı (6 mm), altında boşluk var.
 3. Bant yapıştır, kademeli uçla düğme miline göre büyüt.
 4. Potu içeriden arka açıklıktan yerleştir.
+5. 🆕 **Düğme başlığı** (satın alınmıyor, lazerle huştan):
+   - Pot milinin çapını kumpasla ölç. Düğme-1 ve düğme-2'nin 3 mm öncü deliğini bu çapa büyüt, delik sıkı olsun.
+   - Üç diski tutkalla: alttan üste 1, 2, 3, düğme-3'ün kazınmış yüzü yukarıda. Deliklere matkap ucunu geçirip hizala, tırtıklı kenarları cetvele dayayıp üst üste getir. Bir saat ağırlık altında beklet.
+   - Üst kenarı kazınmış halkaya kadar 180 zımparayla yuvarla. Yanları hafifçe zımparala, lazer yanığı gitsin.
+   - Klavye boyasıyla boya (ya da doğal bırak), mat vernik. İşaret çizgisi kazılı kalır.
+   - Mile it. Gevşekse deliğe bir damla epoksi.
+
+**Bitti, eğer** düğme milde sallanmıyor, işaret çizgisi okunuyor, kenarı ele batmıyor.
+Yedek takım kutuda dursun.
 
 ### Kart S-3 · Piezo
 

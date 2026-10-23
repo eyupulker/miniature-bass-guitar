@@ -74,7 +74,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 | 🟡 C | **Piezo + uç preamfisi** | 1 Kasım'dan sonra. Artec EPP-PLUS-A **sadece internette** (Hepsiburada, ~3.610). Dükkânda bir set bulursan **piezo şeridi kutuda gör.** Şerit ≥ 60 mm boy, ≤ 3,2 mm en. Jak gövdesinin çapını ve preamfinin boyunu ölç. DORE'deki Fishman MAN N40'ın preamfisi olup olmadığını sor. | 3.610 |
 | 🟡 C | **Bas amfisi 15–20 W** | 1 Kasım'dan sonra. Midex RPA-20 sadece internette (Trendyol ~4.620, kulaklık ve kablo dahil). Zuhal'de Kozmos DeepTone-15 5.890. **Gitar amfisi değil, bas amfisi.** | 4.620–5.890 |
 | ⚪ D | Tusq alt eşik bloğu | Deneme gününde pleksi ve huşla karşılaştırmak için. | ~514 |
-| ⚪ D | Ses düğmesi şapkası | Sonra alınacak, düğme deliği elektronikle açılacak. | 268 |
+| ⚪ D | Ses düğmesi başlığı | 🆕 **Alınmıyor:** lazerle huştan kesiliyor (levha 2'de düğme-1/2/3, iki takım), klavye boyasıyla boyanır. Elektronikle birlikte takılır, kart S-2. | 0 |
 
 **Burgu kontrol listesi** (dükkânda, tellerle ve kumpasla):
 - [ ] **E teli (en kalını) milin deliğinden geçiyor mu?** Uç gerilip incelerek geçse de olur.

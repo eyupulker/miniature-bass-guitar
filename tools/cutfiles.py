@@ -695,6 +695,21 @@ def roundover_gauge(r):
     return p
 
 
+def knob_cap():
+    """Volume knob cap: three plywood discs with a fluted edge. The lower two carry a pilot hole that
+    is drilled out to the pot shaft once the electronics arrive; the top one has a pointer and a stop
+    ring for rounding its edge. Two sets, one spare."""
+    r, flutes = 10.0, 24
+    notches = unary_union([circle(r * math.cos(a), r * math.sin(a), 0.9)
+                           for a in (2 * math.pi * k / flutes for k in range(flutes))])
+    outline = circle(0, 0, r).difference(notches)
+    parts = [Part(f"düğme-{k}", "ply", outline.difference(circle(0, 0, 1.5)), handed=False, qty=2,
+                  note="ses düğmesi alt katı; 3 mm öncü delik, pot miline göre büyütülür") for k in (1, 2)]
+    top = Part("düğme-3", "ply", outline, handed=False, qty=2, note="ses düğmesi üstü: işaret çizgisi, kenarı halkaya kadar yuvarla")
+    top.etch += [LineString([(0, -2.0), (0, -(r - 2.5))]), LineString(circle(0, 0, r - 3).exterior.coords)]
+    return parts + [top]
+
+
 def rockers():
     out = []
     for w, h in ((60, 25), (30, 15)):
@@ -914,6 +929,7 @@ def build():
     test_area = (380, 10, PW - 10, 470)
     p2.reserved.append(test_area)
     gauges = [neck_gauge(n) for n in (3, 7, 12)] + [roundover_gauge(6), roundover_gauge(3)] + rockers()   # needed Sunday on
+    gauges += knob_cap()                                                                                  # free knob, used after 1 Nov
     p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig() + gauges, (10, 480, PW - 10, PH - 10))
     sheets.append(p2)
 

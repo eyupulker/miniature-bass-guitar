@@ -65,6 +65,9 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | zımpara-takozu-3 | 2 | ikişer kat yapıştır | — |
 | zımpara-takozu-4 | 2 | ikişer kat yapıştır | — |
 | perde-terazisi-60 | 1 | üç perdeye birden değen düz kenar | kazıma yüzü yukarı = ön |
+| düğme-1 | 2 | ses düğmesi alt katı; 3 mm öncü delik, pot miline göre büyütülür | — |
+| düğme-2 | 2 | ses düğmesi alt katı; 3 mm öncü delik, pot miline göre büyütülür | — |
+| düğme-3 | 2 | ses düğmesi üstü: işaret çizgisi, kenarı halkaya kadar yuvarla | kazıma yüzü yukarı = ön |
 | perde-terazisi-30 | 1 | üç perdeye birden değen düz kenar | kazıma yüzü yukarı = ön |
 
 ### `00-deneme-kontrplak` · DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)
