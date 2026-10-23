@@ -62,6 +62,7 @@ h1 .candy{color:var(--candy);background:linear-gradient(100deg,var(--candy-deep)
 .chip::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
 .chip.ok::before{background:var(--ok)}
 .chip.wait::before{background:var(--wait)}
+.chip.next::before{background:var(--etch)}
 .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0}
 .specs div{background:var(--surface);padding:12px 14px;min-width:0}
 .specs dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
@@ -210,6 +211,9 @@ tr.sub td,tr.sub th{font-weight:600;border-bottom-width:2px}
 .plan .what b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.15}
 .plan .what span{color:var(--muted);font-size:.94rem}
 .plan li.hold{background:var(--bg)}
+.plan li.done .when b,.plan li.done .what b{color:var(--muted)}
+.plan li.done .what b::after{content:" ✓";color:var(--ok)}
+.plan li.now{box-shadow:inset 4px 0 0 var(--candy)}
 .plan li.gift .when b,.plan li.gift .what b{color:var(--candy)}
 @media (max-width:560px){.plan li{grid-template-columns:minmax(0,1fr);gap:4px}}
 
@@ -227,6 +231,20 @@ tr.sub td,tr.sub th{font-weight:600;border-bottom-width:2px}
 .open b{display:block}
 .open span{color:var(--muted);font-size:.94rem}
 
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.status > div{background:var(--surface);padding:16px;min-width:0;display:grid;gap:10px;align-content:start}
+.status h3{font-size:1.3rem}
+.status ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.status li{font-size:.95rem;line-height:1.4}
+.status li small{display:block;color:var(--muted);font-size:.84rem}
+.status .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.tag.ok{color:var(--ok)}
+.tag.go{color:var(--etch)}
+.tag.wait{color:var(--wait)}
+.next-step{margin-top:16px;padding:14px 16px;border-left:4px solid var(--candy);background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+@media (max-width:760px){.sheets{grid-template-columns:minmax(0,1fr)}}
 footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -235,12 +253,14 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Yıldönümü hediyesi · güncellendi 22 Ekim 2026 · gizli, bu bilgisayarda kalsın</p>
+    <p class="eyebrow">Yıldönümü hediyesi · güncellendi 23 Ekim 2026 · gizli, bu bilgisayarda kalsın</p>
     <h1><span class="candy">Şeker Elma</span><br>Mini Bas</h1>
-    <p class="lede">Ibanez SR300EB'den kopyalanan 20 inçlik bir bas. Annenin lazerinde huş kontrplaktan kesilip şeker elma kırmızısına boyanacak. Onun ilk enstrümanı olacağı için her seçimde gösterişten çok kolay çalınması öne alındı. <b>Solak yapılıyor</b>, gerekirse yarım saatte ters çevrilebilir. Bu sayfadaki çizim ve görseller sağ elle çizildi; kesim dosyaları solak (aşağıda önizleme var).</p>
+    <p class="lede">Ibanez SR300EB'den kopyalanan 20 inçlik bir bas. Annenin lazerinde huş kontrplaktan kesilip şeker elma kırmızısına boyanacak. Onun ilk enstrümanı olacağı için her seçimde gösterişten çok kolay çalınması öne alındı. <b>Solak yapılıyor</b>, gerekirse yarım saatte ters çevrilebilir. Sayfadaki çizim, katman şeması ve 3B model kesim dosyalarıyla aynı veriden çiziliyor, yani solak ve güncel. Sadece Blender görselleri eski (15 Ekim, sağ elle).</p>
     <div class="chips">
-      <span class="chip ok">Kararlaştırıldı: SR silueti, yapım, el işi kılavuzları, solak + ters çevrilebilir, resim alanları A + B, elektronik 1 Kasım'dan sonra, 1 Kasım</span>
-      <span class="chip wait">Onay bekliyor: 22 Ekim gecesi tasarım kararları, yeni takvim, atölye günleri, kafadaki isim</span>
+      <span class="chip ok">Kararlaştırıldı: SR silueti, yapım, el işi kılavuzları, solak + ters çevrilebilir, resim alanları A + B, elektronik 1 Kasım'dan sonra</span>
+      <span class="chip ok">Alındı: kontrplak (16 plaka), kumpas, tutkal, epoksi, japon yapıştırıcısı</span>
+      <span class="chip next">Seçildi, sipariş: Kala Pahoehoe teller, DerJung DJ242B siyah burgular, Fender perde teli</span>
+      <span class="chip wait">Onay bekliyor: 22 Ekim gecesi tasarım kararları, atölye günleri, kafadaki isim</span>
     </div>
     <dl class="specs">
       <div><dt>Skala</dt><dd>508 mm<small>20 inç, üst eşikten alt eşiğe</small></dd></div>
@@ -252,6 +272,45 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     </dl>
   </div>
 </header>
+
+<section id="status">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Durum · 23 Ekim akşamı</span>
+      <h2>Neredeyiz</h2>
+      <p>Kesim için kritik olanların durumu. Hepsinin ayrıntısı ve dükkân sırası <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında.</p>
+    </div>
+    <div class="status">
+      <div>
+        <span class="tag ok">Elde</span>
+        <h3>Alındı</h3>
+        <ul>
+          <li>6 mm huş kontrplak, 16 plaka, 76 × 76 cm <span class="num">5.600 TL</span><small>İç mekân tutkallı, marin değil. Kesim için 2 plaka yetiyor, gerisi yedek ve deneme.</small></li>
+          <li>Dijital kumpas, ahşap tutkalı, iki bileşenli epoksi, japon yapıştırıcısı</li>
+        </ul>
+      </div>
+      <div>
+        <span class="tag go">Sipariş</span>
+        <h3>Seçildi, gelecek</h3>
+        <ul>
+          <li>Teller: <a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">Kala Road Toad Pahoehoe U-Bass</a>, 4 telli <span class="num">2.552 TL</span><small>DORE. BTS2026 koduyla 2.475 TL. 20–21 inç sapa uygun.</small></li>
+          <li>Burgular: <a href="https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black">DerJung DJ242B siyah</a>, 2 sol + 2 sağ <span class="num">~2.000 TL</span><small>gitarparca, Luthier Rıfat Türen, Tünel, 0532 697 35 97. Sitedeki stok güvenilir değil, telefonla teyit.</small></li>
+          <li>Perde teli: <a href="https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret">Fender Standard Medium Jumbo bas</a>, 24 adet <span class="num">1.089 TL</span><small>Aynı dükkândan, burgularla tek kuryede.</small></li>
+        </ul>
+      </div>
+      <div>
+        <span class="tag wait">Ölçülecek</span>
+        <h3>Sırada</h3>
+        <ul>
+          <li>Kontrplak kalınlığı, 3 yerden, en ince değer<small>Sap çubuğu buna bağlı: ≥ 6,1 mm ise 6 mm çubuk, daha inceyse 5 mm.</small></li>
+          <li>En düz plakayı 1. levhaya ayır<small>Dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku.</small></li>
+          <li>Gelince: tel çapları ve düğüm, burgu burcu ve ağırlığı, perde teli tacı<small>Hepsi <code>olcumler.toml</code> dosyasına; kesim dosyaları bir komutla yeniden üretilir.</small></li>
+        </ul>
+      </div>
+    </div>
+    <p class="next-step"><b>Sıradaki adım: Cumartesi 24, lazer günü.</b> Önce deneme kartları, sonra levhalar. Perde teli yetişmezse klavye tahmini yuva genişliğiyle kesilir, tutmazsa yedek plakadan yeniden kesilir. Tarak tel kalınlığına göre çiziliyor; teller gelince ayrıca kesilir (küçük bir pleksi parça).</p>
+  </div>
+</section>
 
 <section id="drawing">
   <div class="wrap">
@@ -269,7 +328,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
         <span class="note">ızgara = 10 mm · 1 birim = 1 mm</span>
       </div>
       <div class="scroll">
-        <svg id="bass" viewBox="-14 -164 746 330" role="img" aria-label="Mini basın üstten görünümü, kuyruk solda, kafa sağda, milimetre ölçeğinde">
+        <svg id="bass" viewBox="-14 -164 746 330" role="img" aria-label="Mini basın önden görünümü, solak, kuyruk solda, kafa sağda, bas tarafı altta, milimetre ölçeğinde">
           <defs>
             <linearGradient id="candyGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" style="stop-color:var(--candy-deep)"/>
@@ -289,12 +348,12 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       </div>
       <figcaption>
         <div class="legend" id="legend-finished">
-          <span>Gövdede ve kafanın ön yüzünde gümüş üstüne şeker elma kırmızısı. Onun adı lazerle kesilmiş şablon sayesinde boyasız, çıplak ahşap olarak kalıyor. Doğal huş sap, koyu klavye, siyah pleksi manyetik kapakları ve köprü. Tek düğme gerçek bir ses ayarı.</span>
+          <span>Solak, önden; bas tarafı (kalın E teli) altta. Gövdede ve kafanın ön yüzünde gümüş üstüne şeker elma kırmızısı. Bej alanlar onun resimleri için boyasız bırakılan resim alanları; adı da kafada çıplak ahşap kalıyor. Koyu klavye, açık renkli kavela noktalar, siyah pleksi manyetik kapakları, köprü ve tarak. Kesikli halka ses düğmesinin yeri: elektronikle birlikte, 1 Kasım'dan sonra.</span>
         </div>
         <div class="legend" id="legend-laser" hidden>
           <span><i class="mk"></i>kesim</span>
           <span><i class="mk etch"></i>kazınmış çizgi</span>
-          <span><i class="mk hidden"></i>gövdenin içinde, görünmez</span>
+          <span><i class="mk hidden"></i>içeride ya da arkada, görünmez</span>
           <span><i class="zn">1</i>gövde kenarları</span>
           <span><i class="zn">2</i>sap arkası</span>
           <span><i class="zn">3</i>sap topuğu</span>
@@ -314,7 +373,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     <div class="sec-head">
       <span class="kicker">Yapım sırası · 3B</span>
       <h2>Adım adım nasıl oluşuyor</h2>
-      <p>Düz kontrplaktan telleri takılmış basa sekiz adım, baştan sona yaklaşık 35 saniye. Döndürmek için modeli sürükle ya da bir adıma dokunup oraya atla.</p>
+      <p>Düz kontrplaktan telleri takılmış basa sekiz adım, baştan sona yaklaşık 35 saniye. Model kesim dosyalarındaki katmanlardan, solak çiziliyor. Döndürmek için modeli sürükle ya da bir adıma dokunup oraya atla.</p>
     </div>
     <figure class="fig evo">
       <div class="stage" id="evo-stage">
@@ -337,7 +396,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     <div class="sec-head">
       <span class="kicker">Blender · Cycles</span>
       <h2>Nasıl görünecek</h2>
-      <p>Aynı çizimden üretilmiş gerçekçi görseller: metalik zemin üstünde vernikli şeker kırmızısı, yağlanmış huş sap, boyanmış klavye, siyah pleksi ve krom. Bu dizüstünün ekran kartında render edildi.</p>
+      <p>Metalik zemin üstünde vernikli şeker kırmızısı, yağlanmış huş sap, boyanmış klavye, siyah pleksi ve krom. <b>15 Ekim tasarımından, sağ elle:</b> düğme, pil kapağı ve köprü eski halinde, resim alanları yok. Renk ve parlaklık fikri vermek için duruyor; güncel biçim yukarıdaki çizimde ve aşağıdaki kesim önizlemelerinde.</p>
     </div>
     <div class="shots">
       <figure class="fig shot wide"><img src="renders/hero.png" alt="Gri fonda şeker elma kırmızısı mini basın çapraz görünümü" loading="lazy"><figcaption>Ana görünüm</figcaption></figure>
@@ -360,9 +419,9 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       <figure class="fig">
         <div class="fig-bar"><h3>Katmanlar, önden arkaya</h3><span class="note">kalınlık 4,6 kat büyütülerek çizildi</span></div>
         <div class="scroll">
-          <svg id="stack" viewBox="0 0 760 232" role="img" aria-label="Altı katmanın yandan görünümü: klavye, boydan boya uzanan A ve B katmanları, iç boşluk ve pil yuvası olan üç gövde katmanı"></svg>
+          <svg id="stack" viewBox="0 0 760 266" role="img" aria-label="Katmanların yandan görünümü: klavye, boydan boya uzanan A ve B katmanları, B'deki cepler, iç boşluklu 2. ve 3. katman, açıklıklı 1. katman ve arka kapak"></svg>
         </div>
-        <figcaption>A ve B katmanları boydan boya uzanıyor, yani sap gövdenin içinden geçiyor ve ek yeri yok. 1–3 katmanlarında iç boşluk, pil yuvası ve jak kanalı var.</figcaption>
+        <figcaption>A ve B katmanları boydan boya uzanıyor, yani sap gövdenin içinden geçiyor ve ek yeri yok. 2. ve 3. katmanda elektronik boşluğu, B'de pil ve ses ayarı cepleri, 1. katmanda arka kapağın açıklığı var. Kapak vidalı siyah pleksi.</figcaption>
       </figure>
       <figure class="fig">
         <div class="fig-bar"><h3>Sap kesiti</h3><span class="note">ölçekli, sapın ortası</span></div>
@@ -378,8 +437,8 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
             <rect x="-24" y="6" width="48" height="6" style="fill:url(#hatch);stroke:var(--birch-edge);stroke-width:.3"/>
             <path d="M-24,6 A24,12 0 0 0 24,6 Z" style="fill:var(--birch)"/>
             <line x1="-20.78" y1="12" x2="20.78" y2="12" style="stroke:var(--birch-edge);stroke-width:.4"/>
-            <circle cx="-8" cy="9" r="3" style="fill:var(--silver)"/>
-            <circle cx="8" cy="9" r="3" style="fill:var(--silver)"/>
+            <circle cx="-11" cy="9" r="3" style="fill:var(--silver)"/>
+            <circle cx="11" cy="9" r="3" style="fill:var(--silver)"/>
             <path d="M-24,6 A24,12 0 0 0 24,6" style="fill:none;stroke:var(--etch);stroke-width:.5"/>
             <rect x="-24" y="0" width="48" height="6" style="fill:var(--walnut)"/>
             <circle cx="-18" cy="-5.2" r="2.2" style="fill:var(--string)"/>
@@ -393,7 +452,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
               <text x="-30" y="10" text-anchor="end">18 mm derinlik</text>
               <text x="-30" y="16.5" text-anchor="end" style="fill:var(--etch)">taralı: törpüle</text>
               <text x="27" y="3.9">klavye, boyalı, lazerle yuvalı</text>
-              <text x="27" y="9.9">A katmanı, alüminyum çubuklu</text>
+              <text x="27" y="9.9">A katmanı, içinde iki çubuk</text>
               <text x="27" y="15.9">B katmanı, daha dar kesilmiş</text>
               <text x="-30" y="-3.4" text-anchor="end">teller E A D G</text>
               <line x1="-24" y1="22" x2="24" y2="22" style="stroke:var(--muted);stroke-width:.25"/>
@@ -413,10 +472,10 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       <div><dt>Noktalar aynı zamanda pim</dt><dd>Klavyedeki noktalar 6 mm kavela tıpalar. Klavyeden A katmanına geçip klavyeyi yapıştırırken kaymasını engelliyor, sonra açık renkli nokta olarak kalıyor.</dd></div>
       <div><dt>Basamaklı sap</dt><dd>B katmanı A'dan dar kesiliyor. Böylece sen törpüye dokunmadan katmanlar sapın yuvarlak arkasını kabaca vermiş oluyor.</dd></div>
       <div><dt>Lazerle perde yuvaları</dt><dd>Klavye kenarına 3 mm kala biten yirmi bir yuva (sıfır perde dahil). Klavye tek parça kalıyor ve her perde formüldeki yerine oturuyor.</dd></div>
-      <div><dt>Sıfır perde</dt><dd>Üst eşikteki perde oradaki tel yüksekliğini belirliyor. Arkasındaki lazer kesim tarak sadece telleri aralıyor, yani eşik eğelemek yok.</dd></div>
+      <div><dt>Sıfır perde</dt><dd>Üst eşikteki perde oradaki tel yüksekliğini belirliyor. Arkasında klavyedeki yuvaya oturan pleksi tarak sadece telleri aralıyor, yani eşik eğelemek yok.</dd></div>
       <div><dt>Pleksi alt eşikler</dt><dd>Sert siyah pleksiden beş alt eşik, 0,5 mm yükseklik farkıyla: 12. perdede 2,5 ile 3,5 mm arası tel yüksekliği. Sert malzeme piezonun sesini net tutacak.</dd></div>
       <div><dt>Katları değişen vidalı köprü</dt><dd>Taban, düğüm katı ve üst kat sadece dört vidayla tutuluyor, yapıştırılmıyor. Eşik yuvası farklı eğimde beş kat çifti var: oktav ayarı ve ters çevirme için uygun olanı takılır. Köprü şablonla ortalanır, 12. perdede kontrol edilip vidalanır.</dd></div>
-      <div><dt>Elektronik için hazır, görünmez</dt><dd>Gövdenin içinde boşluk, pil ve ses ayarı için cepler, jak kanalı ve köprüden kablo yarığı şimdiden kesiliyor. Arkada SR'deki gibi vidalı siyah pleksi kapak var. Kuyruk duvarı sağlam kalıyor; jak deliği elektronik gelince lazer kesim kılavuzla ortadan açılıyor. O güne kadar orada normal bir askı pimi duruyor.</dd></div>
+      <div><dt>Elektronik için hazır, görünmez</dt><dd>Gövdenin içinde boşluk, B katmanında pil ve ses ayarı için cepler ve köprüden kablo yarığı şimdiden kesiliyor. Arkada SR'deki gibi vidalı siyah pleksi kapak var. Kuyruk duvarı sağlam kalıyor; jak deliği elektronik gelince lazer kesim kılavuzla ortadan açılıyor. O güne kadar orada normal bir askı pimi duruyor.</dd></div>
       <div><dt>SR görünümü</dt><dd>Mıknatıs başları kazınmış siyah pleksi manyetik kapakları. Tek düğme gerçek bir ses ayarı olacak; deliği elektronikle birlikte, kılavuzla açılıyor. Sahte düğme yok.</dd></div>
     </dl>
   </div>
@@ -483,76 +542,44 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     <div class="sec-head">
       <span class="kicker">Tasarım §3 · Parçalar</span>
       <h2>Ne alınacak, kaç lira</h2>
-      <p><b>Eski tablo (15 Ekim, internet fiyatları).</b> Parçalar artık dükkândan alınıyor; güncel liste, dükkân sırası ve toplamlar <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında. Aşağıdaki tablo sadece karşılaştırma için duruyor.</p>
+      <p>Özet. Bütün kalemler, dükkân sırası ve dikkat edilecekler <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında. Fiyatlar 22–23 Ekim'de görülen ya da ödenen fiyatlar.</p>
     </div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Parça</th><th>Seçim</th><th class="num">TL</th></tr></thead>
+        <thead><tr><th>Parça</th><th>Seçim</th><th>Durum</th><th class="num">TL</th></tr></thead>
         <tbody>
-          <tr class="group"><th colspan="3">Enstrüman</th></tr>
-          <tr><th>Teller</th><td><a href="https://www.hepsiburada.com/kala-road-toad-pahoehoe-u-bass-tel-seti-pm-HBC0000EA2NGF">Kala Road Toad Pahoehoe</a>, Hepsiburada <span class="tr-note">· kampanya fiyatı, ilk bunu sipariş et</span></td><td class="num">2.234</td></tr>
-          <tr><th>Burgular, 2+2</th><td><a href="https://www.n11.com/urun/bas-gitar-burgusu-sag-gabbr-4921188">Extreme GABBL/GABBR ×4</a>, n11 <span class="tr-note">· krom; SR'ninkiler siyah</span></td><td class="num">1.529</td></tr>
-          <tr><th>Perde teli</th><td><a href="https://www.gitarparca.com/maxtone-fw-2-22mm-gitar-fret-24-adet">Maxtone FW-2, 24 adet</a>, gitarparca <span class="tr-note">· 21 tane lazım</span></td><td class="num">554</td></tr>
-          <tr><th>6 mm huş kontrplak</th><td><a href="https://www.trendyol.com/hus-kontrplakk/hus-kontrplak-lazer-kesim-2li-set-hobi-dek-6mm-p-1215656162">2 levha, 75 × 80 cm</a>, Trendyol <span class="tr-note">· annende artık parça varsa bedava</span></td><td class="num">1.600</td></tr>
-          <tr><th>Kavela</th><td><a href="https://www.trendyol.com/ncy/ahsap-kavela-cita-cubuk-kavela-1-kalite-yivsiz-6-mm-20-cm-20-adet-p-801927363">6 mm kavela, 20 adet</a>, Trendyol</td><td class="num">199</td></tr>
-          <tr><th>Askı pimleri</th><td><a href="https://www.gitarparca.com/daddario-aski-pimi-siyah">D'Addario, siyah</a>, gitarparca</td><td class="num">149</td></tr>
-          <tr><th>Siyah pleksi, 3 mm</th><td><a href="https://cannasstore.com/urun/siyah-pleksi-levha/">Cannas, 35 × 50 cm</a> <span class="tr-note">· kapaklar, alt eşikler, köprü, tarak, pil kapağı; annende varsa bedava</span></td><td class="num">376</td></tr>
-          <tr><th>Alüminyum çubuklar</th><td><a href="https://www.sanayideposu.com/urun/6-mm-aluminyum-cubuk">6 mm yuvarlak çubuk, 6063</a>, Sanayi Deposu <span class="tr-note">· 6×6 kare çubuk satan yok; yuvarlak çubuk aynı 6 mm kanala oturuyor</span></td><td class="num">220</td></tr>
-          <tr><th>Ses düğmesi</th><td><a href="https://www.gencmuzik.com.tr/valencia-mnb2bk-gitar-pot-dugme-basligi-kubbeli-metal-siyah-1-p-span-style-font-size-small-gitar-pot-dugme-basligi-siyah-span-p-">Valencia MNB2 siyah kubbe</a>, Genç Müzik <span class="tr-note">· Artec gelip mili ölçüldükten sonra sipariş et</span></td><td class="num">268</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td class="num">≈ 7.127</td></tr>
+          <tr class="group"><th colspan="4">Kritik: kesim dosyaları buna bağlı</th></tr>
+          <tr><th>Kontrplak</th><td>6 mm huş, 16 plaka 76 × 76 cm, iç mekân tutkallı</td><td><span class="tag ok">alındı</span></td><td class="num">5.600</td></tr>
+          <tr><th>Kumpas, tutkal, epoksi</th><td>Dijital kumpas, D3 ahşap tutkalı, iki bileşenli epoksi</td><td><span class="tag ok">alındı</span></td><td class="num">830–2.140</td></tr>
+          <tr><th>Teller</th><td><a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">Kala Road Toad Pahoehoe U-Bass</a>, 4 telli, DORE</td><td><span class="tag go">sipariş</span></td><td class="num">2.552</td></tr>
+          <tr><th>Burgular, 2+2</th><td>DerJung DJ242B siyah, <a href="https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black">2 sol</a> + <a href="https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca">2 sağ</a>, gitarparca <span class="tr-note">· yedek: Extreme GABBL/GABBR, Trendyol ~2.300</span></td><td><span class="tag go">sipariş</span></td><td class="num">~2.000</td></tr>
+          <tr><th>Perde teli</th><td><a href="https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret">Fender Standard Medium Jumbo bas</a>, 24 adet, gitarparca</td><td><span class="tag go">sipariş</span></td><td class="num">1.089</td></tr>
+          <tr><th>Sap çubuğu</th><td>Dolu alüminyum ya da saplama, 1 m; çapı kontrplak ölçülünce</td><td><span class="tag wait">bekliyor</span></td><td class="num">50–220</td></tr>
+          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 12.860</td></tr>
 
-          <tr class="group"><th colspan="3">Küçük malzemeler</th></tr>
-          <tr><th>9V pil</th><td><a href="https://www.amazon.com.tr/dp/B0GNSQCCC8">I-Gen 6LR61 alkalin</a>, Amazon</td><td class="num">127</td></tr>
-          <tr><th>Epoksi</th><td><a href="https://www.amazon.com.tr/dp/B0FDF9PGFY">Selsil 5 dakikalık şırınga</a>, Amazon <span class="tr-note">· çubukları A katmanına yapıştırır</span></td><td class="num">240</td></tr>
-          <tr><th>Mıknatıslar, 10 × 3 mm</th><td><a href="https://www.amazon.com.tr/dp/B0FGQ9TGRJ">Alkatronik, havşa delikli 4 adet</a>, Amazon <span class="tr-note">· pil kapağı</span></td><td class="num">148</td></tr>
-          <tr><th>Vidalar</th><td><a href="https://www.amazon.com.tr/dp/B0F8QXGB36">Meridyen 3,5 × 16, 10 adet</a>, Amazon <span class="tr-note">· köprü için; başları markörle siyaha boyanır</span></td><td class="num">99</td></tr>
-          <tr><th>Klavye boyası</th><td><a href="https://www.ehobici.com/urun/cadence-renkli-vernik-90ml-cv07-venge-20910">Cadence Venge, 90 ml, su bazlı</a>, ehobici <span class="tr-note">· SR'nin klavyesi gibi siyaha yakın</span></td><td class="num">145</td></tr>
-          <tr><th>Japon yapıştırıcısı</th><td><a href="https://www.amazon.com.tr/dp/B07BTLFSLV">Pattex Super, 3 g</a>, Amazon <span class="tr-note">· perdeler ve pleksi parçalar</span></td><td class="num">60</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td class="num">≈ 818</td></tr>
+          <tr class="group"><th colspan="4">Gerekli: yapımda lazım, birkaç gün kayabilir</th></tr>
+          <tr><th>Küçük malzemeler</th><td>Kavela 6 mm yivsiz, vidalar, bant, zımpara, eldiven ve maske, cetvel, metal eğe, küçük matkap uçları, askı pimleri</td><td><span class="tag wait">alınacak</span></td><td class="num">~2.000</td></tr>
+          <tr><th>Boya ve vernik</th><td>Gri dolgu astarı, metalik gümüş, transparan kırmızı ×2, parlak vernik ×2 (aynı marka ve seri), klavye boyası, mat vernik</td><td><span class="tag wait">alınacak</span></td><td class="num">~3.400</td></tr>
+          <tr><th>Akort cihazı</th><td>Mandallı, kromatik, bası destekleyen</td><td><span class="tag wait">alınacak</span></td><td class="num">670–1.090</td></tr>
+          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 6.290</td></tr>
 
-          <tr class="group"><th colspan="3">Piezo ve amfi</th></tr>
-          <tr><th>Ses ayarlı preamfi</th><td><a href="https://www.hepsiburada.com/artec-epp-plus-a-preamfi-ve-jack-girisi-pm-HBC000066I88T">Artec EPP-PLUS-A</a>, Hepsiburada <span class="tr-note">· <a href="http://artecsound.com/acou/epp.htm">Artec'in sayfasına göre</a> piezo kablosu dahil</span></td><td class="num">3.610</td></tr>
-          <tr><th>Piezo şerit</th><td>Sadece Artec piezosuz gelirse: <a href="https://www.trendyol.com/raymond-joes/pp603-akustik-gitar-esikalti-manyetik-piezo-6-9cm-p-209200509">Raymond Joes PP603</a> 630 ya da <a href="https://www.gitarparca.com/shadow-sh-1140-akustik-gitar-piezo-alt-esik-manyetigi">Shadow SH1140</a> 1.287</td><td class="num">–</td></tr>
-          <tr><th>Amfi</th><td><a href="https://www.trendyol.com/midex/midex-rpa-20bk-hd-bas-gitar-amfisi-20-watt-kulaklik-ve-jak-kablosu-dahil-p-34790487">Midex RPA-20, 20 W bas amfisi</a>, Trendyol <span class="tr-note">· kulaklık ve kablo dahil</span></td><td class="num">4.620</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td class="num">≈ 8.230</td></tr>
-
-          <tr class="group"><th colspan="3">Boya ve cila</th></tr>
-          <tr><th>Astar</th><td><a href="https://www.hepsiburada.com/motip-gri-renkli-universal-akrilik-sprey-astar-500-ml-yuksek-kapaticilik-ve-kolay-uygulama-p-HBCV00004W2BNZ">Motip gri astar</a></td><td class="num">430</td></tr>
-          <tr><th>Gümüş zemin</th><td><a href="https://www.hepsiburada.com/motip-carat-sprey-boya-metalik-gumus-400-ml-p-HBCV00004T1XWW">Motip Carat metalik gümüş</a></td><td class="num">444</td></tr>
-          <tr><th>Şeker kırmızısı ×2</th><td><a href="https://www.hepsiburada.com/motip-transparan-sprey-boya-kirmizi-400-ml-stop-boyasi-p-HBCV00004W2BNX">Motip transparan kırmızı</a> <span class="tr-note">· stop lambası boyası, önce artık bir parçada denenecek</span></td><td class="num">1.200</td></tr>
-          <tr><th>Parlak vernik</th><td><a href="https://www.hepsiburada.com/motip-akrilik-vernik-500-ml-made-in-holland-04313066-pm-otev04313066">Motip akrilik vernik</a></td><td class="num">439</td></tr>
-          <tr><th>Sap yağı, bant</th><td><a href="https://www.trendyol.com/hemel/kitchenware-oil-clear-seffaf-ahsap-mutfak-gerecleri-yagi-0-175-ml-p-107544524">Hemel ahşap yağı</a>, <a href="https://www.koctas.com.tr/luna-maskeleme-bandi/p/1000168085">Luna maskeleme bandı</a></td><td class="num">553</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td class="num">≈ 3.066</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 style="margin-top:32px">Annene sorulacak aletler</h3>
-    <p class="tr-note" style="margin:6px 0 14px">Sadece onda olmayanları al. Matkabı zaten var. Delme kılavuzlarını, zımpara takozlarını ve perde düzleme çıtasını lazer kesiyor.</p>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Alet</th><th>Alınacaksa</th><th class="num">TL</th></tr></thead>
-        <tbody>
-          <tr><th>İşkence, 4 adet</th><td><a href="https://www.koctas.com.tr/proxtech-yuksek-kalite-200mm-f-tipi-ahsap-celik-mobilyaci-mengene-kiskac-iskence-4lu-set-200mm/p/5000464238">Proxtech F işkence, 200 mm</a></td><td class="num">745</td></tr>
-          <tr><th>Ahşap tutkalı</th><td><a href="https://www.akakce.com/tutkal/en-ucuz-titebond-original-wood-glue-237ml-fiyati,740620476.html">Titebond Original</a> <span class="tr-note">· 473 ml, satıcı doğrulanmadı</span></td><td class="num">~984</td></tr>
-          <tr><th>Zımpara kağıdı</th><td><a href="https://www.hepsiburada.com/ugr-kagit-zimpara-su-zimpara-seti-10-parca-60-80-100-120-150-180-320-600-800-1200-a4-kagit-boyutunda-pm-HBC00004ZC1C2">UGR 60–1200 seti</a> + Uniflex 320/400/600</td><td class="num">486</td></tr>
-          <tr><th>Ahşap raspası, eğe</th><td><a href="https://www.akakce.com/ege-ege-seti/en-ucuz-bosch-1600a02zb1-3-parca-ahsap-ege-seti-fiyati,937855338.html">Bosch 3'lü raspa seti</a> + <a href="https://www.akakce.com/ege-ege-seti/en-ucuz-6-parca-mini-hobi-ege-seti-ahsap-oyma-marangoz-hobi-ege-torpu-seti-fiyati,741541676.html">mini eğe seti</a></td><td class="num">953</td></tr>
-          <tr><th>Dijital kumpas</th><td><a href="https://www.akakce.com/kumpas/en-ucuz-rayno-ryn6122-150x0-02-mm-dijital-fiyati,1255174996.html">Rayno RYN6122</a> <span class="tr-note">· 17 Ekim Cumartesi'ye kadar lazım</span></td><td class="num">470</td></tr>
-          <tr><th>Tepe keski</th><td><a href="https://www.akakce.com/yan-keski/en-ucuz-troy-21019-160-mm-tepe-keski-fiyati,205335603.html">Troy 21019</a> <span class="tr-note">· perde uçlarını keser</span></td><td class="num">408</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td class="num">≈ 4.046</td></tr>
-          <tr><th class="tr-note">İsteğe bağlı</th><td><a href="https://www.akakce.com/gravur-makinesi/en-ucuz-attlas-att-135-g-gravur-seti-fiyati,21806043.html">Attlas gravür makinesi</a> 909, <a href="https://www.akakce.com/zimpara-makinesi/en-ucuz-kl-eco-ke30125ez-300-w-eksantrik-fiyati,1006849994.html">KL Eco eksantrik zımpara</a> 1.696</td><td class="num">–</td></tr>
+          <tr class="group"><th colspan="4">Koşullu</th></tr>
+          <tr><th>Aletler ve pleksi</th><td>İşkence + düz tahta, raspa, tepe keski, testere, tokmak, 3 mm siyah döküm pleksi <span class="tr-note">· annende yoksa</span></td><td><span class="tag wait">sor</span></td><td class="num">~2.690</td></tr>
+          <tr><th>Elektronik</th><td>Artec EPP-PLUS-A piezo + preamfi, Midex RPA-20 bas amfisi, pil, mıknatıs</td><td><span class="tag wait">1 Kasım'dan sonra</span></td><td class="num">~9.150</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3 style="margin-top:32px">Toplam, annende ne olduğuna göre</h3>
     <div class="scen" aria-label="Toplam maliyet senaryoları, çubuklar ölçekli">
-      <div class="row"><span class="lab">Her şeyi satın al</span><span class="track"><i style="width:93.2%"></i></span><span class="val">≈ 23.290 TL</span></div>
-      <div class="row"><span class="lab">Hazır Kala U-Bass + aynı amfi<small>karşılaştırma için</small></span><span class="track"><i class="cmp" style="width:77.6%"></i></span><span class="val">≈ 19.390 TL</span></div>
-      <div class="row"><span class="lab">Aletler annende var</span><span class="track"><i style="width:77%"></i></span><span class="val">≈ 19.240 TL</span></div>
-      <div class="row"><span class="lab">Aletler ve tahta annende var</span><span class="track"><i style="width:70.6%"></i></span><span class="val">≈ 17.640 TL</span></div>
-      <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:20%">5 bin</span><span style="left:40%">10 bin</span><span style="left:60%">15 bin</span><span style="left:80%">20 bin</span></span><span class="ghost">≈ 23.290 TL</span></div>
+      <div class="row"><span class="lab">En az<small>kritik + gerekli; aletler ve pleksi annende, elektronik sonra</small></span><span class="track"><i style="width:54.7%"></i></span><span class="val">≈ 19.150 TL</span></div>
+      <div class="row"><span class="lab">+ aletler ve pleksi</span><span class="track"><i style="width:62.4%"></i></span><span class="val">≈ 21.840 TL</span></div>
+      <div class="row"><span class="lab">+ elektronik<small>aletler annende</small></span><span class="track"><i style="width:80.9%"></i></span><span class="val">≈ 28.300 TL</span></div>
+      <div class="row"><span class="lab">Hepsi</span><span class="track"><i style="width:88.5%"></i></span><span class="val">≈ 30.980 TL</span></div>
+      <div class="row"><span class="lab">Hazır Kala U-Bass + aynı amfi<small>karşılaştırma için, 15 Ekim fiyatı</small></span><span class="track"><i class="cmp" style="width:55.4%"></i></span><span class="val">≈ 19.390 TL</span></div>
+      <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:28.6%">10 bin</span><span style="left:57.1%">20 bin</span><span style="left:85.7%">30 bin</span></span><span class="ghost">≈ 30.980 TL</span></div>
     </div>
+    <p class="tr-note" style="margin-top:12px">Kontrplak tahminde 1.600 TL'ydi; dükkân tam levha sattığı için 5.600 TL tuttu. Artan 14 plaka yedek, deneme ve sonraki işler için.</p>
   </div>
 </section>
 
@@ -561,12 +588,18 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     <div class="sec-head">
       <span class="kicker">Tasarım §4 · Kesim dosyaları</span>
       <h2>Lazere giden dosyalar hazır</h2>
-      <p>Hepsi <code>cut/</code> klasöründe, SVG ve DXF olarak. Ölçüler <code>olcumler.toml</code> dosyasından geliyor; ölçünce dosyalar bir komutla yeniden üretiliyor. Raporda her levhanın önizlemesi, parça listesi ve otomatik kontroller var: <a href="../cut/RAPOR.md">cut/RAPOR.md</a>. Adım adım yapım: <a href="yapim-kilavuzu.md">yapim-kilavuzu.md</a>.</p>
+      <p>Hepsi <code>cut/</code> klasöründe, SVG ve DXF olarak. Kontrplak levhaları alınan plakaların ölçüsünde, 76 × 76 cm; damar yatay. Ölçüler <code>olcumler.toml</code> dosyasından geliyor; ölçünce dosyalar bir komutla yeniden üretiliyor. Raporda parça listesi, lazer renkleri, perde boyları ve otomatik kontroller var: <a href="../cut/RAPOR.md">cut/RAPOR.md</a>. Adım adım yapım: <a href="yapim-kilavuzu.md">yapim-kilavuzu.md</a>.</p>
+      <p><b>Hâlâ tahmin:</b> kontrplak ve pleksi kalınlığı, teller, perde teli, çubuk, kavela, burgu. Deneme dosyaları (<code>00-…</code>) tahminle kesilebilir; son levhalar deneme kartlarından ve kontrplak ölçüldükten sonra.</p>
     </div>
     <figure class="fig shot wide">
       <img src="../cut/onizleme-montaj.png" alt="Solak mini basın önden görünümü: resim alanları, köprü, kapaklar, düğme yeri ve gizli boşluk" loading="lazy">
       <figcaption>Solak, önden. Sarı çizgi gövdenin içindeki elektronik boşluğu (görünmez), beyaz halka düğmenin sonra açılacağı yer.</figcaption>
     </figure>
+    <div class="sheets">
+      <figure class="fig shot"><a href="../cut/10-kontrplak-1.png"><img src="../cut/10-kontrplak-1.png" alt="Kontrplak levha 1: A ve B katmanları, 3. katman, klavye ve baskı takozları" loading="lazy"></a><figcaption>Levha 1: A, B, 3. katman, klavye. En düz plaka buna.</figcaption></figure>
+      <figure class="fig shot"><a href="../cut/11-kontrplak-2.png"><img src="../cut/11-kontrplak-2.png" alt="Kontrplak levha 2: 1. ve 2. katman, kılavuzlar, sağ üstte deneme alanı" loading="lazy"></a><figcaption>Levha 2: 1. ve 2. katman, kılavuzlar. Sağ üst köşe deneme kartlarına ayrıldı.</figcaption></figure>
+      <figure class="fig shot"><a href="../cut/20-pleksi.png"><img src="../cut/20-pleksi.png" alt="Siyah pleksi levha: köprü katları, eşikler, taraklar, kapaklar, mastarlar" loading="lazy"></a><figcaption>Pleksi, 50 × 35 cm: köprü katları, beş eşik, tarak, kapaklar, mastarlar.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -578,9 +611,9 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       <p>Takvim bir hafta kaydı, elektronik 1 Kasım'dan sonraya kaldı. Boşluk yok: en riskli iş boya. Çarşamba akşamı şekillendirme bitmediyse daha hızlı yedek boyaya geçiliyor (şeffaf kırmızı ahşap boyası + vernik).</p>
     </div>
     <ol class="plan">
-      <li><div class="when"><b>22</b>Ekim, Per</div><div class="what"><b>Onay ve telefonlar</b><span>Gece notunu oku, kararları onayla. DORE'yi ara, tel stoğunu sor. Annenle atölye günlerini konuş: Cumartesi uzun gün.</span></div></li>
-      <li><div class="when"><b>23</b>Ekim, Cum</div><div class="what"><b>Alışveriş ve ölçüm</b><span>Listeyle dükkânlar. Akşam evde telleri, burguları, perde telini, çubuğu, kavelayı ve kontrplağı ölç, olcumler.toml'a yaz. Dosyalar yeniden üretilir.</span></div></li>
-      <li><div class="when"><b>24</b>Ekim, Cmt</div><div class="what"><b>Deneme ve kesim (annende, uzun gün)</b><span>Sabah deneme kartları, kerf ve oturmalar ölçülür, dosyalar güncellenir. Öğleden sonra bütün levhalar. Akşam çubuklar A'ya epoksiyle, deneme sapı yapıştırılır.</span></div></li>
+      <li class="done"><div class="when"><b>22</b>Ekim, Per</div><div class="what"><b>Gece notu ve ilk alışveriş</b><span>Kesim dosyaları, yapım kılavuzu ve gece notu hazır. Kumpas, tutkal, epoksi, japon yapıştırıcısı alındı. Tel, burgu ve perde teli Taksim'de yoktu, internetten.</span></div></li>
+      <li class="now"><div class="when"><b>23</b>Ekim, Cum</div><div class="what"><b>Kontrplak ve siparişler</b><span>Kontrplak alındı: 16 plaka, 76 × 76. Teller DORE'den, burgular ve perde teli gitarparca'dan. Akşam: kalınlığı 3 yerden ölç, en düz plakayı seç, olcumler.toml'a yaz. Dosyalar yeniden üretilir.</span></div></li>
+      <li><div class="when"><b>24</b>Ekim, Cmt</div><div class="what"><b>Deneme ve kesim (annende, uzun gün)</b><span>Sabah deneme kartları, kerf ve oturmalar ölçülür, dosyalar güncellenir. Öğleden sonra bütün levhalar. Akşam çubuklar A'ya epoksiyle, deneme sapı yapıştırılır. Perde teli yetişmediyse klavye tahmini yuvayla kesilir; tarak teller gelince.</span></div></li>
       <li><div class="when"><b>25</b>Ekim, Paz</div><div class="what"><b>Gövde yapıştırma, klavye</b><span>Sabah 1, 2, 3, B, A pimlerin üstünde; sap düz tahtaya işkenceli. Klavye boyanır, perde telleri boyuna kesilir, akşam 21 perde gevşek klavyeye çakılır. Mini gövdede yuvarlatma denemesi.</span></div></li>
       <li><div class="when"><b>26</b>Ekim, Pzt</div><div class="what"><b>Klavyeyi yapıştır</b><span>Gövde işkenceden çıkar, sap cetvelle kontrol. Perdeli klavye kavela noktalarıyla hizalanıp takozlarla yapıştırılır. Mini gövdeye dolgu astarı.</span></div></li>
       <li><div class="when"><b>27</b>Ekim, Sal</div><div class="what"><b>Sap arkası ve topuk</b><span>Bölge 2 mastarlarla, bölge 3. Mini gövdede gümüş + kırmızı denemesi.</span></div></li>
@@ -621,17 +654,18 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     </div>
     <ul class="open">
       <li><div><b>Gece kararları</b><span>22 Ekim gecesi verilen tasarım kararları (arka kapak, noktalar = pimler, katları değişen köprü, jak deliği sonra): <a href="GECE-NOTU-22-EKIM.md">GECE-NOTU-22-EKIM.md</a>. Onay ya da değişiklik.</span></div></li>
-      <li><div><b>Kafadaki isim</b><span>İsim şablonu ona bağlı. <code>olcumler.toml</code> içinde <code>isim = "..."</code> satırına yaz ya da bana söyle.</span></div></li>
-      <li><div><b>Atölye günleri</b><span>Takvim Cumartesi 24 uzun gün, Pazar 25, Pazartesi–Çarşamba akşamları, Cuma 30 akşam ve Cumartesi 31 varsayıyor. Uyuyor mu?</span></div></li>
-      <li><div><b>Ölçüler</b><span>Tel çapları ve uçları, burgu burcu, perde teli tacı, çubuk, kavela, kontrplak ve pleksi kalınlığı. Hepsi <code>olcumler.toml</code> dosyasına.</span></div></li>
-      <li><div><b>Siyah burgular</b><span>SR'de siyah donanım var. Dükkânda siyahı varsa daha iyi uyar; yoksa krom da olur.</span></div></li>
+      <li><div><b>Kafadaki isim</b><span>İsim şablonu ona bağlı, Çarşamba sabahına kadar yeter. <code>olcumler.toml</code> içinde <code>isim = "..."</code> satırına yaz ya da bana söyle.</span></div></li>
+      <li><div><b>Atölye günleri</b><span>Takvim Cumartesi 24 uzun gün, Pazar 25, Pazartesi–Çarşamba akşamları, Cuma 30 akşam ve Cumartesi 31 varsayıyor. Uyuyor mu? Lazer programı RDWorks mü LightBurn mü?</span></div></li>
+      <li><div><b>Kontrplak kalınlığı</b><span>Bugün, 3 yerden, en ince değer. Sap çubuğunun çapı ve eşik yüksekliği buna bağlı.</span></div></li>
+      <li><div><b>Burgular</b><span>DerJung DJ242B siyah seçildi. Dükkânda tartmalarını iste, hafif olanı al; gövde sap boyunca ≤ 40 mm olsun. E teli delikten geçmezse delik 4–4,5 mm'ye büyütülür.</span></div></li>
+      <li><div><b>Perde teli ve teller ne zaman gelir</b><span>Perde teli Cumartesi deneme kartında, Pazar çakmada lazım. Teller tarak ve eşik için; ölçülene kadar tahmin.</span></div></li>
       <li><div><b>Elektronik (sonra)</b><span>Artec'in ses ayarı düğme mi tekerlek mi, gelince ölçülecek. Gövdedeki boşluk ikisine de yetiyor.</span></div></li>
     </ul>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Siluet Ibanez'in SR300EB-CA önden ürün fotoğrafından çıkarıldı, ölçek 24 perdeden hesaplandı. Fiyatlar Hepsiburada, Trendyol, n11, Amazon.com.tr, Koçtaş, gitarparca ve Akakçe'den 15 Ekim 2026'da okundu. Kala karşılaştırması: Akakçe'deki en düşük fiyat (14.771 TL) artı Midex amfi. Parçalar ölçülene kadar ölçüler taslaktır. 22 Ekim gecesi güncellendi: takvim, kesim dosyaları, testler. Bu sayfa gizli: bu bilgisayarda kalsın.</div>
+  <div class="wrap">Siluet Ibanez'in SR300EB-CA önden ürün fotoğrafından çıkarıldı, ölçek 24 perdeden hesaplandı. Fiyatlar dükkânlardan ve DORE, gitarparca, Trendyol, Hepsiburada sitelerinden 22–23 Ekim 2026'da okundu. Kala karşılaştırması: Akakçe'deki en düşük fiyat (14.771 TL) artı Midex amfi. Parçalar ölçülene kadar ölçüler taslaktır. 22 Ekim gecesi güncellendi: takvim, kesim dosyaları, testler. 23 Ekim'de güncellendi: durum, maliyet özeti, kesim önizlemeleri; çizimler, katman şeması ve 3B model artık kesim dosyalarından, solak. Bu sayfa gizli: bu bilgisayarda kalsın.</div>
 </footer>
 
 <script type="application/json" id="geo">__GEO__</script>
@@ -639,8 +673,9 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 (function(){
   var G = JSON.parse(document.getElementById('geo').textContent);
   var NS = 'http://www.w3.org/2000/svg';
+  var C = G.cut, S = C.lefty ? -1 : 1;    /* current design from cutfiles.py; S = -1 draws the left-handed front view */
   var SCALE = G.scale, NUT = G.nut_x, SADDLE = G.saddle_x, NF = G.frets, NK = G.neck;
-  var NUT_Y = [-15, -5, 5, 15], BR_Y = [-24, -8, 8, 24], WIDTH = [2.4, 2.0, 1.7, 1.4];
+  var NUT_Y = [-15, -5, 5, 15].map(function(y){ return S * y; }), BR_Y = [-24, -8, 8, 24].map(function(y){ return S * y; }), WIDTH = [2.4, 2.0, 1.7, 1.4];
   function hw(x){ return NK.nut_half + (NUT - x) / (NUT - NK.heel_x) * (NK.heel_half - NK.nut_half); }
   function fx(n){ return G.fret_x[n]; }
   function sy(k, x){ return BR_Y[k] + (x - SADDLE) / (NUT - SADDLE) * (NUT_Y[k] - BR_Y[k]); }
@@ -665,12 +700,17 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     pts.forEach(function(p){ if (p[1] * sign > 0 && Math.abs(p[0] - x) < d){ d = Math.abs(p[0] - x); b = p; } });
     return b;
   }
+  function xRange(rings){
+    var a = 1e9, b = -1e9;
+    rings.forEach(function(r){ r.forEach(function(p){ a = Math.min(a, p[0]); b = Math.max(b, p[0]); }); });
+    return [a, b];
+  }
   var tailPt = G.body.reduce(function(a, p){ return p[0] < a[0] ? p : a; });
   var hornPt = G.body.reduce(function(a, p){ return p[0] > a[0] ? p : a; });
-  var fbPts = [[G.neck.fretboard_end_x, -hw(G.neck.fretboard_end_x)], [NUT, -NK.nut_half], [NUT, NK.nut_half], [G.neck.fretboard_end_x, hw(G.neck.fretboard_end_x)]];
-  var DOTS = [3, 5, 7, 9, 15, 17, 19];
-  var DOWELS = [[30, 0], [85, -25], [140, 25]];
-  var BR = G.bridge, CH = G.chamber, BH = G.battery_hatch;
+  var fe = NK.fretboard_end_x;
+  var fbPts = [[fe, -hw(fe)], [C.fb_tail, -hw(C.fb_tail)], [C.fb_tail, hw(C.fb_tail)], [fe, hw(fe)]];
+  var COMB_HALF = hw(C.comb_x) - 3.5;
+  var BR = G.bridge;
   var NAME_X = NUT + 143;
 
   var svg = document.getElementById('bass');
@@ -679,85 +719,90 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   var g = el('g', { 'class': 'v-finished' }, svg);
   el('path', { d: poly(G.body), style: 'fill:url(#candyGrad);stroke:var(--candy-deep);stroke-width:1.2' }, g);
   el('path', { d: poly(G.body), style: 'fill:url(#sheen)' }, g);
+  ['A', 'B'].forEach(function(k){ el('path', { d: poly(C.panels[k]), style: 'fill:var(--birch);stroke:var(--birch-edge);stroke-width:.6' }, g); });
   el('path', { d: poly(G.head), style: 'fill:url(#candyGrad);stroke:var(--candy-deep);stroke-width:1' }, g);
   el('path', { d: poly(fbPts), style: 'fill:var(--walnut)' }, g);
   for (var n = 1; n <= NF; n++){ var x = fx(n), h = hw(x); el('line', { x1: f(x), y1: f(-h), x2: f(x), y2: f(h), style: 'stroke:var(--silver);stroke-width:1.6' }, g); }
   el('line', { x1: NUT, y1: -NK.nut_half, x2: NUT, y2: NK.nut_half, style: 'stroke:var(--silver);stroke-width:2.2' }, g);
-  el('rect', { x: NUT + 2, y: -NK.nut_half + 1, width: 4, height: 2 * NK.nut_half - 2, rx: 1, style: 'fill:var(--hw)' }, g);
-  DOTS.forEach(function(n){ el('circle', { cx: f((fx(n - 1) + fx(n)) / 2), cy: 0, r: 2.4, style: 'fill:var(--birch)' }, g); });
-  [-9, 9].forEach(function(y){ el('circle', { cx: f((fx(11) + fx(12)) / 2), cy: y, r: 2.4, style: 'fill:var(--birch)' }, g); });
+  el('rect', { x: C.comb_x, y: f(-COMB_HALF), width: C.acrylic, height: f(2 * COMB_HALF), rx: .6, style: 'fill:var(--hw)' }, g);
+  C.dots.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 3, style: 'fill:var(--birch)' }, g); });
   G.pickups.forEach(function(p){
     el('rect', { x: p.x0, y: -p.half, width: f(p.x1 - p.x0), height: f(2 * p.half), rx: 6, style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:.8' }, g);
     var cx = (p.x0 + p.x1) / 2;
     [-5, 5].forEach(function(dx){ for (var k = 0; k < 4; k++) el('circle', { cx: f(cx + dx), cy: f(sy(k, cx + dx)), r: 1.4, style: 'fill:var(--silver)' }, g); });
   });
-  el('rect', { x: BR.x0, y: -BR.half, width: f(BR.x1 - BR.x0), height: 2 * BR.half, rx: 4, style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:.8' }, g);
-  el('rect', { x: SADDLE - 1.5, y: -31, width: 3, height: 62, rx: 1, style: 'fill:var(--hw-hi)' }, g);
-  el('circle', { cx: G.knob[0], cy: G.knob[1], r: 8.5, style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:1' }, g);
-  el('circle', { cx: G.knob[0] - 2, cy: G.knob[1] - 2, r: 3, style: 'fill:var(--hw-hi)' }, g);
+  C.bridge.forEach(function(r){ el('path', { d: poly(r), style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:.8' }, g); });
+  C.screws.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 2.2, style: 'fill:var(--hw-hi)' }, g); });
+  el('rect', { x: C.saddle_x - 1.5, y: -C.saddle_half, width: 3, height: 2 * C.saddle_half, rx: 1, style: 'fill:var(--hw-hi)' }, g);
+  el('circle', { cx: C.knob[0], cy: C.knob[1], r: 8.5, style: 'fill:none;stroke:var(--on-candy);stroke-width:.8;stroke-dasharray:2 2;opacity:.85' }, g);
   G.posts.forEach(function(p){
     var s = p[1] < 0 ? -1 : 1, ey = edgeY(G.head, p[0], s), ky = ey + s * 9;
-    el('line', { x1: p[0], y1: f(ey), x2: p[0], y2: f(ky), style: 'stroke:var(--silver);stroke-width:3' }, g);
-    el('rect', { x: p[0] - 7, y: f(ky - 5), width: 14, height: 10, rx: 3, style: 'fill:var(--silver)' }, g);
+    el('line', { x1: p[0], y1: f(ey), x2: p[0], y2: f(ky), style: 'stroke:var(--hw);stroke-width:3' }, g);
+    el('rect', { x: p[0] - 7, y: f(ky - 5), width: 14, height: 10, rx: 3, style: 'fill:var(--hw)' }, g);
   });
   for (var s = 0; s < 4; s++){
     var ax = BR.x0 + 7;
     el('circle', { cx: ax, cy: BR_Y[s], r: 2, style: 'fill:var(--string)' }, g);
-    el('polyline', { points: ax + ',' + BR_Y[s] + ' ' + SADDLE + ',' + BR_Y[s] + ' ' + NUT + ',' + NUT_Y[s] + ' ' + G.posts[s][0] + ',' + G.posts[s][1],
+    el('polyline', { points: ax + ',' + BR_Y[s] + ' ' + C.saddle_x + ',' + BR_Y[s] + ' ' + NUT + ',' + NUT_Y[s] + ' ' + G.posts[s][0] + ',' + G.posts[s][1],
       style: 'fill:none;stroke:var(--string);stroke-width:' + WIDTH[s] + ';stroke-linejoin:round;stroke-linecap:round' }, g);
   }
-  G.posts.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 4.2, style: 'fill:var(--silver);stroke:var(--hw);stroke-width:.6' }, g); });
+  G.posts.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 4.2, style: 'fill:var(--hw);stroke:var(--hw-hi);stroke-width:.6' }, g); });
   var nm = el('text', { transform: 'translate(' + NAME_X + ',0) rotate(-90)', 'text-anchor': 'middle', y: 2.5, style: 'font:800 7.5px var(--f-display);letter-spacing:.1em;fill:var(--birch)' }, g);
   nm.textContent = 'ONUN ADI';
-  el('circle', { cx: tailPt[0] - 1, cy: tailPt[1], r: 5, style: 'fill:var(--silver);stroke:var(--hw);stroke-width:.8' }, g);
+  el('circle', { cx: tailPt[0] - 1, cy: tailPt[1], r: 3.2, style: 'fill:var(--hw)' }, g);
   el('circle', { cx: hornPt[0] - 2, cy: hornPt[1], r: 3.2, style: 'fill:var(--hw)' }, g);
 
-  /* Laser view */
+  /* Laser view: front layer A with the fretboard on it; dashed = inside or on the back */
   var L = el('g', { 'class': 'v-laser' }, svg);
   el('rect', { x: -14, y: -164, width: 746, height: 330, style: 'fill:url(#grid10)' }, L);
   el('rect', { x: -14, y: -164, width: 746, height: 330, style: 'fill:url(#grid50)' }, L);
-  el('ellipse', { cx: CH.cx, cy: CH.cy, rx: CH.rx, ry: CH.ry, 'class': 's-hidden' }, L);
-  el('rect', { x: BH.x0, y: BH.y0, width: BH.x1 - BH.x0, height: BH.y1 - BH.y0, rx: 3, 'class': 's-hidden' }, L);
-  [-6, 6].forEach(function(y){ el('line', { x1: tailPt[0], y1: y, x2: CH.cx - CH.rx + 6, y2: y, 'class': 's-hidden' }, L); });
-  [-8, 8].forEach(function(y){ el('line', { x1: 190, y1: y, x2: 560, y2: y, 'class': 's-hidden' }, L); });
-  el('path', { d: poly(G.body_inset6), 'class': 's-etch' }, L);
+  [C.cavity, C.pockets, C.cover, C.wire].forEach(function(rs){ rs.forEach(function(r){ el('path', { d: poly(r), 'class': 's-hidden' }, L); }); });
+  [-1, 1].forEach(function(k){ el('line', { x1: C.rods.x0, y1: k * C.rods.y, x2: C.rods.x1, y2: k * C.rods.y, 'class': 's-hidden' }, L); });
+  C.stop.forEach(function(r){ el('path', { d: poly(r), 'class': 's-etch' }, L); });
+  ['A', 'B'].forEach(function(k){ el('path', { d: poly(C.panels[k]), 'class': 's-etch' }, L); });
   el('path', { d: poly(G.body), 'class': 's-cut' }, L);
   el('path', { d: poly(G.head), 'class': 's-cut' }, L);
   el('path', { d: poly(fbPts), 'class': 's-cut' }, L);
   for (var m = 1; m <= NF; m++){ var xm = fx(m), hm = hw(xm) - 3; el('line', { x1: f(xm), y1: f(-hm), x2: f(xm), y2: f(hm), 'class': 's-cut', style: 'stroke-width:.8' }, L); }
-  el('line', { x1: NUT, y1: -NK.nut_half + 2, x2: NUT, y2: NK.nut_half - 2, 'class': 's-cut', style: 'stroke-width:.8' }, L);
-  el('rect', { x: NUT + 2, y: -NK.nut_half + 1, width: 4, height: 2 * NK.nut_half - 2, 'class': 's-cut', style: 'stroke-width:.6' }, L);
-  DOTS.forEach(function(n){ el('circle', { cx: f((fx(n - 1) + fx(n)) / 2), cy: 0, r: 2.4, 'class': 's-etch' }, L); });
-  [-9, 9].forEach(function(y){ el('circle', { cx: f((fx(11) + fx(12)) / 2), cy: y, r: 2.4, 'class': 's-etch' }, L); });
-  G.pickups.forEach(function(p){ el('rect', { x: p.x0, y: -p.half, width: f(p.x1 - p.x0), height: f(2 * p.half), rx: 6, 'class': 's-cut' }, L); });
-  el('rect', { x: BR.x0, y: -BR.half, width: f(BR.x1 - BR.x0), height: 2 * BR.half, rx: 4, 'class': 's-cut' }, L);
-  el('rect', { x: SADDLE - 1.5, y: -36, width: 3, height: 72, 'class': 's-hidden' }, L);
-  el('circle', { cx: G.knob[0], cy: G.knob[1], r: 4, 'class': 's-cut' }, L);
+  el('line', { x1: NUT, y1: -NK.nut_half + 3, x2: NUT, y2: NK.nut_half - 3, 'class': 's-cut', style: 'stroke-width:.8' }, L);
+  el('rect', { x: C.comb_x, y: f(-COMB_HALF), width: C.acrylic, height: f(2 * COMB_HALF), 'class': 's-cut', style: 'stroke-width:.6' }, L);
+  C.dots.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 3, 'class': 's-cut' }, L); });
+  G.pickups.forEach(function(p){ el('rect', { x: p.x0, y: -p.half, width: f(p.x1 - p.x0), height: f(2 * p.half), rx: 6, 'class': 's-etch' }, L); });
+  C.bridge.forEach(function(r){ el('path', { d: poly(r), 'class': 's-etch' }, L); });
+  el('rect', { x: C.saddle_x - 1.5, y: -C.saddle_half, width: 3, height: 2 * C.saddle_half, 'class': 's-hidden' }, L);
+  el('circle', { cx: C.knob[0], cy: C.knob[1], r: 4, 'class': 's-hidden' }, L);
   G.posts.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 5, 'class': 's-cut' }, L); });
-  DOWELS.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 3, 'class': 's-cut' }, L); });
+  C.dowels.forEach(function(p){ el('circle', { cx: p[0], cy: p[1], r: 3, 'class': 's-cut' }, L); });
   var et = el('text', { transform: 'translate(' + NAME_X + ',0) rotate(-90)', 'text-anchor': 'middle', y: 2.5, style: 'font:800 7.5px var(--f-display);letter-spacing:.1em;fill:var(--etch)' }, L);
   et.textContent = 'ONUN ADI';
-  var z1 = nearest(G.body_inset6, 130, -1);
-  [[1, z1[0], z1[1] + 12], [2, 430, 40], [3, 244, 0], [4, 700, -18]].forEach(function(z){
+  var z1 = nearest(G.body_inset6, 130, -S);
+  [[1, z1[0], z1[1] + 12 * S], [2, 430, 40 * S], [3, 244, 0], [4, 700, -18 * S]].forEach(function(z){
     var zg = el('g', { 'class': 'zone' }, L);
     el('circle', { cx: f(z[1]), cy: f(z[2]), r: 6 }, zg);
     var zt = el('text', { x: f(z[1]), y: f(z[2] + 2.5), 'text-anchor': 'middle' }, zg);
     zt.textContent = String(z[0]);
   });
-  var stopPt = nearest(G.body_inset6, 215, -1), x9 = fx(9), headTip = nearest(G.head, 700, 1);
-  lead(L, 0, -142, tailPt[0], -6); text(L, -8, -146, 'Çıkış jakı, aynı zamanda askı pimi', 't-lab');
-  lead(L, 34, -124, SADDLE, -37); text(L, 20, -128, 'Alt eşiğin altında piezo yuvası, 70-72 mm', 't-lab');
-  lead(L, 215, -142, stopPt[0], stopPt[1]); text(L, 190, -146, 'Durma çizgisi: kenarları buraya kadar yuvarla', 't-lab');
-  lead(L, 350, -124, x9, -(hw(x9) - 3)); text(L, 330, -128, 'Perde yuvaları kenara 3 mm kala biter', 't-lab');
-  lead(L, 520, -142, NUT, -NK.nut_half); text(L, 500, -146, 'Sıfır perde ve tel tarağı', 't-lab');
-  lead(L, 690, -124, G.posts[1][0], G.posts[1][1] - 5); text(L, 722, -128, 'Burgu delikleri, tellere göre', 't-lab', 'end');
-  lead(L, 30, 128, BH.x0 + 10, BH.y1); text(L, -8, 132, 'Pil yuvası (arka)', 't-lab');
-  lead(L, 30, 146, G.knob[0], G.knob[1] + 4); text(L, -8, 150, 'Ses düğmesi', 't-lab');
-  lead(L, 130, 146, CH.cx + 10, CH.cy + CH.ry); text(L, 110, 150, '2. ve 3. katmanda iç boşluk', 't-lab');
-  lead(L, 170, 128, DOWELS[2][0], DOWELS[2][1] + 3); text(L, 150, 132, 'Kavelalar kapakların altında', 't-lab');
-  lead(L, 330, 128, (G.pickups[1].x0 + G.pickups[1].x1) / 2, G.pickups[1].half); text(L, 300, 132, 'Siyah pleksi manyetik kapakları', 't-lab');
-  lead(L, 360, 146, 420, 8); text(L, 330, 150, 'A katmanında alüminyum çubuklar', 't-lab');
-  lead(L, 650, 128, NAME_X, 14); text(L, 722, 132, 'Onun adı, boyanın içinden çıplak ahşap', 't-lab', 'end');
+  /* Labels are laid out for the right-handed view and flipped with the drawing. */
+  function label(lx, ly, tx, ty, s, textX, anchor){
+    var y = S * ly;
+    lead(L, lx, y, tx, ty);
+    text(L, textX, y + (y < 0 ? -4 : 4), s, 't-lab', anchor);
+  }
+  var stopPt = nearest(C.stop[0], 215, -S), x9 = fx(9), pk = G.pickups[1];
+  var cv = nearest(C.cover[0], 60, S), cav = nearest(C.cavity[0], 120, S);
+  label(0, -142, tailPt[0], -6 * S, 'Askı pimi; jak sonra, kılavuzla', -8);
+  label(34, -124, C.saddle_x, -S * BR.half, 'Köprü: 3 kat pleksi, vidalı', 20);
+  label(215, -142, stopPt[0], stopPt[1], 'Durma çizgisi: kenarları buraya kadar yuvarla', 190);
+  label(350, -124, x9, -S * (hw(x9) - 3), 'Perde yuvaları kenara 3 mm kala biter', 330);
+  label(520, -142, C.comb_x + 1.5, -S * COMB_HALF, 'Sıfır perde, arkasında tarak yuvası', 500);
+  label(690, -124, G.posts[1][0], G.posts[1][1] - 5 * S, 'Burgu delikleri, burgulara göre', 722, 'end');
+  label(30, 128, cv[0], cv[1], 'Arka kapak (vidalı)', -8);
+  label(30, 146, C.knob[0], C.knob[1] + 4 * S, 'Düğme yeri (sonra)', -8);
+  label(130, 146, cav[0], cav[1], 'İç boşluk (2–3. kat), cepler (B)', 110);
+  label(170, 128, C.dowels[2][0], C.dowels[2][1] + 3 * S, 'Kavelalar kapakların altında', 150);
+  label(330, 128, (pk.x0 + pk.x1) / 2, S * pk.half, 'Siyah pleksi manyetik kapakları', 300);
+  label(360, 146, 420, S * C.rods.y, 'A katmanında iki çubuk', 330);
+  label(650, 128, NAME_X, 14 * S, 'Onun adı, boyanın içinden çıplak ahşap', 722, 'end');
 
   /* View toggle */
   var fig = document.getElementById('bassfig');
@@ -776,23 +821,30 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   function sx(x){ return f(X0 + x * SX); }
   var headEnd = G.head.reduce(function(a, p){ return Math.max(a, p[0]); }, 0);
   var bodyEnd = hornPt[0];
-  var rows = [['Klavye', 10], ['A katmanı', 40], ['B katmanı', 70], ['3. katman', 100], ['2. katman', 130], ['1. katman (arka)', 160]];
+  var rows = [['Klavye', 10], ['A katmanı', 40], ['B katmanı', 70], ['3. katman', 100], ['2. katman', 130], ['1. katman (arka)', 160], ['Arka kapak, pleksi', 190]];
   rows.forEach(function(r){ var t = el('text', { x: 150, y: r[1] + 15, 'text-anchor': 'end', style: 'font:500 12px var(--f-body);fill:var(--ink)' }, st); t.textContent = r[0]; });
-  el('rect', { x: sx(G.neck.fretboard_end_x), y: 10, width: f((NUT - G.neck.fretboard_end_x) * SX), height: 22, style: 'fill:var(--walnut)' }, st);
+  function hole(rings, y, word){
+    var xr = xRange(rings);
+    el('rect', { x: sx(xr[0]), y: y, width: f((xr[1] - xr[0]) * SX), height: 22, 'class': 's-hidden', style: 'fill:var(--surface)' }, st);
+    text(st, sx((xr[0] + xr[1]) / 2), y + 15, word, 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
+  }
+  el('rect', { x: sx(fe), y: 10, width: f((C.fb_tail - fe) * SX), height: 22, style: 'fill:var(--walnut)' }, st);
   [40, 70].forEach(function(y){ el('rect', { x: X0, y: y, width: f((headEnd - 2) * SX), height: 22, style: 'fill:var(--birch);stroke:var(--birch-edge);stroke-width:1' }, st); });
-  el('line', { x1: sx(190), y1: 47, x2: sx(560), y2: 47, 'class': 's-hidden', style: 'stroke-width:1.4' }, st);
-  text(st, sx(375), 58, 'alüminyum çubuklar', 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
+  el('line', { x1: sx(C.rods.x0), y1: 47, x2: sx(C.rods.x1), y2: 47, 'class': 's-hidden', style: 'stroke-width:1.4' }, st);
+  text(st, sx((C.rods.x0 + C.rods.x1) / 2), 58, 'çubuklar', 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
+  hole(C.pockets, 70, 'cepler');
   [100, 130, 160].forEach(function(y){ el('rect', { x: X0, y: y, width: f((bodyEnd - 2) * SX), height: 22, style: 'fill:var(--birch);stroke:var(--birch-edge);stroke-width:1' }, st); });
-  [100, 130].forEach(function(y){ el('rect', { x: sx(CH.cx - CH.rx), y: y, width: f(2 * CH.rx * SX), height: 22, 'class': 's-hidden', style: 'fill:var(--surface)' }, st); });
-  text(st, sx(CH.cx), 145, 'iç boşluk', 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
-  el('rect', { x: sx(BH.x0), y: 160, width: f((BH.x1 - BH.x0) * SX), height: 22, 'class': 's-hidden', style: 'fill:var(--surface)' }, st);
-  text(st, sx((BH.x0 + BH.x1) / 2), 175, 'pil', 't-lab', 'middle').setAttribute('style', 'font-size:9px;fill:var(--etch)');
-  el('line', { x1: X0, y1: 196, x2: sx(headEnd), y2: 196, style: 'stroke:var(--line);stroke-width:1' }, st);
+  hole(C.cavity, 100, 'iç boşluk');
+  hole(C.cavity, 130, 'iç boşluk');
+  hole(C.opening, 160, 'açıklık');
+  var cr = xRange(C.cover);
+  el('rect', { x: sx(cr[0]), y: 190, width: f((cr[1] - cr[0]) * SX), height: 11, style: 'fill:var(--hw)' }, st);
+  el('line', { x1: X0, y1: 222, x2: sx(headEnd), y2: 222, style: 'stroke:var(--line);stroke-width:1' }, st);
   [[2, 'kuyruk', 'middle'], [SADDLE, 'alt eşik', 'start'], [bodyEnd, 'boynuz ucu', 'middle'], [NUT, 'üst eşik', 'middle'], [headEnd, 'kafa', 'end']].forEach(function(a){
-    el('line', { x1: sx(a[0]), y1: a[0] === SADDLE || a[0] === NUT ? 4 : 192, x2: sx(a[0]), y2: 200, style: 'stroke:var(--muted);stroke-dasharray:' + (a[0] === SADDLE || a[0] === NUT ? '2 3' : 'none') }, st);
-    text(st, sx(a[0]), 214, a[1], 't-lab', a[2]).setAttribute('style', 'font-size:10px');
+    el('line', { x1: sx(a[0]), y1: a[0] === SADDLE || a[0] === NUT ? 4 : 218, x2: sx(a[0]), y2: 226, style: 'stroke:var(--muted);stroke-dasharray:' + (a[0] === SADDLE || a[0] === NUT ? '2 3' : 'none') }, st);
+    text(st, sx(a[0]), 240, a[1], 't-lab', a[2]).setAttribute('style', 'font-size:10px');
   });
-  text(st, X0, 230, 'her katman 6 mm · gövde 30 mm kalınlık · sap 18 mm derinlik · boy ' + Math.round(headEnd - 2) + ' mm', 't-lab').setAttribute('style', 'font-size:10px');
+  text(st, X0, 258, 'her katman ' + String(C.ply).replace('.', ',') + ' mm · gövde ' + String(5 * C.ply).replace('.', ',') + ' mm · sap ' + String(3 * C.ply).replace('.', ',') + ' mm · boy ' + Math.round(headEnd - 2) + ' mm', 't-lab').setAttribute('style', 'font-size:10px');
 
   /* Fret ruler + grid */
   var R = document.getElementById('ruler');
@@ -828,7 +880,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   var left = Math.ceil((new Date(2026, 10, 1) - new Date().setHours(0, 0, 0, 0)) / 864e5);
   if (left > 0) document.getElementById('days-left').textContent = 'yıldönümü, ' + left + ' gün kaldı';
 
-  window.MINIBASS = { G: G, hw: hw, sy: sy, NUT_Y: NUT_Y, BR_Y: BR_Y, WIDTH: WIDTH, DOTS: DOTS, DOWELS: DOWELS, tailPt: tailPt, hornPt: hornPt, edgeY: edgeY };
+  window.MINIBASS = { G: G, hw: hw, sy: sy, NUT_Y: NUT_Y, BR_Y: BR_Y, WIDTH: WIDTH, tailPt: tailPt, hornPt: hornPt, edgeY: edgeY };
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
@@ -836,12 +888,12 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 <script>
 (function(){
   var STEPS = [
-    { t: 'Parçaları kes', d: 'Lazer beş kat 6 mm huşu, klavyeyi, siyah pleksi kapakları ve alt eşikleri keser. Bölge numaraları ve durma çizgileri aynı işte kazınır.', dur: 3.5 },
-    { t: 'Pimlere diz', d: 'Her katman üç kavela piminden aşağı kayar ve dosyanın koyduğu yere oturur. A katmanı gelmeden önce alüminyum çubuklar kanallarına epoksiyle yapıştırılır.', dur: 5.5 },
-    { t: 'Klavye ve perdeler', d: 'Boyanmış klavye yapıştırılır, sonra 21 perde lazerle açılmış yuvalarına bastırılır. Sıfır perde üst eşikte durur.', dur: 4 },
+    { t: 'Parçaları kes', d: 'Lazer beş kat 6 mm huşu ve klavyeyi, sonra siyah pleksiden köprü katlarını, eşikleri, tarağı ve kapakları keser. Bölge numaraları ve durma çizgileri aynı işte kazınır.', dur: 3.5 },
+    { t: 'Pimlere diz', d: 'Her katman üç kavela piminden aşağı kayar ve dosyanın koyduğu yere oturur. 2. ve 3. kattaki boşluk ile B\'deki pil ve ses ayarı cepleri içeride kalır. A katmanından önce iki çubuk kanallarına epoksiyle yapıştırılır.', dur: 5.5 },
+    { t: 'Klavye ve perdeler', d: '21 perde önce düz masada, boyanmış ama henüz yapıştırılmamış klavyeye çakılır. Sonra klavye kavela noktalarla hizalanıp yapıştırılır. Tarak sıfır perdenin arkasındaki yuvaya oturur.', dur: 4 },
     { t: 'Şekil ver', d: 'Gövde kenarlarını kazınmış durma çizgisine kadar yuvarla, sonra çevir ve tutkal çizgisi düzgün bir şerit olana kadar sapın taralı basamaklarını törpüle.', dur: 5.5 },
-    { t: 'Boya', d: 'Gövdeye ve kafanın ön yüzüne önce astar, sonra metalik gümüş, sonra ince katlar halinde transparan kırmızı. Şeker elma etkisini alttaki gümüş verir.', dur: 4.5 },
-    { t: 'Donanım', d: 'Piezo şeridin üstüne siyah köprü, manyetik kapakları, ses düğmesi, burgular ve kuyruktaki çıkış jakı.', dur: 3.5 },
+    { t: 'Boya', d: 'Gövdeye ve kafanın ön yüzüne dolgu astarı, metalik gümüş, sonra ince katlar halinde transparan kırmızı. Resim alanları ve isim maskeli kalır. Şeker elma etkisini alttaki gümüş verir.', dur: 4.5 },
+    { t: 'Donanım', d: 'Vidalı üç katlı pleksi köprü, manyetik kapakları, arka kapak, burgular ve askı pimleri. Piezo, jak ve ses düğmesi 1 Kasım\'dan sonra.', dur: 3.5 },
     { t: 'Teller', d: 'Dört siyah Kala teli. Günlerce esnerler, o yüzden her gün yeniden akort et.', dur: 3 },
     { t: 'Hazır', d: 'Telleri takıldı, akort edildi. Altı kullanılabilirlik testini bekliyor.', dur: 5 }
   ];
@@ -934,19 +986,18 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       if (bevel){ o.bevelThickness = bevel; o.bevelSize = bevel; o.bevelSegments = 4; }
       var g = new THREE.ExtrudeGeometry(shape, o); g.rotateX(-Math.PI / 2); return g;
     }
-    var CH = G.chamber, BH = G.battery_hatch, BR = G.bridge;
-    function bodyShape(hole){ var s = polyShape(mirror(G.body)); if (hole) s.holes.push(hole()); return s; }
-    function chamber(){ var p = new THREE.Path(); p.absellipse(CH.cx, -CH.cy, CH.rx, CH.ry, 0, Math.PI * 2, true); return p; }
-    function hatchHole(){ var p = new THREE.Path(); p.moveTo(BH.x0, -BH.y1); p.lineTo(BH.x0, -BH.y0); p.lineTo(BH.x1, -BH.y0); p.lineTo(BH.x1, -BH.y1); p.closePath(); return p; }
+    var BR = G.bridge, CUT = G.cut;
+    function pathOf(r){ var q = mirror(r), p = new THREE.Path(); p.moveTo(q[0][0], q[0][1]); for (var i = 1; i < q.length; i++) p.lineTo(q[i][0], q[i][1]); p.closePath(); return p; }
+    function bodyShape(holes){ var s = polyShape(mirror(G.body)); (holes || []).forEach(function(r){ s.holes.push(pathOf(r)); }); return s; }
     function strip(inset){ var a = NK.heel_x - 3, b = NUT + 2; return polyShape([[a, -(hw(a) - inset)], [b, -(hw(b) - inset)], [b, hw(b) - inset], [a, hw(a) - inset]]); }
     var headShape = function(){ return polyShape(mirror(G.head)); };
 
     /* Layers 1-3, B, A (layered body fades out when the body is shaped) */
     var DEF = [
-      { y: 0, parts: [[function(){ return slab(bodyShape(hatchHole), 6); }, 'body', { role: 'layer' }]] },
-      { y: 6, parts: [[function(){ return slab(bodyShape(chamber), 6); }, 'body', { role: 'layer' }]] },
-      { y: 12, parts: [[function(){ return slab(bodyShape(chamber), 6); }, 'body', { role: 'layer' }]] },
-      { y: 18, parts: [[function(){ return slab(bodyShape(), 6); }, 'body', { role: 'layer' }], [function(){ return slab(strip(3), 6); }, 'birch', { role: 'strip', offset: true }], [function(){ return slab(headShape(), 6); }, 'body', { role: 'head', offset: true }]] },
+      { y: 0, parts: [[function(){ return slab(bodyShape(CUT.opening), 6); }, 'body', { role: 'layer' }]] },
+      { y: 6, parts: [[function(){ return slab(bodyShape(CUT.cavity), 6); }, 'body', { role: 'layer' }]] },
+      { y: 12, parts: [[function(){ return slab(bodyShape(CUT.cavity), 6); }, 'body', { role: 'layer' }]] },
+      { y: 18, parts: [[function(){ return slab(bodyShape(CUT.pockets), 6); }, 'body', { role: 'layer' }], [function(){ return slab(strip(3), 6); }, 'birch', { role: 'strip', offset: true }], [function(){ return slab(headShape(), 6); }, 'body', { role: 'head', offset: true }]] },
       { y: 24, parts: [[function(){ return slab(bodyShape(), 6); }, 'body', { role: 'layer' }], [function(){ return slab(strip(0), 6); }, 'birch', { role: 'strip', offset: true }], [function(){ return slab(headShape(), 6); }, 'body', { role: 'head', offset: true }]] }
     ];
     var layers = DEF.map(function(L){
@@ -956,8 +1007,9 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     });
     var smoothBody = add(slab(polyShape(mirror(G.body_inset4)), 22, 4), 'body', { role: 'smooth', pos: [0, 4, 0] });
 
-    var dowels = M.DOWELS.map(function(p){ return add(new THREE.CylinderGeometry(3, 3, 28, 16), 'birch', { pos: [p[0], 15, p[1]] }); });
-    var bars = [-8, 8].map(function(z){ var rg = new THREE.CylinderGeometry(3, 3, 370, 16); rg.rotateZ(Math.PI / 2); return add(rg, 'metal', { pos: [375, 27, z] }); });
+    var dowels = CUT.dowels.map(function(p){ return add(new THREE.CylinderGeometry(3, 3, 28, 16), 'birch', { pos: [p[0], 15, p[1]] }); });
+    var rodLen = CUT.rods.x1 - CUT.rods.x0;
+    var bars = [-1, 1].map(function(k){ var rg = new THREE.CylinderGeometry(3, 3, rodLen, 16); rg.rotateZ(Math.PI / 2); return add(rg, 'metal', { pos: [CUT.rods.x0 + rodLen / 2, 27, k * CUT.rods.y] }); });
 
     /* Carved neck: half-ellipse section that follows the neck taper */
     var NX = 48, NT = 24, x0 = NK.heel_x - 2, x1 = NUT, pos = [], idx = [], i, j;
@@ -972,15 +1024,16 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     /* Fretboard, dots, frets, comb */
     var fbGroup = new THREE.Group(); model.add(fbGroup);
     var fe = NK.fretboard_end_x;
-    var fbItems = [add(slab(polyShape([[fe, -hw(fe)], [NUT, -NK.nut_half], [NUT, NK.nut_half], [fe, hw(fe)]]), 6), 'walnut', {}, fbGroup)];
-    M.DOTS.forEach(function(n){ fbItems.push(add(new THREE.CylinderGeometry(2.4, 2.4, .4, 20), 'birch', { pos: [(G.fret_x[n - 1] + G.fret_x[n]) / 2, 6.2, 0] }, fbGroup)); });
-    [-9, 9].forEach(function(z){ fbItems.push(add(new THREE.CylinderGeometry(2.4, 2.4, .4, 20), 'birch', { pos: [(G.fret_x[11] + G.fret_x[12]) / 2, 6.2, z] }, fbGroup)); });
+    var ft = CUT.fb_tail;
+    var fbItems = [add(slab(polyShape([[fe, -hw(fe)], [ft, -hw(ft)], [ft, hw(ft)], [fe, hw(fe)]]), 6), 'walnut', {}, fbGroup)];
+    CUT.dots.forEach(function(p){ fbItems.push(add(new THREE.CylinderGeometry(3, 3, .4, 20), 'birch', { pos: [p[0], 6.2, p[1]] }, fbGroup)); });
     var frets = G.fret_x.map(function(fx){ return add(new THREE.BoxGeometry(2.2, 1.2, 2 * hw(fx)), 'metal', { pos: [fx, 36.6, 0] }); });
-    var comb = add(new THREE.BoxGeometry(4, 7, 2 * NK.nut_half - 2), 'black', { pos: [NUT + 4, 33.5, 0] });
+    var comb = add(new THREE.BoxGeometry(CUT.acrylic, 7, 2 * (hw(CUT.comb_x) - 3.5)), 'black', { pos: [CUT.comb_x + CUT.acrylic / 2, 33.5, 0] });
 
     /* Hardware */
-    var bridge = add(slab(roundRect(BR.x0, BR.x1, BR.half, 4), 6, 1), 'black', { pos: [0, 31, 0] });
-    var saddle = add(new THREE.BoxGeometry(3, 7, 62), 'black', { pos: [SADDLE, 41.5, 0] });
+    var bridge = add(slab(polyShape(mirror(CUT.bridge[0])), 3 * CUT.acrylic, .6), 'black', { pos: [0, 30, 0] });
+    var saddle = add(new THREE.BoxGeometry(3, 11, 2 * CUT.saddle_half), 'black', { pos: [CUT.saddle_x, 38.5, 0] });
+    var backCover = add(slab(polyShape(mirror(CUT.cover[0])), CUT.acrylic), 'black', { pos: [0, -CUT.acrylic, 0] });
     var covers = G.pickups.map(function(p){
       var g = new THREE.Group(); model.add(g);
       var its = [add(slab(roundRect(p.x0, p.x1, p.half, 6), 1.6, 1), 'black', { pos: [0, 31, 0] }, g)];
@@ -988,26 +1041,24 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       [-5, 5].forEach(function(dx){ for (var k = 0; k < 4; k++) its.push(add(new THREE.CylinderGeometry(1.4, 1.4, .5, 14), 'metal', { pos: [cx + dx, 33.9, M.sy(k, cx + dx)] }, g)); });
       return { g: g, items: its };
     });
-    var knob = add(new THREE.CylinderGeometry(8, 8.6, 11, 32), 'black', { pos: [G.knob[0], 35.5, G.knob[1]] });
     var tuners = G.posts.map(function(p){
       var g = new THREE.Group(); model.add(g);
       var z = p[1], s = z < 0 ? -1 : 1, edge = Math.abs(M.edgeY(G.head, p[0], s)), its = [];
-      its.push(add(new THREE.CylinderGeometry(4, 4, 14, 20), 'metal', { pos: [p[0], 37, z] }, g));
-      its.push(add(new THREE.BoxGeometry(18, 8, 18), 'metal', { pos: [p[0], 14, z] }, g));
+      its.push(add(new THREE.CylinderGeometry(4, 4, 14, 20), 'black', { pos: [p[0], 37, z] }, g));
+      its.push(add(new THREE.BoxGeometry(18, 8, 18), 'black', { pos: [p[0], 14, z] }, g));
       var len = Math.max(edge + 9 - Math.abs(z), 4), shaft = new THREE.CylinderGeometry(1.6, 1.6, len, 12); shaft.rotateX(Math.PI / 2);
-      its.push(add(shaft, 'metal', { pos: [p[0], 14, z + s * len / 2] }, g));
-      its.push(add(new THREE.BoxGeometry(14, 3, 10), 'metal', { pos: [p[0], 14, s * (edge + 12)] }, g));
+      its.push(add(shaft, 'black', { pos: [p[0], 14, z + s * len / 2] }, g));
+      its.push(add(new THREE.BoxGeometry(14, 3, 10), 'black', { pos: [p[0], 14, s * (edge + 12)] }, g));
       return { g: g, items: its };
     });
-    var jackG = new THREE.CylinderGeometry(6, 6, 12, 20); jackG.rotateZ(Math.PI / 2);
-    var jack = add(jackG, 'metal', { pos: [M.tailPt[0] - 4, 15, M.tailPt[1]] });
+    var tailPin = add(new THREE.SphereGeometry(3.5, 16, 12), 'black', { pos: [M.tailPt[0] - 2, 15, M.tailPt[1]] });
     var strap = add(new THREE.SphereGeometry(3.5, 16, 12), 'black', { pos: [M.hornPt[0] - 2, 15, M.hornPt[1]] });
 
     /* Strings: three straight runs each, grown from the bridge */
     var UP = new THREE.Vector3(0, 1, 0);
     var strings = [0, 1, 2, 3].map(function(k){
       var r = M.WIDTH[k] / 2;
-      var pts = [new THREE.Vector3(BR.x0 + 7, 38.6, M.BR_Y[k]), new THREE.Vector3(SADDLE, 45 + r, M.BR_Y[k]), new THREE.Vector3(NUT, 37.2 + r, M.NUT_Y[k]), new THREE.Vector3(G.posts[k][0], 40, G.posts[k][1])];
+      var pts = [new THREE.Vector3(BR.x0 + 7, 39.6, M.BR_Y[k]), new THREE.Vector3(CUT.saddle_x, 44 + r, M.BR_Y[k]), new THREE.Vector3(NUT, 37.2 + r, M.NUT_Y[k]), new THREE.Vector3(G.posts[k][0], 40, G.posts[k][1])];
       var segs = [];
       for (var q = 0; q < 3; q++) segs.push({ a: pts[q], b: pts[q + 1], len: pts[q].distanceTo(pts[q + 1]), it: add(new THREE.CylinderGeometry(r, r, 1, 10), 'string', {}) });
       return segs;
@@ -1080,12 +1131,12 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       pivot.rotation.y = Math.PI * 2 * ease(p(s7 + .3, s7 + 4.8));
       shadowMat.opacity = 1 - flip;
 
-      var bq = p(s5, s5 + .8); bridge.mesh.position.y = 31 + 60 * (1 - ease(bq)); setO(bridge, bq);
-      var sq = p(s5 + .5, s5 + 1.1); saddle.mesh.position.y = 41.5 + 40 * (1 - ease(sq)); setO(saddle, sq);
+      var bq = p(s5, s5 + .8); bridge.mesh.position.y = 30 + 60 * (1 - ease(bq)); setO(bridge, bq);
+      var sq = p(s5 + .5, s5 + 1.1); saddle.mesh.position.y = 38.5 + 40 * (1 - ease(sq)); setO(saddle, sq);
       covers.forEach(function(cv, k){ var a = s5 + .6 + k * .3, q = p(a, a + .6); cv.g.position.y = 50 * (1 - ease(q)); cv.items.forEach(function(it){ setO(it, q); }); });
-      var kq = p(s5 + 1.3, s5 + 1.9); knob.mesh.position.y = 35.5 + 40 * (1 - ease(kq)); setO(knob, kq);
+      var kq = p(s5 + 1.3, s5 + 1.9); backCover.mesh.position.y = -CUT.acrylic - 40 * (1 - ease(kq)); setO(backCover, kq);
       tuners.forEach(function(tu, k){ var a = s5 + 1.2 + k * .3, q = p(a, a + .6); tu.g.position.y = 60 * (1 - ease(q)); tu.items.forEach(function(it){ setO(it, q); }); });
-      var jq = p(s5 + 2.5, s5 + 3.2); jack.mesh.position.x = M.tailPt[0] - 4 - 40 * (1 - ease(jq)); setO(jack, jq); setO(strap, jq);
+      var jq = p(s5 + 2.5, s5 + 3.2); setO(tailPin, jq); setO(strap, jq);
       strings.forEach(function(segs, k){ grow(segs, ease(p(s6 + k * .35, s6 + k * .35 + 1.6))); });
     };
 

@@ -16,7 +16,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Grup | İçinde ne var | Aralık (TL) | ~Orta |
 |---|---|---|---|
-| 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 11.170 – 13.250 | **~12.210** |
+| 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 12.120 – 13.600 | **~12.860** |
 | 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı | 5.230 – 7.360 | **~6.290** |
 | 🟡 C · Aletler + pleksi | işkence + tahta, raspa, tepe keski, testere, tokmak, pleksi (annende yoksa) | 2.100 – 3.280 | ~2.690 |
 | 🟡 C · Burgu deliği | HSS uçlar + havşa (gerekirse) | 150 – 300 | ~230 |
@@ -25,12 +25,12 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Senaryo | Toplam (TL) |
 |---|---|
-| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~18.500** (16.400 – 20.610) |
-| + aletler ve pleksi de alınırsa | ~21.190 (18.500 – 23.890) |
-| + elektronik şimdi | ~27.650 (24.910 – 30.390) |
-| Hepsi (aletler + pleksi + elektronik) | ~30.330 (27.010 – 33.670) |
+| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~19.150** (17.350 – 20.960) |
+| + aletler ve pleksi de alınırsa | ~21.840 (19.450 – 24.240) |
+| + elektronik şimdi | ~28.300 (25.860 – 30.740) |
+| Hepsi (aletler + pleksi + elektronik) | ~30.980 (27.960 – 34.020) |
 
-Kontrplak tahminde 1.600 TL'ydi, gerçekte 5.600 TL tuttu (dükkân tam levha sattı, 16 plaka). Toplamlar buna göre 4.000 TL arttı.
+Kontrplak tahminde 1.600 TL'ydi, gerçekte 5.600 TL tuttu (dükkân tam levha sattı, 16 plaka). Toplamlar buna göre 4.000 TL arttı. 🆕 Burgu ve perde teli seçilince ~650 TL daha.
 
 ## 1. Koçtaş (ilk durak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
@@ -63,12 +63,12 @@ Kontrplak tahminde 1.600 TL'ydi, gerçekte 5.600 TL tuttu (dükkân tam levha sa
 |---|---|---|---|
 | 🔴 A | ✅ **6 mm huş kontrplak** | **Alındı (23 Ekim): 16 plaka, 76 × 76 cm, iç mekân tutkallı (marin değil).** Kesim için 2 plaka yetiyor, gerisi yedek ve deneme. **En düz plakayı 1. levhaya ayır** (A, B, klavye): plakayı dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku çiz. Plakaları üst üste, düz sakla. 🆕 **Kalınlığı 3 yerden ölç, en ince değeri not al:** sap çubuğunun çapı buna göre seçiliyor (yukarıda). | **5.600** (gerçek) |
 
-## 3. Müzik mağazaları (Tünel, Galipdede Caddesi)
+## 3. Müzik malzemeleri (internetten: DORE, gitarparca)
 | Önem | Ürün | Nereden / dikkat | ~TL |
 |---|---|---|---|
-| 🔴 A | **Kala Road Toad Pahoehoe U-Bass tel seti** | **DORE** (Kala'nın resmî distribütörü). Stoğu siteden ya da 0850 955 77 77'den sor. 20–21 inç sapa uygun, bizimki 20 inç. | 2.552 |
-| 🔴 A | **Bas burgusu ×4 (2 sol + 2 sağ)** | Tünel'deki yedek parça dükkânları. **Önce teli al, burguyu telle dene** (kontrol listesi aşağıda). DORE'deki Dr Parts R4 dördü sağ, **uymaz.** | 1.000–1.600 |
-| 🔴 A | **Perde teli** | Zuhal: Fender bas perde teli, 24 adet. **Düz olsun** (klavyemiz düz). Önceden kavisli kesilmişse elle düzleştirilir; uçlar kalkmaya çalışır, onu japon yapıştırıcısı ve işkenceyle çözeceğiz. | 1.140 |
+| 🔴 A | **Kala Road Toad Pahoehoe U-Bass tel seti** | **DORE** (Kala'nın resmî distribütörü), [ürün sayfası](https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti). 🆕 **4 telli** olanı seç (sayfada 5 telli içerik de yazıyor). BTS2026 koduyla 2.475. 20–21 inç sapa uygun, bizimki 20 inç. | 2.552 |
+| 🔴 A | **Bas burgusu ×4 (2 sol + 2 sağ)** | 🆕 **DerJung DJ242B siyah**, tek tek: [sol](https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black) 503 + [sağ](https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca) 495, ikişer tane. gitarparca = Luthier Rıfat Türen, Tünel, **0532 697 35 97**, hafta içi ve Cmt 10–20. Sitedeki stok güvenilir değil, telefonla teyit; tartmalarını iste. Yedek: aynı modelin kromu DJ242C (~1.800), DJ230N açık dişli (~2.180), Extreme GABBL/GABBR Trendyol (~2.300). DORE'deki Dr Parts R4 dördü sağ, **uymaz.** Kontrol listesi aşağıda. | ~2.000 |
+| 🔴 A | **Perde teli** | 🆕 **[Fender Standard Medium Jumbo bas perde teli](https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret)** (0991997000), 24 adet, gitarparca, burgularla aynı kuryede. Vintage-Style'a göre daha az kavisli (9,5") ve tacı daha geniş, düzleştirmesi kolay. Yedek: Hepsiburada Ezgican Müzik, aynı ürün 2.102. **Cumartesi deneme kartında lazım.** Kavisli gelir, elle düzleştirilir; uçlar kalkmaya çalışır, onu japon yapıştırıcısı ve işkenceyle çözeceğiz. | 1.089 |
 | 🟠 B | Askı pimi ×3 | Siyah. Üçüncüsü ters çevirme ihtimaline yedek. | 150–300 |
 | 🟠 B | Mandallı (clip-on) akort cihazı | Zuhal: Ibanez Tunano 670 ya da Boss TU-02 1.090. Kromatik ve bası destekleyen bir model. | 670–1.090 |
 | 🟡 C | **Piezo + uç preamfisi** | 1 Kasım'dan sonra. Artec EPP-PLUS-A **sadece internette** (Hepsiburada, ~3.610). Dükkânda bir set bulursan **piezo şeridi kutuda gör.** Şerit ≥ 60 mm boy, ≤ 3,2 mm en. Jak gövdesinin çapını ve preamfinin boyunu ölç. DORE'deki Fishman MAN N40'ın preamfisi olup olmadığını sor. | 3.610 |
