@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800mm" height="750mm" viewBox="0 0 800 750">
+<svg xmlns="http://www.w3.org/2000/svg" width="760mm" height="760mm" viewBox="0 0 760 760">
 <title>DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)</title>
 <g id="etch" fill="none" stroke="#0000FF" stroke-width="0.1">
 <path d="M0.5,2.0 L3.5,2.0"/>
 <path d="M2.0,0.5 L2.0,3.5"/>
-<path d="M796.5,748.0 L799.5,748.0"/>
-<path d="M798.0,746.5 L798.0,749.5"/>
+<path d="M756.5,758.0 L759.5,758.0"/>
+<path d="M758.0,756.5 L758.0,759.5"/>
 <path d="M442.1,58.1 L490.1,58.1"/>
 <path d="M487.172,62.1 L490.1,65.028"/>
 <path d="M482.929,62.1 L490.1,69.271"/>

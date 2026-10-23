@@ -87,7 +87,7 @@ Lazerdeki işaretlerin anlamı:
    - 🔵 **mavi** (#0000FF): kazıma, düşük güç, kesmeden. **İlk.**
    - 🟣 **mor** (#FF00FF): iç kesimler (delik, yuva, kanal). **İkinci.**
    - 🔴 **kırmızı** (#FF0000): dış kesim. **En son.** (Parça düşmeden önce delikleri kesilmiş olmalı.)
-3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 800 × 750, pleksi 500 × 350). Her dosyanın **sol üst ve sağ alt köşesinde küçük bir artı** var (levha çerçevesi). Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde **sol üst artıya** al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı **yatay** (800 mm'lik kenar boyunca) olsun.
+3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 760 × 760, alınan plakaların ölçüsü; pleksi 500 × 350). Her dosyanın **sol üst ve sağ alt köşesinde küçük bir artı** var (levha çerçevesi). Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde **sol üst artıya** al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı **yatay** (800 mm'lik kenar boyunca) olsun.
 4. İçeri alınca deneme kartını kumpasla kontrol et: **175 × 110 mm** olmalı. Değilse ölçek yanlış, kesme.
 
 ### Kart 24-2 · Deneme kesimleri

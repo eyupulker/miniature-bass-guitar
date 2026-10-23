@@ -12,6 +12,11 @@ isim = ""         # kafadaki isim; boş kalırsa isim şablonu üretilmez
 olculdu = false
 kalinlik = 6.0    # mm. 3 yerden ölç, EN İNCE değeri yaz.
 
+[levha]
+olculdu = false
+genislik = 760     # kontrplak plakasının damar boyunca kenarı, mm (lazerde yatay)
+yukseklik = 760    # diğer kenar, mm. Plaka 23 Ekim'de alındı: 76 × 76 cm. Kumpas/metreyle ölç, kısa geleni yaz.
+
 [pleksi]
 olculdu = false
 kalinlik = 3.0    # mm

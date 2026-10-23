@@ -6,7 +6,7 @@
 
 Bu bölümler henüz ölçülmedi (`olcumler.toml` içinde `olculdu = false`). Dosyalar bu tahminlerle üretildi; **ölçmeden son kesimi yapma.** Deneme dosyaları (`00-…`) tahminle de kesilebilir.
 
-- `kontrplak`, `pleksi`, `lazer_kontrplak`, `lazer_pleksi`, `teller`, `perde_teli`, `cubuk`, `kavela`, `burgu`
+- `levha`, `kontrplak`, `pleksi`, `lazer_kontrplak`, `lazer_pleksi`, `teller`, `perde_teli`, `cubuk`, `kavela`, `burgu`
 
 ## Lazer ayarı
 
@@ -24,7 +24,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 ## Dosyalar ve kesim sırası
 
-### `10-kontrplak-1` · Kontrplak levha 1 (80 × 75 cm, damar yatay)
+### `10-kontrplak-1` · Kontrplak levha 1 (76 × 76 cm, damar yatay)
 
 ![10-kontrplak-1](10-kontrplak-1.png)
 
@@ -37,7 +37,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | takoz1 | 1 | perdeli klavyeyi yapıştırma takozu (perde yuvalı) | kazıma yüzü yukarı = ön |
 | takoz2 | 1 | perdeli klavyeyi yapıştırma takozu (düz) | kazıma yüzü yukarı = ön |
 
-### `11-kontrplak-2` · Kontrplak levha 2 (80 × 75 cm, damar yatay)
+### `11-kontrplak-2` · Kontrplak levha 2 (76 × 76 cm, damar yatay)
 
 ![11-kontrplak-2](11-kontrplak-2.png)
 

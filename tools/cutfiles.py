@@ -38,6 +38,7 @@ TA = S["pleksi"]["kalinlik"]
 LK, LA = S["lazer_kontrplak"], S["lazer_pleksi"]
 KP = 20.0 - LK["kare"] if LK["kare"] != 20.0 else 0.20      # plywood kerf
 KA = 20.0 - LA["kare"] if LA["kare"] != 20.0 else 0.15      # acrylic kerf
+PW, PH = S["levha"]["genislik"], S["levha"]["yukseklik"]   # plywood sheet, grain along PW
 STR_D = S["teller"]["cap"]                                   # E A D G
 KNOT = S["teller"]["uc"]
 FRET_H = S["perde_teli"]["tac_yuksekligi"]
@@ -898,7 +899,7 @@ def build():
     FB = fretboard()
     sheets = []
 
-    p1 = Sheet("10-kontrplak-1", "Kontrplak levha 1 (80 × 75 cm, damar yatay)", "ply", 800, 750)
+    p1 = Sheet("10-kontrplak-1", f"Kontrplak levha 1 ({PW / 10:g} × {PH / 10:g} cm, damar yatay)", "ply", PW, PH)
     p1.put(A, 10, 10)
     p1.put(B, 10, 245)
     p1.put(L3, 10, 480)
@@ -907,16 +908,16 @@ def build():
     p1.put(caul(2), 385, 635)
     sheets.append(p1)
 
-    p2 = Sheet("11-kontrplak-2", "Kontrplak levha 2 (80 × 75 cm, damar yatay)", "ply", 800, 750)
+    p2 = Sheet("11-kontrplak-2", f"Kontrplak levha 2 ({PW / 10:g} × {PH / 10:g} cm, damar yatay)", "ply", PW, PH)
     p2.put(L1, 10, 10)
     p2.put(L2, 10, 245)
-    test_area = (380, 10, 790, 470)
+    test_area = (380, 10, PW - 10, 470)
     p2.reserved.append(test_area)
-    p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig(), (10, 480, 790, 740))
+    p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig(), (10, 480, PW - 10, PH - 10))
     sheets.append(p2)
 
-    t1 = Sheet("00-deneme-kontrplak", "DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)", "ply", 800, 750)
-    t1.reserved.append((10, 10, 370, 740))
+    t1 = Sheet("00-deneme-kontrplak", "DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)", "ply", PW, PH)
+    t1.reserved.append((10, 10, 370, PH - 10))
     t1.pack([test_card_ply()] + practice_neck() + mini_body(), test_area)
     sheets.append(t1)
 
@@ -1117,7 +1118,7 @@ def checks(parts):
 
 
 def report(sheets, parts, results):
-    est = [k for k in ("kontrplak", "pleksi", "lazer_kontrplak", "lazer_pleksi", "teller", "perde_teli", "cubuk", "kavela", "burgu")
+    est = [k for k in ("levha", "kontrplak", "pleksi", "lazer_kontrplak", "lazer_pleksi", "teller", "perde_teli", "cubuk", "kavela", "burgu")
            if not S[k].get("olculdu")]
     L = ["# Kesim dosyaları · rapor", "",
          f"Üretildi: `tools/cutfiles.py` · el: **{'solak' if LEFT else 'sağ elle'}** · isim: **{NAME or '(yok, şablon üretilmedi)'}**", ""]
