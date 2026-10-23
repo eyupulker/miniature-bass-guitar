@@ -160,7 +160,7 @@ Lazerdeki işaretlerin anlamı:</p>
    - 🔵 <strong>mavi</strong> (#0000FF): kazıma, düşük güç, kesmeden. <strong>İlk.</strong>
    - 🟣 <strong>mor</strong> (#FF00FF): iç kesimler (delik, yuva, kanal). <strong>İkinci.</strong>
    - 🔴 <strong>kırmızı</strong> (#FF0000): dış kesim. <strong>En son.</strong> (Parça düşmeden önce delikleri kesilmiş olmalı.)</li>
-<li>Her dosya bir <strong>levha</strong> ölçüsünde çizildi (kontrplak 760 × 760, alınan plakaların ölçüsü; pleksi 500 × 350). Her dosyanın <strong>sol üst ve sağ alt köşesinde küçük bir artı</strong> var (levha çerçevesi). Lazerde <strong>mutlak koordinat</strong> kullan ya da başlangıcı her seferinde <strong>sol üst artıya</strong> al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı <strong>yatay</strong> (800 mm'lik kenar boyunca) olsun.</li>
+<li>Her dosya bir <strong>levha</strong> ölçüsünde çizildi (kontrplak 760 × 760, alınan plakaların ölçüsü; pleksi 500 × 350). Her dosyanın <strong>sol üst ve sağ alt köşesinde küçük bir artı</strong> var (levha çerçevesi). Lazerde <strong>mutlak koordinat</strong> kullan ya da başlangıcı her seferinde <strong>sol üst artıya</strong> al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı <strong>yatay</strong> olsun (plakadaki damar oku makinenin uzun ekseni boyunca).</li>
 <li>İçeri alınca deneme kartını kumpasla kontrol et: <strong>175 × 110 mm</strong> olmalı. Değilse ölçek yanlış, kesme.</li>
 </ol>
 <h3>Kart 24-2 · Deneme kesimleri</h3>
@@ -168,7 +168,7 @@ Lazerdeki işaretlerin anlamı:</p>
 <strong>Yap</strong></p>
 <ol>
 <li><code>00-deneme-kontrplak</code>: <strong>kontrplak levha 2</strong>'nin sağ üst köşesine düşüyor (levhanın geri kalanı sonra kesilecek, aynı başlangıç noktasıyla). İçinde deneme kartı, 5 kat mini gövde ve 3 parça deneme sap var.</li>
-<li><code>00-deneme-pleksi</code>: pleksinin sağ alt köşesine düşüyor. Deneme pleksi kartı ve deneme eşiği.</li>
+<li><code>00-deneme-pleksi</code>: pleksinin sağ alt köşesine düşüyor. Deneme pleksi kartı ve deneme eşiği. 🆕 <strong>Pleksi henüz gelmediyse bu maddeyi ve madde 8'i atla;</strong> pleksi gelince bir akşam, <code>20-pleksi</code>'den hemen önce yap.</li>
 <li><strong>Kazıma ayarı:</strong> karttaki çizgi, tarama, "2" dairesi ve 3 boy "Aa1" yazısına bak. Çizgiler net görünsün, derinlik 0,2 mm'yi geçmesin. Gerekirse güç/hızı değiştirip tekrar kazı. Pleksideki kazıma beyaz buzlu görünmeli.</li>
 <li><strong>Kerf:</strong> karttan düşen <strong>20 mm kare parçayı</strong> (deliği değil) ölç. Ölçtüğün sayı <code>kare</code> olur, kerf = 20 − kare. Pleksi karesi için de aynısı.</li>
 <li><strong>Perde yuvası</strong> ("PERDE", 5 yuva): perde teli artığını her yuvaya tokmakla çak. Doğru yuva tokmakla oturuyor, ters çevirince düşmüyor, yuvanın ucunda çatlak yok. Altındaki sayıyı al.</li>
@@ -188,8 +188,8 @@ Lazerdeki işaretlerin anlamı:</p>
 <p><strong>Yap</strong></p>
 <ol>
 <li><code>10-kontrplak-1</code>: A, B, 3, klavye, takoz1, takoz2.</li>
-<li><code>11-kontrplak-2</code>: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.</li>
-<li><code>20-pleksi</code>: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak, N3/N7/N12, R6/R3, perde-terazisi-55/30.</li>
+<li><code>11-kontrplak-2</code>: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.</li>
+<li><code>20-pleksi</code>: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak. 🆕 Pleksi annende yok, satın alınıyor. Bu parçalar ancak Cumartesi 31'deki montajda lazım: pleksi gelince hafta içi bir akşam (ya da Cuma) kes. Mastarlar artık kontrplakta.</li>
 <li><code>30-maske</code>: krep bandı pişirme kâğıdına <strong>5 mm üst üste bindirerek şerit şerit</strong> yapıştır (bant 50 mm, maskeler daha geniş), sonra kes. Maske-A, maske-B, maske-deneme, harf-deneme (ve isim yazdıysan isim-şablonu).</li>
 <li>Her parçayı kesildiği gibi etiketle (kurşun kalemle, yapışacak yüze).</li>
 </ol>
@@ -309,7 +309,7 @@ Lazerdeki işaretlerin anlamı:</p>
 <p><strong>Bitti, eğer</strong></p>
 <ul>
 <li>Hiçbir perdenin altında ışık yok, uçlar kalkık değil, kenarda keskin uç yok.</li>
-<li>perde-terazisi-55 ile (alçak perdelerde) ve perde-terazisi-30 ile (üst perdelerde) üç perdeye birden koyduğunda sallanmıyor.</li>
+<li>perde-terazisi-60 ile (alçak perdelerde) ve perde-terazisi-30 ile (üst perdelerde) üç perdeye birden koyduğunda sallanmıyor.</li>
 </ul>
 <p><strong>Fazla gittin, eğer</strong> bir perde sallanıyor (diğerlerinden yüksek): önce tokmakla tekrar oturt. Hâlâ yüksekse sadece o perdenin tepesini ince eğeyle hafifçe al, sonra 400 → 600 zımpara. <strong>Bütün perdeleri düzleme işi yok;</strong> sadece sallanan.
 <strong>Süre</strong> ~2 saat. Japon yapıştırıcısı 5 dk.</p>

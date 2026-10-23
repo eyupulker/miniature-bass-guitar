@@ -679,7 +679,7 @@ def neck_gauge(n):
     outer = box(-h - 10, 3 * T - 12, h + 10, 6 * T + 8)
     region = outer.difference(opening)
     region = affinity.scale(region, 1, -1, origin=(0, 0))
-    p = Part(f"N{n}", "acr", region, handed=False, note=f"sap mastarı, {n}. perdede")
+    p = Part(f"N{n}", "ply", region, handed=False, note=f"sap mastarı, {n}. perdede")
     p.label(f"N{n}", 0, -(3 * T - 6), 4)
     return p
 
@@ -690,7 +690,7 @@ def roundover_gauge(r):
     region = region.difference(box(-28, -28, -4, -4))
     region = max(polys(region), key=lambda g: g.area)
     region = affinity.scale(region, 1, -1, origin=(0, 0))
-    p = Part(f"R{int(r)}", "acr", region, handed=False, note=f"{r:g} mm yuvarlatma mastarı")
+    p = Part(f"R{int(r)}", "ply", region, handed=False, note=f"{r:g} mm yuvarlatma mastarı")
     p.label(f"R{int(r)}", 6, -8, 3.5)
     return p
 
@@ -698,7 +698,7 @@ def roundover_gauge(r):
 def rockers():
     out = []
     for w, h in ((60, 25), (30, 15)):
-        p = Part(f"perde-terazisi-{w}", "acr", box(0, 0, w, h), handed=False, note="üç perdeye birden değen düz kenar")
+        p = Part(f"perde-terazisi-{w}", "ply", box(0, 0, w, h), handed=False, note="üç perdeye birden değen düz kenar")
         p.label(f"{w}", w / 2, h / 2, 4)
         out.append(p)
     return out
@@ -913,7 +913,8 @@ def build():
     p2.put(L2, 10, 245)
     test_area = (380, 10, PW - 10, 470)
     p2.reserved.append(test_area)
-    p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig(), (10, 480, PW - 10, PH - 10))
+    gauges = [neck_gauge(n) for n in (3, 7, 12)] + [roundover_gauge(6), roundover_gauge(3)] + rockers()   # needed Sunday on
+    p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig() + gauges, (10, 480, PW - 10, PH - 10))
     sheets.append(p2)
 
     t1 = Sheet("00-deneme-kontrplak", "DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)", "ply", PW, PH)
@@ -929,7 +930,6 @@ def build():
         parts += [bridge_plate("K", s), bridge_plate("T", s)]
     parts += [saddle(o) for o in (-1.0, -0.5, 0.0, 0.5, 1.0)]
     parts += [comb(), comb(reverse=True), pickup_cover(0), pickup_cover(1), back_cover()]
-    parts += [neck_gauge(n) for n in (3, 7, 12)] + [roundover_gauge(6), roundover_gauge(3)] + rockers()
     acr.pack(parts, [(10, 10, 490, 225), (10, 230, 352, 340)])
     sheets.append(acr)
 

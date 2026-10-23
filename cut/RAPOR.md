@@ -50,8 +50,13 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | jak-kılavuzu-2 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
 | jak-kılavuzu-4 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
 | düğme-deliği-kılavuzu | 1 | SONRA: elektronikle. Pencere köprü tarafı manyetik kapağına oturur | kazıma yüzü yukarı = ön |
+| R6 | 1 | 6 mm yuvarlatma mastarı | kazıma yüzü yukarı = ön |
+| R3 | 1 | 3 mm yuvarlatma mastarı | kazıma yüzü yukarı = ön |
 | zımpara-takozu-1 | 2 | ikişer kat yapıştır | — |
 | zımpara-takozu-2 | 2 | ikişer kat yapıştır | — |
+| N3 | 1 | sap mastarı, 3. perdede | kazıma yüzü yukarı = ön |
+| N7 | 1 | sap mastarı, 7. perdede | kazıma yüzü yukarı = ön |
+| N12 | 1 | sap mastarı, 12. perdede | kazıma yüzü yukarı = ön |
 | jak-kılavuzu-3a | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
 | jak-kılavuzu-3b | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
 | kavela-şablonu-alt | 1 | kavela kesme şablonu, dolu taban | kazıma yüzü yukarı = ön |
@@ -59,6 +64,8 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | kavela-şablonu-üst | 1 | 4 delik: soldakiler 2 kat (12 mm), sağdakiler 1 kat (6 mm) derin | — |
 | zımpara-takozu-3 | 2 | ikişer kat yapıştır | — |
 | zımpara-takozu-4 | 2 | ikişer kat yapıştır | — |
+| perde-terazisi-60 | 1 | üç perdeye birden değen düz kenar | kazıma yüzü yukarı = ön |
+| perde-terazisi-30 | 1 | üç perdeye birden değen düz kenar | kazıma yüzü yukarı = ön |
 
 ### `00-deneme-kontrplak` · DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)
 
@@ -83,8 +90,6 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | Parça | Adet | Ne için | Yüz |
 |---|---|---|---|
 | arka-kapak | 1 | elektronik boşluğunun arka kapağı; yazılı yüz içe | — |
-| R6 | 1 | 6 mm yuvarlatma mastarı | — |
-| R3 | 1 | 3 mm yuvarlatma mastarı | — |
 | köprü-taban | 1 | köprü alt plakası; telin kablosu için yarık | yazı alt yüzde kalır |
 | köprü-K-4 | 1 | düğüm katı, eğim -4 mm (G ucu 4 mm geride) | yazı alt yüzde kalır |
 | köprü-T-4 | 1 | üst kat, eğim -4 mm (G ucu 4 mm geride) | yazı alt yüzde kalır |
@@ -96,13 +101,8 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | köprü-T+2 | 1 | üst kat, eğim +2 mm (E ucu 2 mm geride) | yazı alt yüzde kalır |
 | köprü-K+4 | 1 | düğüm katı, eğim +4 mm (E ucu 4 mm geride) | yazı alt yüzde kalır |
 | köprü-T+4 | 1 | üst kat, eğim +4 mm (E ucu 4 mm geride) | yazı alt yüzde kalır |
-| N3 | 1 | sap mastarı, 3. perdede | — |
-| N7 | 1 | sap mastarı, 7. perdede | — |
-| N12 | 1 | sap mastarı, 12. perdede | — |
 | manyetik-kapağı-1 | 1 | süs kapağı, kazınmış manyetik başları | — |
 | manyetik-kapağı-2 | 1 | süs kapağı, kazınmış manyetik başları | — |
-| perde-terazisi-60 | 1 | üç perdeye birden değen düz kenar | — |
-| perde-terazisi-30 | 1 | üç perdeye birden değen düz kenar | — |
 | eşik+1.0 | 1 | alt eşik, 12. perdede ~3.50 mm aksiyon | — |
 | eşik+0.5 | 1 | alt eşik, 12. perdede ~3.25 mm aksiyon | — |
 | eşik+0.0 | 1 | alt eşik, 12. perdede ~3.00 mm aksiyon | — |

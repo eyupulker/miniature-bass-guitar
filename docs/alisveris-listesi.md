@@ -17,20 +17,20 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 | Grup | İçinde ne var | Aralık (TL) | ~Orta |
 |---|---|---|---|
 | 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 7.220 – 8.700 | **~7.960** |
-| 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı | 5.230 – 7.360 | **~6.290** |
-| 🟡 C · Aletler + pleksi | işkence + tahta, raspa, tepe keski, testere, tokmak, pleksi (annende yoksa) | 2.100 – 3.280 | ~2.690 |
+| 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı, 🆕 siyah pleksi | 5.630 – 8.160 | **~6.890** |
+| 🟡 C · Aletler | işkence + tahta, raspa, tepe keski, testere, tokmak (annende yoksa) | 1.720 – 2.900 | ~2.310 |
 | 🟡 C · Burgu deliği | HSS uçlar + havşa (gerekirse) | 150 – 300 | ~230 |
 | 🟡 C · Elektronik | piezo + preamfi, bas amfisi, pil, mıknatıs (1 Kasım'dan sonra) | 8.510 – 9.780 | ~9.150 |
 | ⚪ D · İsteğe bağlı | ahşap yağı, Tusq (düğme sonra) | 660 – 1.060 | ~860 |
 
 | Senaryo | Toplam (TL) |
 |---|---|
-| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~14.250** (12.450 – 16.060) |
-| + aletler ve pleksi de alınırsa | ~16.940 (14.550 – 19.340) |
-| + elektronik şimdi | ~23.400 (20.960 – 25.840) |
-| Hepsi (aletler + pleksi + elektronik) | ~26.080 (23.060 – 29.120) |
+| **En az:** A + B (aletler annende, elektronik sonra) | **~14.850** (12.850 – 16.860) |
+| + aletler de alınırsa | ~17.160 (14.570 – 19.760) |
+| + elektronik şimdi | ~24.000 (21.360 – 26.640) |
+| Hepsi (aletler + elektronik) | ~26.300 (23.080 – 29.540) |
 
-Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı.
+Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı. Pleksi annende yok, B grubuna geçti (~600).
 
 ## 1. Koçtaş (ilk durak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
@@ -103,10 +103,10 @@ Dört kutunun **hepsi aynı marka ve aynı seri** olsun (Motip, Bosny ya da Dupl
 | 🟡 C | 🆕 **Şeffaf kırmızı su bazlı renkli vernik / ahşap boyası**, küçük kutu | **Yedek boya planı** için (Çarşamba akşamı şekillendirme bitmezse). Kullanılmazsa dursun. | ~150 |
 | 🟠 B | Küçük boy su bazlı mat vernik | Resim alanlarını kirlenmeden korumak için. 🆕 Boya bandından **önce** sürülüyor, bant kenarından boya sızmasın diye. | 100–200 |
 
-## 6. Pleksi atölyesi (annende yoksa)
+## 6. Pleksi (🆕 annende yok, satın alınacak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
-| 🟡 C | **3 mm siyah döküm pleksi**, 35 × 50 cm | **Döküm olsun, ekstrüzyon değil.** Alt eşik sert olmalı, piezo sesi buna bağlı. Kapaklar, köprü katları, alt eşikler, iki tarak, arka kapak ve sap şablonları bundan çıkıyor. | 376 |
+| 🟠 B | **Siyah pleksi, 2,8 ya da 3 mm, en az 50 × 35 cm** | 🆕 **Pleksi Online, Kağıthane** (Yeşilce Mah. Emektar Çıkmazı Sk. No:1/1a), 0212 296 81 46, WhatsApp 0532 219 48 82. [2,8 mm siyah](https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi) m² üzerinden satılıyor, ~2.335 TL/m²: 50 × 35 ≈ 410 TL. Sitede "İstanbul aynı gün kargo" yazıyor; gidip almayı da sor, çalışma saati sitede yok. Yedek: Hepsiburada, Mazeron Reklam, 50 × 70 3 mm siyah, 759 TL. Döküm olursa daha iyi (lazerde temiz kenar, sert eşik), yoksa ekstrüzyon da olur. 2,8 mm sorun değil: gerçek kalınlık `olcumler.toml`'a yazılır, eşikler ona göre çizilir. Köprü katları, eşikler, tarak, manyetik kapakları ve arka kapak bundan çıkıyor; **mastarlar artık kontrplakta.** Cumartesi 31'deki montaja kadar lazım. | ~600 |
 
 ## 7. Market
 | Önem | Ürün | Not | ~TL |

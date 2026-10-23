@@ -87,7 +87,7 @@ Lazerdeki işaretlerin anlamı:
    - 🔵 **mavi** (#0000FF): kazıma, düşük güç, kesmeden. **İlk.**
    - 🟣 **mor** (#FF00FF): iç kesimler (delik, yuva, kanal). **İkinci.**
    - 🔴 **kırmızı** (#FF0000): dış kesim. **En son.** (Parça düşmeden önce delikleri kesilmiş olmalı.)
-3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 760 × 760, alınan plakaların ölçüsü; pleksi 500 × 350). Her dosyanın **sol üst ve sağ alt köşesinde küçük bir artı** var (levha çerçevesi). Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde **sol üst artıya** al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı **yatay** (800 mm'lik kenar boyunca) olsun.
+3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 760 × 760, alınan plakaların ölçüsü; pleksi 500 × 350). Her dosyanın **sol üst ve sağ alt köşesinde küçük bir artı** var (levha çerçevesi). Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde **sol üst artıya** al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı **yatay** olsun (plakadaki damar oku makinenin uzun ekseni boyunca).
 4. İçeri alınca deneme kartını kumpasla kontrol et: **175 × 110 mm** olmalı. Değilse ölçek yanlış, kesme.
 
 ### Kart 24-2 · Deneme kesimleri
@@ -95,7 +95,7 @@ Lazerdeki işaretlerin anlamı:
 **Yap**
 
 1. `00-deneme-kontrplak`: **kontrplak levha 2**'nin sağ üst köşesine düşüyor (levhanın geri kalanı sonra kesilecek, aynı başlangıç noktasıyla). İçinde deneme kartı, 5 kat mini gövde ve 3 parça deneme sap var.
-2. `00-deneme-pleksi`: pleksinin sağ alt köşesine düşüyor. Deneme pleksi kartı ve deneme eşiği.
+2. `00-deneme-pleksi`: pleksinin sağ alt köşesine düşüyor. Deneme pleksi kartı ve deneme eşiği. 🆕 **Pleksi henüz gelmediyse bu maddeyi ve madde 8'i atla;** pleksi gelince bir akşam, `20-pleksi`'den hemen önce yap.
 3. **Kazıma ayarı:** karttaki çizgi, tarama, "2" dairesi ve 3 boy "Aa1" yazısına bak. Çizgiler net görünsün, derinlik 0,2 mm'yi geçmesin. Gerekirse güç/hızı değiştirip tekrar kazı. Pleksideki kazıma beyaz buzlu görünmeli.
 4. **Kerf:** karttan düşen **20 mm kare parçayı** (deliği değil) ölç. Ölçtüğün sayı `kare` olur, kerf = 20 − kare. Pleksi karesi için de aynısı.
 5. **Perde yuvası** ("PERDE", 5 yuva): perde teli artığını her yuvaya tokmakla çak. Doğru yuva tokmakla oturuyor, ters çevirince düşmüyor, yuvanın ucunda çatlak yok. Altındaki sayıyı al.
@@ -116,8 +116,8 @@ Lazerdeki işaretlerin anlamı:
 **Yap**
 
 1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2.
-2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
-3. `20-pleksi`: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak, N3/N7/N12, R6/R3, perde-terazisi-55/30.
+2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
+3. `20-pleksi`: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak. 🆕 Pleksi annende yok, satın alınıyor. Bu parçalar ancak Cumartesi 31'deki montajda lazım: pleksi gelince hafta içi bir akşam (ya da Cuma) kes. Mastarlar artık kontrplakta.
 4. `30-maske`: krep bandı pişirme kâğıdına **5 mm üst üste bindirerek şerit şerit** yapıştır (bant 50 mm, maskeler daha geniş), sonra kes. Maske-A, maske-B, maske-deneme, harf-deneme (ve isim yazdıysan isim-şablonu).
 5. Her parçayı kesildiği gibi etiketle (kurşun kalemle, yapışacak yüze).
 
@@ -245,7 +245,7 @@ Lazerdeki işaretlerin anlamı:
 **Bitti, eğer**
 
 - Hiçbir perdenin altında ışık yok, uçlar kalkık değil, kenarda keskin uç yok.
-- perde-terazisi-55 ile (alçak perdelerde) ve perde-terazisi-30 ile (üst perdelerde) üç perdeye birden koyduğunda sallanmıyor.
+- perde-terazisi-60 ile (alçak perdelerde) ve perde-terazisi-30 ile (üst perdelerde) üç perdeye birden koyduğunda sallanmıyor.
 
 **Fazla gittin, eğer** bir perde sallanıyor (diğerlerinden yüksek): önce tokmakla tekrar oturt. Hâlâ yüksekse sadece o perdenin tepesini ince eğeyle hafifçe al, sonra 400 → 600 zımpara. **Bütün perdeleri düzleme işi yok;** sadece sallanan.
 **Süre** ~2 saat. Japon yapıştırıcısı 5 dk.
