@@ -16,7 +16,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Grup | İçinde ne var | Aralık (TL) | ~Orta |
 |---|---|---|---|
-| 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 12.120 – 13.600 | **~12.860** |
+| 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 7.220 – 8.700 | **~7.960** |
 | 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı | 5.230 – 7.360 | **~6.290** |
 | 🟡 C · Aletler + pleksi | işkence + tahta, raspa, tepe keski, testere, tokmak, pleksi (annende yoksa) | 2.100 – 3.280 | ~2.690 |
 | 🟡 C · Burgu deliği | HSS uçlar + havşa (gerekirse) | 150 – 300 | ~230 |
@@ -25,12 +25,12 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Senaryo | Toplam (TL) |
 |---|---|
-| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~19.150** (17.350 – 20.960) |
-| + aletler ve pleksi de alınırsa | ~21.840 (19.450 – 24.240) |
-| + elektronik şimdi | ~28.300 (25.860 – 30.740) |
-| Hepsi (aletler + pleksi + elektronik) | ~30.980 (27.960 – 34.020) |
+| **En az:** A + B (aletler ve pleksi annende, elektronik sonra) | **~14.250** (12.450 – 16.060) |
+| + aletler ve pleksi de alınırsa | ~16.940 (14.550 – 19.340) |
+| + elektronik şimdi | ~23.400 (20.960 – 25.840) |
+| Hepsi (aletler + pleksi + elektronik) | ~26.080 (23.060 – 29.120) |
 
-Kontrplak tahminde 1.600 TL'ydi, gerçekte 5.600 TL tuttu (dükkân tam levha sattı, 16 plaka). Toplamlar buna göre 4.000 TL arttı. 🆕 Burgu ve perde teli seçilince ~650 TL daha.
+Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı.
 
 ## 1. Koçtaş (ilk durak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
@@ -61,7 +61,7 @@ Kontrplak tahminde 1.600 TL'ydi, gerçekte 5.600 TL tuttu (dükkân tam levha sa
 ## 2. Kontrplakçı / ahşap levha satıcısı
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
-| 🔴 A | ✅ **6 mm huş kontrplak** | **Alındı (23 Ekim): 16 plaka, 76 × 76 cm, iç mekân tutkallı (marin değil).** Kesim için 2 plaka yetiyor, gerisi yedek ve deneme. **En düz plakayı 1. levhaya ayır** (A, B, klavye): plakayı dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku çiz. Plakaları üst üste, düz sakla. 🆕 **Kalınlığı 3 yerden ölç, en ince değeri not al:** sap çubuğunun çapı buna göre seçiliyor (yukarıda). | **5.600** (gerçek) |
+| 🔴 A | ✅ **6 mm huş kontrplak** | **Alındı (23 Ekim): 16 plaka, 76 × 76 cm, iç mekân tutkallı (marin değil).** Kesim için 2 plaka yetiyor, gerisi yedek ve deneme. **En düz plakayı 1. levhaya ayır** (A, B, klavye): plakayı dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku çiz. Plakaları üst üste, düz sakla. 🆕 **Kalınlığı 3 yerden ölç, en ince değeri not al:** sap çubuğunun çapı buna göre seçiliyor (yukarıda). | **700** (2 plaka; 5.600 ödendi) |
 
 ## 3. Müzik malzemeleri (internetten: DORE, gitarparca)
 | Önem | Ürün | Nereden / dikkat | ~TL |
