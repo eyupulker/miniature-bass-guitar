@@ -130,6 +130,7 @@ h3{font-family:var(--f-display);font-weight:600;font-size:1.45rem;line-height:1.
 .evo-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
 @media (max-width:720px){.evo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .evo-steps li{display:flex}
+.evo-steps li:last-child{grid-column:1 / -1}
 .evo-steps button{flex:1;text-align:left;background:var(--surface);border:0;padding:10px 12px;font:500 .92rem var(--f-body);color:var(--ink);cursor:pointer;display:grid;gap:2px;align-content:start}
 .evo-steps button:hover{background:var(--bg)}
 .evo-steps .sn{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
@@ -373,7 +374,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     <div class="sec-head">
       <span class="kicker">Yapım sırası · 3B</span>
       <h2>Adım adım nasıl oluşuyor</h2>
-      <p>Düz kontrplaktan telleri takılmış basa sekiz adım, baştan sona yaklaşık 35 saniye. Model kesim dosyalarındaki katmanlardan, solak çiziliyor. Döndürmek için modeli sürükle ya da bir adıma dokunup oraya atla.</p>
+      <p>Deneme kartlarından teslime on üç adım, yapım kılavuzundaki kartlarla aynı sırada ve aynı günlerde; baştan sona yaklaşık bir dakika. Parçalar kesim dosyalarındaki gerçek şekiller, solak: delikler, kanallar, cepler, kazıma çizgileri, köprünün üç katı, arka kapak. Döndürmek için modeli sürükle ya da bir adıma dokunup oraya atla.</p>
     </div>
     <figure class="fig evo">
       <div class="stage" id="evo-stage">
@@ -383,9 +384,9 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       <div class="evo-ctrl">
         <button type="button" class="btn" id="evo-play">Yapımı oynat</button>
         <input type="range" id="evo-tl" min="0" max="1000" value="1000" aria-label="Yapım zaman çizelgesi">
-        <span class="note" id="evo-time">Adım 8 / 8</span>
+        <span class="note" id="evo-time">Adım 13 / 13</span>
       </div>
-      <div class="evo-cap" aria-live="polite"><b id="evo-title">Hazır</b><span id="evo-text">Telleri takıldı, akort edildi. Altı kullanılabilirlik testini bekliyor.</span></div>
+      <div class="evo-cap" aria-live="polite"><b id="evo-title">Hazır</b><span id="evo-text">Altı test: akort gece boyunca tutuyor, 12. perde oktavı, cızırtı yok, basması rahat, tutması rahat, boya ve maskeler tamam.</span></div>
       <ol class="evo-steps" id="evo-steps" aria-label="Yapım adımları"></ol>
     </figure>
   </div>
@@ -887,15 +888,21 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
 <script>
 (function(){
+  /* The build, card by card as in yapim-kilavuzu.md. Shapes come from tools/cutfiles.py (G.cut). */
   var STEPS = [
-    { t: 'Parçaları kes', d: 'Lazer beş kat 6 mm huşu ve klavyeyi, sonra siyah pleksiden köprü katlarını, eşikleri, tarağı ve kapakları keser. Bölge numaraları ve durma çizgileri aynı işte kazınır.', dur: 3.5 },
-    { t: 'Pimlere diz', d: 'Her katman üç kavela piminden aşağı kayar ve dosyanın koyduğu yere oturur. 2. ve 3. kattaki boşluk ile B\'deki pil ve ses ayarı cepleri içeride kalır. A katmanından önce iki çubuk kanallarına epoksiyle yapıştırılır.', dur: 5.5 },
-    { t: 'Klavye ve perdeler', d: '21 perde önce düz masada, boyanmış ama henüz yapıştırılmamış klavyeye çakılır. Sonra klavye kavela noktalarla hizalanıp yapıştırılır. Tarak sıfır perdenin arkasındaki yuvaya oturur.', dur: 4 },
-    { t: 'Şekil ver', d: 'Gövde kenarlarını kazınmış durma çizgisine kadar yuvarla, sonra çevir ve tutkal çizgisi düzgün bir şerit olana kadar sapın taralı basamaklarını törpüle.', dur: 5.5 },
-    { t: 'Boya', d: 'Gövdeye ve kafanın ön yüzüne dolgu astarı, metalik gümüş, sonra ince katlar halinde transparan kırmızı. Resim alanları ve isim maskeli kalır. Şeker elma etkisini alttaki gümüş verir.', dur: 4.5 },
-    { t: 'Donanım', d: 'Vidalı üç katlı pleksi köprü, manyetik kapakları, arka kapak, burgular ve askı pimleri. Piezo, jak ve ses düğmesi 1 Kasım\'dan sonra.', dur: 3.5 },
-    { t: 'Teller', d: 'Dört siyah Kala teli. Günlerce esnerler, o yüzden her gün yeniden akort et.', dur: 3 },
-    { t: 'Hazır', d: 'Telleri takıldı, akort edildi. Altı kullanılabilirlik testini bekliyor.', dur: 5 }
+    { t: 'Deneme kartları', day: 'Cmt 24 sabah', d: 'Önce küçük deneme kartları kesilir. Kumpasla kerf ölçülür; perde yuvası, kavela deliği, çubuk kanalı ve burgu deliği denenir. En iyi oturan değerler olcumler.toml\'a yazılır, dosyalar yeniden üretilir. Deneme sap ve mini gövde de aynı köşeden çıkar.', dur: 4 },
+    { t: 'Lazer kesim', day: 'Cmt 24', d: 'İki levhadan beş kat ve klavye çıkar. 1, 2 ve 3 sadece gövde; B ve A sap ve kafayla tek parça. 2. ve 3. katta elektronik boşluğu, B\'de pil ve ses ayarı cepleri, 1. katta arka açıklık, A\'da çubuk kanalları; her katta üç kavela deliği. Durma çizgileri, taramalar ve bölge numaraları aynı işte kazınır.', dur: 4.5 },
+    { t: 'Sap çubukları', day: 'Cmt 24 akşam', d: 'İki çubuk zımparalanır, alkolle silinir ve A\'nın kanallarına epoksiyle bastırılır. Taşan epoksi lastik kıvamındayken kazınır; çubuk iki yüzden de taşmamalı. Bir gece kürlenir.', dur: 3.5 },
+    { t: 'Gövdeyi yapıştır', day: 'Paz 25', d: 'Üç kavela pimi 1. kata takılır. Önce kuru dene, sonra ince tutkal: 2, 3, B ve A sırayla pimlere iner. Sap 18 mm düz tahtanın üstünde işkenceyle sıkılır, cetvelle düzlüğü kontrol edilir. Pazartesi akşamına kadar işkencede.', dur: 5.5 },
+    { t: 'Klavye ve perdeler', day: 'Paz 25 – Pzt 26', d: 'Gevşek klavye siyaha yakın boyanır. 21 perde boyuna kesilir, düz masada yuvalarına bastırılır, uçları eğeyle yuvarlanır. Altı uzun kavela A\'ya geçer, klavye pimlere oturtulup takozlarla yapıştırılır; 12. perdenin iki kısa kavelası da girer. Kavelalar açık renkli nokta olarak kalır.', dur: 5.5 },
+    { t: 'Sap arkası ve topuk', day: 'Sal 27', d: 'Bölge 2: B\'nin taralı köşeleri sap boyunca törpülenir, tarama gidince yuvarlanır. A/B tutkal çizgisi düzgün bir şerit olur; N3, N7 ve N12 mastarları ışık göstermeden oturur. Bölge 3: 1. kattaki taralı bantta topuk rampası.', dur: 5.5 },
+    { t: 'Kenarlar', day: 'Çar 28', d: 'Bölge 1: gövde kenarları önde ve arkada 6 mm\'lik durma çizgisine kadar yuvarlanır, R6 mastarıyla kontrol. Bölge 4: kafa kenarları 3 mm, R3 mastarıyla. 180 ve 240 zımpara.', dur: 4 },
+    { t: 'Mühür, maske, astar', day: 'Çar 28', d: 'Resim alanları ve isim yeri mat vernikle mühürlenir; lazerle kesilmiş kâğıt bant maskeler kazınmış çizgilere oturtulur. Klavye, sap arkası ve kafanın arkası bantlanır. Gövdeye ve kafanın önüne iki ince kat gri dolgu astarı.', dur: 4.5 },
+    { t: 'Boya', day: 'Cum 30', d: 'Astar 320 ile zımparalanır. İki kat metalik gümüş, üç dört çok ince kat transparan kırmızı, sonra parlak vernik. Yüzey yapışmayınca maskeler yavaşça sökülür: resim alanları ve onun adı çıplak huş kalır.', dur: 5 },
+    { t: 'Yağ ve montaj', day: 'Cmt 31', d: 'Sapın arkası ve kafanın arkası ahşap yağıyla silinir. Burgular takılır, tarak klavyedeki yuvasına tutkalsız itilir, iki askı pimi. Arkada dört vidalı siyah pleksi kapak.', dur: 6 },
+    { t: 'Köprü, teller, oktav', day: 'Cmt 31', d: 'Köprü tutkalsız kurulur: taban, düğüm katı, üst kat; eşik yuvaya. Şablonla ortalanır, işkenceyle tutulur. Teller düğüm katından eşiğin ve sıfır perdenin üstünden burgulara. E A D G akort, 12. perdede oktav ölçülür, köprü kaydırılır (10 sent ≈ 3 mm). Sonra dört vida.', dur: 6 },
+    { t: 'Manyetik kapakları', day: 'Cmt 31', d: 'Kapaklar tellerin altında, sap ekseninde ortalanır: 1. kapak kuyruktan 67,5 mm\'de, 2. kapak 122,8 mm\'de başlar. 2 mm öncü delik, kısa vida.', dur: 3 },
+    { t: 'Hazır', day: 'Paz 1 Kasım', d: 'Altı test: akort gece boyunca tutuyor, 12. perde oktavı ±10 sent, cızırtı yok, basması rahat, tutması rahat, boya ve maskeler tamam. Kauçuk teller ilk hafta her gün akort ister. Piezo, jak ve ses düğmesi 1 Kasım\'dan sonra.', dur: 5.5 }
   ];
   var ST = [], TOTAL = 0;
   STEPS.forEach(function(s){ ST.push(TOTAL); TOTAL += s.dur; });
@@ -912,7 +919,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   function setup(){
     var M = window.MINIBASS;
     if (!M) throw new Error('geometry missing');
-    var G = M.G, NUT = G.nut_x, SADDLE = G.saddle_x, hw = M.hw, NK = G.neck;
+    var G = M.G, CUT = G.cut, P = CUT.parts, NUT = G.nut_x, hw = M.hw, NK = G.neck, TA = CUT.acrylic;
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -939,16 +946,19 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 
     var C = {};
     function col(name){ var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return new THREE.Color(v || '#888888').convertSRGBToLinear(); }
+    function hex(v){ return new THREE.Color(v).convertSRGBToLinear(); }
     function readColors(){
       C.birch = col('--birch'); C.edge = col('--birch-edge'); C.walnut = col('--walnut'); C.silver = col('--silver');
-      C.string = col('--string'); C.candy = col('--candy'); C.hw = col('--hw'); C.oiled = C.birch.clone().multiplyScalar(.8);
+      C.string = col('--string'); C.candy = col('--candy'); C.hw = col('--hw'); C.etch = col('--etch');
+      C.oiled = C.birch.clone().multiplyScalar(.8);
+      C.varnished = hex('#C4A272');   /* birch under matte varnish reads warmer than bare birch */
+      C.primer = hex('#8C8F94'); C.tape = hex('#E3CF8A'); C.board = hex('#B79A6E'); C.dark = hex('#2A2220');
     }
     readColors();
 
-    var items = [];
+    var items = [], lineSets = [];
     function mkMat(kind){
       if (kind === 'body') return new THREE.MeshPhysicalMaterial({ color: C.birch.clone(), roughness: .82, metalness: 0, clearcoat: 0, clearcoatRoughness: .08, transparent: true });
-      if (kind === 'walnut') return new THREE.MeshStandardMaterial({ color: C.walnut.clone(), roughness: .7, transparent: true });
       if (kind === 'metal') return new THREE.MeshStandardMaterial({ color: C.silver.clone(), roughness: .3, metalness: .9, transparent: true });
       if (kind === 'black') return new THREE.MeshStandardMaterial({ color: C.hw.clone(), roughness: .35, metalness: .25, transparent: true });
       if (kind === 'string') return new THREE.MeshStandardMaterial({ color: C.string.clone(), roughness: .55, transparent: true });
@@ -956,7 +966,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     }
     function add(geom, kind, opts, parent){
       opts = opts || {};
-      var m = mkMat(kind), mesh = new THREE.Mesh(geom, m);
+      var m = opts.mat || mkMat(kind), mesh = new THREE.Mesh(geom, m);
       var it = { mesh: mesh, mat: m, kind: kind, role: opts.role || kind, edge: null, lines: null };
       if (opts.offset){ m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; }
       if (opts.side) m.side = THREE.DoubleSide;
@@ -972,8 +982,11 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       it.mat.opacity = o; it.mat.transparent = o < .999; it.mat.depthWrite = o > .5; it.mesh.visible = o > .002;
       if (it.edge){ it.edge.opacity = o * (edgeF == null ? 1 : edgeF) * .7; it.lines.visible = it.edge.opacity > .01; }
     }
+    function each(list, o, edgeF){ list.forEach(function(it){ setO(it, o, edgeF); }); }
     function mirror(pts){ return pts.map(function(p){ return [p[0], -p[1]]; }); }
     function polyShape(pts){ var s = new THREE.Shape(); s.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]); s.closePath(); return s; }
+    function pathOf(r){ var q = mirror(r), p = new THREE.Path(); p.moveTo(q[0][0], q[0][1]); for (var i = 1; i < q.length; i++) p.lineTo(q[i][0], q[i][1]); p.closePath(); return p; }
+    function shapeOf(pg){ var s = polyShape(mirror(pg[0])); for (var i = 1; i < pg.length; i++) s.holes.push(pathOf(pg[i])); return s; }
     function roundRect(x0, x1, half, r){
       var s = new THREE.Shape();
       s.moveTo(x0 + r, -half); s.lineTo(x1 - r, -half); s.quadraticCurveTo(x1, -half, x1, -half + r);
@@ -986,30 +999,50 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       if (bevel){ o.bevelThickness = bevel; o.bevelSize = bevel; o.bevelSegments = 4; }
       var g = new THREE.ExtrudeGeometry(shape, o); g.rotateX(-Math.PI / 2); return g;
     }
-    var BR = G.bridge, CUT = G.cut;
-    function pathOf(r){ var q = mirror(r), p = new THREE.Path(); p.moveTo(q[0][0], q[0][1]); for (var i = 1; i < q.length; i++) p.lineTo(q[i][0], q[i][1]); p.closePath(); return p; }
-    function bodyShape(holes){ var s = polyShape(mirror(G.body)); (holes || []).forEach(function(r){ s.holes.push(pathOf(r)); }); return s; }
-    function strip(inset){ var a = NK.heel_x - 3, b = NUT + 2; return polyShape([[a, -(hw(a) - inset)], [b, -(hw(b) - inset)], [b, hw(b) - inset], [a, hw(a) - inset]]); }
-    var headShape = function(){ return polyShape(mirror(G.head)); };
+    function solids(polys, depth, kind, opts, parent){ return polys.map(function(pg){ return add(slab(shapeOf(pg), depth), kind, Object.assign({}, opts), parent); }); }
+    function flat(pts, y, kind, opts, parent){ var g = new THREE.ShapeGeometry(polyShape(mirror(pts))); g.rotateX(-Math.PI / 2); var it = add(g, kind, Object.assign({ side: true }, opts), parent); it.mesh.position.y = y; return it; }
+    function lineSet(lines, y, kind, parent){
+      var pos = [];
+      lines.forEach(function(l){ for (var i = 0; i + 1 < l.length; i++) pos.push(l[i][0], y, l[i][1], l[i + 1][0], y, l[i + 1][1]); });
+      var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      var m = new THREE.LineBasicMaterial({ color: C.etch.clone(), transparent: true, opacity: 0 });
+      var o = new THREE.LineSegments(g, m); (parent || model).add(o);
+      var ls = { mat: m, obj: o, kind: kind }; lineSets.push(ls); return ls;
+    }
+    function setL(l, o){ l.mat.opacity = o; l.obj.visible = o > .01; }
+    function cyl(r, h, kind, pos, opts, parent){ return add(new THREE.CylinderGeometry(r, r, h, 20), kind, Object.assign({ pos: pos }, opts), parent); }
 
-    /* Layers 1-3, B, A (layered body fades out when the body is shaped) */
+    /* Test card */
+    var cardG = new THREE.Group(); model.add(cardG);
+    var cb = [1e9, 1e9, -1e9, -1e9];
+    P.card[0][0].forEach(function(p){ cb[0] = Math.min(cb[0], p[0]); cb[1] = Math.min(cb[1], p[1]); cb[2] = Math.max(cb[2], p[0]); cb[3] = Math.max(cb[3], p[1]); });
+    cardG.position.set((2 + headEnd) / 2 - (cb[0] + cb[2]) / 2, 40, -(cb[1] + cb[3]) / 2);
+    var card = solids(P.card, 6, 'birch', { edges: true }, cardG);
+    var cardLines = lineSet(CUT.card_lines, 6.05, 'etch', cardG);
+
+    /* Layers 1, 2, 3, B, A as cut. A and B are split so the neck can be carved and the body rounded on their own. */
     var DEF = [
-      { y: 0, parts: [[function(){ return slab(bodyShape(CUT.opening), 6); }, 'body', { role: 'layer' }]] },
-      { y: 6, parts: [[function(){ return slab(bodyShape(CUT.cavity), 6); }, 'body', { role: 'layer' }]] },
-      { y: 12, parts: [[function(){ return slab(bodyShape(CUT.cavity), 6); }, 'body', { role: 'layer' }]] },
-      { y: 18, parts: [[function(){ return slab(bodyShape(CUT.pockets), 6); }, 'body', { role: 'layer' }], [function(){ return slab(strip(3), 6); }, 'birch', { role: 'strip', offset: true }], [function(){ return slab(headShape(), 6); }, 'body', { role: 'head', offset: true }]] },
-      { y: 24, parts: [[function(){ return slab(bodyShape(), 6); }, 'body', { role: 'layer' }], [function(){ return slab(strip(0), 6); }, 'birch', { role: 'strip', offset: true }], [function(){ return slab(headShape(), 6); }, 'body', { role: 'head', offset: true }]] }
+      { y: 0, parts: [['L1', 'body', 'layer']], etch: 'L1', etchY: -.05 },
+      { y: 6, parts: [['L2', 'body', 'layer']] },
+      { y: 12, parts: [['L3', 'body', 'layer']] },
+      { y: 18, parts: [['B_body', 'body', 'layer'], ['B_strip', 'birch', 'strip'], ['B_head', 'body', 'head']], etch: 'B', etchY: -.05 },
+      { y: 24, parts: [['A_body', 'body', 'layer'], ['A_strip', 'birch', 'strip'], ['A_head', 'body', 'head']], etch: 'A', etchY: 6.05 }
     ];
     var layers = DEF.map(function(L){
       var g = new THREE.Group(); model.add(g); g.position.y = L.y;
-      var its = L.parts.map(function(p){ var o = p[2]; o.edges = true; return add(p[0](), p[1], o, g); });
-      return { g: g, y: L.y, items: its };
+      var its = [];
+      L.parts.forEach(function(p){ its = its.concat(solids(P[p[0]], 6, p[1], { role: p[2], edges: true }, g)); });
+      return { g: g, y: L.y, items: its, etch: L.etch ? lineSet(CUT.etch[L.etch], L.etchY, 'etch', g) : null, key: L.etch };
     });
     var smoothBody = add(slab(polyShape(mirror(G.body_inset4)), 22, 4), 'body', { role: 'smooth', pos: [0, 4, 0] });
+    var openingPatch = flat(CUT.opening[0], -.3, 'birch', { role: 'dark', offset: true });
+    var headBack = P.B_head.map(function(pg){ return flat(pg[0], 17.7, 'birch', { role: 'headback', offset: true }); });
+    var board = add(new THREE.BoxGeometry(headEnd - 272, 18, 40), 'birch', { role: 'board', pos: [(262 + headEnd - 10) / 2, 9, 0] });   /* flat board under the neck, clear of the horns */
 
-    var dowels = CUT.dowels.map(function(p){ return add(new THREE.CylinderGeometry(3, 3, 28, 16), 'birch', { pos: [p[0], 15, p[1]] }); });
+    var dowels = CUT.dowels.map(function(p){ return cyl(3, 29, 'birch', [p[0], 14.5, p[1]], { role: 'dowel' }, layers[0].g); });
     var rodLen = CUT.rods.x1 - CUT.rods.x0;
-    var bars = [-1, 1].map(function(k){ var rg = new THREE.CylinderGeometry(3, 3, rodLen, 16); rg.rotateZ(Math.PI / 2); return add(rg, 'metal', { pos: [CUT.rods.x0 + rodLen / 2, 27, k * CUT.rods.y] }); });
+    var rods = [-1, 1].map(function(k){ var rg = new THREE.CylinderGeometry(3, 3, rodLen, 16); rg.rotateZ(Math.PI / 2); return add(rg, 'metal', { pos: [CUT.rods.x0 + rodLen / 2, 3, k * CUT.rods.y] }, layers[4].g); });
+    var pins = CUT.pins.map(function(p){ return cyl(3, 12.3, 'birch', [p[0], 6.15, p[1]], { role: 'pin' }, layers[4].g); });
 
     /* Carved neck: half-ellipse section that follows the neck taper */
     var NX = 48, NT = 24, x0 = NK.heel_x - 2, x1 = NUT, pos = [], idx = [], i, j;
@@ -1021,30 +1054,55 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     var cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); cg.setIndex(idx); cg.computeVertexNormals();
     var carved = add(cg, 'birch', { role: 'carved', side: true });
 
-    /* Fretboard, dots, frets, comb */
+    /* Fretboard as cut, slot lines, frets, 12th-fret plugs, comb */
     var fbGroup = new THREE.Group(); model.add(fbGroup);
-    var fe = NK.fretboard_end_x;
-    var ft = CUT.fb_tail;
-    var fbItems = [add(slab(polyShape([[fe, -hw(fe)], [ft, -hw(ft)], [ft, hw(ft)], [fe, hw(fe)]]), 6), 'walnut', {}, fbGroup)];
-    CUT.dots.forEach(function(p){ fbItems.push(add(new THREE.CylinderGeometry(3, 3, .4, 20), 'birch', { pos: [p[0], 6.2, p[1]] }, fbGroup)); });
+    var fbItems = solids(P.FB, 6, 'birch', { role: 'fb', edges: true }, fbGroup);
+    var slotLines = lineSet(CUT.fb_slots, 6.05, 'slot', fbGroup);
     var frets = G.fret_x.map(function(fx){ return add(new THREE.BoxGeometry(2.2, 1.2, 2 * (hw(fx) - 3)), 'metal', { pos: [fx, 6.6, 0] }, fbGroup); });
-    var comb = add(new THREE.BoxGeometry(CUT.acrylic, 7, 2 * (hw(CUT.comb_x) - 3.5)), 'black', { pos: [CUT.comb_x + CUT.acrylic / 2, 33.5, 0] });
+    var plugs = CUT.plugs.map(function(p){ return cyl(3, 6.3, 'birch', [p[0], 3.15, p[1]], { role: 'pin' }, fbGroup); });
+    var comb = add(new THREE.BoxGeometry(TA, 7, 2 * (hw(CUT.comb_x) - 3.5)), 'black', { pos: [CUT.comb_x + TA / 2, 33.5, 0] });
+
+    /* Masks: picture areas, name, fretboard */
+    var panels = ['A', 'B'].map(function(k){ return flat(CUT.panels[k], 30.08, 'birch', { role: 'panel', offset: true }); });
+    var nb = CUT.name_box, nx = (nb[0][0] + nb[1][0]) / 2, nz = (nb[0][1] + nb[1][1]) / 2;
+    var nW = Math.abs(nb[1][0] - nb[0][0]), nD = Math.abs(nb[1][1] - nb[0][1]);
+    function namePlane(){ var g = new THREE.PlaneGeometry(nD, nW); g.rotateX(-Math.PI / 2); g.rotateY(Math.PI / 2); return g; }
+    var nameMask = add(namePlane(), 'birch', { role: 'tape', offset: true, pos: [nx, 30.09, nz] });
+    var nc = document.createElement('canvas'); nc.width = 512; nc.height = Math.max(64, Math.round(512 * nW / nD));
+    var nctx = nc.getContext('2d'), ntex = new THREE.CanvasTexture(nc);
+    function drawName(){
+      var face = '"Big Shoulders Display", Impact, sans-serif';
+      nctx.clearRect(0, 0, nc.width, nc.height);
+      nctx.font = '800 100px ' + face;
+      var size = Math.min(nc.height * .8, 460 / nctx.measureText('ONUN ADI').width * 100);
+      nctx.font = '800 ' + Math.round(size) + 'px ' + face;
+      nctx.fillStyle = '#C4A272';
+      nctx.textAlign = 'center'; nctx.textBaseline = 'middle'; nctx.fillText('ONUN ADI', nc.width / 2, nc.height / 2);
+      ntex.needsUpdate = true;
+    }
+    drawName();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawName);
+    ntex.encoding = THREE.sRGBEncoding;
+    var nameText = add(namePlane(), 'name', { mat: new THREE.MeshStandardMaterial({ map: ntex, transparent: true, roughness: .7 }), offset: true, pos: [nx, 30.1, nz] });
+    var fbTape = add(slab(shapeOf([P.FB[0][0]]), .4), 'birch', { role: 'tape', pos: [0, 37.3, 0] });
 
     /* Hardware */
-    var bridge = add(slab(polyShape(mirror(CUT.bridge[0])), 3 * CUT.acrylic, .6), 'black', { pos: [0, 30, 0] });
+    var plates = [['base', 30], ['K', 33], ['T', 36]].map(function(b){ return { y: b[1], items: solids(P[b[0]], TA, 'black', {}) }; });
     var saddle = add(new THREE.BoxGeometry(3, 11, 2 * CUT.saddle_half), 'black', { pos: [CUT.saddle_x, 38.5, 0] });
-    var backCover = add(slab(polyShape(mirror(CUT.cover[0])), CUT.acrylic), 'black', { pos: [0, -CUT.acrylic, 0] });
+    var bScrews = CUT.screws.map(function(p){ return cyl(3, 1.2, 'metal', [p[0], 39.6, p[1]], {}); });
     var covers = G.pickups.map(function(p){
       var g = new THREE.Group(); model.add(g);
       var its = [add(slab(roundRect(p.x0, p.x1, p.half, 6), 1.6, 1), 'black', { pos: [0, 31, 0] }, g)];
       var cx = (p.x0 + p.x1) / 2;
-      [-5, 5].forEach(function(dx){ for (var k = 0; k < 4; k++) its.push(add(new THREE.CylinderGeometry(1.4, 1.4, .5, 14), 'metal', { pos: [cx + dx, 33.9, M.sy(k, cx + dx)] }, g)); });
+      [-5, 5].forEach(function(dx){ for (var k = 0; k < 4; k++) its.push(cyl(1.4, .5, 'metal', [cx + dx, 33.9, M.sy(k, cx + dx)], {}, g)); });
       return { g: g, items: its };
     });
+    var backCover = solids(P.cover, TA, 'black', {});
+    var cScrews = CUT.cover_screws.map(function(p){ return cyl(2.8, 1.2, 'metal', [p[0], -TA - .6, p[1]], {}); });
     var tuners = G.posts.map(function(p){
       var g = new THREE.Group(); model.add(g);
       var z = p[1], s = z < 0 ? -1 : 1, edge = Math.abs(M.edgeY(G.head, p[0], s)), its = [];
-      its.push(add(new THREE.CylinderGeometry(4, 4, 14, 20), 'black', { pos: [p[0], 37, z] }, g));
+      its.push(cyl(4, 14, 'black', [p[0], 37, z], {}, g));
       its.push(add(new THREE.BoxGeometry(18, 8, 18), 'black', { pos: [p[0], 14, z] }, g));
       var len = Math.max(edge + 9 - Math.abs(z), 4), shaft = new THREE.CylinderGeometry(1.6, 1.6, len, 12); shaft.rotateX(Math.PI / 2);
       its.push(add(shaft, 'black', { pos: [p[0], 14, z + s * len / 2] }, g));
@@ -1052,13 +1110,13 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       return { g: g, items: its };
     });
     var tailPin = add(new THREE.SphereGeometry(3.5, 16, 12), 'black', { pos: [M.tailPt[0] - 2, 15, M.tailPt[1]] });
-    var strap = add(new THREE.SphereGeometry(3.5, 16, 12), 'black', { pos: [M.hornPt[0] - 2, 15, M.hornPt[1]] });
+    var hornPin = add(new THREE.SphereGeometry(3.5, 16, 12), 'black', { pos: [M.hornPt[0] - 2, 15, M.hornPt[1]] });
 
-    /* Strings: three straight runs each, grown from the bridge */
-    var UP = new THREE.Vector3(0, 1, 0);
+    /* Strings: knot under the top plate, over the saddle and the zero fret, to the post */
+    var UP = new THREE.Vector3(0, 1, 0), BR = G.bridge;
     var strings = [0, 1, 2, 3].map(function(k){
       var r = M.WIDTH[k] / 2;
-      var pts = [new THREE.Vector3(BR.x0 + 7, 39.6, M.BR_Y[k]), new THREE.Vector3(CUT.saddle_x, 44 + r, M.BR_Y[k]), new THREE.Vector3(NUT, 37.2 + r, M.NUT_Y[k]), new THREE.Vector3(G.posts[k][0], 40, G.posts[k][1])];
+      var pts = [new THREE.Vector3(BR.x0 + 7, 37.5, M.BR_Y[k]), new THREE.Vector3(CUT.saddle_x, 44 + r, M.BR_Y[k]), new THREE.Vector3(NUT, 37.2 + r, M.NUT_Y[k]), new THREE.Vector3(G.posts[k][0], 40, G.posts[k][1])];
       var segs = [];
       for (var q = 0; q < 3; q++) segs.push({ a: pts[q], b: pts[q + 1], len: pts[q].distanceTo(pts[q + 1]), it: add(new THREE.CylinderGeometry(r, r, 1, 10), 'string', {}) });
       return segs;
@@ -1087,57 +1145,100 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     var shadowMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false });
     var shadow = new THREE.Mesh(new THREE.PlaneGeometry(880, 320), shadowMat); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -16; scene.add(shadow);
 
+    function drop(it, y, h, q){ it.mesh.position.y = y + h * (1 - ease(q)); setO(it, q); }
+
     apply = function(t){
       function p(a, b){ return Math.max(0, Math.min(1, (t - a) / (b - a))); }
-      var s0 = ST[0], s1 = ST[1], s2 = ST[2], s3 = ST[3], s4 = ST[4], s5 = ST[5], s6 = ST[6], s7 = ST[7];
-      var k1 = p(s4 + .3, s4 + 1.6), k2 = p(s4 + 1.9, s4 + 4), edgeF = 1 - p(s4, s4 + .8);
-      var bodyCol = C.birch.clone().lerp(C.silver, k1).lerp(C.candy, k2);
-      var neckCol = C.birch.clone().lerp(C.oiled, p(s4 + 2.4, s4 + 4.2));
-      var shaped = p(s3 + .2, s3 + 1.4), carve = p(s3 + 2.4, s3 + 4);
-      function paint(it){ it.mat.color.copy(bodyCol); it.mat.metalness = .85 * k1 * (1 - k2) + .3 * k2; it.mat.roughness = .82 - .5 * k1 - .04 * k2; if (it.mat.clearcoat !== undefined) it.mat.clearcoat = k2; }
+      var s = ST;
+      /* finish colours: birch, grey filler primer, silver, candy red, clear coat */
+      var kP = p(s[7] + 2, s[7] + 3.6), kS = p(s[8] + .2, s[8] + 1.4), kC = p(s[8] + 1.6, s[8] + 3.4), kV = p(s[8] + 3.4, s[8] + 4);
+      var unmask = p(s[8] + 4, s[8] + 4.8), oil = p(s[9], s[9] + 1.2);
+      var bodyCol = C.birch.clone().lerp(C.primer, kP).lerp(C.silver, kS).lerp(C.candy, kC);
+      var rough = .82 + .08 * kP; rough += (.32 - rough) * kS; rough += (.28 - rough) * kC;
+      var metal = .85 * kS; metal += (.3 - metal) * kC;
+      var neckCol = C.birch.clone().lerp(C.oiled, oil);
+      var fbCol = C.birch.clone().lerp(C.walnut, p(s[4], s[4] + .8));
+      var panelCol = C.tape.clone().lerp(C.varnished, unmask);
       items.forEach(function(it){
+        if (it.kind === 'name') return;
         if (it.kind === 'metal') it.mat.color.copy(C.silver);
-        else if (it.kind === 'walnut') it.mat.color.copy(C.walnut);
         else if (it.kind === 'string') it.mat.color.copy(C.string);
         else if (it.kind === 'black') it.mat.color.copy(C.hw);
-        else if (it.kind === 'birch') it.mat.color.copy(it.role === 'strip' || it.role === 'carved' ? neckCol : C.birch);
-        else if (it.kind === 'body') paint(it);
+        else if (it.kind === 'body'){ it.mat.color.copy(bodyCol); it.mat.metalness = metal; it.mat.roughness = rough; it.mat.clearcoat = kV; }
+        else if (it.role === 'fb') it.mat.color.copy(fbCol);
+        else if (it.role === 'strip' || it.role === 'carved' || it.role === 'headback') it.mat.color.copy(neckCol);
+        else if (it.role === 'panel') it.mat.color.copy(panelCol);
+        else if (it.role === 'tape') it.mat.color.copy(C.tape);
+        else if (it.role === 'board') it.mat.color.copy(C.board);
+        else if (it.role === 'dark') it.mat.color.copy(C.dark);
+        else it.mat.color.copy(C.birch);
         if (it.edge) it.edge.color.copy(C.edge);
       });
-      var dropAt = [.2, .9, 1.6, 2.3, 3.9];
+      lineSets.forEach(function(l){ l.mat.color.copy(l.kind === 'slot' ? C.hw : C.etch); });
+
+      /* 1 test cards */
+      var co = p(s[0] + .2, s[0] + .9) * (1 - p(s[0] + 3.2, s[0] + 3.9));
+      cardG.position.y = 40 + 60 * (1 - ease(p(s[0] + .2, s[0] + 1.1)));
+      each(card, co); setL(cardLines, co);
+
+      /* 2 cutting, 4 glue-up, 6 carving, 7 rounding */
+      var shaped = p(s[6] + .3, s[6] + 2), carve = p(s[5] + 1.4, s[5] + 3.6);
+      var edgeHead = 1 - p(s[7] + 2, s[7] + 2.8), dropAt = [.5, 1.3, 2.1, 2.9, 3.7];
       layers.forEach(function(L, i){
-        var o = p(s0 + i * .45, s0 + i * .45 + .6), yExp = L.y + 70 + i * 28;
-        L.g.position.y = yExp + (L.y - yExp) * ease(p(s1 + dropAt[i], s1 + dropAt[i] + .9));
+        var o = p(s[1] + i * .5, s[1] + i * .5 + .6), yExp = L.y + 70 + i * 28;
+        L.g.position.y = yExp + (L.y - yExp) * ease(p(s[3] + dropAt[i], s[3] + dropAt[i] + .9));
         L.items.forEach(function(it){
-          if (it.role === 'layer') setO(it, o * (1 - shaped), edgeF);
+          if (it.role === 'layer') setO(it, o * (1 - shaped), 1);
           else if (it.role === 'strip') setO(it, o * (1 - carve), 1);
-          else setO(it, o, edgeF);
+          else setO(it, o, edgeHead);
         });
+        if (L.etch) setL(L.etch, o * (L.key === 'B' ? 1 - carve : 1 - shaped));
       });
       setO(smoothBody, shaped);
-      dowels.forEach(function(d){ setO(d, p(s1, s1 + .4) * (1 - shaped)); });
-      var bo = p(s1 + 2.6, s1 + 3), bd = ease(p(s1 + 3, s1 + 3.8));
-      bars.forEach(function(b){ b.mesh.position.y = 27 + 180 * (1 - bd); setO(b, bo); });
       setO(carved, carve);
+      each(headBack, p(s[7] + 2, s[7] + 2.4));
+      dowels.forEach(function(d){ drop(d, 14.5, 40, p(s[3], s[3] + .5)); setO(d, p(s[3], s[3] + .5) * (1 - shaped)); });
+      rods.forEach(function(r){ var q = p(s[2] + .2, s[2] + 1.4); r.mesh.position.y = 3 + 120 * (1 - ease(q)); setO(r, Math.min(1, q * 3) * (1 - shaped)); });
+      setO(board, p(s[3] + 2.4, s[3] + 2.8) * (1 - p(s[4] + 4.9, s[4] + 5.4)));
 
-      var fo = p(s0 + 2.25, s0 + 2.85), fExp = 240;
-      fbGroup.position.y = fExp + (30 - fExp) * ease(p(s2 + 2.5, s2 + 3.7));
-      fbItems.forEach(function(it){ setO(it, fo); });
-      frets.forEach(function(f, n){ var a = s2 + .1 + n * .1, q = p(a, a + .35); f.mesh.position.y = 6.6 + 30 * (1 - ease(q)); setO(f, q); });
-      setO(comb, p(s2 + 3.6, s2 + 3.95));
+      /* 5 fretboard: paint, frets into the loose board, pins, glue down, plugs */
+      var fo = p(s[1] + 2.5, s[1] + 3.1), fExp = 240;
+      fbGroup.position.y = fExp + (30 - fExp) * ease(p(s[4] + 3.3, s[4] + 4.5));
+      each(fbItems, fo, 1 - p(s[4], s[4] + .8));
+      setL(slotLines, fo * (1 - p(s[4] + 2.2, s[4] + 2.8)));
+      frets.forEach(function(f, n){ var a = s[4] + .9 + n * .09; drop(f, 6.6, 30, p(a, a + .35)); });
+      pins.forEach(function(pn){ drop(pn, 6.15, 30, p(s[4] + 2.9, s[4] + 3.3)); });
+      plugs.forEach(function(pn){ drop(pn, 3.15, 20, p(s[4] + 4.5, s[4] + 4.9)); });
 
-      var flip = ease(p(s3 + 1.8, s3 + 2.6)) * (1 - ease(p(s3 + 4.3, s3 + 5.5)));
+      /* 8 masks and primer, 9 paint and unmask */
+      each(panels, p(s[7] + .3, s[7] + 1));
+      setO(nameMask, p(s[7] + .8, s[7] + 1.2) * (1 - unmask));
+      setO(nameText, unmask);
+      setO(fbTape, p(s[7] + 1.2, s[7] + 1.6) * (1 - unmask));
+
+      /* flips: neck back and heel, then the back cover */
+      var flip = ease(p(s[5] + .2, s[5] + 1)) * (1 - ease(p(s[5] + 4.2, s[5] + 5.3))) + ease(p(s[9] + 3.4, s[9] + 4)) * (1 - ease(p(s[9] + 5.1, s[9] + 5.9)));
       pivot.rotation.x = -2.7 * flip;
-      pivot.rotation.y = Math.PI * 2 * ease(p(s7 + .3, s7 + 4.8));
+      pivot.rotation.y = Math.PI * 2 * ease(p(s[12] + .3, s[12] + 5));
       shadowMat.opacity = 1 - flip;
 
-      var bq = p(s5, s5 + .8); bridge.mesh.position.y = 30 + 60 * (1 - ease(bq)); setO(bridge, bq);
-      var sq = p(s5 + .5, s5 + 1.1); saddle.mesh.position.y = 38.5 + 40 * (1 - ease(sq)); setO(saddle, sq);
-      covers.forEach(function(cv, k){ var a = s5 + .6 + k * .3, q = p(a, a + .6); cv.g.position.y = 50 * (1 - ease(q)); cv.items.forEach(function(it){ setO(it, q); }); });
-      var kq = p(s5 + 1.3, s5 + 1.9); backCover.mesh.position.y = -CUT.acrylic - 40 * (1 - ease(kq)); setO(backCover, kq);
-      tuners.forEach(function(tu, k){ var a = s5 + 1.2 + k * .3, q = p(a, a + .6); tu.g.position.y = 60 * (1 - ease(q)); tu.items.forEach(function(it){ setO(it, q); }); });
-      var jq = p(s5 + 2.5, s5 + 3.2); setO(tailPin, jq); setO(strap, jq);
-      strings.forEach(function(segs, k){ grow(segs, ease(p(s6 + k * .35, s6 + k * .35 + 1.6))); });
+      /* 10 oil and assembly */
+      tuners.forEach(function(tu, k){ var a = s[9] + 1.2 + k * .3, q = p(a, a + .6); tu.g.position.y = 60 * (1 - ease(q)); each(tu.items, q); });
+      drop(comb, 33.5, 30, p(s[9] + 2.6, s[9] + 3));
+      setO(tailPin, p(s[9] + 3, s[9] + 3.4)); setO(hornPin, p(s[9] + 3, s[9] + 3.4));
+      var cq = p(s[9] + 4, s[9] + 4.6);
+      backCover.forEach(function(it){ it.mesh.position.y = -TA - 40 * (1 - ease(cq)); setO(it, cq); });
+      cScrews.forEach(function(c){ drop(c, -TA - .6, -20, p(s[9] + 4.6, s[9] + 5)); });
+      setO(openingPatch, shaped * (1 - cq));
+
+      /* 11 bridge, strings, intonation, screws */
+      plates.forEach(function(pl, k){ var q = p(s[10] + k * .5, s[10] + k * .5 + .6); each(pl.items, q); pl.items.forEach(function(it){ it.mesh.position.y = pl.y + 50 * (1 - ease(q)); }); });
+      drop(saddle, 38.5, 40, p(s[10] + 1.6, s[10] + 2.1));
+      strings.forEach(function(segs, k){ grow(segs, ease(p(s[10] + 2.2 + k * .35, s[10] + 3.8 + k * .35))); });
+      bScrews.forEach(function(b){ drop(b, 39.6, 20, p(s[10] + 5, s[10] + 5.5)); });
+
+      /* 12 pickup covers */
+      covers.forEach(function(cv, k){ var a = s[11] + k * .4, q = p(a, a + .7); cv.g.position.y = 50 * (1 - ease(q)); each(cv.items, q); });
     };
 
     var controls = null;
@@ -1170,7 +1271,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   var btns = STEPS.map(function(s, i){
     var li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.id = 'evo-step-' + (i + 1);
-    b.innerHTML = '<span class="sn">Adım ' + (i + 1) + '</span><span>' + s.t + '</span>';
+    b.innerHTML = '<span class="sn">Adım ' + (i + 1) + ' · ' + s.day + '</span><span>' + s.t + '</span>';
     b.addEventListener('click', function(){ T = ST[i]; playing = true; tick(); });
     li.appendChild(b); list.appendChild(li); return b;
   });
@@ -1178,7 +1279,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     var i = stepAt(T);
     tl.value = Math.round(T / TOTAL * 1000);
     titleEl.textContent = STEPS[i].t; textEl.textContent = STEPS[i].d;
-    timeEl.textContent = 'Adım ' + (i + 1) + ' / ' + STEPS.length;
+    timeEl.textContent = 'Adım ' + (i + 1) + ' / ' + STEPS.length + ' · ' + STEPS[i].day;
     btns.forEach(function(b, k){ if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     playBtn.textContent = playing ? 'Duraklat' : (T >= TOTAL ? 'Yapımı oynat' : 'Devam et');
   }

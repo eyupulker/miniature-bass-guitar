@@ -10,6 +10,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import cutfiles as cf  # noqa: E402
+from shapely.geometry import LineString, box  # noqa: E402
 
 PAGES = [("page_template.html", "candy-apple-mini-bass.html"),
          ("page_template_tr.html", "seker-elma-mini-bas.html")]
@@ -23,6 +24,53 @@ def pts(g):
 
 def rings(g):
     return [pts(q) for q in cf.polys(g)]
+
+
+def ring(r):
+    return [[round(x, 1), round(y, 1)] for x, y in r.coords]
+
+
+def solids(g, tol=0.12):
+    """Polygons as [exterior, *holes], small slivers dropped."""
+    out = []
+    for q in cf.polys(g):
+        if q.geom_type != "Polygon" or q.area < 4:
+            continue
+        q = q.simplify(tol, preserve_topology=True)
+        out.append([ring(q.exterior)] + [ring(i) for i in q.interiors])
+    return out
+
+
+def lines(gs, tol=0.15):
+    return [ring(ln.simplify(tol)) for ln in cf.flat_lines(gs)]
+
+
+def parts_3d():
+    """Real part shapes for the 3D build. A and B are split into body, neck strip and head
+    so the neck can be carved and the body rounded separately."""
+    A, B, card, fb = cf.layer_a(), cf.layer_b(), cf.test_card_ply(), cf.fretboard()
+    nut_side = box(0, -300, cf.NUT + 2, 300)
+    out = {f"L{n}": solids(cf.body_layer(n).region) for n in (1, 2, 3)}
+    for k, part in (("A", A), ("B", B)):
+        rest = part.region.difference(cf.BODY)
+        out[k + "_body"] = solids(part.region.intersection(cf.BODY))
+        out[k + "_strip"] = solids(rest.intersection(nut_side))
+        out[k + "_head"] = solids(rest.difference(nut_side))
+    out["FB"] = solids(fb.region, 0.05)
+    out["card"] = solids(card.region, 0.05)
+    out["base"] = solids(cf.bridge_base().region)
+    out["K"] = solids(cf.bridge_plate("K", 0).region)
+    out["T"] = solids(cf.bridge_plate("T", 0).region)
+    out["cover"] = solids(cf.back_cover().region)
+    panel_lines = [LineString(q.exterior.coords) for q in cf.PANELS.values()]
+    etch = {k: lines([ln for ln in cf.flat_lines(part.etch) if not any(ln.equals(q) for q in panel_lines)])
+            for k, part in (("A", A), ("B", B), ("L1", cf.body_layer(1)))}
+    x0, y0, x1, y1 = cf.name_box()
+    return {"parts": out, "etch": etch, "fb_slots": lines(fb.drawn), "card_lines": lines(card.drawn + card.etch),
+            "pins": [[round(cf.dot_x(n), 1), 0] for n in cf.DOT_FRETS],
+            "plugs": [[round(cf.dot_x(12), 1), -9], [round(cf.dot_x(12), 1), 9]],
+            "cover_screws": [list(p) for p in cf.COVER_SCREWS],
+            "name_box": [[round(x0, 1), round(y0, 1)], [round(x1, 1), round(y1, 1)]]}
 
 
 def current_design():
@@ -42,6 +90,7 @@ def current_design():
         "screws": [list(p) for p in cf.BRIDGE_SCREWS],
         "knob": list(cf.KNOB),
         "stop": rings(cf.BODY.buffer(-cf.STOP_BODY)),
+        **parts_3d(),
     }
 
 
