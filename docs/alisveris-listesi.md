@@ -58,7 +58,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 ## 2. Kontrplakçı / ahşap levha satıcısı
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
-| 🔴 A | **6 mm (ya da 6,5 mm) huş kontrplak** | Ya iki 75×80'lik levha, ya da tam levhayı 100×80'e ebatlat. En az bir parça **72 cm'den uzun ve damar uzun kenar boyunca**. İç mekân (FK) tutkallı, **filmsiz**. Düz, yüzü temiz, kenarında boşluk yok. **Hepsi aynı levhadan.** Dükkânda kalınlığını 3 yerden ölç. 🆕 **Ölçtüğün en ince değeri not al:** sap çubuğunun çapı buna göre seçiliyor (yukarıda). Levhayı düz bir yere koy, **kavisli (çanak gibi) olanı alma**: sap bu levhadan çıkıyor. | ~1.600 |
+| 🔴 A | **6 mm (ya da 6,5 mm) huş kontrplak** | 🆕 **İki parça 80 × 75 cm, damar 80'lik kenar boyunca** (+ yedek şerit 80 × 25, damar yine 80 boyunca). Kesimde eksik gelirse **her parça en az 76 × 72 cm** olsun, 76'lık kenar damar boyunca. Damarı bulmak için yüzeye ışığa karşı yandan bak: ince uzun çizgiler damar yönüdür. Kenarda en üstteki ince katman pürüzsüz bir şerit gibiyse damar o kenara paraleldir, noktalı ve pürüzlüyse diktir. Kesen kişiden her parçaya kurşun kalemle damar oku çizmesini iste. İç mekân (FK) tutkallı, **filmsiz**. Düz, yüzü temiz, kenarında boşluk yok. **Hepsi aynı levhadan.** Dükkânda kalınlığını 3 yerden ölç. 🆕 **Ölçtüğün en ince değeri not al:** sap çubuğunun çapı buna göre seçiliyor (yukarıda). Levhayı düz bir yere koy, **kavisli (çanak gibi) olanı alma**: sap bu levhadan çıkıyor. | ~1.600 |
 
 ## 3. Müzik mağazaları (Tünel, Galipdede Caddesi)
 | Önem | Ürün | Nereden / dikkat | ~TL |
