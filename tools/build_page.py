@@ -206,6 +206,17 @@ def mirror(v):
     return v
 
 
+ESTIMATE_NAMES = {"levha": "plaka ölçüsü", "kontrplak": "kontrplak kalınlığı", "pleksi": "pleksi kalınlığı",
+                  "lazer_kontrplak": "lazer ayarı (kontrplak)", "lazer_pleksi": "lazer ayarı (pleksi)", "teller": "teller",
+                  "perde_teli": "perde teli", "cubuk": "çubuk", "kavela": "kavela", "burgu": "burgu"}
+
+
+def estimates_html():
+    """Sections of olcumler.toml still marked olculdu = false."""
+    est = [v for k, v in ESTIMATE_NAMES.items() if not cf.S[k].get("olculdu")]
+    return ", ".join(est) + "." if est else "hiçbiri, hepsi ölçüldü."
+
+
 tr_geo = dict(geo, cut=current_design())
 if cf.LEFT:
     keep = {k: tr_geo[k] for k in ("units", "scale", "saddle_x", "nut_x", "frets", "fret_x", "neck", "pickups", "bridge", "checks")}
@@ -217,8 +228,8 @@ for template, name in PAGES:
     page = (ROOT / "tools" / template).read_text()
     data = tr_geo if name.startswith("seker") else geo
     page = page.replace("__GEO__", json.dumps(data, separators=(",", ":")))
-    page = page.replace("__LEN__", str(length)).replace("__PLAKALAR__", plates_html()).replace("__ALISVERIS__", shopping_html())
-    assert "__GEO__" not in page and "__LEN__" not in page and "__PLAKALAR__" not in page and "__ALISVERIS__" not in page
+    page = page.replace("__LEN__", str(length)).replace("__PLAKALAR__", plates_html()).replace("__ALISVERIS__", shopping_html()).replace("__TAHMIN__", estimates_html())
+    assert "__GEO__" not in page and "__LEN__" not in page and "__PLAKALAR__" not in page and "__ALISVERIS__" not in page and "__TAHMIN__" not in page
 
     out = ROOT / "docs" / name
     out.write_text(page)

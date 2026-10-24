@@ -9,7 +9,7 @@
 - ✅ = alındı.
 
 Fiyatlar internette görülen yaklaşık fiyatlardır, dükkânda farklı olabilir.
-**Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). Teller, burgular ve perde teli internetten geliyor.
+**Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). 🆕 Burgular, perde teli ve piezo şeridi alındı (24 Ekim); teller kargoda.
 
 ## Tahmini toplam
 Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralığın ortası.
@@ -68,26 +68,27 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 ## 3. Müzik malzemeleri (internetten: DORE, gitarparca)
 | Önem | Ürün | Nereden / dikkat | ~TL |
 |---|---|---|---|
-| 🔴 A | **Kala Road Toad Pahoehoe U-Bass tel seti** | **DORE** (Kala'nın resmî distribütörü), [ürün sayfası](https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti). 🆕 **4 telli** olanı seç (sayfada 5 telli içerik de yazıyor). BTS2026 koduyla 2.475. 20–21 inç sapa uygun, bizimki 20 inç. | 2.552 |
-| 🔴 A | **Bas burgusu ×4 (2 sol + 2 sağ)** | 🆕 **DerJung DJ242B siyah**, tek tek: [sol](https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black) 503 + [sağ](https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca) 495, ikişer tane. gitarparca = Luthier Rıfat Türen, Tünel, **0532 697 35 97**, hafta içi ve Cmt 10–20. Sitedeki stok güvenilir değil, telefonla teyit; tartmalarını iste. Yedek: aynı modelin kromu DJ242C (~1.800), DJ230N açık dişli (~2.180), Extreme GABBL/GABBR Trendyol (~2.300). DORE'deki Dr Parts R4 dördü sağ, **uymaz.** Kontrol listesi aşağıda. | ~2.000 |
-| 🔴 A | **Perde teli** | 🆕 **[Fender Standard Medium Jumbo bas perde teli](https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret)** (0991997000), 24 adet, gitarparca, burgularla aynı kuryede. Vintage-Style'a göre daha az kavisli (9,5") ve tacı daha geniş, düzleştirmesi kolay. Yedek: Hepsiburada Ezgican Müzik, aynı ürün 2.102. **Cumartesi deneme kartında lazım.** Kavisli gelir, elle düzleştirilir; uçlar kalkmaya çalışır, onu japon yapıştırıcısı ve işkenceyle çözeceğiz. | 1.089 |
+| 🔴 A | **Kala Road Toad Pahoehoe U-Bass tel seti** | 🆕 **Sipariş verildi, kargoda (24 Ekim).** Gelince dört telin çapını ve ucundaki düğümü ölç: tarak ve eşikler buna göre çiziliyor. **DORE** (Kala'nın resmî distribütörü), [ürün sayfası](https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti). 🆕 **4 telli** olanı seç (sayfada 5 telli içerik de yazıyor). BTS2026 koduyla 2.475. 20–21 inç sapa uygun, bizimki 20 inç. | 2.552 |
+| 🔴 A | ✅ **Bas burgusu ×4 (2 sol + 2 sağ)** | 🆕 **Alındı (24 Ekim): DerJung DJ242B siyah, 2 sol + 2 sağ.** Kumpasla kontrol listesi aşağıda; levha 1 bu ölçülerden sonra kesiliyor. Tek tek: [sol](https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black) 503 + [sağ](https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca) 495, ikişer tane. gitarparca = Luthier Rıfat Türen, Tünel, **0532 697 35 97**, hafta içi ve Cmt 10–20. Sitedeki stok güvenilir değil, telefonla teyit; tartmalarını iste. Yedek: aynı modelin kromu DJ242C (~1.800), DJ230N açık dişli (~2.180), Extreme GABBL/GABBR Trendyol (~2.300). DORE'deki Dr Parts R4 dördü sağ, **uymaz.** Kontrol listesi aşağıda. | ~2.000 |
+| 🔴 A | ✅ **Perde teli** | 🆕 **Alındı (24 Ekim).** **[Fender Standard Medium Jumbo bas perde teli](https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret)** (0991997000), 24 adet, gitarparca, burgularla aynı kuryede. Vintage-Style'a göre daha az kavisli (9,5") ve tacı daha geniş, düzleştirmesi kolay. Yedek: Hepsiburada Ezgican Müzik, aynı ürün 2.102. **Cumartesi deneme kartında lazım.** Kavisli gelir, elle düzleştirilir; uçlar kalkmaya çalışır, onu japon yapıştırıcısı ve işkenceyle çözeceğiz. | 1.089 |
 | 🟠 B | Askı pimi ×3 | Siyah. Üçüncüsü ters çevirme ihtimaline yedek. | 150–300 |
 | 🟠 B | Mandallı (clip-on) akort cihazı | Zuhal: Ibanez Tunano 670 ya da Boss TU-02 1.090. Kromatik ve bası destekleyen bir model. | 670–1.090 |
-| 🟡 C | **Piezo + uç preamfisi** | 1 Kasım'dan sonra. Artec EPP-PLUS-A **sadece internette** (Hepsiburada, ~3.610). Dükkânda bir set bulursan **piezo şeridi kutuda gör.** 🆕 Şerit **52–62 mm** boy (köprüdeki eşik yuvası 63 mm), ≤ 3,2 mm en. 6 telli gitar piezoları ~70 mm, **sığmaz.** Artec PP607/PP617'nin boyu kaynaklarda çelişkili (55–70 mm): almadan ölçüsünü sor. 4 telli ya da ukulele piezosu uygun. Jak gövdesinin çapını ve preamfinin boyunu ölç. DORE'deki Fishman MAN N40'ın preamfisi olup olmadığını sor. | 3.610 |
+| 🟡 C | **Piezo + uç preamfisi** | 🆕 **Piezo şeridi alındı (24 Ekim), preamfi değil.** Modelini ve şeridin boyunu, enini, kalınlığını kumpasla ölç (kablo ve kılıf hariç, sadece sert şerit). Köprüdeki eşik yuvası 63 mm: şerit **52–62 mm** boy, **≤ 3,2 mm** en olmalı. Daha uzunsa köprü (şu an 68 mm geniş) ve yuva büyütülür; ölçüyü yaz, kesim dosyasını ben güncellerim. Kalınlığı eşiklerin boyunu belirliyor (kart S-3). Preamfi için kendi devren düşünülüyor; hazır set istenirse Artec EPP-PLUS-A sadece internette (Hepsiburada, ~3.610). 1 Kasım'dan sonra takılıyor. | 3.610 |
 | 🟡 C | **Bas amfisi 15–20 W** | 1 Kasım'dan sonra. Midex RPA-20 sadece internette (Trendyol ~4.620, kulaklık ve kablo dahil). Zuhal'de Kozmos DeepTone-15 5.890. **Gitar amfisi değil, bas amfisi.** | 4.620–5.890 |
 | ⚪ D | 🆕 Perde taç eğesi (crowning file) | **Şimdi alma.** Sadece kart 27-P'de bir perde fazla düzlenirse lazım. gitarparca'da bulamadım, gerekirse sorarız. | — |
 | ⚪ D | Tusq alt eşik bloğu | Deneme gününde pleksi ve huşla karşılaştırmak için. | ~514 |
 | ⚪ D | Ses düğmesi başlığı | 🆕 **Alınmıyor:** lazerle huştan kesiliyor (levha 2'de düğme-1/2/3, iki takım), klavye boyasıyla boyanır. Elektronikle birlikte takılır, kart S-2. | 0 |
 
-**Burgu kontrol listesi** (dükkânda, tellerle ve kumpasla):
+**Burgu kontrol listesi** 🆕 (burgular geldi: evde, kumpasla; E teli gelince ilk madde):
 - [ ] **E teli (en kalını) milin deliğinden geçiyor mu?** Uç gerilip incelerek geçse de olur.
 - [ ] Milin deliği **enine** de olabilir, **tepeden dikey + yarıklı** (Fender tipi) da. 🆕 Kala'nın kendi U-Bass burgusu (özel Hipshot Ultralite) da tepeden delikli. Tel deliğe sığmazsa delik matkapla 4–4,5 mm'ye büyütülür.
 - [ ] **Mil çapı ≥ 9–10 mm** mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
 - [ ] **2 sol + 2 sağ** mı (ya da yönü çevrilebilen tipte mi)?
 - [ ] Burgu gövdesi sap boyunca **≤ 40 mm** mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)
 - [ ] Kafa kalınlığı uyuyor mu? 🆕 Bizim kafa 2 × 5,82 = **11,6 mm**; DJ242B'nin kafaya giren boynu üretici çizimine göre **12 mm** (Ø14). Boyun 0,4 mm taşar: her burgunun arkasına **~0,5 mm pul** gerekir (kutuda yoksa ince karton ya da plastikten 14 mm delikli halka).
-- [ ] 🆕 **Ağırlığı:** dükkândan tartmasını iste (kargo terazisi çoğu yerde var) ya da iki modeli elinde karşılaştır. **En hafif olanı al.** Dört bas burgusu enstrümanın toplam ağırlığının dörtte biri kadar ve hepsi en uçta; ağır burgu sapın aşağı düşmesi demek.
-- Burgular kesimden önce elindeyse delikleri lazer tam ölçüde keser. Değilse öncü delik açılır, sonra matkapla büyütülür.
+- [ ] 🆕 **Ağırlığı:** dördünü birlikte mutfak tartısında tart, dörde böl. Üretici 55 g diyor; 80 g altı rahat. Dört bas burgusu enstrümanın toplam ağırlığının dörtte biri kadar ve hepsi en uçta.
+- [ ] 🆕 **Kutunun yeri:** arkadan bak. Boynun kenarından kutunun dört kenarına mesafeyi ölç, vida deliğinin merkezinden boynun kenarına da. Sol ve sağ modelde anahtarın milinin (sonsuz vida) boynun hangi yanından geçtiğine bak. Kafada kutular arasında ~1 mm pay var; bu ölçülerle yeniden hesaplanıyor.
+- Burgular kesimden önce elde: delikleri lazer tam ölçüde keser. Önce deneme kartındaki üç "BURGU" deliğinde dene.
 
 ## 4. Oto boya / oto yedek parça
 Dört kutunun **hepsi aynı marka ve aynı seri** olsun (Motip, Bosny ya da Dupli-Color). Farklı markalar birbirini eritebilir.
@@ -122,7 +123,7 @@ Kürdan (sapın yan noktaları), mutfak tartısı (burgu ve parça tartmak için
 ## Eve gelince ölç ve yaz
 Hepsi `olcumler.toml` dosyasına giriyor. Kesim dosyaları bu sayılarla yeniden üretiliyor.
 - [ ] Dört telin kalınlığı (E, A, D, G) ve ucundaki düğüm ya da topun çapı
-- [ ] Burgu: mil çapı, burç (ön yüzdeki halka) dış çapı, gövde ölçüleri, vida delikleri, arka somun ve pul çapı, 🆕 bir burgunun ağırlığı
+- [ ] Burgu: 🆕 kafaya giren boynun çapı ve boyu, mil çapı ve yarığının genişliği, kutunun ölçüleri ve boyuna göre yeri, vida boyu, bir burgunun ağırlığı
 - [ ] Perde teli: diş genişliği (tırtıllar dahil ve hariç), diş derinliği, taç genişliği ve yüksekliği
 - [ ] Alüminyum çubuk ya da saplama çapı
 - [ ] Kavela çapı ve boyu
