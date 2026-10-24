@@ -45,8 +45,9 @@ FRET_H = S["perde_teli"]["tac_yuksekligi"]
 FRET_W = S["perde_teli"]["tac_genisligi"]
 ROD = S["cubuk"]["cap"]
 DOWEL = S["kavela"]["cap"]
-BUSHING = S["burgu"]["burc_capi"]
-BUSHING_DRAWN = S["burgu"].get("burc_deligi", 0.0)
+TUNER = S["burgu"]
+BUSHING = TUNER["burc_capi"]
+BUSHING_DRAWN = TUNER.get("burc_deligi", 0.0)
 ACTION = S["ayar"]["aksiyon_12"]
 PIEZO = S["ayar"]["piezo"]
 
@@ -77,6 +78,7 @@ DOT_FRETS = [3, 5, 7, 9, 15, 17]        # no 19th dot: it would leave 1.7 mm wal
 ROD_Y, ROD_X0, ROD_X1 = 11.0, FB_END + 2, NUT - 6  # rods start under the fretboard, never on the body top
 DOWELS = [(35, -26), (85, -20), (140, 20)]   # under the bridge and the two pickup covers, clear of their screws
 WIRE_SLOT = box(34, 26.5, 50, 31.5)     # piezo wire, under the treble end of the saddle
+HEAD_T = 2 * T                          # head thickness at the tuners: A + B
 STOP_BODY, STOP_HEAD = 6.0, 3.0         # roundover widths, mm
 SLOT_EDGE = 3.0                         # fret slots stop this far from the fretboard edge
 BRIDGE_BACK, BRIDGE_FWD = 10.0, 1.3     # how far the bridge may move from nominal, toward the tail / the neck
@@ -1164,6 +1166,18 @@ def checks(parts):
     if NAME:
         ok = ok and NAME_ZONE.contains(text_region(NAME, (x0 + x1) / 2, (y0 + y1) / 2, name_height(), angle=-90))
     add(ok, f"isim alanı kafanın içinde ({y1 - y0:.0f} mm uzunluk" + (f", harf boyu {name_height():.1f} mm)" if NAME else ")"))
+    # tuners: the bushing bottoms out a fixed distance from the housing, so the head must be thicker than that gap
+    if "bosluk" in TUNER:
+        clamp = HEAD_T - TUNER["bosluk"]
+        add(0.8 <= clamp <= 5.0, f"burgu burcu kafayı sıkıyor: kafa burgu yerinde {HEAD_T:.2f} mm, burç dibe oturunca pul kutudan "
+            f"{TUNER['bosluk']:.2f} mm uzakta (pay {clamp:+.1f} mm; 0,8 ile 5 arası olmalı)")
+        hex_top = TUNER["pul_kalinligi"] + TUNER["altigen_yuksekligi"]
+        comb_base = T + FRET_H - 0.8
+        add(hex_top <= comb_base - 1.0, f"burçun üstü kafa yüzünden {hex_top:.1f} mm, tarak yuva tabanı {comb_base:.1f} mm: en alt sargı taraktan aşağıda, "
+            "tel sıfır perdeye bastırır")
+        zone = TUNER["mil_boyu"] - HEAD_T - hex_top - TUNER["yarik_derinligi"]
+        add(zone >= 1.5 * STR_D[0], f"milde sargıya {zone:.1f} mm yer: E teli {zone / STR_D[0]:.1f} tur (en az 1,5)")
+        add(TUNER["vida_tasma"] <= HEAD_T - 2, f"kulak vidası {TUNER['vida_tasma']:g} mm giriyor, kafanın önünde {HEAD_T - TUNER['vida_tasma']:.1f} mm tahta kalır")
     # string vs neighbouring post
     for a, b in ((0, 1), (3, 2)):
         px, py = POSTS[a]
@@ -1234,7 +1248,7 @@ def report(sheets, parts, results):
         L.append("")
     zs = 6 * T + FRET_H + 2 * ACTION
     L += ["## Sayılar", "",
-          f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {2 * T:.1f} mm.",
+          f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {HEAD_T:.1f} mm.",
           f"- Sap çubukları: **2 × {ROD_X1 - ROD_X0 - 1:.0f} mm** kes (kanal {ROD_X1 - ROD_X0:.0f} mm), çap {ROD} mm, merkezleri sap ekseninden ±{ROD_Y:g} mm.",
           f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm (kumpasla işaretle); klavye noktası {len(DOT_FRETS)} × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.",
           f"- Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).",

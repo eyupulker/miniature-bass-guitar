@@ -80,9 +80,26 @@ olculdu = false
 cap = 6.0                 # mm
 
 [burgu]
-olculdu = false
-burc_capi = 14.0          # kafaya giren boynun çapı = kafa deliği. DJ242B üretici çiziminden (24 Ekim), burgu gelince kumpasla doğrula. 0 = bilinmiyor: 3 mm öncü delik
+# DJ242B, 25 Ekim kumpasla (docs/burgu-olcum.html). Kutu = burgunun dişli bloğu, ön yüzü kafanın arkasına yaslanır.
+olculdu = true
+burc_capi = 13.78         # kafaya giren boynun çapı. Kafa deliği deneme kartının BURGU deliklerinden seçilince burc_deligi = <kartta yazan sayı> ekle. 0 = bilinmiyor: 3 mm öncü delik
+boyun_boyu = 12.00        # boynun kutunun ön yüzünden çıkan boyu
+bosluk = 14.40            # burç sonuna kadar vidalıyken kutunun ön yüzü ile pulun altı. Kafa burgu yerinde bundan kalın olmalı, yoksa burç sıkmaz
+mil_boyu = 31.07          # kutunun ön yüzünden milin ucuna
+kutu = [16.79, 22.25]     # kutunun sırttan eni (anahtar yönünde) ve boyu. Çizim 17 × 22,5
+kulak_tasma = 5.8         # vida kulağının kutunun yuvarlak ucundan taşması
+mil_capi = 9.00
+yarik = 2.35              # mil tepesindeki tel yarığının genişliği
+vida_tasma = 6.4          # kulak vidasının tahtaya giren boyu
+vida_capi = 2.06
+pul = 17.8                # ön pulun dış çapı
+altigen = 15.0            # altıgen burcun anahtar ölçüsü
+burc_boyu = 14.8          # altıgen dahil
 agirlik = 62.5            # gram. 24 Ekim tartıldı: dördü 250 g (üretici 55 diyordu). Denge için 80 g altı rahat.
+# Henüz ölçülmedi, üretici çiziminden:
+pul_kalinligi = 1.8
+altigen_yuksekligi = 1.9
+yarik_derinligi = 4.2     # milin tepesinden yarığın dibine
 
 [ayar]
 aksiyon_12 = 3.0          # 12. perdede perde ile tel altı arası, mm (eşik seti bunun çevresinde)
