@@ -218,10 +218,11 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
         </div>
       </li>
       <li class="m" data-i="7">
-        <button type="button" class="m-head"><span class="m-n">8</span><span class="m-t">Ön burç ve pul</span><span class="m-tag">Montajdan önce</span></button>
+        <button type="button" class="m-head"><span class="m-n">8</span><span class="m-t">Ön burç, pul ve boşluk</span><span class="m-tag key">Levha 1'den önce</span></button>
         <div class="m-body">
-          <p class="how">Fotoğraflarda burgunun üstünde ön burç yok; poşette ayrı gelmiş olmalı. Burç kafanın önünden deliğe girip boyna vidalanıyor, burguyu kafaya o sıkıyor. Varsa: pulun dış çapı, altıgenin anahtar ölçüsü (karşılıklı iki düz yüz arası) ve burcun toplam boyu (altıgen dahil).</p>
+          <p class="how">Burç kafanın önünden deliğe girip boyna vidalanıyor, burguyu kafaya o sıkıyor. Kafa yokken sonuna kadar vidalayınca pul ile kutu arasında boşluk kalması normal: <b>o boşluğa kafa girecek.</b> Pulu altına takıp burcu elle, zorlamadan sonuna kadar vida. <b>Boşluk:</b> kutunun ön yüzü ile pulun alt yüzü arası; kumpasın küçük (iç) çenelerini boynun yanından boşluğa sok ve aç. Bir de pulun dış çapı, altıgenin anahtar ölçüsü (karşılıklı iki düz yüz arası) ve burcun toplam boyu (altıgen dahil).</p>
           <div class="fields">
+            <label>Boşluk <input data-k="gap" inputmode="decimal" autocomplete="off"> mm</label>
             <label>Poşette var mı? <select data-k="bushing"><option value="">seç</option><option value="evet">evet</option><option value="hayır">hayır</option></select></label>
             <label>Pul <input data-k="washer" inputmode="decimal" autocomplete="off"> mm</label>
             <label>Altıgen <input data-k="hex" inputmode="decimal" autocomplete="off"> mm</label>
@@ -267,7 +268,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
   var STACK = 4.0;                  // front washer + hex under the string, until measured
   // Starting values: the maker's drawing for the outline and diameters, the photos for the depths
   var DEF = { neck: 14.0, A: 21.0, B: 14.0, C: 36.0, W: 17.0, Lz: 22.5, ear: 5.0, post: 9.0, slot: 3.0,
-              washer: 18.0, hex: 15.0, bush: 15.0, screw: 8.0 };
+              washer: 18.0, hex: 15.0, bush: 15.0, screw: 8.0, gap: 11.0 };
   var KEY = 'burgu-olcum-2';
   var vals = {};
   try { vals = JSON.parse(load(KEY) || '{}') || {}; } catch (e) { vals = {}; }
@@ -298,7 +299,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     return { neckD: neckD, nr: neckD / 2, H: H, L: L, T: T, w: w, hx: w / 2, r: r, zt: zt, zw: zt - 4.7,
              earOut: earOut, zh: r + earOut - 2.4, postD: postD, slot: slot, p: p,
              washer: clamp(val('washer'), 12, 26), hex: clamp(val('hex'), 10, 22), bush: bush, barrel: bush - 2.5,
-             screw: clamp(val('screw'), 3, 20) };
+             screw: clamp(val('screw'), 3, 20), gap: clamp(val('gap'), 2, 30) };
   }
 
   /* ---------------------------------------------------------------- results and the text for me */
@@ -379,7 +380,13 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     } else setRes('weight', '');
 
     if (vals.bushing === 'hayır') setRes('washer', 'Burç yoksa burgu kafaya tutturulamaz: dükkâna sor (gitarparca, 0532 697 35 97).', 'bad');
-    else if (has('washer')) {
+    else if (has('gap')) {
+      var g = num(vals.gap), room = HEAD - g;
+      if (room >= 1.5) setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm, kafa 11,64: pul tahtaya burç dibe oturmadan ' + fmt(room, 1) + ' mm önce değer, burç kafayı sıkar. Ara halka gerekmez.', 'ok');
+      else if (room >= 0.5) setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm: sıkar ama pay az (' + fmt(room, 1) + ' mm). Önde pulun altına 1 mm ara halka koymak daha sağlam; lazerle keserim.', 'warn');
+      else setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm, kafadan (11,64) ' + (room < 0 ? fmt(-room, 1) + ' mm büyük: burç dibe oturur ama pul tahtaya değmez.' : 'neredeyse eşit: burç dibe oturduğu anda pul tahtaya ancak değer, sıkmaz.') + ' Önde pulun altına ' +
+        fmt(Math.ceil((1.5 - room) * 2) / 2, 1) + ' mm ara halka gerekir (lazerle keserim) ya da burcun dişli ucu eğeyle o kadar kısaltılır.', 'bad');
+    } else if (has('washer')) {
       var dw = num(vals.washer) - 18;
       setRes('washer', Math.abs(dw) <= 0.3 ? 'Pul çizimle aynı.' : 'Pul çizimden ' + fmt(Math.abs(dw), 1) + ' mm ' + (dw > 0 ? 'büyük' : 'küçük') + ': kafa kenarına göre yeniden bakarım.', Math.abs(dw) <= 0.3 ? 'ok' : 'warn');
     } else setRes('washer', '');
@@ -399,7 +406,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       '5. Mil: ' + m('post') + '; yarık: ' + m('slot'),
       '6. Vida taşan: ' + m('screw', 1) + '; kalınlık: ' + m('screwd'),
       '7. Dördü birlikte: ' + m('weight', 0, 'g'),
-      '8. Ön burç poşette: ' + (vals.bushing || '—') + '; pul: ' + m('washer', 1) + '; altıgen: ' + m('hex', 1) + '; burç boyu: ' + m('bush', 1)
+      '8. Boşluk (sonuna kadar vidalı, kutu ön yüzü ile pul altı): ' + m('gap') + '; burç poşette: ' + (vals.bushing || '—') + '; pul: ' + m('washer', 1) + '; altıgen: ' + m('hex', 1) + '; burç boyu: ' + m('bush', 1)
     ];
     document.getElementById('sum').value = lines.join('\n');
   }
@@ -590,14 +597,15 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       add('key', keyG, black());
 
       // front washer and bushing: beside the tuner (they come loose) or tightened on the head
-      var ox = state.head ? 0 : LOOSE_X;
-      var yw = state.head ? P.p + HEAD : 0;
+      var onTuner = !state.head && state.item === 7;   // screwed in to the stop, no head
+      var ox = state.head || onTuner ? 0 : LOOSE_X;
+      var yw = state.head ? P.p + HEAD : onTuner ? P.gap : 0;
       var wS = new THREE.Shape(); wS.absarc(0, 0, P.washer / 2, 0, Math.PI * 2, false);
       var wH = new THREE.Path(); wH.absarc(0, 0, 6.2, 0, Math.PI * 2, true); wS.holes.push(wH);
       add('washer', extrudeY(wS, yw, 1.5, 0.2), black(), [ox, 0, 0]);
-      var yb = state.head ? yw + 1.5 : 4;
-      add('bushing', cylY(6, 6, state.head ? yb - P.barrel : yb, state.head ? yb : yb + P.barrel, 40), black(), [ox, 0, 0]);
-      var hexTop = state.head ? yb : yb + P.barrel;
+      var down = state.head || onTuner, yb = down ? yw + 1.5 : 4;
+      add('bushing', cylY(6, 6, down ? yb - P.barrel : yb, down ? yb : yb + P.barrel, 40), black(), [ox, 0, 0]);
+      var hexTop = down ? yb : yb + P.barrel;
       add('bushing', cylY(P.hex / Math.sqrt(3), P.hex / Math.sqrt(3), hexTop, hexTop + 2.5, 6), black(), [ox, 0, 0]);
 
       if (state.item === 5) {                 // screw through the ear
@@ -705,11 +713,18 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       } else if (i === 6) {
         label(V(P.hx + 34, -P.H / 2 + 6, P.zw), 'dördünü birlikte tart');
       } else if (i === 7) {
-        var R = P.washer / 2, ox = state.head ? 0 : LOOSE_X, yw = state.head ? P.p + HEAD + 0.75 : 0.75;
-        dim(V(ox - R, yw, R * 0.3), V(ox + R, yw, R * 0.3), 'pul Ø' + (mm('washer') || '18'));
-        var yb0 = state.head ? P.p + HEAD + 1.5 - P.barrel : 4, yb1 = state.head ? P.p + HEAD + 4 : 4 + P.barrel + 2.5;
-        dim(V(ox + 9, yb0, 0), V(ox + 9, yb1, 0), 'boy ' + (mm('bush') || '15'));
-        label(V(ox, yb1 + 3, 0), 'altıgen ' + (mm('hex') || '15'));
+        var R = P.washer / 2;
+        if (state.head) {
+          dim(V(-R, P.p + HEAD + 0.75, R * 0.3), V(R, P.p + HEAD + 0.75, R * 0.3), 'pul Ø' + (mm('washer') || '18'));
+          label(V(0, P.p + HEAD + 7, 0), 'altıgen ' + (mm('hex') || '15'));
+        } else {
+          var xg = -R - 3;
+          dim(V(xg, 0, 0), V(xg, P.gap, 0), 'boşluk ' + (mm('gap', 2) || '?'),
+              [[V(-P.hx + 0.5, 0, 0), V(xg - 1.5, 0, 0)], [V(-R + 0.5, P.gap, 0), V(xg - 1.5, P.gap, 0)]]);
+          label(V(R + 12, P.gap * 0.45, 0), 'kafa 11,64 buraya girer');
+          dim(V(-R, P.gap + 0.75, R * 0.3), V(R, P.gap + 0.75, R * 0.3), 'pul Ø' + (mm('washer') || '18'));
+          label(V(R + 7, P.gap + 3.2, 0), 'altıgen ' + (mm('hex') || '15'));
+        }
       }
     }
 
@@ -721,7 +736,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       function(){ return V(P.postD / 2 + 0.4, P.L + 0.2 * (P.T - P.L), 0); },
       function(){ return V(2.6, 0.3, -P.zh - 1.2); },
       function(){ return V(P.hx + 36, -P.H / 2 - 2.4, P.zw); },
-      function(){ return V((state.head ? 0 : LOOSE_X) + P.washer / 2, state.head ? P.p + HEAD + 0.75 : 0.75, 0); }
+      function(){ return V(P.washer / 2, state.head ? P.p + HEAD + 0.75 : state.item === 7 ? P.gap + 0.75 : 0.75, state.head || state.item === 7 ? 0 : 0).add(V(state.head || state.item === 7 ? 0 : LOOSE_X, 0, 0)); }
     ];
     SPOTS.forEach(function(f, i){
       var b = document.createElement('button');
@@ -750,7 +765,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       'Milin tepesi: tel yarıktan girer.',
       'Vida kulaktan arkadan geçer, ucu kafaya girer.',
       'Dört burgu birlikte.',
-      function(s){ return s.head ? 'Burç kafanın önünden girip boyna vidalanır.' : 'Ön pul ve altıgen burç, poşetten.'; }
+      function(s){ return s.head ? 'Burç kafanın önünden girip boyna vidalanır.' : 'Burç kafa yokken sonuna kadar vidalı: aradaki boşluğa kafa girecek.'; }
     ];
     function viewFor(i){
       var F = P.T - P.L;
@@ -762,7 +777,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
         case 4: return { t: [0, P.L + F * 0.55, 0], dir: [-0.25, 0.22, 0.94], d: 105 };
         case 5: return { t: [2, 0, -P.zh + 2], dir: [-0.55, 0.35, -0.76], d: 115, mirror: true };
         case 6: return { t: [6, 4, 0], dir: [-0.3, 0.45, 0.84], d: 260 };
-        case 7: return state.head ? { t: [0, 12, 0], dir: [-0.3, 0.4, 0.86], d: 130 } : { t: [LOOSE_X, 9, 0], dir: [-0.25, 0.35, 0.9], d: 115 };
+        case 7: return state.head ? { t: [0, 12, 0], dir: [-0.3, 0.4, 0.86], d: 130 } : { t: [-4, P.gap / 2 + 2, 0], dir: [-0.15, 0.2, 0.97], d: 150 };
       }
     }
     var anim = null;
