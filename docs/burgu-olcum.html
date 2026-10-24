@@ -137,7 +137,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
 
   <div class="list-col">
     <h1>Burguda ne ölçülecek</h1>
-    <p class="lead">Model senin fotoğraflarından çizildi: kalın kutu, kısa boyun, kademeli mil, arkada gri disk, anahtarın karşı yanında küçük yuvarlak kapak. Ölçüler şimdilik tahmin; yazdıkça model senin sayılarınla değişir. İlk dört madde levha 1'den önce lazım, gerisi montajdan önce.</p>
+    <p class="lead">Model senin fotoğraflarından çizildi: kalın kutu, kısa boyun, kademeli mil, arkada içe gömülü gri disk, anahtar milinin tarafında eğimli arka kenar, anahtarın karşı yanında küçük yuvarlak kapak. Ölçüler şimdilik tahmin; yazdıkça model senin sayılarınla değişir. İlk dört madde levha 1'den önce lazım, gerisi montajdan önce.</p>
     <p class="lead">Değerler bu tarayıcıda saklanır. En alttaki metni kopyalayıp bana yapıştır.</p>
 
     <ol class="meas" id="meas">
@@ -152,7 +152,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       <li class="m" data-i="1">
         <button type="button" class="m-head"><span class="m-n">2</span><span class="m-t">Boyun ve mil boyu</span><span class="m-tag key">Levha 1'den önce</span></button>
         <div class="m-body">
-          <p class="how">Üç ölçü, hepsi dış çenelerle ve hepsi <b>arkadaki gri diskten</b>. <b>A:</b> diskten boynun ucuna; boynun ucu, kalın silindirin incelip Ø9 mile geçtiği basamak. <b>B:</b> diskten kutunun ön yüzüne; ön yüz boynun çıktığı yüz, çeneyi boyna değdirmeden kutunun kenarından kavra. <b>C:</b> diskten milin en ucuna. Boyun = A − B. Kafanın önünde kalan mil = C − B − 11,64.</p>
+          <p class="how">Üç ölçü, hepsi dış çenelerle ve hepsi <b>arka yüzden</b>: gri disk içeride kalır, çene çevresindeki düz kenara dayanır. <b>A:</b> arka yüzden boynun ucuna; boynun ucu, kalın silindirin incelip Ø9 mile geçtiği basamak. <b>B:</b> arka yüzden kutunun ön yüzüne; ön yüz boynun çıktığı yüz, çeneyi boyna değdirmeden kutunun kenarından kavra. <b>C:</b> arka yüzden milin en ucuna. Boyun = A − B. Kafanın önünde kalan mil = C − B − 11,64.</p>
           <div class="fields">
             <label>A <input data-k="A" inputmode="decimal" autocomplete="off"> mm</label>
             <label>B <input data-k="B" inputmode="decimal" autocomplete="off"> mm</label>
@@ -400,7 +400,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     var lines = [
       'DJ242B ölçüleri:',
       '1. Boyun çapı: ' + m('neck'),
-      '2. Diskten A (boyun ucu): ' + m('A') + '; B (ön yüz): ' + m('B') + '; C (mil ucu): ' + m('C') + L,
+      '2. Arka yüzden A (boyun ucu): ' + m('A') + '; B (ön yüz): ' + m('B') + '; C (mil ucu): ' + m('C') + L,
       '3. Kutu en (anahtar yönü): ' + m('W') + '; boy: ' + m('Lz') + '; yuvarlak uç diskle aynı merkezde: ' + (vals.round || '—'),
       '4. Sol: kulak ' + (vals.sol || '—') + '; sağ: kulak ' + (vals.sag || '—') + ' (arkadan, anahtar sağda); kulak taşması: ' + m('ear', 1),
       '5. Mil: ' + m('post') + '; yarık: ' + m('slot'),
@@ -532,8 +532,8 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     }
 
     // Back outline: flat sides along the key axis, a flat face on the worm side, a round end around the post
-    function housingShape(b){
-      var hw = P.hx - b, rr = P.r - b, ee = P.zt - b, c = Math.min(2.2, hw * 0.3);
+    function housingShape(b, top, round){
+      var hw = P.hx - b, rr = P.r - b, ee = (top == null ? P.zt : top) - b, c = round == null ? Math.min(2.2, hw * 0.3) : round;
       var s = new THREE.Shape();
       s.moveTo.apply(s, sh(-hw, 0));
       s.lineTo.apply(s, sh(-hw, ee - c));
@@ -549,11 +549,23 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       while (parts.children.length) { var o = parts.children.pop(); o.geometry.dispose(); o.material.dispose(); }
       P = params(); C = colors();
       var black = function(){ return mat(C.hw, 0.4, 0.3); };
-      var plate = 1.2;
 
-      add('housing', extrudeY(housingShape(0.9), -P.H + plate, P.H - plate, 0.9), black());
-      add('plate', extrudeY(housingShape(1.2), -P.H, plate + 0.2, 0.3), black());
-      add('disc', cylY(Math.min(P.r - 0.9, 8), Math.min(P.r - 0.9, 8), -P.H - 0.3, -P.H + 0.1, 56), mat(C.disc, 0.75, 0.1));
+      // The worm side's back edge is sloped, tangent to the key shank, so the shank's cone runs into it
+      var rs = Math.min(4.2, P.H / 2 - 0.3), k45 = Math.SQRT1_2;
+      var Zb = clamp(P.zw + rs / k45 - P.H / 2, 2, P.zt - 1);            // where the slope leaves the back face
+      var Yc = clamp(-P.H / 2 + (P.zt - P.zw) - rs / k45, -P.H + 1, -1.5); // where it meets the worm-side face
+      var zl = Zb - 0.2, rd = Math.min(P.r - 0.9, Zb - 0.5, 7.8);
+      var ringS = housingShape(0.3, zl, 0.5), hole = new THREE.Path();
+      hole.absarc(0, 0, rd + 0.15, 0, Math.PI * 2, true); ringS.holes.push(hole);
+      add('housing', extrudeY(ringS, -P.H, 0.8, 0.3), black());
+      add('housing', extrudeY(housingShape(0.8, zl, 0.5), -P.H + 0.6, P.H - 0.6, 0.8), black());
+      add('disc', cylY(rd, rd, -P.H + 0.55, -P.H + 0.7, 56), mat(C.disc, 0.75, 0.1));    // sits 0,55 mm inside the back face
+      var b8 = 0.8, prof = [[-b8, zl - 1], [-b8, P.zt - b8], [Yc + b8 * 0.41, P.zt - b8], [-P.H + b8, Zb + b8 * 0.41], [-P.H + 1.6, zl - 1]];
+      var upS = new THREE.Shape(prof.map(function(q){ return new THREE.Vector2(q[0], q[1]); }));
+      var up = new THREE.ExtrudeGeometry(upS, { depth: P.w - 2 * b8, bevelEnabled: true, bevelThickness: b8, bevelSize: b8, bevelSegments: 3, curveSegments: 12 });
+      up.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1));
+      up.translate(-P.hx + b8, 0, 0);
+      add('housing', up, black());
       // round cap at the far end of the worm, on the side opposite the key
       var we = cylX(3.6, 3.6, 0.6, 40); we.translate(-P.hx - 0.1, -P.H / 2, P.zw);
       add('wormend', we, mat(C.disc, 0.6, 0.2));
@@ -580,7 +592,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       }
 
       // worm shank, ring, butterfly
-      var rBot = Math.min(4.6, P.H / 2), rTop = rBot - 0.8, x0 = P.hx - 0.5;
+      var rBot = rs, rTop = rBot - 0.7, x0 = P.hx - 0.5;
       var shank = cylX(rBot, rTop, 15.5); shank.translate(x0 + 7.75, -P.H / 2, P.zw);
       add('shank', shank, black());
       var ring = cylX(rTop + 0.15, rTop + 0.15, 1.2); ring.translate(x0 + 16.1, -P.H / 2, P.zw);
@@ -747,7 +759,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       hotspots.push(b);
     });
 
-    var HIGH = [['neck'], ['neck', 'housing', 'plate', 'disc', 'post', 'tip'], ['housing', 'plate', 'disc'], ['ear', 'shank', 'key', 'wormend'],
+    var HIGH = [['neck'], ['neck', 'housing', 'disc', 'post', 'tip'], ['housing', 'disc'], ['ear', 'shank', 'key', 'wormend'],
                 ['post', 'tip'], ['screw', 'ear'], [], ['washer', 'bushing']];
     function highlight(){
       var on = HIGH[state.item] || [];
@@ -759,7 +771,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
 
     var CAPS = [
       'Boyun: kutudan çıkan kalın silindir.',
-      function(s){ return s.head ? 'Kafanın yarısı kesilmiş: boyun ucu, kafanın ön yüzü ve önde kalan mil.' : 'A, B ve C, hepsi arkadaki gri diskten.'; },
+      function(s){ return s.head ? 'Kafanın yarısı kesilmiş: boyun ucu, kafanın ön yüzü ve önde kalan mil.' : 'A, B ve C, hepsi arka yüzden; gri disk içeride.'; },
       'Arkadan bakış, anahtar sağda.',
       function(s){ return 'Arkadan bakış, anahtar sağda: bu modelde kulak ' + (s.mirror ? 'yukarıda.' : 'aşağıda.'); },
       'Milin tepesi: tel yarıktan girer.',
