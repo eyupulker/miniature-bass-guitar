@@ -70,7 +70,7 @@ POSTS = G["posts"]                      # E A D G
 KNOB = tuple(G["knob"])
 BR = G["bridge"]
 NUT_Y = [-15, -5, 5, 15]                # string centres at the zero fret, E A D G
-BR_Y = [-24, -8, 8, 24]                 # string centres at the saddle
+BR_Y = [-22.5, -7.5, 7.5, 22.5]         # string centres at the saddle, 15 mm apart: E stays well inside the fret ends
 COMB_X = NUT + 3.5                      # front face of the comb mortise, 3.3 mm of wood after the zero-fret slot
 FB_TAIL = COMB_X + TA + 0.1 + 2.5       # fretboard runs past the comb mortise
 DOT_FRETS = [3, 5, 7, 9, 15, 17]        # no 19th dot: it would leave 1.7 mm walls to the fret slots
@@ -302,7 +302,8 @@ A_OUT = smooth(unary_union([BODY, strip(190, FB_TAIL + 2, hw), HEAD]), 3)
 B_OUT = smooth(unary_union([BODY, strip(190, FB_TAIL + 2, hw_b), HEAD]), 3)
 
 # Electronics cavity (hidden in layers 2 and 3) under a back opening in layer 1.
-OPENING = rrect(18, -8, 112, 58, 6).intersection(BODY.buffer(-16.5)).buffer(-1).buffer(1)
+OPENING = rrect(18, -8, 112, 78, 6).intersection(BODY.buffer(-16.5)).buffer(-1).buffer(1)   # covers the knob pocket: the pot goes in straight
+JACK_IN = (17.0, 0.0)                   # where the endpin jack bore enters the cavity
 CAVITY = unary_union([OPENING, circle(*KNOB, 15), box(17, -8, 62, 8), box(30, 20, 54, 38)])
 CAVITY = CAVITY.intersection(BODY.buffer(-10)).buffer(-1.5).buffer(1.5)
 COVER = OPENING.buffer(9, quad_segs=16)
@@ -320,6 +321,7 @@ def cover_screw_points():
     """Four screw spots 4.5 mm outside the opening, near its corners."""
     ring = OPENING.buffer(4.5).exterior
     cand = [ring.interpolate(d) for d in range(0, int(ring.length), 1)]
+    cand = [q for q in cand if q.distance(Point(JACK_IN)) >= 15]   # room for the jack's inner nut (Ø18) beside the bosses
     x0, y0, x1, y1 = OPENING.bounds
     picks = []
     for cx, cy in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
@@ -493,10 +495,11 @@ def caul(layer):
     half = lambda x: hw(x) + 8
     region = strip(FB_END, FB_TAIL, half)
     if layer == 1:
-        holes = [box(FX[n] - 2, -(hw(FX[n]) - 1), FX[n] + 2, hw(FX[n]) - 1) for n in range(G["frets"] + 1)]
-        holes += [circle(dot_x(n), 0, 4) for n in DOT_FRETS]
-        holes += [circle(dot_x(12), y, 4) for y in (-9, 9)]
+        holes = [box(FX[n] - 1.6, -(hw(FX[n]) - 1), FX[n] + 1.6, hw(FX[n]) - 1) for n in range(G["frets"] + 1)]
+        holes += [circle(dot_x(n), 0, 3.3) for n in DOT_FRETS]
+        holes += [circle(dot_x(12), y, 3.3) for y in (-9, 9)]
         region = region.difference(unary_union(holes))
+        region = region.buffer(-0.7, join_style="mitre").buffer(0.7, join_style="mitre")   # thin bridges merge into one window
     p = Part(f"takoz{layer}", "ply", region, handed=False, note="perdeli klavyeyi yapıştırma takozu" + (" (perde yuvalı)" if layer == 1 else " (düz)"))
     p.label(f"TAKOZ {layer}", (FB_END + FB_TAIL) / 2, 0 if layer == 2 else -hw(380) - 4, 3.5)
     return p
@@ -554,10 +557,10 @@ def jack_jig():
     """Four plies hugging the tail. Ply 3 is two halves; their gap guides a 5 mm pilot drill."""
     outer = box(-70, -40, 20, 40).difference(BODY.buffer(0.3))
     outer = max(polys(outer), key=lambda g: g.area)
-    note = "SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür"
-    parts = [Part(f"jak-kılavuzu-{i}", "ply", outer, handed=False, note=note) for i in (1, 2, 4)]
+    note = "SONRA: bas sırtüstü, arka kapak sökülü; 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür"
+    parts = [Part(f"jak-kılavuzu-{i}", "ply", outer, note=note) for i in (1, 2, 4)]     # handed: used with the bass on its back
     halves = sorted(polys(outer.difference(box(-80, -2.6, 25, 2.6))), key=lambda g: g.centroid.y)
-    parts += [Part(f"jak-kılavuzu-3{c}", "ply", h, handed=False, note=note) for c, h in zip("ab", halves)]
+    parts += [Part(f"jak-kılavuzu-3{c}", "ply", h, note=note) for c, h in zip("ab", halves)]
     return parts
 
 
@@ -580,9 +583,15 @@ def saddle_slot(slant):
     return LineString([a, b]).buffer(SADDLE_SLOT / 2, cap_style="flat")
 
 
+def knot_pockets():
+    w = KNOT + 1.5
+    return unary_union([box(BRIDGE_X0 - 2, y - w / 2, BRIDGE_X0 + 7, y + w / 2) for y in BR_Y])
+
+
 def bridge_base():
     region = bridge_outline().difference(screw_holes(BRIDGE_SCREWS, SCREW_HOLE))
     region = region.difference(box(XS - 5, 26.5, XS + 5, 31))
+    region = max(polys(region.difference(knot_pockets())), key=lambda g: g.area)   # knots sit on the wood, two plies of room
     p = Part("köprü-taban", "acr", region, "back", note="köprü alt plakası; telin kablosu için yarık")
     p.label("TABAN", XS, -20, 3)
     return p
@@ -590,12 +599,9 @@ def bridge_base():
 
 def bridge_plate(kind, slant):
     region = bridge_outline().difference(screw_holes(BRIDGE_SCREWS, SCREW_HOLE)).difference(saddle_slot(slant))
-    cuts = []
+    cuts = [knot_pockets()] if kind == "K" else []
     for k, y in enumerate(BR_Y):
-        if kind == "K":
-            w = KNOT + 1.5
-            cuts.append(box(BRIDGE_X0 - 2, y - w / 2, BRIDGE_X0 + 7, y + w / 2))
-        else:
+        if kind != "K":
             w = max(STR_D) + 0.4     # same width for all four, so a flipped plate still fits every string
             cuts.append(box(BRIDGE_X0 - 2, y - w / 2, BRIDGE_X0 + 10, y + w / 2))
     region = region.difference(unary_union(cuts))
@@ -636,7 +642,7 @@ def saddle(offset):
 def comb(reverse=False):
     """String spacer behind the zero fret, standing in the fretboard mortise."""
     floor = T + FRET_H - 0.8                     # above layer A, under the strings
-    top = floor + max(STR_D) / 2 + 0.8
+    top = floor + max(STR_D) / 2 + 2.8         # walls reach ~2 mm above the thickest string's centre
     region = box(-COMB_LEN / 2, 0, COMB_LEN / 2, top)
     for k, y in enumerate(NUT_Y):
         w = STR_D[k] + STRING_GAP
@@ -858,8 +864,11 @@ def test_saddle_strip():
     return p
 
 
+PRACTICE_CLIP = (430, -40, 530, 40)
+
+
 def practice_neck():
-    clip = box(440, -40, 540, 40)
+    clip = box(*PRACTICE_CLIP)                          # 3rd and 5th fret dots both inside: two pins
     w = ROD_SLOT / 2
     rods = unary_union([box(450, y - w, 530, y + w) for y in (-ROD_Y, ROD_Y)])
     a = Part("deneme-sap-A", "ply", A_OUT.intersection(clip).difference(rods.union(dot_holes(True))),
@@ -1086,6 +1095,27 @@ def checks(parts):
         return rrect(BRIDGE_X0 + shift, -BRIDGE_HALF, BRIDGE_X1 + shift, BRIDGE_HALF, 4)
 
     A, B = parts["A"], parts["B"]
+
+    # Fit checks from the 24 Oct review: pot, jack nut, knot, comb, fret ends, cauls, practice neck
+    pot = Point(KNOB).buffer(12)
+    add(pot.within(OPENING.buffer(0.01)), "Ø24'e kadar pot arka açıklıktan dik girer (açıklık düğme cebinin üstünde)")
+    d = min(math.dist(JACK_IN, sc) for sc in COVER_SCREWS)
+    add(d >= 14.5, f"jakın iç somunu (Ø18) arka kapak vida desteklerine çarpmaz: en yakın vida {d:.1f} mm")
+    add(KNOT <= 2 * TA, f"tel ucu ({KNOT:g} mm) köprüdeki düğüm cebine sığar (cep {2 * TA:g} mm: taban + düğüm katı); "
+        "sığmazsa üst kat düğümün üstünde kasılır ve çatlar")
+    rest = T + FRET_H - 0.3
+    wall = (T + FRET_H - 0.8 + max(STR_D) / 2 + 2.8) - (rest + max(STR_D) / 2)
+    add(wall >= 1.5, f"tarak duvarı en kalın telin ortasının {wall:.1f} mm üstüne çıkıyor (en az 1,5)")
+    x20 = FX[G["frets"]]
+    margin = (hw(x20) - SLOT_EDGE - 0.5) - (abs(string_y(0, x20)) + STR_D[0] / 2)
+    add(margin >= 1.5, f"E teli {G['frets']}. perdede perde ucundan {margin:.1f} mm içeride (uç 0,5 mm yuvarlatılınca; en az 1,5)")
+    cr = caul(1).region
+    thin = cr.difference(cr.buffer(-0.6, join_style="mitre").buffer(0.6, join_style="mitre")).area   # square corners are not slivers
+    add(thin < 1.0, f"takoz1'de 1,2 mm'den ince şerit yok ({thin:.1f} mm²)")
+    x0, _, x1, _ = PRACTICE_CLIP
+    inside = [n for n in DOT_FRETS if x0 + 3.5 <= dot_x(n) <= x1 - 3.5]
+    cut = [n for n in DOT_FRETS if abs(dot_x(n) - x0) < 3.5 or abs(dot_x(n) - x1) < 3.5]
+    add(len(inside) >= 2 and not cut, f"deneme sapında {len(inside)} nokta pimi, kenarda yarım delik yok")
     add(A.region.is_valid and B.region.is_valid, "A ve B katmanlarının çizimi geçerli")
     wall = BODY.exterior.distance(CAVITY)
     add(wall >= 9.9, f"elektronik boşluğu ile gövde kenarı arası en az {wall:.1f} mm")

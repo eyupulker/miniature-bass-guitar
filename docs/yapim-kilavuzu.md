@@ -21,8 +21,8 @@ Lazerdeki işaretlerin anlamı:
 |---|---|---|
 | **Per 22 Eki** | ev | Notu oku, kararları onayla. DORE'yi ara (tel stoğu). Annenle atölye günlerini konuş: **Cumartesi uzun gün** lazım. |
 | **Cum 23** | dükkânlar, ev | Alışveriş. Evde ölç, `olcumler.toml`'a yaz (ya da bana yaz), dosyalar yeniden üretilir. |
-| **Cmt 24** | annende, uzun gün | Sabah deneme kesimleri ve ayar. Öğleden sonra bütün kesimler. Akşam çubuklar epoksiye. Deneme sap ve mini gövde yapıştırılır. |
-| **Paz 25** | | Sabah gövde katmanları yapıştırılır. Klavye boyanır. Perde telleri kesilir. Akşam perdeler düzletilip klavyeye bastırılır, kumpasla ölçülür. Mini gövdede yuvarlatma denemesi. |
+| **Cmt 24** | annende, uzun gün | Sabah lazer ayarı (önce 15 ya da 16 numaralı plakada) ve deneme kesimleri. Öğleden sonra levha 2. 🆕 **Levha 1 burgular gelip ölçülünce** (kafa burgulara göre kontrol ediliyor). Deneme sap ve mini gövde yapıştırılır. Çubuklar levha 1 kesilince epoksiye. |
+| **Paz 25** | | 🆕 Levha 1 kesildiyse sabah gövde katmanları yapıştırılır (çubuklar bir gece önce epoksilenmiş olmalı); değilse bir gün kayar. Klavye boyanır. Perde telleri kesilir. Akşam perdeler düzletilip klavyeye bastırılır, kumpasla ölçülür. Mini gövdede yuvarlatma denemesi. |
 | **Pzt 26** | akşam | Gövde işkenceden çıkar, düzlük kontrolü. Klavye yapıştırılır (kavela pimleri + takozlar). Mini gövdeye dolgu astarı. |
 | **Sal 27** | akşam | 🆕 Perde düzleme (kart 27-P, 1,5–2 saat), sonra bölge 2 (sap arkası) + bölge 3 (topuk). Mini gövdeye gümüş ve kırmızı denemesi. |
 | **Çar 28** | arife, öğleden sonra | Bölge 1 + 4, perde uçları, 180 → 240 zımpara. Resim alanları ve isim yeri mühürlenir, maskelenir. Dolgu astarı 1–2. **KARAR NOKTASI** (aşağıda). |
@@ -98,7 +98,7 @@ Lazerdeki işaretlerin anlamı:
 2. `00-deneme-pleksi`: pleksinin sağ alt köşesine düşüyor. Deneme pleksi kartı ve deneme eşiği. 🆕 **Pleksi henüz gelmediyse bu maddeyi ve madde 8'i atla;** pleksi gelince bir akşam, `20-pleksi`'den hemen önce yap.
 3. **Kazıma ayarı:** karttaki çizgi, tarama, "2" dairesi ve 3 boy "Aa1" yazısına bak. Çizgiler net görünsün, derinlik 0,2 mm'yi geçmesin. Gerekirse güç/hızı değiştirip tekrar kazı. Pleksideki kazıma beyaz buzlu görünmeli.
 4. **Kerf:** karttan düşen **20 mm kare parçayı** (deliği değil) ölç. Ölçtüğün sayı `kare` olur, kerf = 20 − kare. Pleksi karesi için de aynısı.
-5. **Perde yuvası** ("PERDE", 5 yuva): perde teli artığını her yuvaya tokmakla çak. Doğru yuva tokmakla oturuyor, ters çevirince düşmüyor, yuvanın ucunda çatlak yok. Altındaki sayıyı al.
+5. **Perde yuvası** ("PERDE", 5 yuva): perde teli artığını her yuvaya bastırarak dene. 🆕 Doğru yuva: perde **hafif baskıyla** (parmak ya da işkence) yerine giriyor, ters çevirince düşmüyor, tokmakla zorlamak gerekmiyor, yuvanın ucunda çatlak yok. **Kama gibi sıkı olanı seçme:** yuvalar klavyeyi boydan boya kesiyor, 21 sıkı perde gevşek klavyeyi uzatıp eğebilir. Hafif bol kalan perdeyi japon yapıştırıcısı tutar. Altındaki sayıyı al.
 6. **Kavela** ("KAVELA", 5 delik): elle ya da hafif tokmakla girip sıkı duran delik.
 7. **Çubuk** ("ÇUBUK", 5 kanal): çubuğun hafif zorla girdiği kanal. Bol olursa epoksi doldurur, sıkıyı seç.
 8. **Pleksi kartı:**
@@ -109,13 +109,13 @@ Lazerdeki işaretlerin anlamı:
 9. Seçtiğin sayıları `olcumler.toml`'a yaz (`lazer_kontrplak` ve `lazer_pleksi`), `olculdu = true` yap, dosyaları yeniden üret. Kontroller "0 sorun" demeli.
 
 **Bitti, eğer** rapordaki "Tahmini değerler" listesi boş.
-**Fazla gittin, eğer** iki yuva arasında kaldın: sıkı olanı seç (perde ve kavela için), çubuk için bol olanı.
+**Fazla gittin, eğer** iki yuva arasında kaldın: perde için tokmaksız giren en sıkıyı, kavela için sıkı olanı, çubuk için bol olanı seç.
 **Süre** kesim + ölçüm ~1,5 saat.
 
 ### Kart 24-3 · Bütün kesimler
 **Yap**
 
-1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2.
+1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2. 🆕 **Burgular gelip ölçülene kadar kesme:** kafadaki burgu delikleri ve kafa kenarı burguların gövdesine göre kontrol ediliyor. Önce levha 2 ve denemeler.
 2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA), 🆕 ses düğmesi başlığı düğme-1/2/3 (2 takım, SONRA), 🆕 perde-pres-takozu (3 parça). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
 3. `20-pleksi`: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak. 🆕 Pleksi annende yok, satın alınıyor. Bu parçalar ancak Cumartesi 31'deki montajda lazım: pleksi gelince hafta içi bir akşam (ya da Cuma) kes. Mastarlar artık kontrplakta.
 4. `30-maske`: krep bandı pişirme kâğıdına **5 mm üst üste bindirerek şerit şerit** yapıştır (bant 50 mm, maskeler daha geniş), sonra kes. 🆕 Levha 30 × 27 cm. Maske-A, maske-B, maske-deneme, harf-deneme (ve isim yazdıysan isim-şablonu), 🆕 perde-arası-maskeler (21 şerit, Salı perde düzlemede lazım; pişirme kâğıdının üstünde dursunlar).
@@ -152,7 +152,7 @@ Lazerdeki işaretlerin anlamı:
 **Alet** tutkal, kavela + kavela-şablonu, işkence.
 **Yap**
 
-1. **Deneme sap:** deneme-sap-A + deneme-sap-B (taramalı yüz dışarıda, alta) + deneme-sap-klavye. Noktaya bir 12 mm kavela tak (kart 25-3), tutkalla, işkencele. İstersen çubuk artığından 2 × 78 mm parçayı A'nın kanallarına epoksiyle koy.
+1. **Deneme sap:** deneme-sap-A + deneme-sap-B (taramalı yüz dışarıda, alta) + deneme-sap-klavye. 🆕 İki noktaya (3. ve 5. perde) 12 mm kavela tak (kart 25-3), tutkalla, işkencele. İstersen çubuk artığından 2 × 78 mm parçayı A'nın kanallarına epoksiyle koy.
 2. **Mini gövde:** 5 kat, 2 pim (29 mm kavela).
    - Mini-gövde-1'in kazıma yüzü **aşağıda**.
    - Mini-gövde-5'in (elipsli) kazıma yüzü **yukarıda**.
@@ -241,14 +241,14 @@ Lazerdeki işaretlerin anlamı:
 1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 38,0 mm'den 20. perde 49,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 3 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
 2. 🆕 **Düzlet:** perde telini taç yukarı düz tahtaya koy, pres takozunu üstüne yatır, işkenceyle 10 saniye sık. Kaldır, alüminyum cetvelin üstüne koyup yandan ışığa tut. Altında ışık yoksa düz; varsa bir kez daha sık.
 3. Teli yuvanın üstüne koy, iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
-4. 🆕 **Tek seferde bastır:** klavye düz tahtanın üstünde, boyalı yüz yukarıda. Perdeyi yuvaya elle yerleştir. Üstüne bir şerit pişirme kâğıdı, onun üstüne pres takozunu koy: takoz perdenin **tamamını** örtsün, ortası perdenin ortasında olsun. İşkenceyle sık; perde boydan boya aynı anda oturur. Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
+4. 🆕 **Tek seferde bastır:** klavye düz tahtanın üstünde, boyalı yüz yukarıda. Önce nokta deliklerine 6 mm kavela parçalarını, tarak yuvasına tarağı (ya da deneme eşiğini) **tutkalsız** tak: perdelerin yanındaki ince duvarları arkadan desteklerler. Perdeyi yuvaya elle yerleştir. Üstüne bir şerit pişirme kâğıdı, onun üstüne pres takozunu koy: takoz perdenin **tamamını** örtsün, ortası perdenin ortasında olsun. İşkenceyle sık; perde boydan boya aynı anda oturur. Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
 5. 🆕 **Kilitle:** işkence sıkılıyken perdenin iki yanına, **boydan boya**, ince japon yapıştırıcısı yürüt (sadece uçlara değil). Yapıştırıcı tacın altına kendisi çekilir. 1 dakika bekle, işkenceyi aç, taşanı hemen sil. Pişirme kâğıdı takozun yapışmasını önler.
 6. 21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak: tacın altında hiçbir yerde ışık yok.
 7. 🆕 **Ölç:** klavye hâlâ gevşekken, sıfır perde senden uzakta dursun. Her perdede 3 noktada kumpasın dış çeneleriyle **perdenin tepesinden klavyenin altına** toplam kalınlığı ölç ve tabloya yaz: sol uç ve sağ uç (perde ucundan ~3 mm içeride) ve orta. Bu ölçü hem perdenin oturmasını hem klavyenin o noktadaki kalınlığını yakalar.
    - Bir ölçü, iki komşu perdedeki aynı noktanın ortalamasından **0,05 mm'den fazla** büyükse: o perdeyi pres takozuyla tekrar sık, yeniden ölç.
    - Hâlâ düşmüyorsa (klavye orada kalın olabilir) sayıyı daire içine al. Kart 27-P'deki düzleme onu alacak.
    - Fark **0,15 mm'den fazlaysa** dur, tabloyu bana at.
-8. Perde uçlarını eğeyle 45° pahla ve yuvarla. Elini kenar boyunca kaydırdığında takılmasın.
+8. 🆕 Perde uçlarının sadece **üst köşesini** ince eğeyle hafifçe yuvarla (~0,3–0,5 mm). **45° pah verme:** kalın E teli 12–20. perdelerde perdenin ucundan kayar. Elini kenar boyunca kaydırdığında takılmasın.
 
 | Perde | Sol uç | Orta | Sağ uç |
 |---|---|---|---|
@@ -315,7 +315,7 @@ Lazerdeki işaretlerin anlamı:
    - Klavyenin sıfır perdesi kafaya doğru olsun.
    - Takoz1'i perdeler yuvalarına girecek şekilde klavyenin üstüne koy, üstüne takoz2.
    - Sapın altı düz tahtada.
-2. Sök. A'ya ince tutkal sür (klavyenin altına gelen yere). Kavelaların ucuna ve 12. perdenin iki deliğine de tutkal.
+2. Sök. 🆕 Tarak yuvasına pişirme kâğıdına sarılı tarağı ya da deneme eşiğini koy: tutkal yuvaya dolup donarsa tarak sonra oturmaz. A'ya ince tutkal sür (klavyenin altına gelen yere). Kavelaların ucuna ve 12. perdenin iki deliğine de tutkal.
 3. Klavyeyi kavelalarla yerine indir. 2 kısa kavelayı 12. perdenin deliklerine it.
 4. Takoz1 + takoz2'yi koy. İşkenceleri 6 cm arayla sırayla sık; gövdeye giren kısmı da sık. Sapın altı düz tahtaya bassın.
 5. Yanlardan taşan tutkalı nemli bezle sil.
@@ -579,7 +579,7 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
    - Set: eşik−1.0 = 2,50 mm, −0.5 = 2,75, 0.0 = 3,00, +0.5 = 3,25, +1.0 = 3,50.
    - Bir perdede cızırtı varsa bir üst eşik. Basmak zor ve cızırtı yoksa bir alt eşik.
 10. Her şey tamamsa:
-    - İşkence takılıyken köprünün 4 deliğinden 2,5 mm öncü delik aç. Matkap ucuna 10 mm'de bant bayrağı koy.
+    - İşkence takılıyken köprünün 4 deliğinden 2,5 mm öncü delik aç. 🆕 Matkap ucuna **~16 mm**'de bant bayrağı koy: köprü ~9 mm, tahtaya ~7 mm girmeli (vida 16 mm).
     - Vidaları tak, **elle sıkı, fazla değil**. Pleksi çatlar.
 
 **Bitti, eğer** dört telin 12. perdesi ±10 sent içinde, cızırtı yok, köprü vidalı ve sapın orta çizgisinde.
@@ -637,7 +637,7 @@ Her şey arka kapaktan giriyor; boyalı yüzeyde yeni dikiş yok.
 **Alet** jak-kılavuzu (1, 2, 3a, 3b, 4), işkence, 5 mm ve 12 mm matkap ucu, bant, yumuşak örtü.
 **Yap**
 
-1. Basın **yüzü aşağı** gelecek şekilde yumuşak örtülü masaya yatır.
+1. 🆕 Arka kapağı sök. Basın **sırtı aşağı** (arka yüzü masada) gelecek şekilde yumuşak örtülü düz masaya yatır. Ön yüzde köprü, klavye ve burgular olduğu için yüzüstü yatırma; gövde masaya düz oturmaz, kılavuz yanlış yüksekliği gösterir.
 2. Kılavuz parçalarını kuyruğun etrafına sırayla üst üste diz: masada 1, üstüne 2, sonra yan yana 3a ve 3b (aralarındaki 5,2 mm yarık kuyruğun ortasına bakar), en üstte 4. Kılavuzun kavisli kenarı kuyruğa sarılmalı. İşkenceyle tut.
 3. Askı pimini sök. Kuyruğa bant yapıştır (boya kırılmasın).
 4. 5 mm öncü matkabı yarıktan sür, içerideki boşluğa çıkana kadar del.

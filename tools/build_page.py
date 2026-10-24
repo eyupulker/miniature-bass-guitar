@@ -92,6 +92,7 @@ def current_design():
         "comb_x": round(cf.COMB_X, 1), "fb_tail": round(cf.FB_TAIL, 1),
         "bridge": rings(cf.bridge_outline()), "saddle_x": round(cf.XS, 1), "saddle_half": cf.SADDLE_HALF,
         "screws": [list(p) for p in cf.BRIDGE_SCREWS],
+        "br_y": list(cf.BR_Y), "nut_y": list(cf.NUT_Y),
         "knob": list(cf.KNOB),
         "stop": rings(cf.BODY.buffer(-cf.STOP_BODY)),
         **parts_3d(),

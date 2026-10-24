@@ -46,9 +46,9 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | 1 | 1 | arka katman, kazıma yüzü ARKAYA bakar | kazıma yüzü yukarı = gitarın ARKASI |
 | 2 | 1 | gövde katmanı 2, yazılı yüz öne (sapa) bakar | kazıma yüzü yukarı = ön |
 | köprü-şablonu | 1 | köprüyü ortalar; çentik klavyenin ucuna oturur | kazıma yüzü yukarı = ön |
-| jak-kılavuzu-1 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
-| jak-kılavuzu-2 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
-| jak-kılavuzu-4 | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-1 | 1 | SONRA: bas sırtüstü, arka kapak sökülü; 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-2 | 1 | SONRA: bas sırtüstü, arka kapak sökülü; 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-4 | 1 | SONRA: bas sırtüstü, arka kapak sökülü; 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
 | düğme-deliği-kılavuzu | 1 | SONRA: elektronikle. Pencere köprü tarafı manyetik kapağına oturur | kazıma yüzü yukarı = ön |
 | R6 | 1 | 6 mm yuvarlatma mastarı | kazıma yüzü yukarı = ön |
 | R3 | 1 | 3 mm yuvarlatma mastarı | kazıma yüzü yukarı = ön |
@@ -57,8 +57,8 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | N3 | 1 | sap mastarı, 3. perdede | kazıma yüzü yukarı = ön |
 | N7 | 1 | sap mastarı, 7. perdede | kazıma yüzü yukarı = ön |
 | N12 | 1 | sap mastarı, 12. perdede | kazıma yüzü yukarı = ön |
-| jak-kılavuzu-3a | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
-| jak-kılavuzu-3b | 1 | SONRA: 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-3a | 1 | SONRA: bas sırtüstü, arka kapak sökülü; 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
+| jak-kılavuzu-3b | 1 | SONRA: bas sırtüstü, arka kapak sökülü; 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür | — |
 | kavela-şablonu-alt | 1 | kavela kesme şablonu, dolu taban | kazıma yüzü yukarı = ön |
 | kavela-şablonu-orta | 1 | soldaki 2 delik (alt → orta → üst) | — |
 | kavela-şablonu-üst | 1 | 4 delik: soldakiler 2 kat (12 mm), sağdakiler 1 kat (6 mm) derin | — |
@@ -83,8 +83,8 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | mini-gövde-3 | 1 | boya ve yuvarlatma denemesi, 5 kat | — |
 | mini-gövde-4 | 1 | boya ve yuvarlatma denemesi, 5 kat | — |
 | mini-gövde-5 | 1 | boya ve yuvarlatma denemesi, 5 kat | kazıma yüzü yukarı = ön |
-| deneme-sap-klavye | 1 | 10 cm sap örneği, klavye | — |
 | deneme-sap-A | 1 | 10 cm sap örneği, A katmanı | — |
+| deneme-sap-klavye | 1 | 10 cm sap örneği, klavye | — |
 | deneme-sap-B | 1 | 10 cm sap örneği, B katmanı (yüzü arkaya) | kazıma yüzü yukarı = gitarın ARKASI |
 
 ### `20-pleksi` · Pleksi 3 mm siyah döküm (50 × 35 cm)
@@ -109,11 +109,11 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | manyetik-kapağı-2 | 1 | süs kapağı, kazınmış manyetik başları | — |
 | eşik+1.0 | 1 | alt eşik, 12. perdede ~3.50 mm aksiyon | — |
 | eşik+0.5 | 1 | alt eşik, 12. perdede ~3.25 mm aksiyon | — |
+| tarak | 1 | sıfır perdenin arkasındaki tarak | — |
+| tarak-yedek | 1 | yedek tarak, ters sıralı (asıl tarak ters çevrilince de aynı işi görür) | — |
 | eşik+0.0 | 1 | alt eşik, 12. perdede ~3.00 mm aksiyon | — |
 | eşik-0.5 | 1 | alt eşik, 12. perdede ~2.75 mm aksiyon | — |
 | eşik-1.0 | 1 | alt eşik, 12. perdede ~2.50 mm aksiyon | — |
-| tarak | 1 | sıfır perdenin arkasındaki tarak | — |
-| tarak-yedek | 1 | yedek tarak, ters sıralı (asıl tarak ters çevrilince de aynı işi görür) | — |
 
 ### `00-deneme-pleksi` · DENEME: pleksinin sağ alt köşesi (önce bu)
 
@@ -177,8 +177,15 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 ## Kontroller
 
+- ✅ Ø24'e kadar pot arka açıklıktan dik girer (açıklık düğme cebinin üstünde)
+- ✅ jakın iç somunu (Ø18) arka kapak vida desteklerine çarpmaz: en yakın vida 15.4 mm
+- ✅ tel ucu (6 mm) köprüdeki düğüm cebine sığar (cep 6 mm: taban + düğüm katı); sığmazsa üst kat düğümün üstünde kasılır ve çatlar
+- ✅ tarak duvarı en kalın telin ortasının 2.3 mm üstüne çıkıyor (en az 1,5)
+- ✅ E teli 20. perdede perde ucundan 2.6 mm içeride (uç 0,5 mm yuvarlatılınca; en az 1,5)
+- ✅ takoz1'de 1,2 mm'den ince şerit yok (0.0 mm²)
+- ✅ deneme sapında 2 nokta pimi, kenarda yarım delik yok
 - ✅ A ve B katmanlarının çizimi geçerli
-- ✅ elektronik boşluğu ile gövde kenarı arası en az 12.1 mm
+- ✅ elektronik boşluğu ile gövde kenarı arası en az 11.9 mm
 - ✅ pim 1 (önden x=35, y=26) boşluklara en az 3 mm uzak
 - ✅ pim 2 (önden x=85, y=20) boşluklara en az 3 mm uzak
 - ✅ pim 3 (önden x=140, y=-20) boşluklara en az 3 mm uzak
