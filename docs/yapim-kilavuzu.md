@@ -183,7 +183,7 @@ Lazerdeki işaretlerin anlamı:
    - B: taramalı yüz aşağı
    - A: kazıma yüzü yukarı, çubuklar içinde
 2. Pimleri 1. katın altından hizala. Üstte 1 mm içeride kalırlar, köprü ve kapak örter.
-3. Sap kısmı sadece A+B; gövdeden 18 mm yukarıda havada kalır. **Sapın altına 18 mm düz tahtayı koy.** Kontrplak 6 mm'den inceyse tahtanın üstüne karton ya da bant koyup aradaki farkı doldur.
+3. Sap kısmı sadece A+B; gövdenin alt üç katı (1, 2, 3) kadar yukarıda havada kalır. **Sapın altına düz tahtayı koy.** 🆕 Tahta 1+2+3 katlarıyla **aynı yükseklikte** olmalı: tahtayı ve üç katı üst üste kumpasla ölç. Bizim kontrplak ~5,85 mm, üç kat ~17,5 mm; 18 mm'lik tahta ~0,5 mm **yüksek** kalır. Fark kadar kartonu (iki üç kat kâğıt) **gövdenin altına** koy, tahtanın üstüne değil. Tahta daha inceyse tersi: kartonu tahtanın üstüne koy.
 4. Tutkalı ince ve her yere sür. Boşluk ve cep kenarlarına 5 mm kala dur, taşan tutkal içeri akmasın.
 5. Katmanları pimlere sırayla indir. Gövdeye üstte ve altta kalın tahta koy, 4 işkenceyle sık. Sapı 2 işkenceyle düz tahtaya bastır (araya ince tahta koy, iz kalmasın).
 6. Sıkılıyken alüminyum cetveli sapın üstüne (A'nın yüzüne) boylu boyunca koy, ışığa tut.

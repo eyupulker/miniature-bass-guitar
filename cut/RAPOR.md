@@ -6,7 +6,7 @@
 
 Bu bölümler henüz ölçülmedi (`olcumler.toml` içinde `olculdu = false`). Dosyalar bu tahminlerle üretildi; **ölçmeden son kesimi yapma.** Deneme dosyaları (`00-…`) tahminle de kesilebilir.
 
-- `levha`, `kontrplak`, `pleksi`, `lazer_kontrplak`, `lazer_pleksi`, `teller`, `perde_teli`, `cubuk`, `kavela`, `burgu`
+- `levha`, `pleksi`, `lazer_kontrplak`, `lazer_pleksi`, `teller`, `perde_teli`, `cubuk`, `kavela`, `burgu`
 
 ## Lazer ayarı
 
@@ -136,14 +136,14 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 ## Sayılar
 
-- Kontrplak 6.00 mm → gövde 30.0 mm, sap derinliği 18.0 mm (klavye dahil, perdesiz), kafa 12.0 mm.
+- Kontrplak 5.82 mm → gövde 29.1 mm, sap derinliği 17.5 mm (klavye dahil, perdesiz), kafa 11.6 mm.
 - Sap çubukları: **2 × 345 mm** kes (kanal 346 mm), çap 5.0 mm, merkezleri sap ekseninden ±11 mm.
-- Kavela: gövde pimi 3 × 29 mm (kumpasla işaretle); klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.
+- Kavela: gövde pimi 3 × 28 mm (kumpasla işaretle); klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.
 - Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).
 - Köprü ayar aralığı: kuyruğa doğru 10 mm, sapa doğru 1.3 mm (şablondaki çentikler).
 - Burgu deliği: 3.0 mm (öncü delik, burgu ölçülünce büyür).
-- Eşik yüksekliği (aksiyon 3.00 mm için): 10.90 mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.
-- Tel altı yüksekliği eşikte 43.3 mm (gövde üstünden 13.3 mm).
+- Eşik yüksekliği (aksiyon 3.00 mm için): 10.72 mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.
+- Tel altı yüksekliği eşikte 42.2 mm (gövde üstünden 13.1 mm).
 - Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).
 - Klavye 363 mm, sıfır perde ile tarak yuvası arası 3.5 mm.
 
@@ -188,13 +188,13 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 - ✅ arka kapak vidaları 2. katta dolu tahtaya giriyor
 - ✅ arka kapak yuvarlatma bölgesinin içinde, düz yüzde oturuyor
 - ✅ 9V pil arka açıklıktan giriyor ve B cebine oturuyor
-- ✅ pil derinliği 24.0 mm (pil 17,5 mm)
-- ✅ düğme altında B cebi var: üst kalınlık sadece A, 6.0 mm
+- ✅ pil derinliği 23.3 mm (pil 17,5 mm)
+- ✅ düğme altında B cebi var: üst kalınlık sadece A, 5.8 mm
 - ✅ manyetik kapağı 1 vidası pime 8.2 mm uzak
 - ✅ manyetik kapağı 1 vidası pime 48.2 mm uzak
 - ✅ manyetik kapağı 2 vidası pime 47.8 mm uzak
 - ✅ manyetik kapağı 2 vidası pime 7.8 mm uzak
-- ✅ çubuk 5 mm, kontrplak 6 mm: çubuk A'dan en az 0,1 mm ince olmalı (değilse 5 mm çubuk al ya da B'ye sığ kanal kazınır)
+- ✅ çubuk 5 mm, kontrplak 5.82 mm: çubuk A'dan en az 0,1 mm ince olmalı (değilse 5 mm çubuk al ya da B'ye sığ kanal kazınır)
 - ✅ çubuklar biten sap profilinin içinde, kenara en az 5.6 mm
 - ✅ çubuk kanalları klavyenin altında başlıyor, gövde üstünde görünmüyor
 - ✅ klavye A katmanının dışına taşmıyor (kafa boğazı dahil)
@@ -204,5 +204,5 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 - ✅ A teli E burgusunun sargısını 2.9 mm ile geçiyor
 - ✅ D teli G burgusunun sargısını 3.1 mm ile geçiyor
 - ✅ klavyede en ince tahta 2.4 mm (nokta ile perde yuvası); nokta ile perde yuvası 2.4, sıfır perde ile tarak yuvası 3.1, tarak yuvasının yanları 3.3, yuva uçlarındaki kenar şeridi 2.9
-- ✅ köprüde telin arkaya kırılma açısı ~17° (piezo için ≥15°)
-- ✅ en kısa eşik yuvadan 3.9 mm çıkıyor
+- ✅ köprüde telin arkaya kırılma açısı ~16° (piezo için ≥15°)
+- ✅ en kısa eşik yuvadan 3.7 mm çıkıyor
