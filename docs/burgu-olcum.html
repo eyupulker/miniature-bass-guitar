@@ -177,12 +177,11 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
         </div>
       </li>
       <li class="m" data-i="3">
-        <button type="button" class="m-head"><span class="m-n">4</span><span class="m-t">Kulak, sol ve sağ</span><span class="m-tag key">Levha 1'den önce</span></button>
+        <button type="button" class="m-head"><span class="m-n">4</span><span class="m-t">Kulak ve iki tür</span><span class="m-tag key">Levha 1'den önce</span></button>
         <div class="m-body">
-          <p class="how">Kulak, ön yüzdeki ince vida plakası. Burguyu arkadan tut (gri disk sana dönük), anahtar sağa baksın: kulak aşağıda mı, yukarıda mı? "Sol" ve "sağ" paketlerinden birer tanesine bak. Modelde <b>Ayna model</b> düğmesi iki hâli gösterir. Bir de kulağın kutunun yuvarlak ucundan ne kadar taştığını ölç; kulak kafanın arkasında, kenara yakın oturuyor.</p>
+          <p class="how">Kulak, ön yüzdeki ince vida plakası. Paketlerde sol ve sağ yazmasa da olur, burgular kulağın yerinden ayrılıyor. Dördünü de arkadan tut (gri disk sana dönük), anahtar sağa baksın: kulak aşağıda mı, yukarıda mı? İkisi bir türden, ikisi onun aynası olmalı. Modelde <b>Ayna model</b> düğmesi iki hâli gösterir. Bir de kulağın kutunun yuvarlak ucundan ne kadar taştığını ölç; kulak kafanın arkasında, kenara yakın oturuyor.</p>
           <div class="fields">
-            <label>Sol <select data-k="sol"><option value="">seç</option><option value="aşağıda">kulak aşağıda</option><option value="yukarıda">kulak yukarıda</option></select></label>
-            <label>Sağ <select data-k="sag"><option value="">seç</option><option value="aşağıda">kulak aşağıda</option><option value="yukarıda">kulak yukarıda</option></select></label>
+            <label>Dördüne baktım <select data-k="pair"><option value="">seç</option><option value="2+2">2 kulak aşağıda, 2 kulak yukarıda</option><option value="3+1">3'e 1</option><option value="4">dördü aynı</option></select></label>
             <label>Taşma <input data-k="ear" inputmode="decimal" autocomplete="off"> mm</label>
           </div>
           <p class="res" data-res="side"></p>
@@ -353,10 +352,10 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     } else setRes('box', '');
 
     var st = [], cls = '';
-    if (vals.sol && vals.sag) {
-      if (vals.sol !== vals.sag) { st.push('Sol ve sağ birbirinin aynası, beklendiği gibi. Hangisinin kafanın hangi yanına takılacağını bununla yazacağım.'); cls = 'ok'; }
-      else { st.push('İkisi aynı çıktı: dört burgu aynı yönde olabilir. Bir kez daha bak; öyleyse dükkâna sor.'); cls = 'bad'; }
-    }
+    if (vals.pair === '2+2') {
+      st.push('Doğru. Kulağı aşağıda olan ikisi E ve A teline, yukarıda olan ikisi D ve G teline: böylece solak kafada anahtarlar dışa, anahtarın mili sıfır perde tarafına bakar. Karışmasın diye şimdi bantla işaretle: "E A" ve "D G".');
+      cls = 'ok';
+    } else if (vals.pair) { st.push('İki tür ikişer olmalı: bir kez daha bak, öyleyse dükkâna sor (gitarparca, 0532 697 35 97).'); cls = 'bad'; }
     if (has('ear')) st.push('Kulak yuvarlak ucun ' + fmt(num(vals.ear), 1) + ' mm dışına taşıyor; kafa kenarına göre kontrol ederim.');
     setRes('side', st.join(' '), cls);
 
@@ -404,7 +403,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       '1. Boyun çapı: ' + m('neck'),
       '2. Arka yüzden A (boyun ucu): ' + m('A') + '; B (ön yüz): ' + m('B') + '; C (mil ucu): ' + m('C') + L,
       '3. Kutu en (anahtar yönü): ' + m('W') + '; boy: ' + m('Lz') + '; diskin etrafındaki şerit alt uçta: ' + ({ 'evet': 'her yerde aynı', 'hayır': 'bir yerde kalınlaşıyor', 'köşeli': 'alt uç köşeli' }[vals.round] || '—'),
-      '4. Sol: kulak ' + (vals.sol || '—') + '; sağ: kulak ' + (vals.sag || '—') + ' (arkadan, anahtar sağda); kulak taşması: ' + m('ear', 1),
+      '4. Dört burgu (arkadan, anahtar sağda): ' + ({ '2+2': '2 kulak aşağıda, 2 kulak yukarıda', '3+1': '3\'e 1', '4': 'dördü aynı' }[vals.pair] || '—') + '; kulak taşması: ' + m('ear', 1),
       '5. Mil: ' + m('post') + '; yarık: ' + m('slot'),
       '6. Vida taşan: ' + m('screw', 1) + '; kalınlık: ' + m('screwd'),
       '7. Dördü birlikte: ' + m('weight', 0, 'g'),

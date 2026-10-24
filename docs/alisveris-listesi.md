@@ -83,7 +83,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 - [ ] **E teli (en kalını) milin deliğinden geçiyor mu?** Uç gerilip incelerek geçse de olur.
 - [ ] Milin deliği **enine** de olabilir, **tepeden dikey + yarıklı** (Fender tipi) da. 🆕 Kala'nın kendi U-Bass burgusu (özel Hipshot Ultralite) da tepeden delikli. Tel deliğe sığmazsa delik matkapla 4–4,5 mm'ye büyütülür.
 - [ ] **Mil çapı ≥ 9–10 mm** mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
-- [ ] **2 sol + 2 sağ** mı (ya da yönü çevrilebilen tipte mi)?
+- [ ] **İki tür, ikişer** mi? 🆕 Paketlerde sol ve sağ yazmıyor. Arkadan bak (gri disk sana dönük, anahtar sağda): ikisinin kulağı aşağıda, ikisininki yukarıda olmalı. Aşağıda olanlar E ve A'ya, yukarıda olanlar D ve G'ye; bantla işaretle.
 - [ ] Burgu gövdesi sap boyunca **≤ 40 mm** mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)
 - [ ] Kafa kalınlığı uyuyor mu? 🆕 Bizim kafa 2 × 5,82 = **11,6 mm**. Üretici çiziminden ve bir satıcı çiziminden boyun 12 mm sanılıyordu; 24 Ekim fotoğraflarında boyun kısa (~7 mm), kutu kalın (~14 mm). Boyun kafadan kısaysa pul gerekmez, ama ön burcun dişli kısmı kafanın içinden inip boyna yetişmeli; kafanın önünde sargıya ne kadar mil kaldığı da önemli. Hepsi [burgu-olcum.html](burgu-olcum.html) 2. maddede.
 - [x] 🆕 **Ağırlığı:** ✅ tartıldı (24 Ekim): dördü **250 g**, tanesi ~62,5 g (üretici 55 diyordu). 80 g altında, denge rahat.
