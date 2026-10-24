@@ -223,7 +223,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
           <p class="how">Burç kafanın önünden deliğe girip boyna vidalanıyor, burguyu kafaya o sıkıyor. Kafa yokken sonuna kadar vidalayınca pul ile kutu arasında boşluk kalması normal: <b>o boşluğa kafa girecek.</b> Pulu altına takıp burcu elle, zorlamadan sonuna kadar vida. <b>Boşluk:</b> kutunun ön yüzü ile pulun alt yüzü arası; kumpasın küçük (iç) çenelerini boynun yanından boşluğa sok ve aç. Bir de pulun dış çapı, altıgenin anahtar ölçüsü (karşılıklı iki düz yüz arası) ve burcun toplam boyu (altıgen dahil).</p>
           <div class="fields">
             <label>Boşluk <input data-k="gap" inputmode="decimal" autocomplete="off"> mm</label>
-            <label>Poşette var mı? <select data-k="bushing"><option value="">seç</option><option value="evet">evet</option><option value="hayır">hayır</option></select></label>
+            <label>Altıgen burç geldi mi? <select data-k="bushing"><option value="">seç</option><option value="evet">evet</option><option value="hayır">hayır</option></select></label>
             <label>Pul <input data-k="washer" inputmode="decimal" autocomplete="off"> mm</label>
             <label>Altıgen <input data-k="hex" inputmode="decimal" autocomplete="off"> mm</label>
             <label>Burç boyu <input data-k="bush" inputmode="decimal" autocomplete="off"> mm</label>
@@ -407,7 +407,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       '5. Mil: ' + m('post') + '; yarık: ' + m('slot'),
       '6. Vida taşan: ' + m('screw', 1) + '; kalınlık: ' + m('screwd'),
       '7. Dördü birlikte: ' + m('weight', 0, 'g'),
-      '8. Boşluk (sonuna kadar vidalı, kutu ön yüzü ile pul altı): ' + m('gap') + '; burç poşette: ' + (vals.bushing || '—') + '; pul: ' + m('washer', 1) + '; altıgen: ' + m('hex', 1) + '; burç boyu: ' + m('bush', 1)
+      '8. Boşluk (sonuna kadar vidalı, kutu ön yüzü ile pul altı): ' + m('gap') + '; altıgen burç geldi: ' + (vals.bushing || '—') + '; pul: ' + m('washer', 1) + '; altıgen: ' + m('hex', 1) + '; burç boyu: ' + m('bush', 1)
     ];
     document.getElementById('sum').value = lines.join('\n');
   }
