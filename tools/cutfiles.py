@@ -513,7 +513,8 @@ def caul(layer):
     half = lambda x: hw(x) + 8
     region = strip(FB_END, FB_TAIL, half)
     if layer == 1:
-        holes = [box(FX[n] - 1.6, -(hw(FX[n]) - 1), FX[n] + 1.6, hw(FX[n]) - 1) for n in range(G["frets"] + 1)]
+        c = FRET_W / 2 + 0.35                   # the crown fits with 0.35 mm a side
+        holes = [box(FX[n] - c, -(hw(FX[n]) - 1), FX[n] + c, hw(FX[n]) - 1) for n in range(G["frets"] + 1)]
         holes += [circle(dot_x(n), 0, 3.3) for n in DOT_FRETS]
         holes += [circle(dot_x(12), y, 3.3) for y in (-9, 9)]
         region = region.difference(unary_union(holes))
