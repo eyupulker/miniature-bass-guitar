@@ -1499,7 +1499,8 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
   /* Look picker (for comparing designs); ?look=defter works too */
   var looks = ['', 'defter', 'tabla', 'odak'];
   var q = new URLSearchParams(location.search).get('look');
-  var look = looks.indexOf(q) > 0 ? q : (looks.indexOf(load('cam-look')) > 0 ? load('cam-look') : '');
+  var look = q === 'simdiki' ? '' : looks.indexOf(q) > 0 ? q : (looks.indexOf(load('cam-look')) > 0 ? load('cam-look') : '');
+  if (q) store('cam-look', look);
   var sel = document.getElementById('look-sel');
   function setLook(v){ if (v) root.setAttribute('data-look', v); else root.removeAttribute('data-look'); sel.value = v; }
   setLook(look);
