@@ -65,6 +65,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | zımpara-takozu-3 | 2 | ikişer kat yapıştır | — |
 | zımpara-takozu-4 | 2 | ikişer kat yapıştır | — |
 | perde-terazisi-60 | 1 | üç perdeye birden değen düz kenar | kazıma yüzü yukarı = ön |
+| perde-pres-takozu | 3 | 3 katı üst üste yapıştır; perdeyi boydan boya tek seferde bastırır | kazıma yüzü yukarı = ön |
 | düğme-1 | 2 | ses düğmesi alt katı; 3 mm öncü delik, pot miline göre büyütülür | — |
 | düğme-2 | 2 | ses düğmesi alt katı; 3 mm öncü delik, pot miline göre büyütülür | — |
 | düğme-3 | 2 | ses düğmesi üstü: işaret çizgisi, kenarı halkaya kadar yuvarla | kazıma yüzü yukarı = ön |
@@ -129,6 +130,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 | Parça | Adet | Ne için | Yüz |
 |---|---|---|---|
+| perde-arası-maskeler | 1 | 21 parça, sırayla dizili: en büyüğü sıfır perde ile 1. perde arası; perde düzlemede klavyeyi korur | — |
 | maske-A | 1 | resim alanı A maskesi; kazınmış çizgiye oturt | — |
 | maske-B | 1 | resim alanı B maskesi; kazınmış çizgiye oturt | — |
 | maske-deneme | 1 | mini gövdedeki elips | — |

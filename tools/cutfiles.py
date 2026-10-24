@@ -719,6 +719,16 @@ def rockers():
     return out
 
 
+def fret_press():
+    """Flat block that seats a whole fret at once: the frets come pre-radiused, the fretboard is flat."""
+    longest = max(2 * (hw(FX[n]) - SLOT_EDGE) for n in range(G["frets"] + 1))
+    w = math.ceil(longest + 10)
+    p = Part("perde-pres-takozu", "ply", box(0, 0, w, 20), handed=False, qty=3,
+             note="3 katı üst üste yapıştır; perdeyi boydan boya tek seferde bastırır")
+    p.label("PRES", w / 2, 10, 4)
+    return p
+
+
 # ---------------------------------------------------------------- masks (tape on baking paper)
 NAME_ZONE = HEAD_ONLY.buffer(-STOP_HEAD - 1.5)
 
@@ -753,6 +763,22 @@ def masks():
         frame = box(x0, y0, x1, y1).difference(box(x0 + 1, y0 + 1, x1 - 1, y1 - 1))
         out.append(Part("isim-şablonu", "tape", unary_union([letters, frame]), note="harfler + hizalama çerçevesi"))
     return out
+
+
+def fret_gap_masks(row_len=140, gap=3):
+    """Tape strips that cover the fretboard between the frets while they are levelled and polished.
+    One piece per gap, laid out in order (zero-fret gap first) so they come off the sheet sorted."""
+    clear = FRET_W / 2 + 0.3
+    spans = [(FX[n + 1] + clear, FX[n] - clear) for n in range(G["frets"])] + [(FB_END, FX[G["frets"]] - clear)]
+    pieces, x, y, row_h = [], 0.0, 0.0, 0.0
+    for x0, x1 in spans:
+        w, h = x1 - x0, 2 * (hw((x0 + x1) / 2) + 5)          # 5 mm folds down over each fretboard edge
+        if x > 0 and x + w > row_len:
+            x, y, row_h = 0.0, y + row_h + gap, 0.0
+        pieces.append(box(x, y, x + w, y + h))
+        x, row_h = x + w + gap, max(row_h, h)
+    return Part("perde-arası-maskeler", "tape", unary_union(pieces), handed=False,
+                note=f"{len(spans)} parça, sırayla dizili: en büyüğü sıfır perde ile 1. perde arası; perde düzlemede klavyeyi korur")
 
 
 # ---------------------------------------------------------------- calibration and practice
@@ -929,6 +955,7 @@ def build():
     test_area = (380, 10, PW - 10, 470)
     p2.reserved.append(test_area)
     gauges = [neck_gauge(n) for n in (3, 7, 12)] + [roundover_gauge(6), roundover_gauge(3)] + rockers()   # needed Sunday on
+    gauges.append(fret_press())                                                                          # glued Saturday, used Sunday
     gauges += knob_cap()                                                                                  # free knob, used after 1 Nov
     p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig() + gauges, (10, 480, PW - 10, PH - 10))
     sheets.append(p2)
@@ -954,8 +981,8 @@ def build():
     t2.pack([test_card_acrylic(), test_saddle_strip()], acr_test)
     sheets.append(t2)
 
-    tape = Sheet("30-maske", "Maske: kâğıt bant, pişirme kâğıdının üstünde", "tape", 300, 200)
-    tape.pack(masks() + mini_masks(), (10, 10, 290, 190))
+    tape = Sheet("30-maske", "Maske: kâğıt bant, pişirme kâğıdının üstünde", "tape", 300, 270)
+    tape.pack(masks() + mini_masks() + [fret_gap_masks()], (10, 10, 290, 260))
     sheets.append(tape)
     return sheets, dict(A=A, B=B, L1=L1, L2=L2, L3=L3, FB=FB)
 

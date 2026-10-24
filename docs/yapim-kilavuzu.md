@@ -22,9 +22,9 @@ Lazerdeki işaretlerin anlamı:
 | **Per 22 Eki** | ev | Notu oku, kararları onayla. DORE'yi ara (tel stoğu). Annenle atölye günlerini konuş: **Cumartesi uzun gün** lazım. |
 | **Cum 23** | dükkânlar, ev | Alışveriş. Evde ölç, `olcumler.toml`'a yaz (ya da bana yaz), dosyalar yeniden üretilir. |
 | **Cmt 24** | annende, uzun gün | Sabah deneme kesimleri ve ayar. Öğleden sonra bütün kesimler. Akşam çubuklar epoksiye. Deneme sap ve mini gövde yapıştırılır. |
-| **Paz 25** | | Sabah gövde katmanları yapıştırılır. Klavye boyanır. Perde telleri kesilir. Akşam perdeler klavyeye çakılır. Mini gövdede yuvarlatma denemesi. |
+| **Paz 25** | | Sabah gövde katmanları yapıştırılır. Klavye boyanır. Perde telleri kesilir. Akşam perdeler düzletilip klavyeye bastırılır, kumpasla ölçülür. Mini gövdede yuvarlatma denemesi. |
 | **Pzt 26** | akşam | Gövde işkenceden çıkar, düzlük kontrolü. Klavye yapıştırılır (kavela pimleri + takozlar). Mini gövdeye dolgu astarı. |
-| **Sal 27** | akşam | Bölge 2 (sap arkası) + bölge 3 (topuk). Mini gövdeye gümüş ve kırmızı denemesi. |
+| **Sal 27** | akşam | 🆕 Perde düzleme (kart 27-P, 1,5–2 saat), sonra bölge 2 (sap arkası) + bölge 3 (topuk). Mini gövdeye gümüş ve kırmızı denemesi. |
 | **Çar 28** | arife, öğleden sonra | Bölge 1 + 4, perde uçları, 180 → 240 zımpara. Resim alanları ve isim yeri mühürlenir, maskelenir. Dolgu astarı 1–2. **KARAR NOKTASI** (aşağıda). |
 | **Per 29** | | Doğum günü. Atölye yok. |
 | **Cum 30** | akşam, sıcak oda | Astar 320 zımpara. Gümüş, şeker kırmızısı katları, vernik. |
@@ -116,9 +116,9 @@ Lazerdeki işaretlerin anlamı:
 **Yap**
 
 1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2.
-2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA), 🆕 ses düğmesi başlığı düğme-1/2/3 (2 takım, SONRA). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
+2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA), 🆕 ses düğmesi başlığı düğme-1/2/3 (2 takım, SONRA), 🆕 perde-pres-takozu (3 parça). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
 3. `20-pleksi`: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak. 🆕 Pleksi annende yok, satın alınıyor. Bu parçalar ancak Cumartesi 31'deki montajda lazım: pleksi gelince hafta içi bir akşam (ya da Cuma) kes. Mastarlar artık kontrplakta.
-4. `30-maske`: krep bandı pişirme kâğıdına **5 mm üst üste bindirerek şerit şerit** yapıştır (bant 50 mm, maskeler daha geniş), sonra kes. Maske-A, maske-B, maske-deneme, harf-deneme (ve isim yazdıysan isim-şablonu).
+4. `30-maske`: krep bandı pişirme kâğıdına **5 mm üst üste bindirerek şerit şerit** yapıştır (bant 50 mm, maskeler daha geniş), sonra kes. 🆕 Levha 30 × 27 cm. Maske-A, maske-B, maske-deneme, harf-deneme (ve isim yazdıysan isim-şablonu), 🆕 perde-arası-maskeler (21 şerit, Salı perde düzlemede lazım; pişirme kâğıdının üstünde dursunlar).
 5. Her parçayı kesildiği gibi etiketle (kurşun kalemle, yapışacak yüze).
 
 **Bitti, eğer**
@@ -158,6 +158,7 @@ Lazerdeki işaretlerin anlamı:
    - Mini-gövde-5'in (elipsli) kazıma yüzü **yukarıda**.
 
    Tutkalla, işkencele.
+3. 🆕 **Perde pres takozu:** 3 parçayı tutkalla üst üste yapıştır, kenarlarını hizala, düz tahtanın üstünde işkenceye al. Yarın akşam perdelerde lazım (kart 25-4).
 
 **Süre / bekleme** 20 dk. Bir gece işkencede.
 
@@ -224,31 +225,63 @@ Lazerdeki işaretlerin anlamı:
 
 **Bitti, eğer** 12 mm'lik parça klavye + A deliğinde dibe oturunca üst yüzü klavyeyle aynı hizada.
 
-### Kart 25-4 · Perde tellerini kesme ve klavyeye çakma
+### Kart 25-4 · Perde tellerini kesme, düzletme ve klavyeye bastırma
 **Alet**
 
 - Perde teli, tepe keski, plastik tokmak.
 - İnce metal eğe, japon yapıştırıcısı (ince).
-- 1 işkence + küçük tahta takoz, düz tahta.
+- 🆕 perde-pres-takozu (Cumartesi akşamı yapıştırıldı), 1 işkence, düz tahta, bir şerit pişirme kâğıdı.
+- 🆕 Kumpas ve aşağıdaki ölçüm tablosu (çıktısını al ya da deftere çiz).
 - `cut/RAPOR.md` içindeki **perde boyları** tablosu.
+
+> 🆕 **Neden bu kadar dikkat:** perde yuvaları klavyeyi boydan boya kesiyor. Perdenin yüksekliğini yuvanın derinliği değil, tacın klavyenin yüzüne oturması belirliyor. Fender perdeleri **kavisli** gelir (9,5"), bizim klavye **düz**. Kavisli bir perde tam oturmazsa ortası 0,75–1,3 mm yukarıda kalır: tam tellerin geçtiği yer. 2, 4, 5 ve 7. adımlar bunu önlüyor.
 
 **Yap**
 
 1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 38,0 mm'den 20. perde 49,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 3 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
-2. Kavisli telse elle hafifçe düzelt.
+2. 🆕 **Düzlet:** perde telini taç yukarı düz tahtaya koy, pres takozunu üstüne yatır, işkenceyle 10 saniye sık. Kaldır, alüminyum cetvelin üstüne koyup yandan ışığa tut. Altında ışık yoksa düz; varsa bir kez daha sık.
 3. Teli yuvanın üstüne koy, iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
-4. Klavye düz tahtanın üstünde, boyalı yüz yukarıda. Perdeyi yuvaya elle yerleştir, **işkence + küçük takozla bastırarak** oturt (önce orta, sonra iki uç). Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
-5. Ucu kalkarsa uca bir damla ince japon yapıştırıcısı, 1 dk takozla bastır. Taşanı hemen sil.
-6. 21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak.
-7. Perde uçlarını eğeyle 45° pahla ve yuvarla. Elini kenar boyunca kaydırdığında takılmasın.
+4. 🆕 **Tek seferde bastır:** klavye düz tahtanın üstünde, boyalı yüz yukarıda. Perdeyi yuvaya elle yerleştir. Üstüne bir şerit pişirme kâğıdı, onun üstüne pres takozunu koy: takoz perdenin **tamamını** örtsün, ortası perdenin ortasında olsun. İşkenceyle sık; perde boydan boya aynı anda oturur. Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
+5. 🆕 **Kilitle:** işkence sıkılıyken perdenin iki yanına, **boydan boya**, ince japon yapıştırıcısı yürüt (sadece uçlara değil). Yapıştırıcı tacın altına kendisi çekilir. 1 dakika bekle, işkenceyi aç, taşanı hemen sil. Pişirme kâğıdı takozun yapışmasını önler.
+6. 21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak: tacın altında hiçbir yerde ışık yok.
+7. 🆕 **Ölç:** klavye hâlâ gevşekken, sıfır perde senden uzakta dursun. Her perdede 3 noktada kumpasın dış çeneleriyle **perdenin tepesinden klavyenin altına** toplam kalınlığı ölç ve tabloya yaz: sol uç ve sağ uç (perde ucundan ~3 mm içeride) ve orta. Bu ölçü hem perdenin oturmasını hem klavyenin o noktadaki kalınlığını yakalar.
+   - Bir ölçü, iki komşu perdedeki aynı noktanın ortalamasından **0,05 mm'den fazla** büyükse: o perdeyi pres takozuyla tekrar sık, yeniden ölç.
+   - Hâlâ düşmüyorsa (klavye orada kalın olabilir) sayıyı daire içine al. Kart 27-P'deki düzleme onu alacak.
+   - Fark **0,15 mm'den fazlaysa** dur, tabloyu bana at.
+8. Perde uçlarını eğeyle 45° pahla ve yuvarla. Elini kenar boyunca kaydırdığında takılmasın.
+
+| Perde | Sol uç | Orta | Sağ uç |
+|---|---|---|---|
+| 0 | | | |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+| 5 | | | |
+| 6 | | | |
+| 7 | | | |
+| 8 | | | |
+| 9 | | | |
+| 10 | | | |
+| 11 | | | |
+| 12 | | | |
+| 13 | | | |
+| 14 | | | |
+| 15 | | | |
+| 16 | | | |
+| 17 | | | |
+| 18 | | | |
+| 19 | | | |
+| 20 | | | |
 
 **Bitti, eğer**
 
 - Hiçbir perdenin altında ışık yok, uçlar kalkık değil, kenarda keskin uç yok.
+- Tablo dolu. Daire içinde sayı yok ya da hepsi komşularından en fazla 0,15 mm büyük.
 - perde-terazisi-60 ile (alçak perdelerde) ve perde-terazisi-30 ile (üst perdelerde) üç perdeye birden koyduğunda sallanmıyor.
 
-**Fazla gittin, eğer** bir perde sallanıyor (diğerlerinden yüksek): önce tokmakla tekrar oturt. Hâlâ yüksekse sadece o perdenin tepesini ince eğeyle hafifçe al, sonra 400 → 600 zımpara. **Bütün perdeleri düzleme işi yok;** sadece sallanan.
-**Süre** ~2 saat. Japon yapıştırıcısı 5 dk.
+**Fazla gittin, eğer** bir perde sallanıyor (diğerlerinden yüksek): pres takozuyla tekrar oturt. Hâlâ yüksekse 🆕 **eğeleme**, tabloda işaretle. Bütün perdeler kart 27-P'de birlikte düzlenecek; tek bir perdeyi şimdi eğelemek onu diğerlerinden alçak bırakabilir.
+**Süre** ~3 saat (düzletme ve ölçüm dahil). Japon yapıştırıcısı 5 dk.
 
 ### Kart 25-5 · Mini gövdede yuvarlatma denemesi
 **Alet** raspa, 120 zımpara + zımpara takozu, R6 mastarı.
@@ -307,6 +340,43 @@ Kart 28-3 ve 28-4'ün provası.
 ---
 
 ## Salı 27 Ekim
+
+### Kart 27-P · 🆕 Perde düzleme ve parlatma (bölge 2'den önce)
+**Alet**
+
+- Alüminyum su terazisi ya da düz cetvel (en az 40 cm), ince çift taraflı bant, terazi boyunca bir şerit 320 zımpara.
+- Siyah keçeli kalem (asetat kalemi).
+- perde-arası-maskeler (`30-maske`, 21 şerit).
+- 400, 600, 1000 zımpara, küçük bir zımpara takozu.
+- perde-terazisi-60 ve -30, kart 25-4'teki ölçüm tablosu, yumuşak fırça.
+- Kart 25-1'deki 18 mm düz tahta ve karton.
+
+> **Neden:** kart 25-4 perdeleri tek tek oturttu. Klavye yapıştırıldıktan sonra kalan küçük farkları (klavyenin kalınlığı, sapın düzlüğü) bu kart alır. Fabrikada her bas bu adımdan geçer. Sap arkası henüz oyulmadı, sap masada düz yatıyor; bu yüzden bölge 2'den önce.
+
+**Yap**
+
+1. Basın sırtını havlu serili düz masaya yatır. Sapın altına kart 25-1'deki 18 mm tahtayı, gövdenin altına aynı kartonu koy. Sap boydan boya dayansın, üstüne bastırınca esnemesin.
+2. Maskeleri yapıştır: en geniş şerit sıfır perde ile 1. perde arasına, sonra daralarak gövdeye doğru. En dar şerit 20. perdeden sonra, klavyenin ucuna. Her şerit kendi aralığına oturur, perdelere değmez. Uçlarını klavyenin kenarlarından aşağı katla, boyalı kenar korunsun.
+3. Bütün perdelerin tepesini keçeli kalemle boya, 1 dakika kurusun.
+4. 320 zımparayı çift taraflı bantla su terazisinin düz yüzüne boydan boya yapıştır.
+5. Teraziyi perdelerin üstüne sap boyunca koy, sıfır perdeden 20. perdeye hepsine değsin. **Bastırma**, sadece kendi ağırlığı. İki elle sap boyunca 4 kez ileri geri sür: önce ortadan, sonra biraz sol tarafa, sonra biraz sağ tarafa kaydırarak (tellerin geçtiği yerler).
+6. Kaldır ve bak: kalemin silindiği yerler yüksekti, kalemin durduğu yerler alçak. Tablodaki daire içindeki noktalar ilk silinenler olmalı.
+7. Her 4 sürüşte bir bak. Sürüş saymayı bırak, çizgiyi izle: her perdenin tepesinde **uçtan uca ince, parlak bir çizgi** belirince **dur.**
+8. **Yuvarlat:** perde tepelerini yeniden kalemle boya. 400 zımparayı küçük takoza sar, her perdenin üstünde **perde boyunca** (sap boyunca değil) sür, tacın iki yanına doğru hafifçe yuvarlayarak. Tepedeki parlak çizgi incelip kalem iki yanda kaybolunca dur. Sonra aynı şekilde 600, 1000.
+9. Metal tozunu fırçayla al, maskeleri sök. Perde terazileriyle kart 25-4'teki kontrolü tekrarla.
+
+**Bitti, eğer**
+
+- 21 perdenin hepsinde uçtan uca bir parlak çizgi oluştu, 8. adımda yuvarlandı.
+- Perdeler parlak, tepede düz bir şerit görünmüyor.
+- Teraziler hiçbir yerde sallanmıyor.
+
+**Fazla gittin, eğer**
+
+- **Diğer bütün perdelerde çizgi var ama biri hâlâ hiç parlamıyor:** o perde alçak. **Dur**, diğerlerini ona indirmeye çalışma. Tabloyu ve bir fotoğrafı bana at.
+- **Bir perdenin tepesindeki düz şerit 1 mm'den geniş:** o perde fazla düzlendi. 8. adımla yuvarlamaya çalış. Olmuyorsa taç eğesi gerekir, bana yaz. Sesi bozmaz.
+
+**Süre** 1,5–2 saat.
 
 ### Kart 27-0 · Önce deneme sapta pratik (20–30 dk)
 Kart 27-1'i deneme sapta birebir yap. N3 mastarı deneme sapın 3. perdesine denk geliyor. Mastar ışık göstermeden oturuncaya kadar çalış. Sonra gerçek sapa geç.
@@ -610,7 +680,7 @@ Yedek takım kutuda dursun.
 | Perde ucu kalkıyor | Ucun altına bir damla ince japon yapıştırıcısı, takozla 1 dk bastır. Tekrar kalkarsa perdeyi çıkar, ucu tekrar düzelt, yeniden çak. |
 | Perde yuvasında gevşek | Yuvaya bir damla japon yapıştırıcısı, perdeyi bastır. Çok gevşekse deneme kartında bir dar yuva seç, klavyeyi yeniden kes. |
 | Katmanlar pime oturmuyor ya da kaydı | Katman ters: çevir (pimler simetrik değil). Tutkal donduysa kaymayı bölge 1'de yuvarlatma sırasında al; 1 mm'ye kadar sorun değil. |
-| Yapıştırmadan sonra sapta yay var | Klavyeyi yapıştırırken sapı 18 mm düz tahtaya sıkıca bastırıp düzelt (kart 26-2). Klavye yapıştırıldıktan sonra fark edersen bana yaz; perde terazisiyle sadece yüksek perdeler alınır. |
+| Yapıştırmadan sonra sapta yay var | Klavyeyi yapıştırırken sapı 18 mm düz tahtaya sıkıca bastırıp düzelt (kart 26-2). Klavye yapıştırıldıktan sonra fark edersen bana yaz; 🆕 küçük bir yayı kart 27-P'deki perde düzleme alır. |
 | Boya aktı | Dokunma. Kuruyunca 600 zımpara, bir ince kat. |
 | Vernik sütleşti | Nem. Saç kurutma makinesiyle ılık hava. Açılmazsa kuruyunca 600 + sıcak odada bir kat. |
 | Maske kenarından boya sızdı | Mühür atlanmış ya da kenar bastırılmamış. Kuruyunca kenarı kazıma çizgisinden ince bıçakla hafifçe kazı. Resim alanı zaten onun çizeceği alan; küçük taşma çizimle örtülür. |
