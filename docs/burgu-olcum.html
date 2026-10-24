@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="tr" data-look="odak">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burgu ölçümü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --soft:#F4F4F4; --line:#E4E4E4; --ink:#1B1B1B; --muted:#5E5E5E;
+  --candy:#B3131D; --etch:#1F5BD0; --link:#1F5BD0; --ok:#2E7D4F; --wait:#9A6200;
+  --stage:#EEF0F2; --stage-2:#FFFFFF;
+  --f-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"Atkinson Hyperlegible Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141414; --surface:#141414; --soft:#1F1F1F; --line:#2C2C2C; --ink:#E8E8E8; --muted:#A3A3A3;
+    --candy:#FF6B72; --etch:#8AB0FF; --link:#8AB0FF; --ok:#5BC48A; --wait:#E3A94A;
+    --stage:#232527; --stage-2:#3A3D40; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141414; --surface:#141414; --soft:#1F1F1F; --line:#2C2C2C; --ink:#E8E8E8; --muted:#A3A3A3;
+  --candy:#FF6B72; --etch:#8AB0FF; --link:#8AB0FF; --ok:#5BC48A; --wait:#E3A94A;
+  --stage:#232527; --stage-2:#3A3D40; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--etch);outline-offset:2px;border-radius:2px}
+p{margin:0}
+
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:52px;max-width:1240px;margin:0 auto;padding:0 16px}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+.crumb{color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar button{font:600 .88rem var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:34px}
+.topbar button:hover{background:var(--soft)}
+
+.layout{max-width:1240px;margin:0 auto;padding:0 16px 48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.stage-col{position:sticky;top:68px;padding-top:16px}
+.stage{position:relative;height:calc(100vh - 150px);min-height:420px;border-radius:10px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 35%,var(--stage-2),var(--stage))}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 .82rem/1.25 var(--f-body);color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:2px 7px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.lbl.dim{color:var(--etch);border-color:var(--etch)}
+.lbl.verdict{color:var(--candy);border-color:var(--candy)}
+.hs{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;pointer-events:auto;cursor:pointer;
+  font:700 .85rem var(--f-body);color:var(--ink);background:var(--surface);border:2px solid var(--muted);display:grid;place-items:center;padding:0}
+.hs:hover{border-color:var(--ink)}
+.hs:not(.on){width:22px;height:22px;margin:-11px 0 0 -11px;font-size:.72rem;border-width:1.5px;opacity:.9}
+.hs.on{background:var(--candy);border-color:var(--candy);color:#fff;z-index:2}
+.vbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.vbar button{pointer-events:auto;font:600 .85rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:34px}
+.vbar button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cap{position:absolute;left:12px;top:10px;right:12px;font-size:.88rem;color:var(--muted);pointer-events:none}
+.hint{font-size:.85rem;color:var(--muted);margin-top:8px}
+.noweb{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+
+.list-col{padding-top:24px}
+h1{font-weight:800;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:62ch}
+.lead + .lead{margin-top:8px}
+h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
+.meas{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.m{border:1px solid var(--line);border-radius:8px;background:var(--surface);transition:border-color .15s}
+.m.on{border-color:var(--candy);box-shadow:inset 3px 0 0 var(--candy)}
+.m-head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:12px 14px 4px;cursor:pointer}
+.m-head:focus-visible{outline:2px solid var(--etch);outline-offset:-2px;border-radius:8px}
+.m-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;border:2px solid var(--muted)}
+.m.on .m-n{background:var(--candy);border-color:var(--candy);color:#fff}
+.m-t{font-weight:700}
+.m-tag{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.m-tag.key{color:var(--candy)}
+.m-body{padding:2px 14px 14px 54px}
+.how{font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink);font-weight:600}
+.fields{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.fields label{display:flex;align-items:center;gap:7px;font-size:.92rem}
+.fields input{width:84px;font:600 1rem var(--f-mono);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.fields select{font:600 .92rem var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.exp{font-size:.82rem;color:var(--muted)}
+.res{margin-top:8px;font-size:.93rem}
+.res:empty{display:none}
+.res.ok{color:var(--ok)} .res.warn{color:var(--wait)} .res.bad{color:var(--candy)}
+.sum{margin-top:10px}
+.sum textarea{width:100%;min-height:200px;font:400 .9rem/1.5 var(--f-mono);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+.sum-row{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.sum-row button{font:600 .92rem var(--f-body);color:#fff;background:var(--ink);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:38px}
+:root[data-theme="dark"] .sum-row button{color:#141414}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sum-row button{color:#141414} }
+.sum-row span{font-size:.88rem;color:var(--muted)}
+.foot{margin-top:28px;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+  .stage-col{top:52px;z-index:5;background:var(--bg);padding-top:8px;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+  .stage{height:46vh;min-height:280px}
+  .hint{display:none}
+  .list-col{padding-top:8px}
+  .m-body{padding-left:14px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Sayfa">
+  <div class="topbar-in">
+    <a class="brand" href="seker-elma-mini-bas.html">Şeker Elma</a>
+    <span class="crumb">Burgu ölçümü, DerJung DJ242B</span>
+    <button type="button" id="theme-btn">Tema</button>
+  </div>
+</nav>
+
+<main class="layout">
+  <div class="stage-col">
+    <div class="stage" id="stage">
+      <p class="cap" id="cap"></p>
+      <div class="ov" id="ov"></div>
+      <div class="vbar">
+        <button type="button" id="mirror-btn" aria-pressed="false">Ayna model</button>
+        <button type="button" id="head-btn" aria-pressed="false">Kafada, kesit</button>
+        <button type="button" id="reset-btn">Bakışı sıfırla</button>
+      </div>
+      <p class="noweb" id="noweb">3B görünüm açılamadı (WebGL ya da internet yok). Ölçü listesi yine çalışır.</p>
+    </div>
+    <p class="hint">Sürükleyerek döndür, tekerlekle yakınlaş, sağ tuşla kaydır. Modeldeki numaraya ya da listedeki maddeye tıkla.</p>
+  </div>
+
+  <div class="list-col">
+    <h1>Burguda ne ölçülecek</h1>
+    <p class="lead">Model üreticinin çiziminden çizildi. Ölçüleri yazdıkça model senin sayılarınla değişir. İlk dört madde levha 1'den önce lazım, gerisi montajdan önce. Hepsi bu tarayıcıda saklanır; en alttaki metni kopyalayıp bana yapıştır.</p>
+    <p class="lead">Önce bir burgunun öndeki altıgen burcunu çevirerek çıkar ve pulu al. Boyun ve kutu ancak öyle ölçülür.</p>
+
+    <ol class="meas" id="meas">
+      <li class="m" data-i="0">
+        <button type="button" class="m-head"><span class="m-n">1</span><span class="m-t">Boyun çapı</span><span class="m-tag key">Levha 1'den önce</span></button>
+        <div class="m-body">
+          <p class="how">Kafadaki deliğe giren silindir. Kumpasın <b>büyük (dış) çeneleriyle</b> kavra, iki ayrı yönden ölç, küçüğünü yaz.</p>
+          <div class="fields"><label>Çap <input data-k="neck" inputmode="decimal" autocomplete="off"> mm</label><span class="exp">Çizimde 14,0</span></div>
+          <p class="res" data-res="neck"></p>
+        </div>
+      </li>
+      <li class="m" data-i="1">
+        <button type="button" class="m-head"><span class="m-n">2</span><span class="m-t">Boyun boyu</span><span class="m-tag key">Levha 1'den önce</span></button>
+        <div class="m-body">
+          <p class="how">İki ölçü, ikisi de dış çenelerle. <b>A:</b> bütün burgu, yuvarlak kapaklı arka yüzden boynun ucuna. <b>B:</b> sadece kutunun kalınlığı; kutuyu boynun olmadığı düz ucundan kavra. Boyun = A − B. Bizim kafa 11,64 mm; boyun bundan uzunsa arkaya pul gerekir. Çizimde A 20 mm; boynun 12 mm olduğu yalnız bir satıcının çiziminde yazıyor, bu yüzden en önemli ölçü bu.</p>
+          <div class="fields">
+            <label>A <input data-k="A" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>B <input data-k="B" inputmode="decimal" autocomplete="off"> mm</label>
+          </div>
+          <p class="res" data-res="len"></p>
+        </div>
+      </li>
+      <li class="m" data-i="2">
+        <button type="button" class="m-head"><span class="m-n">3</span><span class="m-t">Kutunun ölçüsü</span><span class="m-tag key">Levha 1'den önce</span></button>
+        <div class="m-body">
+          <p class="how">Arkadan bak. <b>Kısa:</b> iki düz yan arası. <b>Uzun:</b> yuvarlak uçtan düz uca; kulağı ve anahtarı sayma, çeneleri kulağın üstünden kavrat. Kafada A ile D kutuları arasında çizime göre ~1 mm kalıyor; bu ölçülerle yeniden hesaplanır.</p>
+          <div class="fields">
+            <label>Kısa <input data-k="short" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Uzun <input data-k="long" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Yuvarlak uç kapakla aynı merkezde mi?
+              <select data-k="round"><option value="">seç</option><option value="evet">evet</option><option value="hayır">hayır</option></select></label>
+          </div>
+          <p class="res" data-res="box"></p>
+        </div>
+      </li>
+      <li class="m" data-i="3">
+        <button type="button" class="m-head"><span class="m-n">4</span><span class="m-t">Sol ve sağ</span><span class="m-tag key">Levha 1'den önce</span></button>
+        <div class="m-body">
+          <p class="how">Burguyu arkadan tut (yuvarlak kapak sana dönük), anahtar sağa baksın. Vida kulağı aşağıda mı, yukarıda mı? Anahtarın mili (sonsuz vida) her zaman kulağın karşı tarafında. "Sol" ve "sağ" paketlerinden birer tanesine bak. Modelde <b>Ayna model</b> düğmesi iki hâli gösterir.</p>
+          <div class="fields">
+            <label>Sol <select data-k="sol"><option value="">seç</option><option value="aşağıda">kulak aşağıda</option><option value="yukarıda">kulak yukarıda</option></select></label>
+            <label>Sağ <select data-k="sag"><option value="">seç</option><option value="aşağıda">kulak aşağıda</option><option value="yukarıda">kulak yukarıda</option></select></label>
+          </div>
+          <p class="res" data-res="side"></p>
+        </div>
+      </li>
+      <li class="m" data-i="4">
+        <button type="button" class="m-head"><span class="m-n">5</span><span class="m-t">Mil ve tel yarığı</span><span class="m-tag">Montajdan önce</span></button>
+        <div class="m-body">
+          <p class="how">Milin çapı dış çenelerle. Tepedeki yarığın genişliği: kumpasın <b>küçük (iç) çenelerini</b> yarığa sokup aç, ya da yarığa giren en kalın matkap ucunun sapını ölç. En kalın tel (E) 3,2 mm.</p>
+          <div class="fields">
+            <label>Mil <input data-k="post" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Yarık <input data-k="slot" inputmode="decimal" autocomplete="off"> mm</label>
+          </div>
+          <p class="res" data-res="post"></p>
+        </div>
+      </li>
+      <li class="m" data-i="5">
+        <button type="button" class="m-head"><span class="m-n">6</span><span class="m-t">Vida</span><span class="m-tag">Montajdan önce</span></button>
+        <div class="m-body">
+          <p class="how">Kutudan bir vida çıkar, kulağın deliğine arkadan geçir. Kulağın ön yüzünden taşan kısmı ölç: vidanın tahtaya girecek boyu bu. Bir de vidanın kalınlığını (dişler dahil) ölç.</p>
+          <div class="fields">
+            <label>Taşan <input data-k="screw" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Kalınlık <input data-k="screwd" inputmode="decimal" autocomplete="off"> mm</label>
+          </div>
+          <p class="res" data-res="screw"></p>
+        </div>
+      </li>
+      <li class="m" data-i="6">
+        <button type="button" class="m-head"><span class="m-n">7</span><span class="m-t">Ağırlık</span><span class="m-tag">Montajdan önce</span></button>
+        <div class="m-body">
+          <p class="how">Dördünü birlikte mutfak tartısına koy, toplamı yaz. Burgular sapın en ucunda; ağırsa sap aşağı düşer.</p>
+          <div class="fields"><label>Dördü <input data-k="weight" inputmode="decimal" autocomplete="off"> g</label><span class="exp">Üreticiye göre tanesi 55 g</span></div>
+          <p class="res" data-res="weight"></p>
+        </div>
+      </li>
+      <li class="m" data-i="7">
+        <button type="button" class="m-head"><span class="m-n">8</span><span class="m-t">Ön pul ve altıgen burç</span><span class="m-tag">Montajdan önce</span></button>
+        <div class="m-body">
+          <p class="how">Pulun dış çapı ve altıgenin anahtar ölçüsü (karşılıklı iki düz yüz arası). Pul kafanın ön yüzünde A burgusunda kenar yuvarlatmasına çok yakın duruyor.</p>
+          <div class="fields">
+            <label>Pul <input data-k="washer" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Altıgen <input data-k="hex" inputmode="decimal" autocomplete="off"> mm</label>
+          </div>
+          <p class="res" data-res="washer"></p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Bana gönderilecek metin</h2>
+    <div class="sum">
+      <textarea id="sum" readonly aria-label="Ölçülerin özeti"></textarea>
+      <div class="sum-row"><button type="button" id="copy-btn">Kopyala</button><span id="copy-msg" role="status"></span></div>
+    </div>
+    <p class="foot">Kaynak: DerJung'un 242 ölçü çizimi (2018) ve magic-guitar-parts'taki DJ242B-B2B çizimi. Çizim 2018 tarihli; yeni kutunun biçimi biraz farklı olabilir, ölçülerin bu yüzden. Kesim dosyaları ölçüler <code>olcumler.toml</code>'a girince yeniden üretilir.</p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function load(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function store(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* Theme, shared with the main page */
+  var theme = load('cam-theme');
+  if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  document.getElementById('theme-btn').addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); store('cam-theme', next);
+  });
+
+  /* ---------------------------------------------------------------- measurements */
+  var HEAD = 11.64;                 // 2 × 5,82 mm plywood
+  var DEF = { neck: 14.0, A: 20.0, B: 8.0, short: 17.0, long: 22.5, post: 9.0, slot: 3.0, washer: 18.0, hex: 15.0, screw: 8.0 };
+  var KEY = 'burgu-olcum';
+  var vals = {};
+  try { vals = JSON.parse(load(KEY) || '{}') || {}; } catch (e) { vals = {}; }
+  function num(s){
+    if (s == null) return NaN;
+    s = String(s).trim().replace(',', '.');
+    if (!s) return NaN;
+    var v = parseFloat(s);
+    return isFinite(v) && v > 0 ? v : NaN;
+  }
+  function has(k){ return isFinite(num(vals[k])); }
+  function val(k){ return has(k) ? num(vals[k]) : DEF[k]; }
+  function fmt(v, d){ return v.toFixed(d == null ? 1 : d).replace('.', ','); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+  function params(){
+    var neckD = clamp(val('neck'), 8, 20);
+    var H = clamp(val('B'), 4, 16);
+    var L = (has('A') && has('B')) ? num(vals.A) - num(vals.B) : DEF.A - DEF.B;
+    L = clamp(L, 2, 20);
+    var w = clamp(val('short'), 10, 30);
+    var r = w / 2;
+    var e = clamp(val('long') - r, 6, 30);
+    var postD = clamp(val('post'), 5, 14);
+    var slot = clamp(val('slot'), 0.6, postD - 2.5);
+    var p = L > HEAD ? Math.ceil((L - HEAD + 0.1) * 10) / 10 : 0;     // rear washer
+    return { neckD: neckD, nr: neckD / 2, H: H, L: L, w: w, r: r, e: e, zw: e - 4.7, zh: r + 6.5,
+             postD: postD, slot: slot, p: p, washer: clamp(val('washer'), 12, 26), hex: clamp(val('hex'), 10, 22),
+             screw: clamp(val('screw'), 3, 20) };
+  }
+
+  /* ---------------------------------------------------------------- results and the text for me */
+  function setRes(name, text, cls){
+    var el = document.querySelector('[data-res="' + name + '"]');
+    el.textContent = text || '';
+    el.className = 'res' + (cls ? ' ' + cls : '');
+  }
+  function results(){
+    var P = params();
+    if (has('neck')) {
+      var d = num(vals.neck);
+      var near = Math.abs(d - 14) <= 0.2;
+      setRes('neck', 'Kafa deliği ' + fmt(d + 0.1, 2) + ' mm çizilir. ' + (near
+        ? 'Deneme kartındaki BURGU deliklerinden (13,7 / 13,9 / 14,1) boynun elle sıkıca girdiğini seç.'
+        : 'Deneme kartındaki BURGU delikleri 14 mm\'ye göre; bu ölçüyle kartı yeniden üretirim.'), near ? 'ok' : 'warn');
+    } else setRes('neck', '');
+
+    if (has('A') && has('B')) {
+      var L = num(vals.A) - num(vals.B);
+      if (L <= 0) setRes('len', 'A, B\'den büyük olmalı: A bütün burgu, B sadece kutu.', 'bad');
+      else if (L > HEAD) setRes('len', 'Boyun ' + fmt(L, 2) + ' mm, kafadan ' + fmt(L - HEAD, 2) + ' mm uzun. Arkaya en az ' + fmt(P.p, 1) +
+        ' mm pul gerekir; yoksa burç kafayı değil boynun ucunu sıkar ve burgu oynar.', 'warn');
+      else setRes('len', 'Boyun ' + fmt(L, 2) + ' mm, kafadan ' + fmt(HEAD - L, 2) + ' mm kısa. Pul gerekmez, burç kafayı sıkar.', 'ok');
+    } else setRes('len', has('A') || has('B') ? 'İkisini de yaz: boyun = A − B.' : '');
+
+    if (has('short') && has('long')) {
+      var s = num(vals.short), l = num(vals.long), cen = l - s / 2;
+      var dd = Math.max(Math.abs(s - 17), Math.abs(l - 22.5));
+      var t = 'Milin merkezi düz uca ' + fmt(cen, 1) + ' mm (çizimde 14,0), yanlara ' + fmt(s / 2, 1) + ' mm (çizimde 8,5). ';
+      t += dd <= 0.3 ? 'Çizimle aynı: kafaya sığıyor.' : 'Çizimden ' + fmt(dd, 1) + ' mm farklı: kafadaki A–D arasını bu ölçüyle yeniden hesaplarım.';
+      if (vals.round === 'hayır') t += ' Uç kapakla aynı merkezde değilse arkadan bir fotoğraf iyi olur.';
+      setRes('box', t, dd <= 0.3 && vals.round !== 'hayır' ? 'ok' : 'warn');
+    } else setRes('box', '');
+
+    if (vals.sol && vals.sag) {
+      if (vals.sol !== vals.sag) setRes('side', 'Sol ve sağ birbirinin aynası, beklendiği gibi. Hangisinin kafanın hangi yanına takılacağını bununla yazacağım.', 'ok');
+      else setRes('side', 'İkisi aynı çıktı: dört burgu aynı yönde olabilir. Bir kez daha bak; öyleyse dükkâna sor.', 'bad');
+    } else setRes('side', '');
+
+    var pt = [];
+    if (has('post')) pt.push('Mil ' + fmt(num(vals.post), 2) + ' mm.');
+    if (has('slot')) {
+      var sl = num(vals.slot);
+      pt.push(sl >= 3.2 ? 'E teli (3,2) yarığa girer.' : 'Yarık E telinden (3,2) dar: teller gelince dene; gerekirse yarık ince eğeyle biraz açılır.');
+      setRes('post', pt.join(' '), sl >= 3.2 ? 'ok' : 'warn');
+    } else setRes('post', pt.join(' '));
+
+    if (has('screw')) {
+      var left = HEAD - num(vals.screw);
+      var st = left >= 2 ? 'Kafanın önünde ' + fmt(left, 1) + ' mm tahta kalır.' : 'Uzun: kafanın önüne ' + fmt(Math.max(0, -left), 1) + ' mm kalıyor ya da çıkıyor. Vidanın ucunu kes ya da kısa vida kullan (taşan kısım ≤ 9,6 mm).';
+      if (has('screwd')) st += ' Öncü delik ~' + fmt(Math.round(num(vals.screwd) * 0.7 * 2) / 2, 1) + ' mm.';
+      setRes('screw', st, left >= 2 ? 'ok' : 'bad');
+    } else setRes('screw', has('screwd') ? 'Öncü delik ~' + fmt(Math.round(num(vals.screwd) * 0.7 * 2) / 2, 1) + ' mm.' : '');
+
+    if (has('weight')) {
+      var g = num(vals.weight) / 4;
+      setRes('weight', 'Tanesi ' + fmt(g, 0) + ' g. ' + (g <= 80 ? 'Denge rahat.' : g <= 100 ? 'Kabul edilir, oturarak çalarken biraz hissedilir.' : 'Ağır; bana yaz, denge hesabına bakalım.'),
+        g <= 80 ? 'ok' : g <= 100 ? 'warn' : 'bad');
+    } else setRes('weight', '');
+
+    if (has('washer')) {
+      var dw = num(vals.washer) - 18;
+      setRes('washer', Math.abs(dw) <= 0.3 ? 'Çizimle aynı.' : 'Çizimden ' + fmt(Math.abs(dw), 1) + ' mm ' + (dw > 0 ? 'büyük' : 'küçük') + ': kafa kenarına göre yeniden bakarım.', Math.abs(dw) <= 0.3 ? 'ok' : 'warn');
+    } else setRes('washer', '');
+
+    summary();
+  }
+
+  function m(k, d, u){ return has(k) ? fmt(num(vals[k]), d == null ? 2 : d) + ' ' + (u || 'mm') : '—'; }
+  function summary(){
+    var L = (has('A') && has('B')) ? ' → boyun ' + fmt(num(vals.A) - num(vals.B), 2) + ' mm' : '';
+    var lines = [
+      'DJ242B ölçüleri:',
+      '1. Boyun çapı: ' + m('neck'),
+      '2. A (bütün burgu): ' + m('A') + '; B (kutu): ' + m('B') + L,
+      '3. Kutu kısa: ' + m('short') + '; uzun: ' + m('long') + '; yuvarlak uç kapakla aynı merkezde: ' + (vals.round || '—'),
+      '4. Sol: kulak ' + (vals.sol || '—') + '; sağ: kulak ' + (vals.sag || '—') + ' (arkadan, anahtar sağda)',
+      '5. Mil: ' + m('post') + '; yarık: ' + m('slot'),
+      '6. Vida taşan: ' + m('screw', 1) + '; kalınlık: ' + m('screwd'),
+      '7. Dördü birlikte: ' + m('weight', 0, 'g'),
+      '8. Ön pul: ' + m('washer', 1) + '; altıgen: ' + m('hex', 1)
+    ];
+    document.getElementById('sum').value = lines.join('\n');
+  }
+
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var ta = document.getElementById('sum'), msg = document.getElementById('copy-msg');
+    function done(ok){ msg.textContent = ok ? 'Kopyalandı.' : 'Kopyalanamadı; metni seçip kendin kopyala.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function(){ done(true); }, function(){ ta.select(); done(false); });
+    else { ta.select(); try { done(document.execCommand('copy')); } catch (e) { done(false); } }
+  });
+
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('[data-k]'));
+  inputs.forEach(function(el){
+    var k = el.getAttribute('data-k');
+    if (vals[k] != null) el.value = vals[k];
+    el.addEventListener('input', function(){
+      vals[k] = el.value; store(KEY, JSON.stringify(vals));
+      results(); if (view3d) view3d.rebuild();
+    });
+    el.addEventListener('focus', function(){ select(+el.closest('.m').getAttribute('data-i'), false); });
+  });
+
+  /* ---------------------------------------------------------------- the list */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.m'));
+  var active = -1;
+  function select(i, scroll){
+    if (i === active) return;
+    active = i;
+    items.forEach(function(li, j){ li.classList.toggle('on', j === i); });
+    if (scroll) items[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (view3d) view3d.show(i);
+  }
+  items.forEach(function(li, i){
+    li.querySelector('.m-head').addEventListener('click', function(){ select(i, false); });
+  });
+
+  results();
+
+  /* ---------------------------------------------------------------- 3D */
+  var view3d = null;
+  if (!window.THREE || !THREE.OrbitControls) { document.getElementById('noweb').style.display = 'grid'; select(0, false); return; }
+  try { view3d = makeView(); } catch (err) { document.getElementById('noweb').style.display = 'grid'; view3d = null; }
+  select(0, false);
+
+  function makeView(){
+    var stage = document.getElementById('stage'), ov = document.getElementById('ov'), cap = document.getElementById('cap');
+    var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    stage.insertBefore(renderer.domElement, ov);
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(30, 1, 1, 2000);
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.12;
+    controls.minDistance = 25; controls.maxDistance = 400;
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x5a5a60, 0.85));
+    var key = new THREE.DirectionalLight(0xffffff, 0.85); key.position.set(-40, 90, 70); scene.add(key);
+    var fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(70, -50, -60); scene.add(fill);
+    var rim = new THREE.DirectionalLight(0xffffff, 0.3); rim.position.set(30, 20, -90); scene.add(rim);
+
+    var model = new THREE.Group();          // tuner coords: y = post axis (toward the front of the head), x = key axis, z = worm side
+    scene.add(model);
+    var parts = new THREE.Group(), dims = new THREE.Group();
+    model.add(parts); model.add(dims);
+
+    var state = { mirror: false, head: false, item: 0 };
+    var labels = [], hotspots = [];
+    var P = params();
+
+    function css(name){ return getComputedStyle(root).getPropertyValue(name).trim() || '#1F5BD0'; }
+    function colors(){
+      var dark = isDark();
+      return { hw: dark ? 0x45474c : 0x26272a, silver: 0xc9ccd1, birch: 0xead7b5, birch2: 0xdcc39a, card: 0xb9aa8a,
+               dim: new THREE.Color(css('--etch')), hi: new THREE.Color(css('--candy')) };
+    }
+    var C = colors();
+
+    /* geometry helpers: shapes are drawn in (x, z) and extruded along y */
+    function sh(x, z){ return [x, -z]; }
+    function extrudeY(shape, y0, h, b){
+      b = b || 0;
+      var g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.01, h - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 40 });
+      g.rotateX(-Math.PI / 2);
+      g.translate(0, y0 + b, 0);
+      return g;
+    }
+    function cylY(r0, r1, y0, y1, seg){
+      var g = new THREE.CylinderGeometry(r1, r0, y1 - y0, seg || 48);
+      g.translate(0, (y0 + y1) / 2, 0);
+      return g;
+    }
+    function hull(pts){
+      pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+      function cross(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+      var lo = [], up = [], i;
+      for (i = 0; i < pts.length; i++) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+      for (i = pts.length - 1; i >= 0; i--) { while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], pts[i]) <= 0) up.pop(); up.push(pts[i]); }
+      up.pop(); lo.pop();
+      return lo.concat(up);
+    }
+    function circlePts(cx, cz, r, n){
+      var out = [];
+      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2; out.push(sh(cx + r * Math.cos(a), cz + r * Math.sin(a))); }
+      return out;
+    }
+    function mat(part, color, rough, metal){
+      return new THREE.MeshStandardMaterial({ color: color, roughness: rough == null ? 0.42 : rough, metalness: metal == null ? 0.25 : metal });
+    }
+    function add(part, geo, material, pos){
+      var mesh = new THREE.Mesh(geo, material);
+      mesh.userData.part = part;
+      if (pos) mesh.position.set(pos[0], pos[1], pos[2]);
+      parts.add(mesh);
+      return mesh;
+    }
+
+    function housingShape(b){
+      var hw = P.w / 2 - b, rr = P.r - b, ee = P.e - b, c = Math.min(2, hw * 0.3);
+      var s = new THREE.Shape();
+      s.moveTo.apply(s, sh(-hw, 0));
+      s.lineTo.apply(s, sh(-hw, ee - c));
+      s.quadraticCurveTo(sh(-hw, ee)[0], sh(-hw, ee)[1], sh(-hw + c, ee)[0], sh(-hw + c, ee)[1]);
+      s.lineTo.apply(s, sh(hw - c, ee));
+      s.quadraticCurveTo(sh(hw, ee)[0], sh(hw, ee)[1], sh(hw, ee - c)[0], sh(hw, ee - c)[1]);
+      s.lineTo.apply(s, sh(hw, 0));
+      s.absarc(0, 0, rr, 0, Math.PI, false);
+      return s;
+    }
+
+    function build(){
+      while (parts.children.length) { var o = parts.children.pop(); o.geometry.dispose(); o.material.dispose(); }
+      P = params(); C = colors();
+      var black = function(){ return mat('hw', C.hw, 0.4, 0.3); };
+
+      add('housing', extrudeY(housingShape(0.8), -P.H, P.H, 0.8), black());
+      add('cap', cylY(P.r - 0.9, P.r - 0.9, -P.H - 0.9, -P.H + 0.2), black());
+
+      var ear = new THREE.Shape(hull(circlePts(0, 0, P.r - 2, 40).concat(circlePts(0, -P.zh, 3.3, 28))).map(function(p){ return new THREE.Vector2(p[0], p[1]); }));
+      var holeP = new THREE.Path(); holeP.absarc(sh(0, -P.zh)[0], sh(0, -P.zh)[1], 1.6, 0, Math.PI * 2, true);
+      ear.holes.push(holeP);
+      add('ear', extrudeY(ear, -1.8, 1.8, 0.3), black());
+
+      add('neck', cylY(P.nr, P.nr, 0, P.L), black());
+      add('post', cylY(P.postD / 2, P.postD / 2, 0, 25.5), black());
+      add('post', cylY(P.postD / 2, P.postD / 2 - 1, 25.5, 27), black());
+      var R = P.postD / 2 - 0.6, s2 = P.slot / 2;
+      if (s2 < R - 0.5) {
+        var zc = Math.sqrt(R * R - s2 * s2), al = Math.atan2(zc, s2);
+        var d1 = new THREE.Shape(); d1.moveTo(s2, -zc); d1.lineTo(s2, zc); d1.absarc(0, 0, R, al, -al, true);
+        var d2 = new THREE.Shape(); d2.moveTo(-s2, zc); d2.lineTo(-s2, -zc); d2.absarc(0, 0, R, Math.PI + al, Math.PI - al, true);
+        add('tip', extrudeY(d1, 27, 5, 0.25), black());
+        add('tip', extrudeY(d2, 27, 5, 0.25), black());
+      }
+
+      var rBot = Math.min(4.6, P.H / 2 + 0.6), rTop = rBot - 0.8, x0 = P.w / 2 - 0.5;
+      var shank = new THREE.CylinderGeometry(rTop, rBot, 15.5, 36); shank.rotateZ(-Math.PI / 2);
+      add('shank', shank, black(), [x0 + 7.75, -P.H / 2, P.zw]);
+      var ring = new THREE.CylinderGeometry(rTop + 0.15, rTop + 0.15, 1.2, 36); ring.rotateZ(-Math.PI / 2);
+      add('ring', ring, mat('ring', C.silver, 0.3, 0.8), [x0 + 16.1, -P.H / 2, P.zw]);
+      var k0 = x0 + 16.7, kw = rTop - 0.2;
+      var keyS = new THREE.Shape();
+      keyS.moveTo(k0, -kw);
+      keyS.quadraticCurveTo(k0 + 12, -kw - 0.6, k0 + 21, -11.5);
+      keyS.quadraticCurveTo(k0 + 25, -13.5, k0 + 27, -9);
+      keyS.quadraticCurveTo(k0 + 28.5, 0, k0 + 27, 9);
+      keyS.quadraticCurveTo(k0 + 25, 13.5, k0 + 21, 11.5);
+      keyS.quadraticCurveTo(k0 + 12, kw + 0.6, k0, kw);
+      var keyG = extrudeY(keyS, -P.H / 2 - 1.9, 3.8, 0.9); keyG.translate(0, 0, P.zw);
+      add('key', keyG, black());
+
+      // front washer and bushing: off the tuner (exploded) or tightened on the head
+      var yw = state.head ? P.p + HEAD : 38;
+      var wS = new THREE.Shape(); wS.absarc(0, 0, P.washer / 2, 0, Math.PI * 2, false);
+      var wH = new THREE.Path(); wH.absarc(0, 0, 6.2, 0, Math.PI * 2, true); wS.holes.push(wH);
+      add('washer', extrudeY(wS, yw, 1.5, 0.2), black());
+      var yb = state.head ? yw + 1.5 : 41;
+      add('bushing', cylY(6, 6, yb - (state.head ? 12.5 : 0), yb + (state.head ? 0 : 12.5), 40), black());
+      var hexTop = state.head ? yb : yb + 12.5;
+      add('bushing', cylY(P.hex / Math.sqrt(3), P.hex / Math.sqrt(3), hexTop, hexTop + 2.5, 6), black());
+
+      if (state.item === 5) {                 // screw through the ear
+        add('screw', cylY(2.7, 2.7, -3.4, -1.8, 24), mat('screw', C.silver, 0.35, 0.7), [0, 0, -P.zh]);
+        add('screw', cylY(1.4, 1.4, -1.8, P.screw - 1.2, 16), mat('screw', C.silver, 0.35, 0.7), [0, 0, -P.zh]);
+        add('screw', cylY(1.4, 0.2, P.screw - 1.2, P.screw, 16), mat('screw', C.silver, 0.35, 0.7), [0, 0, -P.zh]);
+      }
+
+      if (state.head) {                       // half of the head, cut through the post axis
+        var rh = P.nr + 0.05;
+        var slab = new THREE.Shape();
+        slab.moveTo(0, -24); slab.lineTo(26, -24); slab.lineTo(26, 24); slab.lineTo(0, 24); slab.lineTo(0, rh);
+        slab.absarc(0, 0, rh, Math.PI / 2, -Math.PI / 2, true); slab.lineTo(0, -24);
+        add('slab', extrudeY(slab, P.p, 5.82, 0), mat('slab', C.birch2, 0.85, 0));
+        add('slab', extrudeY(slab, P.p + 5.82, 5.82, 0), mat('slab', C.birch, 0.85, 0));
+        if (P.p > 0) {
+          var rw = new THREE.Shape(); rw.absarc(0, 0, P.nr + 3, 0, Math.PI * 2, false);
+          var rwh = new THREE.Path(); rwh.absarc(0, 0, P.nr + 0.1, 0, Math.PI * 2, true); rw.holes.push(rwh);
+          add('rearwasher', extrudeY(rw, 0, P.p, 0), mat('rearwasher', C.card, 0.9, 0));
+        }
+      }
+      highlight();
+    }
+
+    /* dimension lines, labels and the numbered spots */
+    function clearDims(){
+      while (dims.children.length) { var o = dims.children.pop(); o.traverse(function(c){ if (c.geometry) c.geometry.dispose(); if (c.material) c.material.dispose(); }); }
+      labels.forEach(function(l){ l.el.remove(); }); labels = [];
+    }
+    function V(x, y, z){ return new THREE.Vector3(x, y, z); }
+    function line(a, b){
+      var g = new THREE.BufferGeometry().setFromPoints([a, b]);
+      var l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: C.dim, depthTest: false, transparent: true }));
+      l.renderOrder = 10; dims.add(l);
+    }
+    function arrow(at, dir){
+      var g = new THREE.ConeGeometry(0.55, 2.2, 14);
+      var c = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: C.dim, depthTest: false, transparent: true }));
+      c.position.copy(at).addScaledVector(dir, -1.1);
+      c.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
+      c.renderOrder = 10; dims.add(c);
+    }
+    function dim(a, b, text, ext){
+      line(a, b);
+      var d = b.clone().sub(a).normalize();
+      arrow(b, d); arrow(a, d.clone().negate());
+      (ext || []).forEach(function(e){ line(e[0], e[1]); });
+      if (text) label(a.clone().add(b).multiplyScalar(0.5), text, 'dim');
+    }
+    function label(pos, text, cls){
+      var el = document.createElement('div');
+      el.className = 'lbl' + (cls ? ' ' + cls : '');
+      el.textContent = text;
+      ov.appendChild(el);
+      labels.push({ el: el, pos: pos });
+    }
+    function mm(k, d){ return has(k) ? fmt(num(vals[k]), d == null ? 1 : d) : null; }
+
+    function makeDims(i){
+      clearDims();
+      var y;
+      if (i === 0) {
+        y = P.L * 0.55;
+        dim(V(-P.nr, y, P.nr * 0.35), V(P.nr, y, P.nr * 0.35), 'Ø' + (mm('neck', 2) || '14 (çizim)'));
+      } else if (i === 1) {
+        dim(V(-11, -P.H, -P.nr - 3), V(-11, P.L, -P.nr - 3), 'A ' + (mm('A') || '≈ 20'),
+            [[V(-P.w / 2, -P.H, -P.nr - 3), V(-12, -P.H, -P.nr - 3)], [V(-P.nr, P.L, -P.nr - 3), V(-12, P.L, -P.nr - 3)]]);
+        dim(V(-11, -P.H, P.e + 3), V(-11, 0, P.e + 3), 'B ' + (mm('B') || '≈ 8'),
+            [[V(-P.w / 2, -P.H, P.e), V(-12, -P.H, P.e + 3)], [V(-P.w / 2, 0, P.e), V(-12, 0, P.e + 3)]]);
+        if (state.head) {
+          dim(V(-2, P.p, 26.5), V(-2, P.p + HEAD, 26.5), 'kafa 11,64');
+          label(V(-3, P.L + 1.2, -P.nr - 6), has('A') && has('B')
+            ? (P.p > 0 ? 'arkaya ' + fmt(P.p, 1) + ' mm pul' : 'pul gerekmez')
+            : 'boyun 12 ise arkaya 0,5 mm pul', 'verdict');
+        }
+      } else if (i === 2) {
+        y = -P.H - 2;
+        dim(V(-P.w / 2, y, P.e + 5), V(P.w / 2, y, P.e + 5), 'kısa ' + (mm('short') || '17'),
+            [[V(-P.w / 2, y, P.e - 1), V(-P.w / 2, y, P.e + 6)], [V(P.w / 2, y, P.e - 1), V(P.w / 2, y, P.e + 6)]]);
+        dim(V(-P.w / 2 - 5, y, -P.r), V(-P.w / 2 - 5, y, P.e), 'uzun ' + (mm('long') || '22,5'),
+            [[V(0, y, -P.r), V(-P.w / 2 - 6, y, -P.r)], [V(-P.w / 2 + 1, y, P.e), V(-P.w / 2 - 6, y, P.e)]]);
+        line(V(-1.5, y, 0), V(1.5, y, 0)); line(V(0, y, -1.5), V(0, y, P.e));
+        label(V(0, y, P.e * 0.55), 'milden düz uca ' + fmt(P.e, 1));
+      } else if (i === 3) {
+        label(V(0, -2.5, -P.zh - 5), 'vida kulağı');
+        label(V(P.w / 2 + 8, -P.H / 2, P.zw + 6.5), 'anahtarın mili');
+        label(V(P.w / 2 + 40, -P.H / 2, P.zw), 'anahtar sağda');
+        label(V(0, -P.H - 2, -1), 'yuvarlak kapak');
+      } else if (i === 4) {
+        y = 20;
+        dim(V(-P.postD / 2, y, P.postD * 0.18), V(P.postD / 2, y, P.postD * 0.18), 'Ø' + (mm('post', 2) || '9 (çizim)'));
+        dim(V(-P.slot / 2, 34, 0), V(P.slot / 2, 34, 0), '');
+        label(V(0, 37.5, 0), 'yarık ' + (mm('slot', 2) || '?'), 'dim');
+      } else if (i === 5) {
+        dim(V(4.5, 0, -P.zh), V(4.5, P.screw, -P.zh), 'taşan ' + (mm('screw') || '?'),
+            [[V(1.5, P.screw, -P.zh), V(5.5, P.screw, -P.zh)]]);
+        label(V(0, -5, -P.zh), 'arkadan tak');
+      } else if (i === 6) {
+        label(V(P.w / 2 + 34, -P.H / 2 + 6, P.zw), 'dördünü birlikte tart');
+      } else if (i === 7) {
+        y = state.head ? P.p + HEAD + 0.75 : 38.75;
+        var R = P.washer / 2;
+        dim(V(-R, y, R * 0.3), V(R, y, R * 0.3), 'pul Ø' + (mm('washer') || '18'));
+        var hy = state.head ? P.p + HEAD + 2.75 : 55.25;
+        label(V(0, hy + 4, 0), 'altıgen ' + (mm('hex') || '15'));
+      }
+    }
+
+    var SPOTS = [
+      function(){ return V(P.nr + 0.4, P.L * 0.92, 0); },
+      function(){ return V(-P.w / 2 - 0.4, -P.H / 2, P.e * 0.55); },
+      function(){ return V(0, -P.H - 1.4, 0); },
+      function(){ return V(-2, -2.2, -P.zh + 3.5); },
+      function(){ return V(P.postD / 2 + 0.4, 22, 0); },
+      function(){ return V(2.5, 0.4, -P.zh - 2); },
+      function(){ return V(P.w / 2 + 36, -P.H / 2 - 2.4, P.zw); },
+      function(){ return V(P.washer / 2, state.head ? P.p + HEAD + 0.75 : 38.75, 0); }
+    ];
+    SPOTS.forEach(function(f, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hs'; b.textContent = String(i + 1);
+      b.setAttribute('aria-label', items[i].querySelector('.m-t').textContent);
+      b.addEventListener('click', function(){ select(i, true); });
+      ov.appendChild(b);
+      hotspots.push(b);
+    });
+
+    var HIGH = [['neck'], ['neck', 'housing', 'cap'], ['housing', 'cap'], ['ear', 'shank', 'key'], ['post', 'tip'], ['screw', 'ear'], [], ['washer', 'bushing']];
+    function highlight(){
+      var on = HIGH[state.item] || [];
+      parts.children.forEach(function(o){
+        var hit = on.indexOf(o.userData.part) >= 0;
+        if (o.material.emissive) o.material.emissive.copy(hit ? C.hi : new THREE.Color(0)).multiplyScalar(hit ? 0.55 : 0);
+      });
+    }
+
+    /* camera views: target and direction in tuner coords */
+    var CAPS = [
+      'Boyun: burç ve pul çıkarılmış.',
+      state => state.head ? 'Kafanın yarısı kesilmiş: boyun ucu ile kafanın ön yüzü.' : 'A bütün burgu, B sadece kutu.',
+      'Arkadan bakış, anahtar sağda.',
+      state => 'Arkadan bakış, anahtar sağda: bu modelde kulak ' + (state.mirror ? 'yukarıda.' : 'aşağıda.'),
+      'Milin tepesi: tel yarıktan girer.',
+      'Vida kulaktan arkadan geçer, ucu kafaya girer.',
+      'Dört burgu birlikte.',
+      'Ön pul ve altıgen burç (çıkarılmış).'
+    ];
+    function viewFor(i){
+      var back = { t: [6, -P.H / 2, 1], sph: [Math.PI - 0.03, 0], d: 125 };
+      switch (i) {
+        case 0: return { t: [0, P.L * 0.5 + 2, 0], dir: [-0.3, 0.28, 0.91], d: 125 };
+        case 1: return state.head ? { t: [0, 7, 2], dir: [-1, 0.18, -0.08], d: 150 } : { t: [-2, 3, 3], dir: [-0.85, 0.3, 0.45], d: 120 };
+        case 2: return { t: [-2, -P.H / 2, 3], sph: [Math.PI - 0.03, 0], d: 95 };
+        case 3: return { t: [22, -P.H / 2, -1], sph: [Math.PI - 0.03, 0], d: 200 };
+        case 4: return { t: [0, 27, 0], dir: [-0.25, 0.22, 0.94], d: 115 };
+        case 5: return { t: [3, 1, -P.zh + 4], dir: [-0.55, 0.35, -0.76], d: 115, mirror: true };
+        case 6: return { t: [18, 10, 0], dir: [-0.3, 0.45, 0.84], d: 230 };
+        case 7: return state.head ? { t: [0, 14, 0], dir: [-0.3, 0.55, 0.78], d: 110 } : { t: [0, 46, 0], dir: [-0.25, 0.32, 0.91], d: 125 };
+      }
+      return back;
+    }
+    var anim = null;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i, instant){
+      var v = viewFor(i), s = state.mirror && v.mirror ? -1 : 1;
+      var t = V(v.t[0], v.t[1], v.t[2] * s), pos;
+      if (v.sph) {
+        var ph = v.sph[0], th = v.sph[1];
+        pos = t.clone().add(V(Math.sin(ph) * Math.sin(th), Math.cos(ph), Math.sin(ph) * Math.cos(th)).multiplyScalar(v.d));
+      } else {
+        pos = t.clone().add(V(v.dir[0], v.dir[1], v.dir[2] * s).normalize().multiplyScalar(v.d));
+      }
+      var c = CAPS[i];
+      cap.textContent = typeof c === 'function' ? c(state) : c;
+      if (instant || reduce) { camera.position.copy(pos); controls.target.copy(t); controls.update(); anim = null; return; }
+      anim = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: pos, q1: t };
+    }
+
+    function show(i){
+      var prev = state.item;
+      state.item = i;
+      var wantHead = i === 1;
+      if (wantHead !== state.head && (i === 1 || prev === 1)) { state.head = wantHead; headBtn.setAttribute('aria-pressed', String(state.head)); }
+      build(); makeDims(i);
+      hotspots.forEach(function(b, j){ b.classList.toggle('on', j === i); });
+      go(i, prev === -1);
+    }
+
+    var mirrorBtn = document.getElementById('mirror-btn'), headBtn = document.getElementById('head-btn');
+    mirrorBtn.addEventListener('click', function(){
+      state.mirror = !state.mirror; mirrorBtn.setAttribute('aria-pressed', String(state.mirror));
+      model.scale.z = state.mirror ? -1 : 1;
+      if (viewFor(state.item).mirror) go(state.item);
+      var c = CAPS[state.item]; if (c) cap.textContent = typeof c === 'function' ? c(state) : c;
+    });
+    headBtn.addEventListener('click', function(){
+      state.head = !state.head; headBtn.setAttribute('aria-pressed', String(state.head));
+      build(); makeDims(state.item); go(state.item);
+    });
+    document.getElementById('reset-btn').addEventListener('click', function(){ go(state.item); });
+    new MutationObserver(function(){ build(); makeDims(state.item); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ build(); makeDims(state.item); });
+
+    function resize(){
+      var w = stage.clientWidth, h = stage.clientHeight;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+    resize();
+
+    var tmp = new THREE.Vector3(), ray = new THREE.Raycaster();
+    function hidden(local){
+      var wp = local.clone(); model.localToWorld(wp);
+      var dir = wp.sub(camera.position), dist = dir.length();
+      ray.set(camera.position, dir.normalize()); ray.far = Math.max(0.1, dist - 1);
+      return ray.intersectObjects(parts.children, false).length > 0;
+    }
+    function place(el, local, cull){
+      tmp.copy(local); model.localToWorld(tmp); tmp.project(camera);
+      if (tmp.z > 1 || tmp.z < -1 || (cull && hidden(local))) { el.style.display = 'none'; return; }
+      el.style.display = '';
+      var w = stage.clientWidth, h = stage.clientHeight;
+      el.style.left = ((tmp.x + 1) / 2 * w).toFixed(1) + 'px';
+      el.style.top = ((1 - tmp.y) / 2 * h).toFixed(1) + 'px';
+    }
+    function frame(now){
+      if (anim) {
+        var k = Math.min(1, (now - anim.t0) / 650), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        camera.position.lerpVectors(anim.p0, anim.p1, e);
+        controls.target.lerpVectors(anim.q0, anim.q1, e);
+        if (k >= 1) anim = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      model.updateMatrixWorld();
+      labels.forEach(function(l){ place(l.el, l.pos); });
+      hotspots.forEach(function(b, j){ place(b, SPOTS[j](), j !== state.item); });
+      requestAnimationFrame(frame);
+    }
+    state.item = -1;
+    requestAnimationFrame(frame);
+    return { show: show, rebuild: function(){ build(); makeDims(state.item); } };
+  }
+})();
+</script>
+</body>
+</html>

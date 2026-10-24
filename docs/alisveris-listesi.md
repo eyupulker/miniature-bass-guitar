@@ -79,7 +79,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 | ⚪ D | Tusq alt eşik bloğu | Deneme gününde pleksi ve huşla karşılaştırmak için. | ~514 |
 | ⚪ D | Ses düğmesi başlığı | 🆕 **Alınmıyor:** lazerle huştan kesiliyor (levha 2'de düğme-1/2/3, iki takım), klavye boyasıyla boyanır. Elektronikle birlikte takılır, kart S-2. | 0 |
 
-**Burgu kontrol listesi** 🆕 (burgular geldi: evde, kumpasla; E teli gelince ilk madde):
+**Burgu kontrol listesi** 🆕 (burgular geldi: evde, kumpasla; E teli gelince ilk madde). Neyin nereden ölçüleceği 3B modelde: [burgu-olcum.html](burgu-olcum.html).
 - [ ] **E teli (en kalını) milin deliğinden geçiyor mu?** Uç gerilip incelerek geçse de olur.
 - [ ] Milin deliği **enine** de olabilir, **tepeden dikey + yarıklı** (Fender tipi) da. 🆕 Kala'nın kendi U-Bass burgusu (özel Hipshot Ultralite) da tepeden delikli. Tel deliğe sığmazsa delik matkapla 4–4,5 mm'ye büyütülür.
 - [ ] **Mil çapı ≥ 9–10 mm** mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
