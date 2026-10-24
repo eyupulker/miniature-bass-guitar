@@ -256,14 +256,11 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
              H: isFinite(H) ? clamp(H, 0.6, 2.2) : CROWN_FILE, D: 1.6, len: clamp(val('len'), 30, 90), K: clamp(val('K'), 3, 8) };
   }
 
-  /* the card slots the tang should hold in: a little wider than the tang, narrower than the barbs */
+  /* the card slots most likely to hold: luthiers cut the slot ~0,05-0,1 mm wider than the plain tang, the barbs grip */
   function likelySlots(t, b){
-    var ok = [];
-    SLOTS.forEach(function(d, i){ var f = d + KERF; if (f >= t - 0.02 && f <= b - 0.03) ok.push(SLOT_NAMES[i]); });
-    if (ok.length) return ok;
-    var best = 0, mid = (t + b) / 2;
-    SLOTS.forEach(function(d, i){ if (Math.abs(d + KERF - mid) < Math.abs(SLOTS[best] + KERF - mid)) best = i; });
-    return [SLOT_NAMES[best]];
+    var aim = Math.min(t + 0.07, b - 0.1);
+    var order = SLOTS.map(function(d, i){ return i; }).sort(function(i, j){ return Math.abs(SLOTS[i] + KERF - aim) - Math.abs(SLOTS[j] + KERF - aim); });
+    return order.slice(0, 2).sort().map(function(i){ return SLOT_NAMES[i]; });
   }
 
   /* ---------------------------------------------------------------- results and the text for me */
@@ -284,7 +281,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       var t = num(vals.t), b = has('b') ? num(vals.b) : NaN;
       if (isFinite(b) && b <= t) setRes('t', 'Tırtıllı ölçü tırtılsızdan büyük çıkmalı. Çeneleri sıkmadan, tırtılların tam üstünden tekrar ölç.', 'bad');
       else if (t > 1.0 || t < 0.3) setRes('t', 'Diş ' + fmt(t, 2) + ' mm, beklenen 0,5 civarı: tacı değil dişi ölçtüğünden emin ol.', 'warn');
-      else setRes('t', 'Diş ' + fmt(t, 2) + (isFinite(b) ? ', tırtıllarla ' + fmt(b, 2) : '') + ' mm. Lazer yuvayı çizimden ~0,2 mm geniş keser; tutan yuva dişten biraz geniş, tırtıllardan dar olur. Kartta muhtemelen ' +
+      else setRes('t', 'Diş ' + fmt(t, 2) + (isFinite(b) ? ', tırtıllarla ' + fmt(b, 2) : '') + ' mm. Lazer yuvayı çizimden ~0,2 mm geniş keser; tutan yuva dişten 0,05–0,1 mm geniş olur, tırtıllar tutar. Kartta muhtemelen ' +
         likelySlots(t, isFinite(b) ? b : t + 0.12).join(' ya da ') + ' tutar.' + (isFinite(b) ? '' : ' Tırtıllıyı da yazarsan tahmin netleşir.'), 'ok');
     } else setRes('t', has('b') ? 'Tırtılsız ölçü de lazım.' : '');
 

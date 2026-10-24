@@ -124,7 +124,7 @@ Kürdan (sapın yan noktaları), mutfak tartısı (burgu ve parça tartmak için
 Hepsi `olcumler.toml` dosyasına giriyor. Kesim dosyaları bu sayılarla yeniden üretiliyor.
 - [ ] Dört telin kalınlığı (E, A, D, G) ve ucundaki düğüm ya da topun çapı
 - [x] Burgu: ✅ 25 Ekim, [burgu-olcum.html](burgu-olcum.html) ile; sayılar `olcumler.toml` içinde `[burgu]` altında.
-- [ ] Perde teli: taç genişliği, diş kalınlığı (tırtıllı ve tırtılsız), parça boyu ve sayısı; deneme kartında taç yüksekliği ve tutan yuva. 🆕 Neyin nereden ölçüleceği 3B modelde: [perde-olcum.html](perde-olcum.html).
+- [ ] Perde teli: ✅ 25 Ekim: taç **2,67 mm**, diş **0,51** (tırtıllarla 0,91), parça **72,2 mm**, 24 adet (3 yedek). Kalan, deneme kartında: taç yüksekliği ve tutan yuva (muhtemelen ,30 ya da ,40). 🆕 Neyin nereden ölçüleceği 3B modelde: [perde-olcum.html](perde-olcum.html).
 - [ ] Alüminyum çubuk ya da saplama çapı
 - [ ] Kavela çapı ve boyu
 - [ ] Kontrplak kalınlığı (3 yerden)
