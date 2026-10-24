@@ -24,14 +24,16 @@ Lazerdeki işaretlerin anlamı:
 | **Cmt 24** | annende, uzun gün | Sabah lazer ayarı (önce 15 ya da 16 numaralı plakada) ve deneme kesimleri. Öğleden sonra levha 2. 🆕 Burgular ölçüldü (25 Ekim): levha 1'den önce deneme kartında burgu denemesi (kart 24-2, madde 8). Deneme sap ve mini gövde yapıştırılır. Çubuklar levha 1 kesilince epoksiye. |
 | **Paz 25** | | 🆕 Levha 1 kesildiyse sabah gövde katmanları yapıştırılır (çubuklar bir gece önce epoksilenmiş olmalı); değilse bir gün kayar. Klavye boyanır. Perde telleri kesilir. Akşam perdeler düzletilip klavyeye bastırılır, kumpasla ölçülür. Mini gövdede yuvarlatma denemesi. |
 | **Pzt 26** | akşam | Gövde işkenceden çıkar, düzlük kontrolü. Klavye yapıştırılır (kavela pimleri + takozlar). Mini gövdeye dolgu astarı. |
-| **Sal 27** | akşam | 🆕 Perde düzleme (kart 27-P, 1,5–2 saat), sonra bölge 2 (sap arkası) + bölge 3 (topuk). Mini gövdeye gümüş ve kırmızı denemesi. |
-| **Çar 28** | arife, öğleden sonra | Bölge 1 + 4, perde uçları, 180 → 240 zımpara. Resim alanları ve isim yeri mühürlenir, maskelenir. Dolgu astarı 1–2. **KARAR NOKTASI** (aşağıda). |
+| **Sal 27** | akşam | 🆕 Perde düzleme (kart 27-P, 1,5–2 saat), sonra kafa arkası plakası (kart 27-K) ve bölge 3 (topuk). Mini gövdeye gümüş ve kırmızı denemesi. |
+| **Çar 28** | arife, öğleden sonra | 🆕 Bölge 2 (sap arkası, plaka kuruyunca). Bölge 1 + 4, perde uçları, 180 → 240 zımpara. Resim alanları ve isim yeri mühürlenir, maskelenir. Dolgu astarı 1–2. **KARAR NOKTASI** (aşağıda). |
 | **Per 29** | | Doğum günü. Atölye yok. |
 | **Cum 30** | akşam, sıcak oda | Astar 320 zımpara. Gümüş, şeker kırmızısı katları, vernik. |
 | **Cmt 31** | | Sabah son vernik (kutu izin veriyorsa). Öğleden sonra maskeler, yağ, montaj, köprü ayarı, teller. Gün boyu akort. |
 | **Paz 1 Kas** | | Gece testi, son akort, paketleme. |
 
 **Karar noktası, Çarşamba gecesi:** bölge 1–4 bitmediyse şeker elma boyayı bırak, **yedek boya planına** geç (kart 28-Y). Yedek plan bir günde biter.
+
+🆕 **25 Ekim:** Kesim kaydı, gün başlıkları ilk takvime göre duruyor; kartları sırayla izle. 1 Kasım artık esnek bir hedef: bir kart bitmeden sonrakine geçme.
 
 ---
 
@@ -84,25 +86,33 @@ Lazerdeki işaretlerin anlamı:
 
 1. Dosyayı aç (SVG ya da DXF, aynı şey). Ölçek **1:1, mm**.
 2. Renkler katman olur, sıraları:
-   - 🔵 **mavi** (#0000FF): kazıma, düşük güç, kesmeden. **İlk.**
+   - 🔵 **mavi** (#0000FF): kazıma, 🆕 **çizgi modu** (LightBurn'de *Line*, RDWorks'te *Cut*), düşük güç, kesmeden. **İlk.**
    - 🟣 **mor** (#FF00FF): iç kesimler (delik, yuva, kanal). **İkinci.**
    - 🔴 **kırmızı** (#FF0000): dış kesim. **En son.** (Parça düşmeden önce delikleri kesilmiş olmalı.)
-3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 760 × 760, alınan plakaların ölçüsü; pleksi 500 × 350). Her dosyanın **sol üst ve sağ alt köşesinde küçük bir artı** var (levha çerçevesi). Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde **sol üst artıya** al: böylece deneme dosyası, aynı levhadan sonra kesilecek parçaların üstüne düşmez. Kontrplağın damarı **yatay** olsun (plakadaki damar oku makinenin uzun ekseni boyunca).
+
+   > 🆕 **Mavi katmanı asla *Fill* ya da *Scan* (doldurma/tarama) moduna alma.** Kapalı mavi çizgilerin (gövdenin durma çizgisi, resim alanı çerçeveleri, daireler) içi dolu yakılır: A'nın ön yüzü ve resim alanları gider. Ayarları atölyedeki kişi yapıyorsa bunu ona özellikle söyle.
+3. Her dosya bir **levha** ölçüsünde çizildi (kontrplak 760 × 760, alınan plakaların ölçüsü; pleksi 500 × 350). Her dosyanın **sol üst ve sağ alt köşesinde küçük bir artı** var (levha çerçevesi). 🆕 Deneme dosyası ayrı bir yedek plakada kesiliyor (kart 24-2), bu yüzden dosyalar arasında başlangıç noktası tutturmak gerekmiyor. Kesmeden önce lazerin çerçeve (*frame*) tuşuyla kesimin plakanın neresine düşeceğine bak. Kontrplağın damarı **yatay** olsun (plakadaki damar oku makinenin uzun ekseni boyunca).
 4. İçeri alınca deneme kartını kumpasla kontrol et: **175 × 110 mm** olmalı. Değilse ölçek yanlış, kesme.
+5. 🆕 Program DXF'i açmazsa SVG'yi dene; o da açılmazsa `cut/r12/` içindeki eski biçim (R12) DXF'i.
+6. 🆕 **Plakayı tablaya düz bastır.** Kesim yolunun dışında kalan köşelere ağırlık koy. Eğik plakada odak kayar, kesim yer yer yarım kalır.
+7. 🆕 **Kesim bitince plakayı oynatma.** Önce parçaların düştüğüne bak (parmakla hafifçe bastır). Düşmeyen varsa aynı başlangıç noktasıyla kırmızı katmanı bir kez daha çalıştır.
 
 ### Kart 24-2 · Deneme kesimleri
 **Alet** kumpas, perde teli artığı, kavela, çubuk, deneme eşiği, 3,5 × 16 vida, teller.
 **Yap**
 
-1. `00-deneme-kontrplak`: **kontrplak levha 2**'nin sağ üst köşesine düşüyor (levhanın geri kalanı sonra kesilecek, aynı başlangıç noktasıyla). İçinde deneme kartı, 🆕 2 burgu şeridi, 5 kat mini gövde ve 3 parça deneme sap var.
+🆕 **Önce:** plakaları metreyle ölç, iki kenarı da. Levha 1'de parçalar damar yönünde 748 mm'ye uzanıyor: plaka 750 mm'den kısaysa kesme, bana yaz. Levha 1 ve levha 2 için plakaları seç (levha 1'e en düzü), numaralarını `olcumler.toml`'da `levha1` ve `levha2`'ye yaz.
+
+1. `00-deneme-kontrplak`: 🆕 **ayrı bir yedek plakada** kes, levha 2'nin plakasında değil. 15 ya da 16'yı da kullanma (kalınlıkları düzensiz); kalınlığı 5,8 civarında olan bir plaka seç. Parçalar plakanın sağ üst köşesine düşüyor. İçinde deneme kartı, 2 burgu şeridi, 5 kat mini gövde ve 3 parça deneme sap var.
 2. `00-deneme-pleksi`: pleksinin sağ alt köşesine düşüyor. Deneme pleksi kartı ve deneme eşiği. 🆕 **Pleksi henüz gelmediyse bu maddeyi ve madde 9'u atla;** pleksi gelince bir akşam, `20-pleksi`'den hemen önce yap.
-3. **Kazıma ayarı:** karttaki çizgi, tarama, "2" dairesi ve 3 boy "Aa1" yazısına bak. Çizgiler net görünsün, derinlik 0,2 mm'yi geçmesin. Gerekirse güç/hızı değiştirip tekrar kazı. Pleksideki kazıma beyaz buzlu görünmeli.
-4. **Kerf:** karttan düşen **20 mm kare parçayı** (deliği değil) ölç. Ölçtüğün sayı `kare` olur, kerf = 20 − kare. Pleksi karesi için de aynısı.
-5. **Perde yuvası** ("PERDE", 5 yuva): perde teli artığını her yuvaya bastırarak dene. 🆕 Taç yüksekliği de burada ölçülür; ikisi de `perde-olcum.html`'de, 4. ve 5. madde. 🆕 Doğru yuva: perde **hafif baskıyla** (parmak ya da işkence) yerine giriyor, ters çevirince düşmüyor, tokmakla zorlamak gerekmiyor, yuvanın ucunda çatlak yok. **Kama gibi sıkı olanı seçme:** yuvalar klavyeyi boydan boya kesiyor, 21 sıkı perde gevşek klavyeyi uzatıp eğebilir. Hafif bol kalan perdeyi japon yapıştırıcısı tutar. Altındaki sayıyı al.
-6. **Kavela** ("KAVELA", 5 delik): elle ya da hafif tokmakla girip sıkı duran delik.
+3. **Kazıma ayarı:** karttaki çizgi, tarama, "2" dairesi ve 3 boy "Aa1" yazısına bak. Çizgiler net görünsün. 🆕 Derinlik yok denecek kadar az olsun: tırnağa takılmayan kahverengi bir iz (~0,05–0,1 mm). Sapın ve kafanın arkasındaki çizgiler sonunda zımparayla silinecek, boyanın altındakiler astarla kapanacak. Gerekirse güç/hızı değiştirip tekrar kazı. Pleksideki kazıma beyaz buzlu görünmeli.
+4. **Kerf:** karttan düşen **20 mm kare parçayı** (deliği değil) ölç. Ölçtüğün sayı `kare` olur, kerf = 20 − kare. Pleksi karesi için de aynısı. 🆕 Deliği ölçersen kerf eksi çıkar; dosya üretici bunu yakalar ve durur.
+5. **Perde yuvası** ("PERDE", 5 yuva): perde teli artığını her yuvaya bastırarak dene. 🆕 Kartın **üst** yüzünden dene (lazerde yukarıda kalan yüz): yuva V şeklinde, üstte geniş. Klavyede de perdeler üst yüzden takılacak (kart 24-3). 🆕 Taç yüksekliği de burada ölçülür; ikisi de `perde-olcum.html`'de, 4. ve 5. madde. 🆕 Doğru yuva: perde **hafif baskıyla** (parmak ya da işkence) yerine giriyor, ters çevirince düşmüyor, tokmakla zorlamak gerekmiyor, yuvanın ucunda çatlak yok. **Kama gibi sıkı olanı seçme:** yuvalar klavyeyi boydan boya kesiyor, 21 sıkı perde gevşek klavyeyi uzatıp eğebilir. Hafif bol kalan perdeyi japon yapıştırıcısı tutar. Altındaki sayıyı al.
+6. **Kavela** ("KAVELA", 5 delik): elle ya da hafif tokmakla girip sıkı duran delik. 🆕 Kavela elinde değilse levhaları kesmeden önce al: pimler ve klavye noktaları bütün katmanlarda bu ölçüyle kesiliyor. Hiç alınamazsa `kavela_deligi = 5.80` kalsın (bitmiş delik 6,0); kalın gelen kavelayı zımparayla incelt.
 7. **Çubuk** ("ÇUBUK", 5 kanal): çubuğun hafif zorla girdiği kanal. Bol olursa epoksi doldurur, sıkıyı seç.
 8. 🆕 **Burgu** (kontrplak kartında "BURGU", 3 delik, ve 2 burgu şeridi):
    - Bir burgunun boynunu deliklere arkadan dene. Elle sıkıca girip oynamayan delik → `[burgu]` altına `burc_deligi = <altındaki sayı>`.
+   - 🆕 Kumpasla üç ölçü daha: **pulun kalınlığı**, **altıgenin yüksekliği** ve milin tepesindeki **yarığın derinliği**. `[burgu]` altında `pul_kalinligi`, `altigen_yuksekligi`, `yarik_derinligi` satırlarına yaz. Levhaları değiştirmiyor; milde sargı yerini ve sıfır perdedeki açıyı bunlar belirliyor.
    - **3 kat denemesi:** kartı ve iki şeridi, delikler üst üste gelecek şekilde diz. Bu, burgu yerindeki kafa kadar kalın (17,5 mm). Burguyu arkadan sok, önden pulu ve burcu tak, elle sonuna kadar vidala. Burç dibe oturmadan katları sıkıştırmalı, burgu oynamamalı.
    - Bir şeridi çıkar (2 kat): burç dibe oturur, burgu oynar. Kafaya üçüncü katın gelme sebebi bu.
    - 3 katta burgu oynuyorsa levha 1'i kesme, bana yaz.
@@ -119,8 +129,9 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 24-3 · Bütün kesimler
 **Yap**
 
-1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2, 🆕 kafa-arkası. **Burgu denemesinden (kart 24-2, madde 8) sonra kes;** `burc_deligi`'ni yazdıysan önce dosyaları yeniden üret, kafadaki delikler o ölçüyle çıksın.
-2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA), düğme-deliği-kılavuzu (SONRA), 🆕 ses düğmesi başlığı düğme-1/2/3 (2 takım, SONRA), 🆕 perde-pres-takozu (3 parça). Aynı levha 2, aynı başlangıç noktası: deneme köşesine bir şey düşmüyor.
+1. `10-kontrplak-1`: A, B, 3, klavye, takoz1, takoz2, 🆕 kafa-arkası, 🆕 2 yuva-dolgusu (37 × 2,9 mm'lik iki küçük şerit; kart 25-4 ve 26-2'de tarak yuvasına konuyor, kaybetme). **Burgu denemesinden (kart 24-2, madde 8) sonra kes;** `burc_deligi`'ni yazdıysan önce dosyaları yeniden üret, kafadaki delikler o ölçüyle çıksın.
+   - 🆕 **Klavye lazerden çıkar çıkmaz üst yüzüne kurşun kalemle bir ok çiz** (sıfır perdeye doğru). Klavyede kazıma yok, iki yüzü aynı görünüyor; perdeler deneme kartındaki gibi üst yüzden takılacak.
+2. `11-kontrplak-2`: 1, 2, köprü-şablonu, kavela-şablonu (3 kat), zımpara takozları, 🆕 mastarlar (N3/N7/N12, R6/R3, perde-terazisi-60/30), jak-kılavuzu (5 parça, SONRA; 🆕 üzerlerinde "JAK 1" … "JAK 4" yazıyor, yazılı yüz yukarı bakar), düğme-deliği-kılavuzu (SONRA), 🆕 ses düğmesi başlığı düğme-1/2/3 (2 takım, SONRA), 🆕 perde-pres-takozu (3 parça). 🆕 Deneme ayrı plakada kesildiği için levha 2'deki boş köşe kullanılmıyor.
 3. `20-pleksi`: köprü-taban, 5 çift köprü-K/T, 5 eşik, tarak, tarak-yedek, 2 manyetik-kapağı, arka-kapak. 🆕 Pleksi annende yok, satın alınıyor. Bu parçalar ancak Cumartesi 31'deki montajda lazım: pleksi gelince hafta içi bir akşam (ya da Cuma) kes. Mastarlar artık kontrplakta.
 4. `30-maske`: krep bandı pişirme kâğıdına **5 mm üst üste bindirerek şerit şerit** yapıştır (bant 50 mm, maskeler daha geniş), sonra kes. 🆕 Levha 30 × 27 cm. Maske-A, maske-B, maske-deneme, harf-deneme (ve isim yazdıysan isim-şablonu), 🆕 perde-arası-maskeler (21 şerit, Salı perde düzlemede lazım; pişirme kâğıdının üstünde dursunlar).
 5. Her parçayı kesildiği gibi etiketle (kurşun kalemle, yapışacak yüze).
@@ -136,8 +147,8 @@ Lazerdeki işaretlerin anlamı:
 > **Yüzler:**
 > - A, 2, 3: kazıma yüzü **öne** bakar.
 > - B ve 1: kazıma yüzü **arkaya** bakar (sap arkasındaki tarama, arka yüzdeki çizgiler).
-> - 🆕 Kafa-arkası: kazıma yüzü **arkaya** bakar (taralı rampa, yuvarlatma çizgisi, "KAFA ARKA").
-> - B'nin üstündeki "B ARKA" yazısı ile 2 ve 3'teki "ÖN YÜZ" yazıları yapıştırınca görünmez kalır.
+> - 🆕 Kafa-arkası: kazıma yüzü **arkaya** bakar (taralı rampa, yuvarlatma çizgisi). "KAFA ARKA" yazısı ve "2" dairesi rampanın üstünde: rampa oyulunca giderler.
+> - B'nin üstündeki "B ARKA" yazısı ile 2 ve 3'teki "ÖN YÜZ" yazıları yapıştırınca görünmez kalır. 🆕 1. kattaki "1 ARKA" yazısı ile "1" dairesi arka kapağın altında kalır; sap arkasındaki "2" daireleri taramanın içinde, oyulunca gider.
 
 ### Kart 24-4 · Sap çubukları (epoksi)
 **Alet** demir testeresi, eğe, 120 zımpara, izopropil alkol, epoksi, eldiven, karton parçası, düz tahta.
@@ -163,6 +174,8 @@ Lazerdeki işaretlerin anlamı:
    - Mini-gövde-5'in (elipsli) kazıma yüzü **yukarıda**.
 
    Tutkalla, işkencele.
+
+   🆕 **Kronometreyle yap:** 4 tutkal yüzeyini sürüp katları pimlere dizmek ve işkenceye almak kaç dakika sürdü, not et. Gerçek gövdede tutkal yüzeyi ~10 kat büyük, tutkalın açık süresi ise 5–15 dakika. 3 dakikayı geçtiyse kart 25-1'den önce bana yaz: gövdeyi iki aşamada yapıştırırız ya da bir yardımcı ve rulo kullanırsın.
 3. 🆕 **Perde pres takozu:** 3 parçayı tutkalla üst üste yapıştır, kenarlarını hizala, düz tahtanın üstünde işkenceye al. Yarın akşam perdelerde lazım (kart 25-4).
 
 **Süre / bekleme** 20 dk. Bir gece işkencede.
@@ -177,7 +190,7 @@ Lazerdeki işaretlerin anlamı:
 - Tutkal ve karton (sürmek için).
 - 3 adet 29 mm kavela pimi.
 - 6 işkence, 2 kalın düz tahta.
-- **40+ cm düz tahta (18 mm).**
+- **Sap tahtası: 45–50 cm uzun, düz, ~18 mm kalın, 🆕 en fazla 4 cm geniş.** Topukta boynuzların arasına girmeli: bas tarafındaki boynuzun iç kenarı sapın ortasından 22,7 mm uzakta. Bu tahta kart 26-2 ve 27-P'de de kullanılıyor; kafa arkası plakası ancak kart 27-K'de yapıştırılacağı için kafanın altına kadar uzanır.
 - Alüminyum cetvel, nemli bez.
 
 **Yap**
@@ -191,7 +204,7 @@ Lazerdeki işaretlerin anlamı:
 2. Pimleri 1. katın altından hizala. Üstte 1 mm içeride kalırlar, köprü ve kapak örter.
 3. Sap kısmı sadece A+B; gövdenin alt üç katı (1, 2, 3) kadar yukarıda havada kalır. **Sapın altına düz tahtayı koy.** 🆕 Tahta 1+2+3 katlarıyla **aynı yükseklikte** olmalı: tahtayı ve üç katı üst üste kumpasla ölç. Bizim kontrplak ~5,85 mm, üç kat ~17,5 mm; 18 mm'lik tahta ~0,5 mm **yüksek** kalır. Fark kadar kartonu (iki üç kat kâğıt) **gövdenin altına** koy, tahtanın üstüne değil. Tahta daha inceyse tersi: kartonu tahtanın üstüne koy.
 4. Tutkalı ince ve her yere sür. Boşluk ve cep kenarlarına 5 mm kala dur, taşan tutkal içeri akmasın.
-5. Katmanları pimlere sırayla indir. Gövdeye üstte ve altta kalın tahta koy, 4 işkenceyle sık. Sapı 2 işkenceyle düz tahtaya bastır (araya ince tahta koy, iz kalmasın).
+5. Katmanları pimlere sırayla indir. Gövdeye üstte ve altta kalın tahta koy, 4 işkenceyle sık. Sapı 2 işkenceyle düz tahtaya bastır (araya ince tahta koy, iz kalmasın). 🆕 İşkencelerden biri kafada olsun: A ile B kafada da birbirine yapışıyor.
 6. Sıkılıyken alüminyum cetveli sapın üstüne (A'nın yüzüne) boylu boyunca koy, ışığa tut.
 7. Taşan tutkalı nemli bezle sil, özellikle elektronik boşluğunun ve arka açıklığın içinden.
 
@@ -225,7 +238,7 @@ Lazerdeki işaretlerin anlamı:
 2. Kavelayı deliğe dibine kadar it, şablonun üst yüzüne yatırdığın testereyle kes.
 3. Kes:
    - **6 × 12 mm**: 3, 5, 7, 9, 15, 17. perde noktaları. Klavyeden A'ya geçer, hizalama pimi olur. (19. perdede nokta yok: perde yuvalarına çok yakın düşüyordu.)
-   - **2 × 6 mm**: 12. perdenin çift noktası, sadece klavyede.
+   - **8 × 6 mm** (sağdaki 1 kat derin delikler): 2'si 12. perdenin çift noktası, sadece klavyede. 🆕 6'sı perde basarken nokta deliklerine konan geçici destek (kart 25-4); sonra kutuda dursun.
    - **3 × 29 mm**: gövde pimleri (şablonsuz, kumpasla işaretle). Kart 25-1 için bunları sabah kes.
 
 **Bitti, eğer** 12 mm'lik parça klavye + A deliğinde dibe oturunca üst yüzü klavyeyle aynı hizada.
@@ -235,7 +248,8 @@ Lazerdeki işaretlerin anlamı:
 
 - Perde teli, tepe keski, plastik tokmak.
 - İnce metal eğe, japon yapıştırıcısı (ince).
-- 🆕 perde-pres-takozu (Cumartesi akşamı yapıştırıldı), 1 işkence, düz tahta, bir şerit pişirme kâğıdı.
+- 🆕 perde-pres-takozu (Cumartesi akşamı yapıştırıldı), 1 işkence, düz tahta, iki şerit pişirme kâğıdı (klavyenin altına ve üstüne).
+- 🆕 Bir yuva-dolgusu (levha 1) ve 6 geçici 6 mm kavela parçası (kart 25-3).
 - 🆕 Kumpas ve aşağıdaki ölçüm tablosu (çıktısını al ya da deftere çiz).
 - `cut/RAPOR.md` içindeki **perde boyları** tablosu.
 
@@ -246,8 +260,8 @@ Lazerdeki işaretlerin anlamı:
 1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 38,0 mm'den 20. perde 49,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 3 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
 2. 🆕 **Düzlet:** perde telini taç yukarı düz tahtaya koy, pres takozunu üstüne yatır, işkenceyle 10 saniye sık. Kaldır, alüminyum cetvelin üstüne koyup yandan ışığa tut. Altında ışık yoksa düz; varsa bir kez daha sık.
 3. Teli yuvanın üstüne koy, iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
-4. 🆕 **Tek seferde bastır:** klavye düz tahtanın üstünde, boyalı yüz yukarıda. Önce nokta deliklerine 6 mm kavela parçalarını, tarak yuvasına tarağı (ya da deneme eşiğini) **tutkalsız** tak: perdelerin yanındaki ince duvarları arkadan desteklerler. Perdeyi yuvaya elle yerleştir. Üstüne bir şerit pişirme kâğıdı, onun üstüne pres takozunu koy: takoz perdenin **tamamını** örtsün, ortası perdenin ortasında olsun. İşkenceyle sık; perde boydan boya aynı anda oturur. Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
-5. 🆕 **Kilitle:** işkence sıkılıyken perdenin iki yanına, **boydan boya**, ince japon yapıştırıcısı yürüt (sadece uçlara değil). Yapıştırıcı tacın altına kendisi çekilir. 1 dakika bekle, işkenceyi aç, taşanı hemen sil. Pişirme kâğıdı takozun yapışmasını önler.
+4. 🆕 **Tek seferde bastır:** klavye düz tahtanın üstünde, boyalı yüz (kalemle ok çizdiğin üst yüz) yukarıda. 🆕 Klavyenin **altına** bir şerit pişirme kâğıdı ser: japon yapıştırıcısı boydan boya açık yuvadan aşağı akarsa klavye tahtaya yapışmasın. Nokta deliklerine **1 kat boyundaki** (6 mm) geçici kavela parçalarını, tarak yuvasına **yuva-dolgusunu** **tutkalsız** tak. İkisi de klavyeyle aynı hizada kalır, perdelerin yanındaki ince duvarları içeriden destekler ve pres takozuna çarpmaz. 🆕 12 mm'lik kavelaları ya da tarağı burada kullanma: klavyeden 4–6 mm taşarlar, pres takozu onlara biner, perdeye basamaz. Perdeyi yuvaya elle yerleştir. Üstüne bir şerit pişirme kâğıdı, onun üstüne pres takozunu koy: takoz perdenin **tamamını** örtsün, ortası perdenin ortasında olsun. İşkenceyle sık; perde boydan boya aynı anda oturur. Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
+5. 🆕 **Kilitle:** işkence sıkılıyken perdenin iki yanına, **boydan boya**, ince japon yapıştırıcısı yürüt (sadece uçlara değil). Yapıştırıcı tacın altına kendisi çekilir. 🆕 Az kullan: ince bir çizgi yeter, fazlası yuvadan alta akar. 1 dakika bekle, işkenceyi aç, taşanı hemen sil. Pişirme kâğıdı takozun yapışmasını önler.
 6. 21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak: tacın altında hiçbir yerde ışık yok.
 7. 🆕 **Ölç:** klavye hâlâ gevşekken, sıfır perde senden uzakta dursun. Her perdede 3 noktada kumpasın dış çeneleriyle **perdenin tepesinden klavyenin altına** toplam kalınlığı ölç ve tabloya yaz: sol uç ve sağ uç (perde ucundan ~3 mm içeride) ve orta. Bu ölçü hem perdenin oturmasını hem klavyenin o noktadaki kalınlığını yakalar.
    - Bir ölçü, iki komşu perdedeki aynı noktanın ortalamasından **0,05 mm'den fazla** büyükse: o perdeyi pres takozuyla tekrar sık, yeniden ölç.
@@ -301,35 +315,29 @@ Lazerdeki işaretlerin anlamı:
 
 ## Pazartesi 26 Ekim
 
-### Kart 26-1 · Gövdeyi çıkarma, düzlük kontrolü, kafa arkası
-**Alet** alüminyum cetvel, bir A4 kâğıt. 🆕 Kafa-arkası plakası, tutkal, 2–3 işkence, 2 küçük düz tahta, nemli bez, kürdan, bir burgu.
+### Kart 26-1 · Gövdeyi çıkarma ve düzlük kontrolü
+**Alet** alüminyum cetvel, bir A4 kâğıt.
 **Yap**
 
 1. İşkenceleri sök, taşmış tutkalı keski ya da kartonla kazı.
 2. Cetveli sapın üstüne (A yüzüne) kafadan gövdeye boylu boyunca koy. Ortada kâğıdın altına girip girmediğine bak (kâğıt ≈ 0,1 mm).
-3. 🆕 **Kafa arkası plakası.** Burgunun burcu ancak 3 kat kalınlığındaki kafayı sıkıyor; bu plaka kafanın arkasına üçüncü kat.
-   - Kuru dene: plakayı yazılı yüzü (tarama, "KAFA ARKA") dışarı bakacak şekilde B'nin kafasına koy, taralı ucu sapa doğru. Kenarlarını kafanın kenarlarıyla hizala. Dört delikten bak: B'nin deliği plakanın deliğinin ortasında görünmeli (plakanın delikleri 0,6 mm bol).
-   - Plakaya ince tutkal sür, deliklere 3 mm kala dur. Yerine koy, kenarları yeniden hizala.
-   - Kafanın önüne ve plakanın üstüne birer düz tahta, 2–3 işkence. Plaka kayarsa işkenceleri gevşet, parmakla it, yeniden sık.
-   - Taşan tutkalı nemli bezle sil, deliklerin içini kürdanla temizle.
-   - İşkenceler kart 26-2 boyunca kafada kalabilir, bir gece beklesin. İşkence yetmezse 1 saat sonra kafadakileri sök, 26-2'de kullan.
 
-**Bitti, eğer**
+🆕 Kafa arkası plakası burada değil, perde düzlemeden sonra yapıştırılıyor (kart 27-K). Böylece klavye yapıştırılırken ve perdeler düzlenirken sap da kafa da düz tahtaya yaslanır.
 
-- Kâğıt ortada cetvelin altına girmiyor ya da çok az giriyor.
-- 🆕 Plakanın kenarı kafanın kenarıyla aynı hizada (en fazla 0,5 mm). Tutkal donunca bir burgunun boynu dört deliğe de arkadan rahat giriyor.
+**Bitti, eğer** kâğıt ortada cetvelin altına girmiyor ya da çok az giriyor.
 **Fazla gittin, eğer** belirgin bir yay var: klavyeyi yapıştırırken sapı düz tahtaya sıkıca bastırarak düzelt (kart 26-2). Tek başına kurtarmaya çalışma, bana fotoğraf at.
 
 ### Kart 26-2 · Perdeli klavyeyi yapıştırma
-**Alet** tutkal, 6 × 12 mm + 2 × 6 mm kavela, takoz1 (perde yuvalı), takoz2 (düz), 5–6 işkence, 18 mm düz tahta, nemli bez.
+**Alet** tutkal, 6 × 12 mm + 2 × 6 mm kavela, takoz1 (perde yuvalı), takoz2 (düz), 5–6 işkence, sap tahtası (kart 25-1), nemli bez, 🆕 yuva-dolgusu ve bir parça pişirme kâğıdı.
 **Yap**
 
 1. **Kuru dene:**
+   - 🆕 Kart 25-4'teki geçici kısa kavelaları ve yuva dolgusunu klavyeden çıkar.
    - 6 uzun kavelayı klavyenin nokta deliklerinden A'ya geçir.
    - Klavyenin sıfır perdesi kafaya doğru olsun.
    - Takoz1'i perdeler yuvalarına girecek şekilde klavyenin üstüne koy, üstüne takoz2.
-   - Sapın altı düz tahtada. 🆕 Tahta kafa arkası plakasının taralı ucundan önce bitsin; kafa tahtanın ucundan dışarıda kalsın.
-2. Sök. 🆕 Tarak yuvasına pişirme kâğıdına sarılı tarağı ya da deneme eşiğini koy: tutkal yuvaya dolup donarsa tarak sonra oturmaz. A'ya ince tutkal sür (klavyenin altına gelen yere). Kavelaların ucuna ve 12. perdenin iki deliğine de tutkal.
+   - Sapın altı düz tahtada. 🆕 Kafa arkası plakası henüz yok: tahta kafanın altına kadar uzanır.
+2. Sök. 🆕 Tarak yuvasına pişirme kâğıdına sarılı **yuva-dolgusunu** koy: tutkal yuvaya dolup donarsa tarak sonra oturmaz. Dolgu klavyeyle aynı hizada, takoz1 onun üstüne düz basar. **Tarağı ya da deneme eşiğini koyma:** klavyeden 4–5 mm taşarlar, takoz1 onların üstünde havada kalır ve klavyenin sıfır perde ucu yapışmaz. A'ya ince tutkal sür (klavyenin altına gelen yere). Kavelaların ucuna ve 12. perdenin iki deliğine de tutkal.
 3. Klavyeyi kavelalarla yerine indir. 2 kısa kavelayı 12. perdenin deliklerine it.
 4. Takoz1 + takoz2'yi koy. İşkenceleri 6 cm arayla sırayla sık; gövdeye giren kısmı da sık. Sapın altı düz tahtaya bassın.
 5. Yanlardan taşan tutkalı nemli bezle sil.
@@ -369,7 +377,7 @@ Kart 28-3 ve 28-4'ün provası.
 
 **Yap**
 
-1. Basın sırtını havlu serili düz masaya yatır. Sapın altına kart 25-1'deki 18 mm tahtayı, gövdenin altına aynı kartonu koy. Sap boydan boya dayansın, üstüne bastırınca esnemesin. 🆕 Tahta kafa arkası plakasının taralı ucundan önce bitsin, kafa havada kalsın.
+1. Basın sırtını havlu serili düz masaya yatır. Sapın altına kart 25-1'deki 18 mm tahtayı, gövdenin altına aynı kartonu koy. Sap boydan boya dayansın, üstüne bastırınca esnemesin. 🆕 Kafa arkası plakası henüz yok: tahta kafanın altına kadar uzanır.
 2. Maskeleri yapıştır: en geniş şerit sıfır perde ile 1. perde arasına, sonra daralarak gövdeye doğru. En dar şerit 20. perdeden sonra, klavyenin ucuna. Her şerit kendi aralığına oturur, perdelere değmez. Uçlarını klavyenin kenarlarından aşağı katla, boyalı kenar korunsun.
 3. Bütün perdelerin tepesini keçeli kalemle boya, 1 dakika kurusun.
 4. 320 zımparayı çift taraflı bantla su terazisinin düz yüzüne boydan boya yapıştır.
@@ -392,27 +400,54 @@ Kart 28-3 ve 28-4'ün provası.
 
 **Süre** 1,5–2 saat.
 
+### Kart 27-K · 🆕 Kafa arkası plakası (perde düzlemeden sonra)
+**Alet** kafa-arkası plakası, tutkal, 2–3 işkence, 2 küçük düz tahta, nemli bez, kürdan, bir burgu, kurşun kalem.
+
+> **Neden şimdi:** burgunun burcu ancak 3 kat kalınlığındaki kafayı sıkıyor; bu plaka kafanın arkasına üçüncü kat. Plaka kafanın arkasından 5,8 mm aşağı sarkar. Daha önce yapıştırılsaydı klavye yapıştırılırken (26-2) ve perdeler düzlenirken (27-P) sap tahtaya boydan boya yaslanamazdı.
+
+**Yap**
+
+1. Kuru dene: plakayı yazılı yüzü dışarı bakacak şekilde (tarama ve "KAFA ARKA" görünür) B'nin kafasına koy, taralı ucu sapa doğru. Kenarlarını kafanın kenarlarıyla hizala.
+2. Bir burgunun boynunu arkadan plakanın ve B'nin deliklerinden geçir, dört delikte de dene: boyun rahat girmeli. Plakanın delikleri 0,6 mm bol, B'ninkiler tam ölçü; plaka hizalıyken B'nin deliği plakanın deliğinin ortasında görünür.
+3. Hizalıyken kafanın iki kenarına, plakadan B'ye ve A'ya geçen birer kurşun kalem çizgisi çiz. Yapıştırırken bu çizgileri karşı karşıya getireceksin.
+4. Plakaya ince tutkal sür, deliklere 3 mm kala dur. Yerine koy, kalem çizgilerini hizala.
+5. Sıkmadan önce burgunun boynunu dört deliğe hızlıca sokup çıkar: hepsine rahat giriyorsa plaka doğru yerde.
+6. Kafanın önüne ve plakanın üstüne birer düz tahta, 2–3 işkence. Plaka kayarsa işkenceleri gevşet, çizgilere göre it, yeniden sık.
+7. Taşan tutkalı nemli bezle sil, deliklerin içini kürdanla temizle.
+
+**Bitti, eğer**
+
+- Kalem çizgileri karşı karşıya, plakanın kenarı kafanın kenarıyla aynı hizada (en fazla 0,5 mm).
+- Tutkal donunca bir burgunun boynu dört deliğe de arkadan rahat giriyor.
+
+**Süre / bekleme** 20 dk iş. İşkenceler 1 saat sonra sökülebilir. Rampayı oymadan (kart 27-1) önce en az 3 saat, mümkünse bir gece bekle; bu arada bölge 3'e (kart 27-2, topuk) geçebilirsin.
+
 ### Kart 27-0 · Önce deneme sapta pratik (20–30 dk)
 Kart 27-1'i deneme sapta birebir yap. N3 mastarı deneme sapın 3. perdesine denk geliyor. Mastar ışık göstermeden oturuncaya kadar çalış. Sonra gerçek sapa geç.
 
 ### Kart 27-1 · Bölge 2 · Sap arkası
 **Alet** raspanın düz yüzü, 120 zımpara + zımpara takozu, 180 zımpara, N3, N7, N12 mastarları.
+🆕 **Önce:** kafa arkası plakası (kart 27-K) en az 3 saat önce yapıştırılmış olmalı.
 **Yap**
 
-1. Sapın arkasında (B'nin yüzü) iki kenarda **tarama**, ortada **orta çizgi** var. Orta çizgi sapın en derin noktası: **dokunma.**
+1. Sapın arkasında (B'nin yüzü) iki kenarda **tarama**, ortada **orta çizgi** var. Orta çizgi sapın en derin noktası: **dokunma.** 🆕 İki "2" dairesi taramanın içinde; oyunca giderler.
 2. Raspayı sap **boyunca** sür, asla enine değil. Önce B'nin taralı köşelerini yaklaşık 45° pahla al.
 3. Tarama kaybolunca pahı yuvarlat. A'nın kenarına doğru devam et. A/B tutkal çizgisi sapın yanında **düzgün bir şerit** olarak görünmeye başlar. Bu şerit ilerleme çubuğun: her yerde aynı genişlikte ve aynı yükseklikte olmalı.
 4. Mastarları ilgili perdede dene: N3 3. perdede, N7 7. perdede, N12 12. perdede. Mastarın açık üstü perdelerin üstünden geçer, iki dikey kenarı klavyenin yanlarına yaslanır.
 5. Mastar nereye değiyorsa orayı al, nerede ışık varsa oraya dokunma.
 6. 🆕 Sapın kafaya geçtiği yer: B sapı kafadan dar, kafa arkası plakası da sapa doğru taralı bir uçla bitiyor. Taralı ucu **rampa** yap: durma çizgisinde plaka tam kalın, sap tarafındaki ucunda B'nin yüzüne iner (kart 27-2'deki topuk rampası gibi). Rampanın yanlarını ve B'deki basamağı yuvarlatarak sapın arkasına bağla. Durma çizgisinden kafaya doğru geçme: burgu kutuları orada düz yüze oturuyor.
 7. 120 ile bitir, sonra 180.
+8. 🆕 **Son temizlik** (mastarlar ışık göstermeden oturduktan sonra): sapın ve kafanın arkası boyanmıyor, vernikle doğal kalıyor; yanık çizgi kalmasın.
+   - Orta çizgiyi ve rampanın durma çizgisini 180 zımparayla, sap boyunca hafifçe sil.
+   - Sapın yanlarında, A'nın klavyenin hemen altındaki kenarında lazer yanığından siyah bir çizgi kalıyor; oyma oraya değmiyor. Düz takozla, sap boyunca 120 → 180 ile al. Klavyenin boyalı kenarına zımpara değdirme.
 
 **Bitti, eğer**
 
-- Hiç tarama kalmadı, orta çizgi hâlâ görünüyor.
+- Hiç tarama kalmadı; 8. adıma kadar orta çizgi görünüyordu (fazla oymadın).
+- 🆕 8. adımdan sonra sapın arkasında, yanlarında ve kafa arkasında yanık çizgi yok.
 - A/B şeridi düzgün.
 - Üç mastar da ışık göstermeden oturuyor.
-- 🆕 Kafa tarafındaki rampa düz, durma çizgisi rampanın başı olarak duruyor.
+- 🆕 Kafa tarafındaki rampa düz; 8. adıma kadar durma çizgisi rampanın başı olarak duruyordu.
 
 **Fazla gittin, eğer** mastar sallanıyor ya da şeritte bir çukur var. Dur, 180'e geç, sadece mastarın değdiği yerleri zımparala. Orta çizgi kaybolduysa o bölgede artık sadece kenarlardan al.
 **Süre** 1,5–2 saat.

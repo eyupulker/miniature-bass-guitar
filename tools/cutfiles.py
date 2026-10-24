@@ -11,6 +11,7 @@ of the guitar are mirrored once more when placed on the sheet.
 Laser colours: blue = etch line (run first), magenta = inner cuts, red = outer cuts.
 """
 import json
+import logging
 import math
 import pathlib
 import tomllib
@@ -58,6 +59,31 @@ ROD_SLOT = LK["cubuk_kanali"] + KP
 SADDLE_SLOT = LA["esik_yuvasi"] + KA
 SCREW_HOLE = LA["vida_deligi"] + KA
 STRING_GAP = LA["tel_payi"]                                 # the card already shows finished widths
+
+
+def check_inputs():
+    """Stop on values that cannot come off the test cards, before they reach the laser."""
+    bad = []
+
+    def within(name, v, lo, hi, hint=""):
+        if not lo <= v <= hi:
+            bad.append(f"{name} = {v:g}, beklenen {lo:g}–{hi:g}. {hint}")
+
+    square = "Karttan DÜŞEN 20 mm'lik kareyi ölç, deliği değil."
+    within("kontrplak kerf (20 − kare)", KP, 0.05, 0.5, square)
+    within("pleksi kerf (20 − kare)", KA, 0.05, 0.5, square)
+    within("perde_yuvasi", FRET_SLOT_DRAWN, 0.0, 0.5, "Kartta yazan çizim değeri: çizgi = 0, sonra ,10 … ,40.")
+    within("kavela_deligi", LK["kavela_deligi"], DOWEL - 0.6, DOWEL + 0.2, "Kartta deliğin altında yazan sayı.")
+    within("cubuk_kanali", LK["cubuk_kanali"], ROD - 0.6, ROD + 0.2, "Kartta kanalın yanında yazan sayı.")
+    if BUSHING_DRAWN:
+        within("burc_deligi", BUSHING_DRAWN, BUSHING - 0.6, BUSHING + 0.4, "Kartta BURGU deliğinin altında yazan sayı.")
+    within("esik_yuvasi", LA["esik_yuvasi"], TA - 0.6, TA + 0.2, "Pleksi kartında yazan çizim değeri.")
+    within("tel_payi", STRING_GAP, 0.0, 0.5)
+    if bad:
+        raise SystemExit("olcumler.toml kontrolü:\n  " + "\n  ".join(bad))
+
+
+check_inputs()
 
 # ---------------------------------------------------------------- base geometry (right-handed)
 NUT, SADDLE, SCALE = G["nut_x"], G["saddle_x"], G["scale"]
@@ -437,10 +463,11 @@ def neck_back_etch():
     x0, x1 = HEEL_X + 8, NUT - 4
     outer = strip(x0, x1, hw_b)
     inner = strip(x0, x1, lambda x: 0.45 * hw_b(x))
-    lines = hatch(outer.difference(inner), 3.0, 45)
-    marks = [300.0, 450.0]
-    cl = LineString([(x0, 0), (x1, 0)]).difference(unary_union([circle(m, 0, 6) for m in marks]))
-    return lines + polys(cl), marks
+    # zone numbers sit in the hatched band, so carving takes them off the bare neck back
+    marks = [(300.0, -0.72 * hw_b(300.0)), (450.0, 0.72 * hw_b(450.0))]
+    clear = unary_union([circle(x, y, 5.2) for x, y in marks])
+    lines = hatch(outer.difference(inner).difference(clear), 3.0, 45)
+    return lines + [LineString([(x0, 0), (x1, 0)])], marks
 
 
 def layer_b(clip=None):
@@ -448,8 +475,8 @@ def layer_b(clip=None):
     p = Part("B", "ply", B_OUT.difference(holes), "back", note="ikinci katman: sap arkası, yüzü ARKAYA bakar")
     lines, marks = neck_back_etch()
     p.etch += lines
-    for m in marks:
-        zone_mark(p, 2, m, 0)
+    for x, y in marks:
+        zone_mark(p, 2, x, y)
     p.label("B ARKA", 160, -70, 5)
     if clip is not None:
         p.region = p.region.intersection(clip)
@@ -465,11 +492,15 @@ def head_plate():
              note="kafanın arkasına 3. kat: burgu burcu ancak 3 kat kalınlığı sıkar. Yazılı yüz ARKAYA, taralı uç sapa")
     x1 = PLATE_X0 + PLATE_RAMP
     ramp = region.intersection(box(PLATE_X0 - 1, -200, x1, 200))
-    p.etch += hatch(ramp, 3.0, -45)
+    # label and zone number on the ramp: carving it takes them off the bare back of the head
+    zx, lx = PLATE_X0 + 0.25 * PLATE_RAMP, PLATE_X0 + 0.65 * PLATE_RAMP
+    label = text_region("KAFA ARKA", lx, 0, 3.2, angle=90)
+    clear = unary_union([circle(zx, 0, 5.2), label.envelope.buffer(1.2)])
+    p.etch += hatch(ramp.difference(clear), 3.0, -45)
     p.etch += polys(region.intersection(LineString([(x1, -200), (x1, 200)])))
     p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, x1 + STOP_HEAD + 2, 200))
-    zone_mark(p, 2, *free_spot((x1 + 8, 0), region.buffer(-STOP_HEAD - 1), holes.buffer(2), r=5))
-    p.label("KAFA ARKA", *free_spot((690, 0), region.buffer(-STOP_HEAD - 1), holes.buffer(1), r=4), 3.2, angle=90)
+    zone_mark(p, 2, zx, 0)
+    p.label("KAFA ARKA", lx, 0, 3.2, angle=90)
     return p
 
 
@@ -480,11 +511,14 @@ def body_layer(n):
         heel_end = HEEL_X - 0.2
         ramp = box(heel_end - 30, -hw(heel_end) - 4, heel_end + 2, hw(heel_end) + 4).intersection(BODY)
         p.etch += ring_lines(BODY.buffer(-STOP_BODY), ramp.buffer(6))
-        p.etch += hatch(ramp, 3.0, -45)
+        zx = heel_end - 15                  # zone 3 on the ramp it names: carved away with it
+        p.etch += hatch(ramp.difference(circle(zx, 0, 5.2)), 3.0, -45)
         p.etch.append(LineString([(heel_end - 30, -hw(heel_end) - 4), (heel_end - 30, hw(heel_end) + 4)]))
-        zone_mark(p, 3, heel_end - 42, 0)
-        zone_mark(p, 1, *free_spot((60, 80), BODY.buffer(-STOP_BODY - 4), OPENING.buffer(8)))
-        p.label("1 ARKA", 160, -60, 5)
+        zone_mark(p, 3, zx, 0)
+        # zone 1 and the label go in the strip the back cover hides, not on the painted back
+        y = OPENING.bounds[1] - 4.5
+        zone_mark(p, 1, 96, y, r=3.5)
+        p.label("1 ARKA", 62, y, 4)
         return p
     p = Part(str(n), "ply", BODY.difference(unary_union([CAVITY, dowel_holes()])), "front",
              note=f"gövde katmanı {n}, yazılı yüz öne (sapa) bakar")
@@ -507,6 +541,14 @@ def fretboard(clip=None):
         p.region = p.region.intersection(clip)
         p.drawn = [g.intersection(clip) for g in p.drawn if not g.intersection(clip).is_empty]
     return p
+
+
+def mortise_filler():
+    """Plywood stand-in for the comb while the frets go in and the fretboard is glued. Cut from the
+    fretboard's plate it sits flush, so the fret press and caul 1 bear on it instead of on a comb."""
+    w = TA + 0.1 - 0.25                         # mortise width less room for a wrap of baking paper
+    return Part("yuva-dolgusu", "ply", box(0, 0, COMB_LEN - 0.2, w), handed=False, qty=2,
+                note="tarak yuvasına geçici dolgu (klavyeyle aynı hizada): perde basarken ve klavyeyi yapıştırırken, pişirme kâğıdına sarılı")
 
 
 def caul(layer):
@@ -577,9 +619,11 @@ def jack_jig():
     outer = box(-70, -40, 20, 40).difference(BODY.buffer(0.3))
     outer = max(polys(outer), key=lambda g: g.area)
     note = "SONRA: bas sırtüstü, arka kapak sökülü; 1-2-3a/3b-4 sırayla üst üste; 3a ile 3b arasındaki 5,2 mm boşluk matkabı kuyruğun ortasına götürür"
-    parts = [Part(f"jak-kılavuzu-{i}", "ply", outer, note=note) for i in (1, 2, 4)]     # handed: used with the bass on its back
+    # handed: used with the bass on its back. The tail is not quite symmetric, so the labels mark the upper face too.
+    parts = [Part(f"jak-kılavuzu-{i}", "ply", outer, note=note).label(f"JAK {i}", -45, 0, 4) for i in (1, 2, 4)]
     halves = sorted(polys(outer.difference(box(-80, -2.6, 25, 2.6))), key=lambda g: g.centroid.y)
-    parts += [Part(f"jak-kılavuzu-3{c}", "ply", h, note=note) for c, h in zip("ab", halves)]
+    parts += [Part(f"jak-kılavuzu-3{c}", "ply", h, note=note).label(f"JAK 3{c}", -45, h.centroid.y, 4)
+              for c, h in zip("ab", halves)]
     return parts
 
 
@@ -985,6 +1029,9 @@ def build():
     p1.put(caul(1), 385, 550)
     p1.put(caul(2), 385, 635)
     p1.put(head_plate(), 380, 10)          # above A's neck, right of the upper horn
+    filler = mortise_filler()              # from the fretboard's plate, so it sits flush with it
+    p1.put(filler, 385, 714)
+    p1.put(filler, 430, 714)
     sheets.append(p1)
 
     p2 = Sheet("11-kontrplak-2", f"Kontrplak levha 2 ({PW / 10:g} × {PH / 10:g} cm, damar yatay)", "ply", PW, PH)
@@ -998,7 +1045,7 @@ def build():
     p2.pack([bridge_jig(), knob_guide()] + dowel_jig() + sanding_blocks() + jack_jig() + gauges, (10, 480, PW - 10, PH - 10))
     sheets.append(p2)
 
-    t1 = Sheet("00-deneme-kontrplak", "DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)", "ply", PW, PH)
+    t1 = Sheet("00-deneme-kontrplak", "DENEME: ayrı bir yedek plakada kes, levha 2'de değil (önce bu)", "ply", PW, PH)
     t1.reserved.append((10, 10, 370, PH - 10))
     t1.pack([test_card_ply()] + ([tuner_stack_strip()] if BUSHING > 0 else []) + practice_neck() + mini_body(), test_area)
     sheets.append(t1)
@@ -1078,6 +1125,25 @@ def write_dxf(sheet, paths):
     doc.saveas(OUT / f"{sheet.name}.dxf")
 
 
+R12_LAYERS = {"etch": "1_KAZIMA_MAVI", "inner": "2_IC_KESIM_MOR", "outer": "3_DIS_KESIM_KIRMIZI"}
+
+
+def write_dxf_r12(sheet, paths):
+    """The same drawing as an R12 DXF (POLYLINE entities), for laser software that will not open R2010."""
+    logging.getLogger("ezdxf").setLevel(logging.ERROR)        # R12 has no $INSUNITS header; the drawing is mm, 1:1
+    doc = ezdxf.new("R12")
+    msp = doc.modelspace()
+    for op, (_, aci) in DXF_LAYERS.items():
+        name = R12_LAYERS[op]
+        doc.layers.add(name, color=aci)
+        for g in paths[op]:
+            pts = [(x, sheet.h - y) for x, y in coords(g)]
+            closed = len(pts) > 2 and pts[0] == pts[-1]
+            msp.add_polyline2d(pts[:-1] if closed else pts, close=closed, dxfattribs={"layer": name, "color": aci})
+    (OUT / "r12").mkdir(exist_ok=True)
+    doc.saveas(OUT / "r12" / f"{sheet.name}.dxf")
+
+
 def write_png(sheet, paths, feet, px=1.6):
     W, H = int(sheet.w * px), int(sheet.h * px)
     bg = {"ply": (236, 214, 178), "acr": (60, 60, 64), "tape": (250, 246, 225)}[sheet.material]
@@ -1111,6 +1177,18 @@ def write_png(sheet, paths, feet, px=1.6):
 
 
 # ---------------------------------------------------------------- checks
+def zero_fret_angles():
+    """Down-bearing angle of each string on the zero fret, degrees. The comb's slots are open on top,
+    so only the post pulls the string down: to its lowest wrap, no lower than the top of the bushing."""
+    drop = T + FRET_H - (TUNER["pul_kalinligi"] + TUNER["altigen_yuksekligi"])
+    r_post = TUNER["mil_capi"] / 2
+    out = []
+    for k, (px, py) in enumerate(POSTS):
+        reach = math.hypot(px - NUT, abs(py) - r_post - STR_D[k] / 2 - abs(NUT_Y[k]))
+        out.append(math.degrees(math.atan2(drop, reach) - 2 * ACTION / SCALE))
+    return out
+
+
 def checks(parts):
     out = []
 
@@ -1146,6 +1224,10 @@ def checks(parts):
     cut = [n for n in DOT_FRETS if abs(dot_x(n) - x0) < 3.5 or abs(dot_x(n) - x1) < 3.5]
     add(len(inside) >= 2 and not cut, f"deneme sapında {len(inside)} nokta pimi, kenarda yarım delik yok")
     add(A.region.is_valid and B.region.is_valid, "A ve B katmanlarının çizimi geçerli")
+    hidden = COVER.difference(OPENING).buffer(-0.3)
+    marks = [text_region(s, x, y, h, a, an).union(Point(x, y).buffer(3.5) if s == "1" else Polygon())
+             for s, x, y, h, a, an in parts["L1"].texts if s != "3"]
+    add(all(hidden.contains(m) for m in marks), "1. kattaki \"1 ARKA\" yazısı ve \"1\" dairesi arka kapağın altında kalıyor")
     wall = BODY.exterior.distance(CAVITY)
     add(wall >= 9.9, f"elektronik boşluğu ile gövde kenarı arası en az {wall:.1f} mm")
     for i, (x, y) in enumerate(DOWELS):
@@ -1199,9 +1281,11 @@ def checks(parts):
         add(0.8 <= clamp <= 5.0, f"burgu burcu kafayı sıkıyor: kafa burgu yerinde {HEAD_T:.2f} mm, burç dibe oturunca pul kutudan "
             f"{TUNER['bosluk']:.2f} mm uzakta (pay {clamp:+.1f} mm; 0,8 ile 5 arası olmalı)")
         hex_top = TUNER["pul_kalinligi"] + TUNER["altigen_yuksekligi"]
-        comb_base = T + FRET_H - 0.8
-        add(hex_top <= comb_base - 1.0, f"burcun üstü kafa yüzünden {hex_top:.1f} mm, tarak yuva tabanı {comb_base:.1f} mm: en alt sargı taraktan aşağıda, "
-            "tel sıfır perdeye bastırır")
+        drop = T + FRET_H - hex_top
+        ang = zero_fret_angles()
+        add(drop >= 2.0, f"en alt sargı (burcun üstü, kafa yüzünden {hex_top:.1f} mm) sıfır perdenin tepesinden {drop:.1f} mm aşağıda: "
+            f"tel sıfır perdeye oturur. Bastırma açısı E {ang[0]:.1f}°, A {ang[1]:.1f}°, D {ang[2]:.1f}°, G {ang[3]:.1f}° "
+            "(tarak teli aşağı tutmaz; A ve D için tel bastırıcı, kart 31-4)")
         zone = TUNER["mil_boyu"] - HEAD_T - hex_top - TUNER["yarik_derinligi"]
         add(zone >= 1.5 * STR_D[0], f"milde sargıya {zone:.1f} mm yer: E teli {zone / STR_D[0]:.1f} tur (en az 1,5)")
         reach = TUNER["kutu"][1] - TUNER["kutu"][0] / 2          # housing from the post toward the zero fret (worm side)
@@ -1212,8 +1296,8 @@ def checks(parts):
     for a, b in ((0, 1), (3, 2)):
         px, py = POSTS[a]
         sx, sy = POSTS[b]
-        r_post = (BUSHING if BUSHING else 10) / 2 - 1
-        sy_at = NUT_Y[b] + (px - NUT) / (sx - NUT) * (sy - math.copysign(r_post, sy) - NUT_Y[b])
+        r_post = TUNER.get("mil_capi", 9.0) / 2
+        sy_at = NUT_Y[b] + (px - NUT) / (sx - NUT) * (sy - math.copysign(r_post + STR_D[b] / 2, sy) - NUT_Y[b])
         wrap_edge = abs(py) - r_post - STR_D[a]
         gap = wrap_edge - (abs(sy_at) + STR_D[b] / 2)
         add(gap >= 1.0, f"{'EADG'[b]} teli {'EADG'[a]} burgusunun sargısını {gap:.1f} mm ile geçiyor")
@@ -1246,13 +1330,19 @@ def report(sheets, parts, results):
               "- " + ", ".join(f"`{k}`" for k in est), ""]
     L += ["## Lazer ayarı", "",
           "| Renk | Ne | Sıra |", "|---|---|---|",
-          "| 🔵 mavi `#0000FF` | kazıma çizgisi (yazı, durma çizgisi, tarama): **düşük güç, kesmeden** | 1 |",
+          "| 🔵 mavi `#0000FF` | kazıma çizgisi (yazı, durma çizgisi, tarama): **çizgi modu** (LightBurn *Line*, RDWorks *Cut*), **düşük güç, kesmeden** | 1 |",
           "| 🟣 mor `#FF00FF` | iç kesimler (delik, yuva, kanal) | 2 |",
           "| 🔴 kırmızı `#FF0000` | dış kesim (parçanın kenarı) | 3, en son |", "",
+          "⚠️ **Mavi katmanı *Fill* ya da *Scan* (tarama/doldurma) moduna alma.** Kapalı mavi çizgilerin (durma çizgisi, resim alanı çerçeveleri, daireler) "
+          "içi dolu yakılır; A'nın ön yüzü ve resim alanları gider. Kazıma tırnağa takılmayan, kahverengi bir çizgi olsun (~0,05–0,1 mm): "
+          "bazı çizgiler sapın ve kafanın vernikli arka yüzünde kalıyor, sonunda zımparayla silinecek.", "",
           "Her dosyanın SVG ve DXF hali var, ikisi de aynı. RDWorks DXF'i, LightBurn ikisini de rahat açar. "
+          "Program DXF'i açmazsa önce SVG'yi, o da olmazsa `cut/r12/` içindeki eski biçim (R12) DXF'i dene. "
           "Ölçek **mm, 1:1**. İçeri alınca bir parçanın ölçüsünü kumpasla kontrol et (örneğin deneme kartı 175 × 110 mm).", "",
-          "**Levha çerçevesi:** her dosyanın sol üst ve sağ alt köşesinde küçük birer artı var; aynı levhanın bütün dosyalarında aynı yerde. "
-          "Lazerde **mutlak koordinat** kullan ya da başlangıcı her seferinde sol üst artıya al. Böylece deneme dosyası, levhanın sonra kesilecek parçalarının üstüne düşmez.", "",
+          "**Levha çerçevesi:** her dosyanın sol üst ve sağ alt köşesinde küçük birer artı var. "
+          "**Deneme dosyasını (`00-deneme-kontrplak`) ayrı bir yedek plakada kes**, levha 2'nin plakasında değil: böylece iki dosyanın başlangıç noktasını tutturmak gerekmez. "
+          "Plakayı tablaya düz bastır (kesim yolunun dışındaki köşelere ağırlık). **Kesim bitince plakayı oynatma:** önce parçaların düştüğüne bak, "
+          "düşmeyen varsa aynı başlangıç noktasıyla kırmızı katmanı bir kez daha çalıştır.", "",
           f"Kullanılan kerf: kontrplak **{KP:.2f} mm**, pleksi **{KA:.2f} mm**. Parçalar bu kadar büyük çizildi, delikler bu kadar küçük.", ""]
     L += ["## Dosyalar ve kesim sırası", ""]
     for sh in sheets:
@@ -1280,8 +1370,11 @@ def report(sheets, parts, results):
     L += ["## Sayılar", "",
           f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {2 * T:.1f} mm, burgu yerinde kafa arkası plakasıyla {HEAD_T:.1f} mm.",
           f"- Sap çubukları: **2 × {ROD_X1 - ROD_X0 - 1:.0f} mm** kes (kanal {ROD_X1 - ROD_X0:.0f} mm), çap {ROD} mm, merkezleri sap ekseninden ±{ROD_Y:g} mm.",
-          f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm (kumpasla işaretle); klavye noktası {len(DOT_FRETS)} × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.",
-          f"- Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).",
+          f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm (kumpasla işaretle); klavye noktası {len(DOT_FRETS)} × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye) + 6 × {T:.0f} mm geçici (perde basarken nokta deliklerine, kart 25-4). Nokta parçalarını kavela şablonu verir.",
+          "- Tarak telleri yana dizer; yuvalarının üstü açık, teli aşağı tutmaz. Teli sıfır perdeye burgudaki en alt sargı bastırır "
+          "(sargılar aşağı doğru, burcun üstüne kadar). Bastırma açısı: "
+          + ", ".join(f"{'EADG'[k]} {a:.1f}°" for k, a in enumerate(zero_fret_angles()))
+          + ". A ve D için tel bastırıcı (string tree): sıfır perdeden ~20 mm geride, orta çizgide.",
           f"- Köprü ayar aralığı: kuyruğa doğru {BRIDGE_BACK:g} mm, sapa doğru {BRIDGE_FWD:g} mm (şablondaki çentikler).",
           f"- Burgu deliği: {tuner_hole_d():.1f} mm" + (" (öncü delik, burgu ölçülünce büyür)" if tuner_hole_d() == 3.0 else "") + ".",
           f"- Eşik yüksekliği (aksiyon {ACTION:.2f} mm için): {saddle_height() + 0.6:.2f} mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.",
@@ -1368,6 +1461,7 @@ def main():
                     raise SystemExit(f"{sh.name}: {pa.name} ayrılmış alana taşıyor")
         write_svg(sh, paths)
         write_dxf(sh, paths)
+        write_dxf_r12(sh, paths)
         write_png(sh, paths, feet)
         print(f"{sh.name}: {len(feet)} parça, {sum(len(v) for v in paths.values())} yol")
     results = checks(parts)

@@ -9,7 +9,7 @@
 - ✅ = alındı.
 
 Fiyatlar internette görülen yaklaşık fiyatlardır, dükkânda farklı olabilir.
-**Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). 🆕 Burgular, perde teli ve piezo şeridi alındı (24 Ekim); teller kargoda.
+**Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). 🆕 Burgular, perde teli ve piezo şeridi alındı (24 Ekim); teller kargoda. 🆕 **25 Ekim:** kavela levhaları kesmeden önce lazım; askı pimi ve tel bastırıcı montaja kadar bekleyebilir.
 
 ## Tahmini toplam
 Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralığın ortası.
@@ -17,7 +17,7 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 | Grup | İçinde ne var | Aralık (TL) | ~Orta |
 |---|---|---|---|
 | 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 7.220 – 8.700 | **~7.960** |
-| 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı, 🆕 siyah pleksi, 🆕 perde düzleme (keçeli kalem, çift taraflı bant, 1000 zımpara) | 5.730 – 8.340 | **~7.040** |
+| 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı, 🆕 siyah pleksi, 🆕 perde düzleme (keçeli kalem, çift taraflı bant, 1000 zımpara), 🆕 tel bastırıcı | 5.830 – 8.440 | **~7.140** |
 | 🟡 C · Aletler | işkence + tahta, raspa, tepe keski, testere, tokmak (annende yoksa) | 1.720 – 2.900 | ~2.310 |
 | 🟡 C · Burgu deliği | HSS uçlar + havşa (gerekirse) | 150 – 300 | ~230 |
 | 🟡 C · Elektronik | piezo + preamfi, bas amfisi, pil, mıknatıs (1 Kasım'dan sonra) | 8.510 – 9.780 | ~9.150 |
@@ -25,12 +25,12 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 
 | Senaryo | Toplam (TL) |
 |---|---|
-| **En az:** A + B (aletler annende, elektronik sonra) | **~15.000** (12.950 – 17.040) |
-| + aletler de alınırsa | ~17.310 (14.670 – 19.940) |
-| + elektronik şimdi | ~24.150 (21.460 – 26.820) |
-| Hepsi (aletler + elektronik) | ~26.460 (23.180 – 29.720) |
+| **En az:** A + B (aletler annende, elektronik sonra) | **~15.100** (13.050 – 17.140) |
+| + aletler de alınırsa | ~17.410 (14.770 – 20.040) |
+| + elektronik şimdi | ~24.250 (21.560 – 26.920) |
+| Hepsi (aletler + elektronik) | ~26.560 (23.280 – 29.820) |
 
-Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı. Pleksi annende yok, B grubuna geçti (~600). 🆕 Perde düzleme malzemeleri (kart 27-P) ~100–180 TL ekledi.
+Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı. Pleksi annende yok, B grubuna geçti (~600). 🆕 Perde düzleme malzemeleri (kart 27-P) ~100–180 TL ekledi. 🆕 Tel bastırıcı ~100 TL ekledi (25 Ekim).
 
 ## 1. Koçtaş (ilk durak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
@@ -45,14 +45,14 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 | 🟠 B | 🆕 **Siyah keçeli kalem** (asetat ya da permanent) | Perde düzlemede perde tepelerini boyamak için (kart 27-P). | 30–50 |
 | 🟠 B | 🆕 **İnce çift taraflı bant** | 320 zımparayı su terazisine yapıştırmak için (kart 27-P). Halı bandı gibi kalın olmasın. | 50–110 |
 | 🟠 B | 🆕 **Vidalar** | **Köprü:** 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). **Arka kapak:** 3 × 12 yuvarlak başlı, 4 tane. **Manyetik kapakları:** 2,5 × 8, 4 tane (delikleri 2,5 mm vidaya göre; 10 mm'lik içerideki pil cebine taşar). Küçük karışık vida kutusu da olur. | 100–200 |
-| 🟠 B | 🆕 **Kavela, 6 mm, yivsiz (düz)** | **6 mm olsun**: hizalama pimleri ve klavyedeki açık renkli noktalar bundan çıkıyor (8 mm nokta üst perdelerde sığmıyor). **Yivsiz** olanı tercih et, noktanın kenarında yiv izi görünmez. Toplam ~20 cm lazım: uzun çubuk (20 cm) ya da 30 mm'lik pimlerden 8–10 tane. | 100 |
+| 🟠 B | 🆕 **Kavela, 6 mm, yivsiz (düz)** | **6 mm olsun**: hizalama pimleri ve klavyedeki açık renkli noktalar bundan çıkıyor (8 mm nokta üst perdelerde sığmıyor). **Yivsiz** olanı tercih et, noktanın kenarında yiv izi görünmez. 🆕 Toplam ~25 cm lazım (perde basarken 6 geçici parça daha): uzun çubuk ya da 30 mm'lik pimlerden 10 tane. 🆕 **Levhaları kesmeden önce al:** deneme kartındaki delik ölçüsü bununla seçiliyor. | 100 |
 | 🟠 B | 🆕 **Alüminyum düz cetvel ya da su terazisi, 40–60 cm** | Sapın ve perdelerin düzlüğünü kontrol etmek için. Kenarı düz ve çiziksiz olanı seç; iki tane yan yana koyup ışığa tut, arada boşluk görünmesin. 🆕 **Perde düzlemede (kart 27-P) zımpara bunun üstüne yapıştırılıp perdelerin üstünde sürülecek; bu iş için su terazisi daha iyi** (kutu profil, eğilmez, tutması kolay). En az 40 cm, 60 cm daha rahat. | 150–400 |
 | 🟠 B | 🆕 **İnce metal eğe** | Yassı, ince dişli (ahşap raspası değil). Perde uçlarını yuvarlamak için. Raspa setinde metal eğe varsa gerekmez. | 100–250 |
 | 🟠 B | 🆕 **HSS matkap ucu 2 mm + 2,5 mm** | Vida öncü delikleri ve sapın yan noktaları için. | 50–100 |
 | 🟠 B | Nitril eldiven + boya maskesi | Epoksi, boya ve sprey için. Maske organik buhar filtreli olsun. | 150–400 |
 | 🟠 B | İzopropil alkol | Çubukları ve boya öncesi yüzeyleri temizlemek için. 🆕 **Lazerle kesilmiş pleksiye sürme**, kesim kenarlarında ince çatlaklar açabiliyor. Eczanede de bulunur. | 100 |
 | 🟡 C | HSS metal matkap ucu 4,5 / 5 / 5,5 / 6 mm + havşa ucu | Burgu deliği genişletmek gerekirse. | 150–300 |
-| 🟡 C | İşkence ×6 + 2 düz kalın tahta | Annende yoksa. F tipi, 200 mm. Tahtalar (18 mm MDF/kontrplak artığı) baskıyı gövdeye yayar. 🆕 Tahtalardan biri **en az 40 cm uzun ve düz** olsun: sap onun üstünde yapıştırılacak. | 750–1.100 |
+| 🟡 C | İşkence ×6 + 2 düz kalın tahta | Annende yoksa. F tipi, 200 mm. Tahtalar (18 mm MDF/kontrplak artığı) baskıyı gövdeye yayar. 🆕 Ayrıca bir **sap tahtası**: 45–50 cm uzun, düz, ~18 mm kalın ve **en fazla 4 cm geniş** (topukta boynuzların arasına girmeli). Sap onun üstünde yapıştırılıyor, klavye yapıştırma ve perde düzlemede de kullanılıyor. | 750–1.100 |
 | 🟡 C | Ahşap raspası + eğe seti | Annende yoksa | 270–950 |
 | 🟡 C | Tepe keski 140–160 mm | Annende yoksa. Elektronikçi tipi değil, perde teline yetmez. | 400 |
 | 🟡 C | Demir testeresi | Annende yoksa. Çubuğu kesmek için. | 150–300 |
@@ -71,7 +71,8 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 | 🔴 A | **Kala Road Toad Pahoehoe U-Bass tel seti** | 🆕 **Sipariş verildi, kargoda (24 Ekim).** Gelince dört telin çapını ve ucundaki düğümü ölç: tarak ve eşikler buna göre çiziliyor. **DORE** (Kala'nın resmî distribütörü), [ürün sayfası](https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti). 🆕 **4 telli** olanı seç (sayfada 5 telli içerik de yazıyor). BTS2026 koduyla 2.475. 20–21 inç sapa uygun, bizimki 20 inç. | 2.552 |
 | 🔴 A | ✅ **Bas burgusu ×4 (2 sol + 2 sağ)** | 🆕 **Alındı (24 Ekim): DerJung DJ242B siyah, 2 sol + 2 sağ.** 🆕 25 Ekim kumpasla ölçüldü: kafa arkasına üçüncü kat geldi, kontrol listesi aşağıda. Tek tek: [sol](https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black) 503 + [sağ](https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca) 495, ikişer tane. gitarparca = Luthier Rıfat Türen, Tünel, **0532 697 35 97**, hafta içi ve Cmt 10–20. Sitedeki stok güvenilir değil, telefonla teyit; tartmalarını iste. Yedek: aynı modelin kromu DJ242C (~1.800), DJ230N açık dişli (~2.180), Extreme GABBL/GABBR Trendyol (~2.300). DORE'deki Dr Parts R4 dördü sağ, **uymaz.** Kontrol listesi aşağıda. | ~2.000 |
 | 🔴 A | ✅ **Perde teli** | 🆕 **Alındı (24 Ekim).** **[Fender Standard Medium Jumbo bas perde teli](https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret)** (0991997000), 24 adet, gitarparca, burgularla aynı kuryede. Vintage-Style'a göre daha az kavisli (9,5") ve tacı daha geniş, düzleştirmesi kolay. Yedek: Hepsiburada Ezgican Müzik, aynı ürün 2.102. **Cumartesi deneme kartında lazım.** Kavisli gelir, elle düzleştirilir; uçlar kalkmaya çalışır, onu japon yapıştırıcısı ve işkenceyle çözeceğiz. | 1.089 |
-| 🟠 B | Askı pimi ×3 | Siyah. Üçüncüsü ters çevirme ihtimaline yedek. | 150–300 |
+| 🟠 B | Askı pimi ×3 | Siyah. Üçüncüsü ters çevirme ihtimaline yedek. 🆕 Montajda takılıyor (kart 31-3), kesim ve yapıştırma beklemez. | 150–300 |
+| 🟠 B | 🆕 **Tel bastırıcı (string tree), 1 adet** | A ve D telleri sıfır perdeye zayıf bastırıyor (~1°; tarak teli aşağı tutmuyor). Sıfır perdeden ~20 mm geride, orta çizgiye tek vidayla takılır, ters çevirince de çalışır. Fender tipi, siyah; askı pimleriyle aynı siparişe ekle (gitarparca). Alınmazsa pleksiden lazerle yapılır: Ø14 başlık + iki Ø8 ara pul + 3 × 16–20 vida. Montajda lazım. | ~100 |
 | 🟠 B | Mandallı (clip-on) akort cihazı | Zuhal: Ibanez Tunano 670 ya da Boss TU-02 1.090. Kromatik ve bası destekleyen bir model. | 670–1.090 |
 | 🟡 C | **Piezo + uç preamfisi** | 🆕 **Piezo şeridi alındı (24 Ekim), preamfi değil.** Modelini ve şeridin boyunu, enini, kalınlığını kumpasla ölç (kablo ve kılıf hariç, sadece sert şerit). Köprüdeki eşik yuvası 63 mm: şerit **52–62 mm** boy, **≤ 3,2 mm** en olmalı. Daha uzunsa köprü (şu an 68 mm geniş) ve yuva büyütülür; ölçüyü yaz, kesim dosyasını ben güncellerim. Kalınlığı eşiklerin boyunu belirliyor (kart S-3). Preamfi için kendi devren düşünülüyor; hazır set istenirse Artec EPP-PLUS-A sadece internette (Hepsiburada, ~3.610). 1 Kasım'dan sonra takılıyor. | 3.610 |
 | 🟡 C | **Bas amfisi 15–20 W** | 1 Kasım'dan sonra. Midex RPA-20 sadece internette (Trendyol ~4.620, kulaklık ve kablo dahil). Zuhal'de Kozmos DeepTone-15 5.890. **Gitar amfisi değil, bas amfisi.** | 4.620–5.890 |
