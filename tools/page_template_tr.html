@@ -6,88 +6,135 @@
 <title>Şeker Elma Mini Bas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
 <style>
-/* Layout: a workshop spec sheet. The hero drawing sits on the laser bed and flips between the finished bass and its cut file. */
+/* A workshop companion for a nine-day build. One bold element: the day strip drawn as a fretboard.
+   Everything else is quiet: neutral grey paper, one legible family, laser-etch blue for links,
+   candy red only for today and for what is critical. */
 :root{
-  --bg:#F6F3F3; --surface:#FFFFFF; --ink:#1E1517; --muted:#6B5E61; --line:#E3D9DA; --grid:rgba(30,21,23,.07); --grid-strong:rgba(30,21,23,.13);
+  --bg:#F4F5F6; --surface:#FFFFFF; --soft:#ECEFF2; --ink:#1F2328; --muted:#56606A; --line:#DCE0E4;
+  --grid:rgba(31,35,40,.06); --grid-strong:rgba(31,35,40,.12);
   --candy:#B3131D; --candy-deep:#6E0910; --candy-hi:#F0525A; --sheen:rgba(255,255,255,.42);
-  --cut:#D9341C; --etch:#1F5BD0;
+  --cut:#D9341C; --etch:#1F5BD0; --link:#1F5BD0;
   --birch:#EAD7B5; --birch-edge:#BE9F6C; --walnut:#4B3226; --silver:#B4B8BF; --string:#141012;
   --hw:#1A1618; --hw-hi:#3A3437;
-  --ok:#2E7D4F; --wait:#A86A00; --compare:#8E8285; --on-candy:#FFFFFF;
-  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
-  --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ok:#2E7D4F; --wait:#9A6200; --compare:#8E9399; --on-candy:#FFFFFF;
+  --board:#3B2A22; --board-hi:#4D382D; --board-ink:#EFE2C8; --board-dim:#B8A68A; --fret:#C9CDD2;
+  --f-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-display:var(--f-body);
+  --f-mono:"Atkinson Hyperlegible Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --scale:1;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#151012; --surface:#1F181A; --ink:#F2EAEA; --muted:#A8999C; --line:#3A2E31; --grid:rgba(242,234,234,.07); --grid-strong:rgba(242,234,234,.14);
-    --candy:#C81E28; --candy-deep:#5E070D; --candy-hi:#FF6B72; --sheen:rgba(255,255,255,.30);
-    --cut:#FF6A45; --etch:#7AA7FF;
+    --bg:#16191C; --surface:#1D2125; --soft:#252A2F; --ink:#E4E7EA; --muted:#A0A9B2; --line:#2E343A;
+    --grid:rgba(228,231,234,.06); --grid-strong:rgba(228,231,234,.12);
+    --candy:#D0313A; --candy-deep:#5E070D; --candy-hi:#FF6B72; --sheen:rgba(255,255,255,.30);
+    --cut:#FF6A45; --etch:#8AB0FF; --link:#8AB0FF;
     --birch:#D2BC93; --birch-edge:#A88E62; --walnut:#5A3E30; --silver:#9EA3AB; --string:#0A0809;
     --hw:#0E0C0D; --hw-hi:#2E282B;
-    --ok:#5BC48A; --wait:#E3A94A; --compare:#7D7073;
+    --ok:#5BC48A; --wait:#E3A94A; --compare:#7D848B;
+    --board:#2A1E18; --board-hi:#3A2B22; --board-ink:#E6D3B0; --board-dim:#9C8B70; --fret:#8E959C;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#151012; --surface:#1F181A; --ink:#F2EAEA; --muted:#A8999C; --line:#3A2E31; --grid:rgba(242,234,234,.07); --grid-strong:rgba(242,234,234,.14);
-  --candy:#C81E28; --candy-deep:#5E070D; --candy-hi:#FF6B72; --sheen:rgba(255,255,255,.30);
-  --cut:#FF6A45; --etch:#7AA7FF;
+  --bg:#16191C; --surface:#1D2125; --soft:#252A2F; --ink:#E4E7EA; --muted:#A0A9B2; --line:#2E343A;
+  --grid:rgba(228,231,234,.06); --grid-strong:rgba(228,231,234,.12);
+  --candy:#D0313A; --candy-deep:#5E070D; --candy-hi:#FF6B72; --sheen:rgba(255,255,255,.30);
+  --cut:#FF6A45; --etch:#8AB0FF; --link:#8AB0FF;
   --birch:#D2BC93; --birch-edge:#A88E62; --walnut:#5A3E30; --silver:#9EA3AB; --string:#0A0809;
   --hw:#0E0C0D; --hw-hi:#2E282B;
-  --ok:#5BC48A; --wait:#E3A94A; --compare:#7D7073;
+  --ok:#5BC48A; --wait:#E3A94A; --compare:#7D848B;
+  --board:#2A1E18; --board-hi:#3A2B22; --board-ink:#E6D3B0; --board-dim:#9C8B70; --fret:#8E959C;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+html{font-size:calc(17px * var(--scale));-webkit-text-size-adjust:100%}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 img{max-width:100%}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--candy);text-underline-offset:2px}
-a:hover{color:var(--candy-hi)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--etch);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--etch);outline-offset:2px;border-radius:2px}
 p{margin:0}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px}
 
-.hero .wrap{padding-block:48px 28px}
-.eyebrow{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(3.1rem,11vw,7.4rem);line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:0;text-wrap:balance}
-h1 .candy{color:var(--candy);background:linear-gradient(100deg,var(--candy-deep) 0%,var(--candy) 28%,var(--candy-hi) 46%,var(--candy) 60%,var(--candy-deep) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.lede{max-width:62ch;font-size:1.15rem;margin-top:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
-.chip.ok::before{background:var(--ok)}
-.chip.wait::before{background:var(--wait)}
-.chip.next::before{background:var(--etch)}
-.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0}
-.specs div{background:var(--surface);padding:12px 14px;min-width:0}
-.specs dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.specs dd{margin:4px 0 0;font-family:var(--f-display);font-weight:600;font-size:1.55rem;line-height:1.05}
-.specs dd small{display:block;font-family:var(--f-body);font-size:.8rem;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.35}
+/* Section menu */
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:52px}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+.navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;-webkit-overflow-scrolling:touch}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap;font-size:.94rem}
+.navlinks a:hover{color:var(--ink);background:var(--soft)}
+.navlinks a[aria-current="true"]{color:var(--ink);background:var(--soft);font-weight:600}
+.tools{display:flex;gap:6px}
+.tools button{font:600 .88rem var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:34px}
+.tools button:hover{background:var(--soft)}
+section,header{scroll-margin-top:64px}
 
+/* Opening: title, the day strip, today's work */
+.hero .wrap{padding-block:32px 28px}
+.private{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+h1{font-weight:800;font-size:clamp(2rem,6vw,2.75rem);line-height:1.1;letter-spacing:-.01em;margin:0}
+.lede{max-width:66ch;font-size:1.06rem;margin-top:12px;color:var(--ink)}
+.board-wrap{margin-top:26px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:4px}
+.board{display:flex;min-width:620px;background:var(--board);border-left:6px solid var(--silver);padding:0}
+.fret-cell{position:relative;flex:1 1 0;min-width:46px;border:0;border-right:3px solid var(--fret);background:transparent;color:var(--board-ink);
+  font:inherit;cursor:pointer;padding:12px 4px 26px;text-align:center;display:grid;gap:0;align-content:start}
+.fret-cell:last-child{border-right:0}
+.fret-cell:hover{background:var(--board-hi)}
+.fret-cell[aria-pressed="true"]{background:var(--board-hi);box-shadow:inset 0 -3px 0 var(--board-ink)}
+.fret-cell .d{font-weight:800;font-size:1.25rem;line-height:1.1}
+.fret-cell .w{font-size:.78rem;color:var(--board-dim)}
+.fret-cell.past .d,.fret-cell.past .w{color:var(--board-dim)}
+.fret-cell::after{content:"";position:absolute;left:50%;bottom:9px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:transparent}
+.fret-cell.is-today::after{background:var(--candy-hi)}
+.fret-cell.gift::after{width:9px;box-shadow:-8px 0 0 var(--candy-hi),8px 0 0 var(--candy-hi);background:transparent}
+.fret-cell.hold .d{font-style:italic}
+.today-panel{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--candy);padding:14px 16px;display:grid;gap:4px}
+.today-when{font-size:.9rem;color:var(--muted)}
+.today-title{font-weight:700;font-size:1.2rem;line-height:1.3}
+.today-text{max-width:72ch}
+.today-link{font-size:.92rem;margin-top:4px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0 0}
+.specs div{background:var(--surface);padding:10px 14px;min-width:0}
+.specs dt{font-size:.82rem;color:var(--muted)}
+.specs dd{margin:2px 0 0;font-weight:700;font-size:1.15rem;line-height:1.2}
+.specs dd small{display:block;font-weight:400;font-size:.82rem;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* Sections */
 section{border-top:1px solid var(--line)}
-section > .wrap{padding-block:44px}
-.sec-head{display:grid;gap:8px;margin-bottom:24px}
-.kicker{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--candy)}
-h2{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5.4vw,3.2rem);line-height:.95;text-transform:uppercase;margin:0;text-wrap:balance}
-.sec-head p{max-width:65ch;color:var(--muted)}
-h3{font-family:var(--f-display);font-weight:600;font-size:1.45rem;line-height:1.1;margin:0}
+section > .wrap{padding-block:40px}
+.sec-head{display:grid;gap:8px;margin-bottom:22px}
+h2{font-weight:800;font-size:1.65rem;line-height:1.2;margin:0;letter-spacing:-.005em}
+.sec-head p{max-width:68ch;color:var(--muted)}
+h3{font-weight:700;font-size:1.15rem;line-height:1.25;margin:0}
+.more{margin-top:18px;border:1px solid var(--line);background:var(--surface);border-radius:6px}
+.more > summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+.more > summary::-webkit-details-marker{display:none}
+.more > summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+.more[open] > summary::before{transform:rotate(45deg)}
+.more > :not(summary){margin:0 16px 16px}
+.more > .decisions,.more > .frets,.more > .shots{margin-top:0}
 
-.fig{margin:0;background:var(--surface);border:1px solid var(--line);min-width:0}
-.fig-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.note{font-family:var(--f-mono);font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.toggle button{font:500 .9rem var(--f-body);padding:8px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+/* Figures */
+.fig{margin:0;background:var(--surface);border:1px solid var(--line);min-width:0;border-radius:6px;overflow:hidden}
+.fig-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.note{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.toggle button{font:500 .92rem var(--f-body);padding:7px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .toggle button+button{border-left:1px solid var(--line)}
 .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .scroll svg{display:block;width:100%;height:auto}
 #bass{min-width:720px}
-.fig figcaption{padding:12px 14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.fig figcaption{padding:12px 14px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .mk{display:inline-block;width:26px;height:0;border-top:2px solid var(--cut)}
@@ -96,7 +143,6 @@ h3{font-family:var(--f-display);font-weight:600;font-size:1.45rem;line-height:1.
 .zn{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--etch);border-radius:50%;font:600 .7rem var(--f-mono);color:var(--etch)}
 .fig[data-view="finished"] .v-laser{display:none}
 .fig[data-view="laser"] .v-finished{display:none}
-
 .s-cut{fill:none;stroke:var(--cut);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
 .s-etch{fill:none;stroke:var(--etch);stroke-width:.8}
 .s-hidden{fill:none;stroke:var(--etch);stroke-width:.8;stroke-dasharray:4 3}
@@ -106,15 +152,15 @@ h3{font-family:var(--f-display);font-weight:600;font-size:1.45rem;line-height:1.
 .t-lab{font-family:var(--f-mono);font-size:8px;fill:var(--muted)}
 .zone circle{fill:var(--surface);stroke:var(--etch);stroke-width:.8}
 .zone text{fill:var(--etch);font-family:var(--f-mono);font-size:7px;font-weight:600}
-
-.scalecmp{display:grid;gap:10px;padding:16px 14px;border-top:1px solid var(--line)}
+.scalecmp{display:grid;gap:10px;padding:14px;border-top:1px solid var(--line)}
 .scalecmp .row{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:12px;align-items:center}
-.scalecmp .lab{font-size:.88rem}
-.track{height:10px;background:var(--bg);border-radius:2px;overflow:hidden}
+.scalecmp .lab{font-size:.92rem}
+.track{height:10px;background:var(--soft);border-radius:2px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--compare)}
 .track i.mini{background:var(--candy)}
-.scalecmp .val{font-family:var(--f-mono);font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.scalecmp .val{font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 
+/* 3D build */
 .evo .stage{position:relative;aspect-ratio:16/9;max-width:100%;background:radial-gradient(ellipse at 50% 40%,var(--surface) 0%,var(--bg) 80%)}
 @media (max-width:640px){.evo .stage{aspect-ratio:4/3}}
 .evo canvas{display:block;width:100%;height:100%;cursor:grab}
@@ -122,151 +168,195 @@ h3{font-family:var(--f-display);font-weight:600;font-size:1.45rem;line-height:1.
 .evo-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
 .evo-ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
 .evo-ctrl input[type=range]{flex:1 1 200px;min-width:0;accent-color:var(--candy)}
-.btn{font:600 .92rem var(--f-body);padding:9px 18px;border-radius:8px;border:0;background:var(--candy);color:var(--on-candy);cursor:pointer;min-width:132px}
+.btn{font:600 .95rem var(--f-body);padding:9px 18px;border-radius:6px;border:0;background:var(--candy);color:var(--on-candy);cursor:pointer;min-width:132px}
 .btn:hover{background:var(--candy-deep)}
-.evo-cap{display:grid;gap:4px;padding:14px;border-top:1px solid var(--line);min-height:92px;align-content:start}
-.evo-cap b{font-family:var(--f-display);font-size:1.55rem;font-weight:600;line-height:1.1}
-.evo-cap span{color:var(--muted);max-width:70ch}
+.evo-cap{display:grid;gap:4px;padding:14px;border-top:1px solid var(--line);min-height:96px;align-content:start}
+.evo-cap b{font-size:1.2rem;font-weight:700;line-height:1.25}
+.evo-cap span{color:var(--muted);max-width:72ch}
 .evo-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
 @media (max-width:720px){.evo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .evo-steps li{display:flex}
 .evo-steps li:last-child{grid-column:1 / -1}
-.evo-steps button{flex:1;text-align:left;background:var(--surface);border:0;padding:10px 12px;font:500 .92rem var(--f-body);color:var(--ink);cursor:pointer;display:grid;gap:2px;align-content:start}
-.evo-steps button:hover{background:var(--bg)}
-.evo-steps .sn{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.evo-steps button[aria-current="step"]{background:var(--bg);box-shadow:inset 0 -3px 0 var(--candy)}
+.evo-steps button{flex:1;text-align:left;background:var(--surface);border:0;padding:10px 12px;font:500 .95rem var(--f-body);color:var(--ink);cursor:pointer;display:grid;gap:2px;align-content:start}
+.evo-steps button:hover{background:var(--soft)}
+.evo-steps .sn{font-size:.8rem;color:var(--muted)}
+.evo-steps button[aria-current="step"]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--candy)}
 
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+/* Pictures, sheets, two-up */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .shot{overflow:hidden}
 .shot.wide{grid-column:1 / -1}
 .shot img,.shot video{display:block;width:100%;height:auto;max-width:100%;background:var(--bg)}
 @media (max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media (max-width:760px){.sheets{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 #stack{min-width:620px}
 #section{min-width:560px}
-.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0 0}
-.decisions div{background:var(--surface);padding:16px;min-width:0;display:grid;gap:6px;align-content:start}
-.decisions dt{font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.1}
+.decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.decisions div{background:var(--surface);padding:14px 16px;min-width:0;display:grid;gap:4px;align-content:start}
+.decisions dt{font-weight:700;font-size:1.02rem}
 .decisions dd{margin:0;font-size:.95rem;color:var(--muted)}
 
+/* Hand-work marks and the sample card */
 .marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
 .mark{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
-.mark svg{width:56px;height:40px;display:block;background:var(--surface);border:1px solid var(--line)}
-.mark b{display:block;font-weight:600}
-.mark span{font-size:.92rem;color:var(--muted)}
-.card{margin-top:28px;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr)}
-.card-id{padding:20px;border-right:1px dashed var(--etch);display:grid;align-content:start;gap:8px}
-.card-id .big{font-family:var(--f-display);font-weight:800;font-size:4rem;line-height:.85;color:var(--etch)}
-.card-id .lbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.card-body{padding:20px;display:grid;gap:14px;min-width:0}
+.mark svg{width:56px;height:40px;display:block;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.mark b{display:block;font-weight:700}
+.mark span{font-size:.94rem;color:var(--muted)}
+.card{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr)}
+.card-id{padding:18px;border-right:1px dashed var(--etch);display:grid;align-content:start;gap:6px}
+.card-id .big{font-weight:800;font-size:3.4rem;line-height:.9;color:var(--etch)}
+.card-id .lbl{font-size:.86rem;color:var(--muted)}
+.card-body{padding:18px;display:grid;gap:12px;min-width:0}
 .card-body dl{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:8px 16px;margin:0}
-.card-body dt{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.card-body dt{font-size:.88rem;font-weight:700;color:var(--muted);padding-top:1px}
 .card-body dd{margin:0}
 @media (max-width:640px){
   .card{grid-template-columns:minmax(0,1fr)}
   .card-id{border-right:0;border-bottom:1px dashed var(--etch);grid-template-columns:auto minmax(0,1fr);align-items:end}
   .card-body dl{grid-template-columns:minmax(0,1fr)}
-  .card-body dt{padding-top:0}
 }
 
+/* Fret map */
 #ruler{min-width:660px}
-.frets{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
-.frets > div{background:var(--surface);padding:10px 12px;font-variant-numeric:tabular-nums}
-.frets .n{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.frets .d{font-family:var(--f-mono);font-size:1rem;font-weight:500}
-.frets .g{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.frets{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.frets > div{background:var(--surface);padding:9px 12px;font-variant-numeric:tabular-nums}
+.frets .n{font-size:.82rem;color:var(--muted)}
+.frets .d{font-family:var(--f-mono);font-size:1rem;font-weight:600}
+.frets .g{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
 
-.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:620px}
+/* Tables and totals */
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:620px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
-tbody th{font-weight:600}
-td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.group th{background:var(--bg);font-family:var(--f-display);font-weight:600;font-size:1.15rem;letter-spacing:.01em}
-tr.sub td,tr.sub th{font-weight:600;border-bottom-width:2px}
-.tr-note{color:var(--muted);font-size:.85rem}
-.tk{font-style:italic;color:var(--muted)}
-.scen{display:grid;gap:12px;margin-top:28px}
+thead th{font-size:.84rem;color:var(--muted);font-weight:600;background:var(--soft)}
+tbody th{font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.group th{background:var(--soft);font-weight:700;font-size:1rem}
+tr.sub td,tr.sub th{font-weight:700;border-bottom-width:2px}
+.tr-note{color:var(--muted);font-size:.88rem}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.tag.ok{color:var(--ok)}
+.tag.go{color:var(--etch)}
+.tag.wait{color:var(--wait)}
+.scen{display:grid;gap:12px;margin-top:24px}
 .scen .row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:14px;align-items:center}
-.scen .lab{font-size:.92rem}
-.scen .lab small{display:block;color:var(--muted);font-size:.8rem}
-.scen .track{height:16px}
+.scen .lab{font-size:.95rem}
+.scen .lab small{display:block;color:var(--muted);font-size:.84rem}
+.scen .track{height:14px}
 .scen .track i{background:var(--candy)}
 .scen .track i.cmp{background:repeating-linear-gradient(135deg,var(--compare) 0 4px,transparent 4px 8px)}
-.scen .val{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.scen .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .axis{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:14px}
-.axis .ticks{position:relative;height:18px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.axis .ticks{position:relative;height:18px;font-size:.78rem;color:var(--muted)}
 .axis .ticks span{position:absolute;top:0;transform:translateX(-50%)}
 .axis .ticks span:first-child{transform:none}
-.axis .ghost{visibility:hidden;font-family:var(--f-mono);font-weight:500}
+.axis .ghost{visibility:hidden;font-weight:700}
 @media (max-width:640px){
   .scen .row,.axis{grid-template-columns:minmax(0,1fr) auto}
   .scen .lab{grid-column:1 / -1}
   .axis > :first-child{display:none}
 }
 
-.plan{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-.plan li{background:var(--surface);display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start}
-.plan .when{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:4px}
-.plan .when b{display:block;font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--ink);font-weight:800}
-.plan .what b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.15}
-.plan .what span{color:var(--muted);font-size:.94rem}
-.plan li.hold{background:var(--bg)}
-.plan li.done .when b,.plan li.done .what b{color:var(--muted)}
+/* Status board */
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.status > div{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0;display:grid;gap:10px;align-content:start}
+.status > .st-ok{border-top-color:var(--ok)}
+.status > .st-go{border-top-color:var(--etch)}
+.status > .st-wait{border-top-color:var(--wait)}
+.status h3{font-size:1.1rem}
+.status ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.status li{font-size:.97rem;line-height:1.45}
+.status li small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+.status .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.next-step{margin-top:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--candy);border-radius:6px}
+
+/* Schedule */
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.plan li{background:var(--surface);display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;scroll-margin-top:72px}
+.plan .when{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.plan .when b{display:block;font-size:1.5rem;line-height:1;color:var(--ink);font-weight:800}
+.plan .what b{display:block;font-weight:700;font-size:1.08rem;line-height:1.3;margin-bottom:2px}
+.plan .what span{color:var(--muted);font-size:.97rem}
+.plan li.hold{background:var(--soft)}
+.plan li.past .when b,.plan li.past .what b{color:var(--muted)}
 .plan li.done .what b::after{content:" ✓";color:var(--ok)}
-.plan li.now{box-shadow:inset 4px 0 0 var(--candy)}
+.plan li.today{box-shadow:inset 4px 0 0 var(--candy)}
+.plan li.today .when b{color:var(--candy)}
 .plan li.gift .when b,.plan li.gift .what b{color:var(--candy)}
 @media (max-width:560px){.plan li{grid-template-columns:minmax(0,1fr);gap:4px}}
 
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+/* Checks and open items */
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .checks li{background:var(--surface);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 16px;align-items:start}
-.checks input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok)}
+.checks input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
 .checks label{cursor:pointer}
 .checks b{display:block}
-.checks span{font-size:.92rem;color:var(--muted)}
-.count{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);margin-top:12px}
-
+.checks span{font-size:.95rem;color:var(--muted)}
+.count{font-size:.92rem;color:var(--muted);margin-top:12px}
 .open{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px;margin:0;padding:0;list-style:none}
 .open li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
-.open li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;border:2px solid var(--wait)}
+.open li::before{content:"";width:10px;height:10px;margin-top:8px;border-radius:50%;border:2px solid var(--wait)}
 .open b{display:block}
-.open span{color:var(--muted);font-size:.94rem}
+.open span{color:var(--muted);font-size:.95rem}
 
-.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.status > div{background:var(--surface);padding:16px;min-width:0;display:grid;gap:10px;align-content:start}
-.status h3{font-size:1.3rem}
-.status ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.status li{font-size:.95rem;line-height:1.4}
-.status li small{display:block;color:var(--muted);font-size:.84rem}
-.status .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
-.tag.ok{color:var(--ok)}
-.tag.go{color:var(--etch)}
-.tag.wait{color:var(--wait)}
-.next-step{margin-top:16px;padding:14px 16px;border-left:4px solid var(--candy);background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
-@media (max-width:760px){.sheets{grid-template-columns:minmax(0,1fr)}}
-footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* Paper copy for the workshop */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--soft:#f2f2f2;--ink:#000;--muted:#333;--line:#bbb;--link:#000;--scale:.82}
+  .topbar,.tools,.board-wrap,#evolution,#renders,.toggle,.evo-ctrl{display:none!important}
+  section{break-inside:auto}
+  .plan li,.status > div,.checks li,.decisions div,tr{break-inside:avoid}
+  a{text-decoration:none}
+}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<nav class="topbar" aria-label="Bölümler">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">Şeker Elma</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#status">Durum</a>
+      <a href="#schedule">Takvim</a>
+      <a href="#costs">Alışveriş</a>
+      <a href="#cutfiles">Kesim</a>
+      <a href="#build">Yapım</a>
+      <a href="#drawing">Çizim</a>
+      <a href="#evolution">3B</a>
+      <a href="#guides">İşaretler</a>
+      <a href="#frets">Perdeler</a>
+      <a href="#usable">Testler</a>
+      <a href="#open">Açık</a>
+      <a href="#renders">Görseller</a>
+    </div>
+    <div class="tools">
+      <button type="button" id="size-btn" title="Yazı boyu">Aa</button>
+      <button type="button" id="theme-btn" title="Açık ya da koyu tema">Tema</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">Yıldönümü hediyesi · güncellendi 23 Ekim 2026 · gizli, bu bilgisayarda kalsın</p>
-    <h1><span class="candy">Şeker Elma</span><br>Mini Bas</h1>
-    <p class="lede">Ibanez SR300EB'den kopyalanan 20 inçlik bir bas. Annenin lazerinde huş kontrplaktan kesilip şeker elma kırmızısına boyanacak. Onun ilk enstrümanı olacağı için her seçimde gösterişten çok kolay çalınması öne alındı. <b>Solak yapılıyor</b>, gerekirse yarım saatte ters çevrilebilir. Sayfadaki çizim, katman şeması ve 3B model kesim dosyalarıyla aynı veriden çiziliyor, yani solak ve güncel. Sadece Blender görselleri eski (15 Ekim, sağ elle).</p>
-    <div class="chips">
-      <span class="chip ok">Kararlaştırıldı: SR silueti, yapım, el işi kılavuzları, solak + ters çevrilebilir, resim alanları A + B, elektronik 1 Kasım'dan sonra</span>
-      <span class="chip ok">Alındı: kontrplak (16 plaka), kumpas, tutkal, epoksi, japon yapıştırıcısı</span>
-      <span class="chip next">Seçildi, sipariş: Kala Pahoehoe teller, DerJung DJ242B siyah burgular, Fender perde teli</span>
-      <span class="chip wait">Onay bekliyor: 22 Ekim gecesi tasarım kararları, atölye günleri, kafadaki isim</span>
+    <p class="private">Gizli sayfa, bu bilgisayarda kalsın. Son güncelleme 24 Ekim 2026.</p>
+    <h1>Şeker Elma mini bas</h1>
+    <p class="lede">Ibanez SR300EB'den küçültülmüş 20 inçlik bir bas. Annenin lazerinde huş kontrplaktan kesilip şeker elma kırmızısına boyanıyor; her seçimde kolay çalınması öne alındı. Solak yapılıyor, gerekirse yarım saatte ters çevrilir.</p>
+    <div class="board-wrap"><div class="board" id="board" role="group" aria-label="1 Kasım'a kadar günler; bir güne dokun, işi aşağıda görünsün"></div></div>
+    <div class="today-panel" aria-live="polite">
+      <p class="today-when" id="today-when"></p>
+      <p class="today-title" id="today-title"></p>
+      <p class="today-text" id="today-text"></p>
+      <p class="today-link"><a href="#schedule">Bütün takvim</a> ya da <a href="yapim-kilavuzu.html">yapım kılavuzundaki kartlar</a></p>
     </div>
     <dl class="specs">
       <div><dt>Skala</dt><dd>508 mm<small>20 inç, üst eşikten alt eşiğe</small></dd></div>
       <div><dt>Perdeler</dt><dd>20 + sıfır perde<small>lazerle açılan yuvalar</small></dd></div>
-      <div><dt>Teller</dt><dd>E A D G<small>Kala Pahoehoe, yumuşak ve siyah</small></dd></div>
+      <div><dt>Teller</dt><dd>E A D G<small>Kala Pahoehoe, kauçuk</small></dd></div>
       <div><dt>Ses</dt><dd>Elektronik sonra<small>piezo + amfi 1 Kasım'dan sonra</small></dd></div>
       <div><dt>Boy</dt><dd>__LEN__ mm<small>SR300EB gövdesi 0,7 ölçekte</small></dd></div>
       <div><dt>Hediye</dt><dd>1 Kasım<small id="days-left">yıldönümü</small></dd></div>
@@ -277,21 +367,18 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 <section id="status">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Durum · 23 Ekim akşamı</span>
-      <h2>Neredeyiz</h2>
-      <p>Kesim için kritik olanların durumu. Hepsinin ayrıntısı ve dükkân sırası <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında.</p>
+      <h2>Durum</h2>
+      <p>Kesim için kritik olanlar, 23 Ekim akşamı itibarıyla. Ayrıntılar ve dükkân sırası <a href="alisveris-listesi.md">alışveriş listesinde</a>.</p>
     </div>
     <div class="status">
-      <div>
-        <span class="tag ok">Elde</span>
-        <h3>Alındı</h3>
+      <div class="st-ok">
+        <h3>Elde</h3>
         <ul>
           <li>6 mm huş kontrplak, 16 plaka, 76 × 76 cm <span class="num">5.600 TL ödendi</span><small>İç mekân tutkallı, marin değil. Bas 2 plaka kullanıyor (plaka 350 TL, basa düşen 700 TL); 14 plaka yedek ve sonraki işler için elde kalıyor.</small></li>
           <li>Dijital kumpas, ahşap tutkalı, iki bileşenli epoksi, japon yapıştırıcısı</li>
         </ul>
       </div>
-      <div>
-        <span class="tag go">Sipariş</span>
+      <div class="st-go">
         <h3>Seçildi, gelecek</h3>
         <ul>
           <li>Teller: <a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">Kala Road Toad Pahoehoe U-Bass</a>, 4 telli <span class="num">2.552 TL</span><small>DORE. BTS2026 koduyla 2.475 TL. 20–21 inç sapa uygun.</small></li>
@@ -300,11 +387,10 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
           <li>Siyah pleksi, 2,8 ya da 3 mm, en az 50 × 35 cm <span class="num">~410 TL</span><small>Annende yok. <a href="https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi">Pleksi Online</a>, Kağıthane, 0532 219 48 82 (WhatsApp). Köprü, eşikler, tarak ve kapaklar için; montaja, 31 Ekim'e kadar lazım.</small></li>
         </ul>
       </div>
-      <div>
-        <span class="tag wait">Ölçülecek</span>
-        <h3>Sırada</h3>
+      <div class="st-wait">
+        <h3>Ölçülecek ve alınacak</h3>
         <ul>
-          <li>Kontrplak kalınlığı, 3 yerden, en ince değer<small>Sap çubuğu buna bağlı: ≥ 6,1 mm ise 6 mm çubuk, daha inceyse 5 mm.</small></li>
+          <li>Kontrplak kalınlığı, 3 yerden, en ince değer<small>Eşik yükseklikleri ve kesim dosyaları buna göre yeniden üretilir. Çubuk M5, her kalınlığa sığar.</small></li>
           <li>En düz plakayı 1. levhaya ayır<small>Dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku.</small></li>
           <li>Gelince: tel çapları ve düğüm, burgu burcu ve ağırlığı, perde teli tacı<small>Hepsi <code>olcumler.toml</code> dosyasına; kesim dosyaları bir komutla yeniden üretilir.</small></li>
         </ul>
@@ -314,98 +400,89 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   </div>
 </section>
 
-<section id="drawing">
+<section id="schedule">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Tasarım §1 · Biçim</span>
-      <h2>Gerçek SR300EB'den kopyalandı</h2>
-      <p>Siluet, Ibanez'in candy apple SR300EB için yayımladığı önden ürün fotoğrafından çıkarıldı. Ölçeği fotoğraftaki 24 perde belirledi (mm başına 2,140 piksel, yaklaşık 1,6 mm hassasiyetle). Gövde köprü çevresinde 0,7'ye, kafa üst eşik çevresinde 0,85'e küçültüldü. Kalın teller için sapın kafaya geçtiği boğaz genişletildi.</p>
+      <h2>Takvim</h2>
+      <p>On bir gün, boşluk yok; en riskli iş boya. Çarşamba akşamı şekillendirme bitmediyse daha hızlı yedek boyaya geçilir: şeffaf kırmızı ahşap boyası ve vernik. Elektronik 1 Kasım'dan sonra.</p>
     </div>
-    <figure class="fig" id="bassfig" data-view="finished">
-      <div class="fig-bar">
-        <div class="toggle" role="group" aria-label="Çizim görünümü">
-          <button type="button" id="view-finished" data-view="finished" aria-pressed="true">Bitmiş hali</button>
-          <button type="button" id="view-laser" data-view="laser" aria-pressed="false">Lazer görünümü</button>
-        </div>
-        <span class="note">ızgara = 10 mm · 1 birim = 1 mm</span>
-      </div>
-      <div class="scroll">
-        <svg id="bass" viewBox="-14 -164 746 330" role="img" aria-label="Mini basın önden görünümü, solak, kuyruk solda, kafa sağda, bas tarafı altta, milimetre ölçeğinde">
-          <defs>
-            <linearGradient id="candyGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" style="stop-color:var(--candy-deep)"/>
-              <stop offset=".42" style="stop-color:var(--candy)"/>
-              <stop offset=".6" style="stop-color:var(--candy-hi)"/>
-              <stop offset=".76" style="stop-color:var(--candy)"/>
-              <stop offset="1" style="stop-color:var(--candy-deep)"/>
-            </linearGradient>
-            <radialGradient id="sheen" cx=".36" cy=".28" r=".5">
-              <stop offset="0" style="stop-color:var(--sheen)"/>
-              <stop offset="1" style="stop-color:var(--sheen);stop-opacity:0"/>
-            </radialGradient>
-            <pattern id="grid10" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="gridline"/></pattern>
-            <pattern id="grid50" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="gridline-strong"/></pattern>
-          </defs>
-        </svg>
-      </div>
-      <figcaption>
-        <div class="legend" id="legend-finished">
-          <span>Solak, önden; bas tarafı (kalın E teli) altta. Gövdede ve kafanın ön yüzünde gümüş üstüne şeker elma kırmızısı. Bej alanlar onun resimleri için boyasız bırakılan resim alanları; adı da kafada çıplak ahşap kalıyor. Koyu klavye, açık renkli kavela noktalar, siyah pleksi manyetik kapakları, köprü ve tarak. Kesikli halka ses düğmesinin yeri: elektronikle birlikte, 1 Kasım'dan sonra.</span>
-        </div>
-        <div class="legend" id="legend-laser" hidden>
-          <span><i class="mk"></i>kesim</span>
-          <span><i class="mk etch"></i>kazınmış çizgi</span>
-          <span><i class="mk hidden"></i>içeride ya da arkada, görünmez</span>
-          <span><i class="zn">1</i>gövde kenarları</span>
-          <span><i class="zn">2</i>sap arkası</span>
-          <span><i class="zn">3</i>sap topuğu</span>
-          <span><i class="zn">4</i>kafa kenarları</span>
-        </div>
-      </figcaption>
-      <div class="scalecmp" aria-label="Skala karşılaştırması, ölçekli">
-        <div class="row"><span class="lab">Ibanez SR300EB</span><span class="track"><i style="width:100%"></i></span><span class="val">864 mm · 34 inç</span></div>
-        <div class="row"><span class="lab">Bu bas</span><span class="track"><i class="mini" style="width:58.8%"></i></span><span class="val">508 mm · 20 inç</span></div>
-      </div>
-    </figure>
+    <ol class="plan">
+      <li class="done" id="gun-2026-10-22" data-date="2026-10-22"><div class="when"><b>22</b>Ekim, Per</div><div class="what"><b>Gece notu ve ilk alışveriş</b><span>Kesim dosyaları, yapım kılavuzu ve gece notu hazır. Kumpas, tutkal, epoksi, japon yapıştırıcısı alındı. Tel, burgu ve perde teli Taksim'de yoktu, internetten.</span></div></li>
+      <li id="gun-2026-10-23" data-date="2026-10-23"><div class="when"><b>23</b>Ekim, Cum</div><div class="what"><b>Kontrplak ve siparişler</b><span>Kontrplak alındı: 16 plaka, 76 × 76. Teller DORE'den, burgular ve perde teli gitarparca'dan. Akşam: kalınlığı 3 yerden ölç, en düz plakayı seç, olcumler.toml'a yaz. Dosyalar yeniden üretilir.</span></div></li>
+      <li id="gun-2026-10-24" data-date="2026-10-24"><div class="when"><b>24</b>Ekim, Cmt</div><div class="what"><b>Deneme ve kesim (annende, uzun gün)</b><span>Sabah deneme kartları, kerf ve oturmalar ölçülür, dosyalar güncellenir. Öğleden sonra bütün levhalar. Akşam çubuklar A'ya epoksiyle, deneme sapı yapıştırılır. Perde teli yetişmediyse klavye tahmini yuvayla kesilir; tarak teller gelince. Pleksi parçaları pleksi gelince bir akşam.</span></div></li>
+      <li id="gun-2026-10-25" data-date="2026-10-25"><div class="when"><b>25</b>Ekim, Paz</div><div class="what"><b>Gövde yapıştırma, klavye</b><span>Sabah 1, 2, 3, B, A pimlerin üstünde; sap düz tahtaya işkenceli. Klavye boyanır, perde telleri boyuna kesilir, akşam 21 perde gevşek klavyeye çakılır. Mini gövdede yuvarlatma denemesi.</span></div></li>
+      <li id="gun-2026-10-26" data-date="2026-10-26"><div class="when"><b>26</b>Ekim, Pzt</div><div class="what"><b>Klavyeyi yapıştır</b><span>Gövde işkenceden çıkar, sap cetvelle kontrol. Perdeli klavye kavela noktalarıyla hizalanıp takozlarla yapıştırılır. Mini gövdeye dolgu astarı.</span></div></li>
+      <li id="gun-2026-10-27" data-date="2026-10-27"><div class="when"><b>27</b>Ekim, Sal</div><div class="what"><b>Sap arkası ve topuk</b><span>Bölge 2 mastarlarla, bölge 3. Mini gövdede gümüş + kırmızı denemesi.</span></div></li>
+      <li id="gun-2026-10-28" data-date="2026-10-28"><div class="when"><b>28</b>Ekim, Çar</div><div class="what"><b>Kenarlar, maskeler, astar (arife, öğleden sonra boş)</b><span>Bölge 1 ve 4, perde uçları, 240'a kadar zımpara. Resim alanları ve isim vernikle mühürlenir, maskeler yapıştırılır, dolgu astarı. Karar noktası: bitmediyse yedek boya.</span></div></li>
+      <li class="hold" id="gun-2026-10-29" data-date="2026-10-29"><div class="when"><b>29</b>Ekim, Per</div><div class="what"><b>Onun doğum günü</b><span>Cumhuriyet Bayramı. Atölye yok.</span></div></li>
+      <li id="gun-2026-10-30" data-date="2026-10-30"><div class="when"><b>30</b>Ekim, Cum</div><div class="what"><b>Boya</b><span>Astar 320 zımpara, gümüş, şeker kırmızısı katları, ilk vernik. Sıcak, kuru bir oda.</span></div></li>
+      <li id="gun-2026-10-31" data-date="2026-10-31"><div class="when"><b>31</b>Ekim, Cmt</div><div class="what"><b>Vernik, montaj, teller</b><span>Sabah son vernik katları. Öğleden sonra maskeler, sap yağı, burgular, tarak, köprü şablonla, oktav ayarı, teller. Gün boyu akort, gece testi için akşam akort.</span></div></li>
+      <li class="gift" id="gun-2026-11-01" data-date="2026-11-01"><div class="when"><b>1</b>Kasım, Paz</div><div class="what"><b>Yıldönümü</b><span>Sabah: gece testi, son akort, paketleme. Not: yeni teller bir hafta her gün akort ister; amfi ve piezo yakında geliyor.</span></div></li>
+    </ol>
   </div>
 </section>
 
-<section id="evolution">
+<section id="costs">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Yapım sırası · 3B</span>
-      <h2>Adım adım nasıl oluşuyor</h2>
-      <p>Deneme kartlarından teslime on üç adım, yapım kılavuzundaki kartlarla aynı sırada ve aynı günlerde; baştan sona yaklaşık bir dakika. Parçalar kesim dosyalarındaki gerçek şekiller, solak: delikler, kanallar, cepler, kazıma çizgileri, köprünün üç katı, arka kapak. Döndürmek için modeli sürükle ya da bir adıma dokunup oraya atla.</p>
+      <h2>Alışveriş ve maliyet</h2>
+      <p>Özet. Bütün kalemler, dükkân sırası ve dikkat edilecekler <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında. Fiyatlar 22–23 Ekim'de görülen ya da ödenen fiyatlar. Tutarlar basın maliyeti: toplu alınan kontrplağın sadece kullanılan kısmı sayıldı.</p>
     </div>
-    <figure class="fig evo">
-      <div class="stage" id="evo-stage">
-        <canvas id="evo-canvas" role="img" aria-label="Basın adım adım oluşan 3B modeli"></canvas>
-        <p class="evo-fallback" id="evo-fallback" hidden>3B görünüm için WebGL gerekiyor. Aşağıdaki adım listesi yine de yapımı anlatıyor.</p>
-      </div>
-      <div class="evo-ctrl">
-        <button type="button" class="btn" id="evo-play">Yapımı oynat</button>
-        <input type="range" id="evo-tl" min="0" max="1000" value="1000" aria-label="Yapım zaman çizelgesi">
-        <span class="note" id="evo-time">Adım 13 / 13</span>
-      </div>
-      <div class="evo-cap" aria-live="polite"><b id="evo-title">Hazır</b><span id="evo-text">Altı test: akort gece boyunca tutuyor, 12. perde oktavı, cızırtı yok, basması rahat, tutması rahat, boya ve maskeler tamam.</span></div>
-      <ol class="evo-steps" id="evo-steps" aria-label="Yapım adımları"></ol>
-    </figure>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Parça</th><th>Seçim</th><th>Durum</th><th class="num">TL</th></tr></thead>
+        <tbody>
+          <tr class="group"><th colspan="4">Kritik: kesim dosyaları buna bağlı</th></tr>
+          <tr><th>Kontrplak</th><td>6 mm huş, 76 × 76 cm, iç mekân tutkallı. Bas 2 plaka kullanıyor <span class="tr-note">· 16 plaka alındı, 5.600 ödendi; 14 plaka elde kalıyor</span></td><td><span class="tag ok">alındı</span></td><td class="num">700</td></tr>
+          <tr><th>Kumpas, tutkal, epoksi</th><td>Dijital kumpas, D3 ahşap tutkalı, iki bileşenli epoksi</td><td><span class="tag ok">alındı</span></td><td class="num">830–2.140</td></tr>
+          <tr><th>Teller</th><td><a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">Kala Road Toad Pahoehoe U-Bass</a>, 4 telli, DORE</td><td><span class="tag go">sipariş</span></td><td class="num">2.552</td></tr>
+          <tr><th>Burgular, 2+2</th><td>DerJung DJ242B siyah, <a href="https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black">2 sol</a> + <a href="https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca">2 sağ</a>, gitarparca <span class="tr-note">· yedek: Extreme GABBL/GABBR, Trendyol ~2.300</span></td><td><span class="tag go">sipariş</span></td><td class="num">~2.000</td></tr>
+          <tr><th>Perde teli</th><td><a href="https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret">Fender Standard Medium Jumbo bas</a>, 24 adet, gitarparca</td><td><span class="tag go">sipariş</span></td><td class="num">1.089</td></tr>
+          <tr><th>Sap çubuğu</th><td>M5 saplama (gijon), 1 m; 2 × 345 mm kesilir. Çubuklar sapın ortasına yakın durduğu için sertliğe katkıları küçük, hafif olan seçildi.</td><td><span class="tag go">seçildi</span></td><td class="num">50–100</td></tr>
+          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 7.960</td></tr>
+
+          <tr class="group"><th colspan="4">Gerekli: yapımda lazım, birkaç gün kayabilir</th></tr>
+          <tr><th>Küçük malzemeler</th><td>Kavela 6 mm yivsiz, vidalar, bant, zımpara, eldiven ve maske, cetvel, metal eğe, küçük matkap uçları, askı pimleri</td><td><span class="tag wait">alınacak</span></td><td class="num">~2.000</td></tr>
+          <tr><th>Boya ve vernik</th><td>Gri dolgu astarı, metalik gümüş, transparan kırmızı ×2, parlak vernik ×2 (aynı marka ve seri), klavye boyası, mat vernik</td><td><span class="tag wait">alınacak</span></td><td class="num">~3.400</td></tr>
+          <tr><th>Akort cihazı</th><td>Mandallı, kromatik, bası destekleyen</td><td><span class="tag wait">alınacak</span></td><td class="num">670–1.090</td></tr>
+          <tr><th>Siyah pleksi</th><td>2,8 ya da 3 mm, en az 50 × 35 cm, <a href="https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi">Pleksi Online</a>, Kağıthane <span class="tr-note">· annende yok; yedek: Hepsiburada 50 × 70, 759</span></td><td><span class="tag wait">alınacak</span></td><td class="num">~600</td></tr>
+          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 6.890</td></tr>
+
+          <tr class="group"><th colspan="4">Koşullu</th></tr>
+          <tr><th>Aletler</th><td>İşkence + düz tahta, raspa, tepe keski, testere, tokmak <span class="tr-note">· annende yoksa</span></td><td><span class="tag wait">sor</span></td><td class="num">~2.310</td></tr>
+          <tr><th>Elektronik</th><td>Artec EPP-PLUS-A piezo + preamfi, Midex RPA-20 bas amfisi, pil, mıknatıs</td><td><span class="tag wait">1 Kasım'dan sonra</span></td><td class="num">~9.150</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:32px">Toplam, annende ne olduğuna göre</h3>
+    <div class="scen" aria-label="Toplam maliyet senaryoları, çubuklar ölçekli">
+      <div class="row"><span class="lab">En az<small>kritik + gerekli; aletler annende, elektronik sonra</small></span><span class="track"><i style="width:49.5%"></i></span><span class="val">≈ 14.850 TL</span></div>
+      <div class="row"><span class="lab">+ aletler</span><span class="track"><i style="width:57.2%"></i></span><span class="val">≈ 17.160 TL</span></div>
+      <div class="row"><span class="lab">+ elektronik<small>aletler annende</small></span><span class="track"><i style="width:80%"></i></span><span class="val">≈ 24.000 TL</span></div>
+      <div class="row"><span class="lab">Hepsi</span><span class="track"><i style="width:87.7%"></i></span><span class="val">≈ 26.300 TL</span></div>
+      <div class="row"><span class="lab">Hazır Kala U-Bass + aynı amfi<small>karşılaştırma için, 15 Ekim fiyatı</small></span><span class="track"><i class="cmp" style="width:64.6%"></i></span><span class="val">≈ 19.390 TL</span></div>
+      <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:33.3%">10 bin</span><span style="left:66.7%">20 bin</span></span><span class="ghost">≈ 26.300 TL</span></div>
+    </div>
+    <p class="tr-note" style="margin-top:12px">Kontrplak: dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi. Basa düşen 2 plaka, 700 TL. Kalan 14 plaka (4.900 TL) yedek, deneme ve sonraki işler için elde. Yani cepten çıkan para, toplamdaki rakamdan 4.900 TL fazla.</p>
   </div>
 </section>
 
-<section id="renders">
+<section id="cutfiles">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Blender · Cycles</span>
-      <h2>Nasıl görünecek</h2>
-      <p>Metalik zemin üstünde vernikli şeker kırmızısı, yağlanmış huş sap, boyanmış klavye, siyah pleksi ve krom. <b>15 Ekim tasarımından, sağ elle:</b> düğme, pil kapağı ve köprü eski halinde, resim alanları yok. Renk ve parlaklık fikri vermek için duruyor; güncel biçim yukarıdaki çizimde ve aşağıdaki kesim önizlemelerinde.</p>
+      <h2>Kesim dosyaları</h2>
+      <p>Hepsi <code>cut/</code> klasöründe, SVG ve DXF olarak. Kontrplak levhaları alınan plakaların ölçüsünde, 76 × 76 cm; damar yatay. Ölçüler <code>olcumler.toml</code> dosyasından geliyor; ölçünce dosyalar bir komutla yeniden üretiliyor. Raporda parça listesi, lazer renkleri, perde boyları ve otomatik kontroller var: <a href="../cut/RAPOR.md">cut/RAPOR.md</a>. Adım adım yapım: <a href="yapim-kilavuzu.md">yapim-kilavuzu.md</a>.</p>
+      <p><b>Hâlâ tahmin:</b> kontrplak ve pleksi kalınlığı, teller, perde teli, çubuk, kavela, burgu. Deneme dosyaları (<code>00-…</code>) tahminle kesilebilir; son levhalar deneme kartlarından ve kontrplak ölçüldükten sonra.</p>
     </div>
-    <div class="shots">
-      <figure class="fig shot wide"><img src="renders/hero.png" alt="Gri fonda şeker elma kırmızısı mini basın çapraz görünümü" loading="lazy"><figcaption>Ana görünüm</figcaption></figure>
-      <figure class="fig shot wide"><img src="renders/compare_sr300eb.png" alt="Üstte gerçek Ibanez SR300EB, altta mini bas, ikisi aynı ölçekte" loading="lazy"><figcaption>Gerçek SR300EB'nin yanında, piksel başına aynı milimetre</figcaption></figure>
-      <figure class="fig shot"><img src="renders/headstock.png" alt="Kafanın yakın çekimi, kırmızı boyanın içinden çıplak ahşap olarak onun adı" loading="lazy"><figcaption>Onun adıyla kafa</figcaption></figure>
-      <figure class="fig shot"><img src="renders/body_closeup.png" alt="Köprü, manyetik kapakları ve ses düğmesinin yakın çekimi" loading="lazy"><figcaption>Köprü, kapaklar ve tek gerçek düğme</figcaption></figure>
-      <figure class="fig shot wide"><video src="renders/turntable.mp4" controls loop muted playsinline preload="metadata" poster="renders/turntable/f000.png"></video><figcaption>360° dönüş, 72 kare</figcaption></figure>
+    <figure class="fig shot wide">
+      <img src="../cut/onizleme-montaj.png" alt="Solak mini basın önden görünümü: resim alanları, köprü, kapaklar, düğme yeri ve gizli boşluk" loading="lazy">
+      <figcaption>Solak, önden. Sarı çizgi gövdenin içindeki elektronik boşluğu (görünmez), beyaz halka düğmenin sonra açılacağı yer.</figcaption>
+    </figure>
+    <div class="sheets">
+      <figure class="fig shot"><a href="../cut/10-kontrplak-1.png"><img src="../cut/10-kontrplak-1.png" alt="Kontrplak levha 1: A ve B katmanları, 3. katman, klavye ve baskı takozları" loading="lazy"></a><figcaption>Levha 1: A, B, 3. katman, klavye. En düz plaka buna.</figcaption></figure>
+      <figure class="fig shot"><a href="../cut/11-kontrplak-2.png"><img src="../cut/11-kontrplak-2.png" alt="Kontrplak levha 2: 1. ve 2. katman, kılavuzlar, sağ üstte deneme alanı" loading="lazy"></a><figcaption>Levha 2: 1. ve 2. katman, kılavuzlar, mastarlar. Sağ üst köşe deneme kartlarına ayrıldı.</figcaption></figure>
+      <figure class="fig shot"><a href="../cut/20-pleksi.png"><img src="../cut/20-pleksi.png" alt="Siyah pleksi levha: köprü katları, eşikler, taraklar, kapaklar, mastarlar" loading="lazy"></a><figcaption>Pleksi, 50 × 35 cm: köprü katları, beş eşik, tarak, kapaklar. Satın alınıyor; gelince bir akşam kesilir.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -413,8 +490,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 <section id="build">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Tasarım §2 · Yapım</span>
-      <h2>Pimlere dizilip yapıştırılan altı kat huş</h2>
+      <h2>Yapım: pimlere dizilen altı kat huş</h2>
       <p>Bütün ahşap parçalar lazerde düz kesilmiş 6 mm kontrplak. Hassasiyet kesim dosyalarında, o yüzden el işinin çoğu işaretli ahşabı almaktan ibaret.</p>
     </div>
     <div class="two">
@@ -468,6 +544,8 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
         <figcaption>Eğri doğru olduğunda A ile B arasındaki tutkal çizgisi sap boyunca düzgün bir şerit olarak görünür. O şerit senin ilerleme çubuğun.</figcaption>
       </figure>
     </div>
+    <details class="more">
+      <summary>Tasarım kararları</summary>
     <dl class="decisions">
       <div><dt>Gövdeden geçen sap</dt><dd>A ve B katmanları sap ve kafayla tek parça kesiliyor, yani oturtulacak bir sap eki yok.</dd></div>
       <div><dt>Hizalama pimleri</dt><dd>Her katmanda üç tane 6 mm kavela deliği var, düzeni simetrik değil: ters konan katman pimlere oturmaz. Üstte köprünün ve manyetik kapaklarının altında kalıyorlar.</dd></div>
@@ -480,14 +558,91 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       <div><dt>Elektronik için hazır, görünmez</dt><dd>Gövdenin içinde boşluk, B katmanında pil ve ses ayarı için cepler ve köprüden kablo yarığı şimdiden kesiliyor. Arkada SR'deki gibi vidalı siyah pleksi kapak var. Kuyruk duvarı sağlam kalıyor; jak deliği elektronik gelince lazer kesim kılavuzla ortadan açılıyor. O güne kadar orada normal bir askı pimi duruyor.</dd></div>
       <div><dt>SR görünümü</dt><dd>Mıknatıs başları kazınmış siyah pleksi manyetik kapakları. Tek düğme gerçek bir ses ayarı olacak; deliği elektronikle birlikte, kılavuzla açılıyor. Sahte düğme yok. Düğme başlığı da lazerle huştan: tırtıklı üç disk, üstünde kazınmış işaret çizgisi.</dd></div>
     </dl>
+    </details>
+  </div>
+</section>
+
+<section id="drawing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Biçim: gerçek SR300EB'den</h2>
+      <p>Siluet, Ibanez'in candy apple SR300EB için yayımladığı önden ürün fotoğrafından çıkarıldı. Ölçeği fotoğraftaki 24 perde belirledi (mm başına 2,140 piksel, yaklaşık 1,6 mm hassasiyetle). Gövde köprü çevresinde 0,7'ye, kafa üst eşik çevresinde 0,85'e küçültüldü. Kalın teller için sapın kafaya geçtiği boğaz genişletildi.</p>
+    </div>
+    <figure class="fig" id="bassfig" data-view="finished">
+      <div class="fig-bar">
+        <div class="toggle" role="group" aria-label="Çizim görünümü">
+          <button type="button" id="view-finished" data-view="finished" aria-pressed="true">Bitmiş hali</button>
+          <button type="button" id="view-laser" data-view="laser" aria-pressed="false">Lazer görünümü</button>
+        </div>
+        <span class="note">ızgara 10 mm, 1 birim 1 mm</span>
+      </div>
+      <div class="scroll">
+        <svg id="bass" viewBox="-14 -164 746 330" role="img" aria-label="Mini basın önden görünümü, solak, kuyruk solda, kafa sağda, bas tarafı altta, milimetre ölçeğinde">
+          <defs>
+            <linearGradient id="candyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color:var(--candy-deep)"/>
+              <stop offset=".42" style="stop-color:var(--candy)"/>
+              <stop offset=".6" style="stop-color:var(--candy-hi)"/>
+              <stop offset=".76" style="stop-color:var(--candy)"/>
+              <stop offset="1" style="stop-color:var(--candy-deep)"/>
+            </linearGradient>
+            <radialGradient id="sheen" cx=".36" cy=".28" r=".5">
+              <stop offset="0" style="stop-color:var(--sheen)"/>
+              <stop offset="1" style="stop-color:var(--sheen);stop-opacity:0"/>
+            </radialGradient>
+            <pattern id="grid10" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="gridline"/></pattern>
+            <pattern id="grid50" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="gridline-strong"/></pattern>
+          </defs>
+        </svg>
+      </div>
+      <figcaption>
+        <div class="legend" id="legend-finished">
+          <span>Solak, önden; bas tarafı (kalın E teli) altta. Gövdede ve kafanın ön yüzünde gümüş üstüne şeker elma kırmızısı. Bej alanlar onun resimleri için boyasız bırakılan resim alanları; adı da kafada çıplak ahşap kalıyor. Koyu klavye, açık renkli kavela noktalar, siyah pleksi manyetik kapakları, köprü ve tarak. Kesikli halka ses düğmesinin yeri: elektronikle birlikte, 1 Kasım'dan sonra.</span>
+        </div>
+        <div class="legend" id="legend-laser" hidden>
+          <span><i class="mk"></i>kesim</span>
+          <span><i class="mk etch"></i>kazınmış çizgi</span>
+          <span><i class="mk hidden"></i>içeride ya da arkada, görünmez</span>
+          <span><i class="zn">1</i>gövde kenarları</span>
+          <span><i class="zn">2</i>sap arkası</span>
+          <span><i class="zn">3</i>sap topuğu</span>
+          <span><i class="zn">4</i>kafa kenarları</span>
+        </div>
+      </figcaption>
+      <div class="scalecmp" aria-label="Skala karşılaştırması, ölçekli">
+        <div class="row"><span class="lab">Ibanez SR300EB</span><span class="track"><i style="width:100%"></i></span><span class="val">864 mm · 34 inç</span></div>
+        <div class="row"><span class="lab">Bu bas</span><span class="track"><i class="mini" style="width:58.8%"></i></span><span class="val">508 mm · 20 inç</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="evolution">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Adım adım nasıl oluşuyor</h2>
+      <p>Deneme kartlarından teslime on üç adım, yapım kılavuzundaki kartlarla aynı sırada ve aynı günlerde; baştan sona yaklaşık bir dakika. Parçalar kesim dosyalarındaki gerçek şekiller, solak: delikler, kanallar, cepler, kazıma çizgileri, köprünün üç katı, arka kapak. Döndürmek için modeli sürükle ya da bir adıma dokunup oraya atla.</p>
+    </div>
+    <figure class="fig evo">
+      <div class="stage" id="evo-stage">
+        <canvas id="evo-canvas" role="img" aria-label="Basın adım adım oluşan 3B modeli"></canvas>
+        <p class="evo-fallback" id="evo-fallback" hidden>3B görünüm için WebGL gerekiyor. Aşağıdaki adım listesi yine de yapımı anlatıyor.</p>
+      </div>
+      <div class="evo-ctrl">
+        <button type="button" class="btn" id="evo-play">Yapımı oynat</button>
+        <input type="range" id="evo-tl" min="0" max="1000" value="1000" aria-label="Yapım zaman çizelgesi">
+        <span class="note" id="evo-time">13 / 13</span>
+      </div>
+      <div class="evo-cap" aria-live="polite"><b id="evo-title">Hazır</b><span id="evo-text">Altı test: akort gece boyunca tutuyor, 12. perde oktavı, cızırtı yok, basması rahat, tutması rahat, boya ve maskeler tamam.</span></div>
+      <ol class="evo-steps" id="evo-steps" aria-label="Yapım adımları"></ol>
+    </figure>
   </div>
 </section>
 
 <section id="guides">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Tasarım §2b · El işi kılavuzları</span>
-      <h2>Ahşapta sayılarla boyama</h2>
+      <h2>Ahşaptaki işaretler</h2>
       <p>Lazer talimatları parçaların üstüne kazıyor. Her işaretin tek bir anlamı var ve numaralı her bölgenin yapım kılavuzunda bir adım kartı var.</p>
     </div>
     <div class="marks">
@@ -526,7 +681,6 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 <section id="frets">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Perde haritası · 508 mm skala</span>
       <h2>Her perde nereye geliyor</h2>
       <p>Sıfır perdeden uzaklık, d = 508 × (1 − 2<sup>−n/12</sup>) formülüyle. Yirmi perde var ki klavye SR'deki gibi gövdenin üstüne uzansın. Lazer her yuvayı yaklaşık ±0,05 mm hassasiyetle yerleştiriyor.</p>
     </div>
@@ -535,105 +689,17 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
         <svg id="ruler" viewBox="-16 -30 542 58" role="img" aria-label="Üst eşikten alt eşiğe, 20 perde yeri işaretli cetvel"></svg>
       </div>
     </figure>
-    <div class="frets" id="fretgrid"></div>
-  </div>
-</section>
-
-<section id="costs">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Tasarım §3 · Parçalar</span>
-      <h2>Ne alınacak, kaç lira</h2>
-      <p>Özet. Bütün kalemler, dükkân sırası ve dikkat edilecekler <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında. Fiyatlar 22–23 Ekim'de görülen ya da ödenen fiyatlar. Tutarlar basın maliyeti: toplu alınan kontrplağın sadece kullanılan kısmı sayıldı.</p>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Parça</th><th>Seçim</th><th>Durum</th><th class="num">TL</th></tr></thead>
-        <tbody>
-          <tr class="group"><th colspan="4">Kritik: kesim dosyaları buna bağlı</th></tr>
-          <tr><th>Kontrplak</th><td>6 mm huş, 76 × 76 cm, iç mekân tutkallı. Bas 2 plaka kullanıyor <span class="tr-note">· 16 plaka alındı, 5.600 ödendi; 14 plaka elde kalıyor</span></td><td><span class="tag ok">alındı</span></td><td class="num">700</td></tr>
-          <tr><th>Kumpas, tutkal, epoksi</th><td>Dijital kumpas, D3 ahşap tutkalı, iki bileşenli epoksi</td><td><span class="tag ok">alındı</span></td><td class="num">830–2.140</td></tr>
-          <tr><th>Teller</th><td><a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">Kala Road Toad Pahoehoe U-Bass</a>, 4 telli, DORE</td><td><span class="tag go">sipariş</span></td><td class="num">2.552</td></tr>
-          <tr><th>Burgular, 2+2</th><td>DerJung DJ242B siyah, <a href="https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black">2 sol</a> + <a href="https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca">2 sağ</a>, gitarparca <span class="tr-note">· yedek: Extreme GABBL/GABBR, Trendyol ~2.300</span></td><td><span class="tag go">sipariş</span></td><td class="num">~2.000</td></tr>
-          <tr><th>Perde teli</th><td><a href="https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret">Fender Standard Medium Jumbo bas</a>, 24 adet, gitarparca</td><td><span class="tag go">sipariş</span></td><td class="num">1.089</td></tr>
-          <tr><th>Sap çubuğu</th><td>Dolu alüminyum ya da saplama, 1 m; çapı kontrplak ölçülünce</td><td><span class="tag wait">bekliyor</span></td><td class="num">50–220</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 7.960</td></tr>
-
-          <tr class="group"><th colspan="4">Gerekli: yapımda lazım, birkaç gün kayabilir</th></tr>
-          <tr><th>Küçük malzemeler</th><td>Kavela 6 mm yivsiz, vidalar, bant, zımpara, eldiven ve maske, cetvel, metal eğe, küçük matkap uçları, askı pimleri</td><td><span class="tag wait">alınacak</span></td><td class="num">~2.000</td></tr>
-          <tr><th>Boya ve vernik</th><td>Gri dolgu astarı, metalik gümüş, transparan kırmızı ×2, parlak vernik ×2 (aynı marka ve seri), klavye boyası, mat vernik</td><td><span class="tag wait">alınacak</span></td><td class="num">~3.400</td></tr>
-          <tr><th>Akort cihazı</th><td>Mandallı, kromatik, bası destekleyen</td><td><span class="tag wait">alınacak</span></td><td class="num">670–1.090</td></tr>
-          <tr><th>Siyah pleksi</th><td>2,8 ya da 3 mm, en az 50 × 35 cm, <a href="https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi">Pleksi Online</a>, Kağıthane <span class="tr-note">· annende yok; yedek: Hepsiburada 50 × 70, 759</span></td><td><span class="tag wait">alınacak</span></td><td class="num">~600</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 6.890</td></tr>
-
-          <tr class="group"><th colspan="4">Koşullu</th></tr>
-          <tr><th>Aletler</th><td>İşkence + düz tahta, raspa, tepe keski, testere, tokmak <span class="tr-note">· annende yoksa</span></td><td><span class="tag wait">sor</span></td><td class="num">~2.310</td></tr>
-          <tr><th>Elektronik</th><td>Artec EPP-PLUS-A piezo + preamfi, Midex RPA-20 bas amfisi, pil, mıknatıs</td><td><span class="tag wait">1 Kasım'dan sonra</span></td><td class="num">~9.150</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 style="margin-top:32px">Toplam, annende ne olduğuna göre</h3>
-    <div class="scen" aria-label="Toplam maliyet senaryoları, çubuklar ölçekli">
-      <div class="row"><span class="lab">En az<small>kritik + gerekli; aletler annende, elektronik sonra</small></span><span class="track"><i style="width:49.5%"></i></span><span class="val">≈ 14.850 TL</span></div>
-      <div class="row"><span class="lab">+ aletler</span><span class="track"><i style="width:57.2%"></i></span><span class="val">≈ 17.160 TL</span></div>
-      <div class="row"><span class="lab">+ elektronik<small>aletler annende</small></span><span class="track"><i style="width:80%"></i></span><span class="val">≈ 24.000 TL</span></div>
-      <div class="row"><span class="lab">Hepsi</span><span class="track"><i style="width:87.7%"></i></span><span class="val">≈ 26.300 TL</span></div>
-      <div class="row"><span class="lab">Hazır Kala U-Bass + aynı amfi<small>karşılaştırma için, 15 Ekim fiyatı</small></span><span class="track"><i class="cmp" style="width:64.6%"></i></span><span class="val">≈ 19.390 TL</span></div>
-      <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:33.3%">10 bin</span><span style="left:66.7%">20 bin</span></span><span class="ghost">≈ 26.300 TL</span></div>
-    </div>
-    <p class="tr-note" style="margin-top:12px">Kontrplak: dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi. Basa düşen 2 plaka, 700 TL. Kalan 14 plaka (4.900 TL) yedek, deneme ve sonraki işler için elde. Yani cepten çıkan para, toplamdaki rakamdan 4.900 TL fazla.</p>
-  </div>
-</section>
-
-<section id="cutfiles">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Tasarım §4 · Kesim dosyaları</span>
-      <h2>Lazere giden dosyalar hazır</h2>
-      <p>Hepsi <code>cut/</code> klasöründe, SVG ve DXF olarak. Kontrplak levhaları alınan plakaların ölçüsünde, 76 × 76 cm; damar yatay. Ölçüler <code>olcumler.toml</code> dosyasından geliyor; ölçünce dosyalar bir komutla yeniden üretiliyor. Raporda parça listesi, lazer renkleri, perde boyları ve otomatik kontroller var: <a href="../cut/RAPOR.md">cut/RAPOR.md</a>. Adım adım yapım: <a href="yapim-kilavuzu.md">yapim-kilavuzu.md</a>.</p>
-      <p><b>Hâlâ tahmin:</b> kontrplak ve pleksi kalınlığı, teller, perde teli, çubuk, kavela, burgu. Deneme dosyaları (<code>00-…</code>) tahminle kesilebilir; son levhalar deneme kartlarından ve kontrplak ölçüldükten sonra.</p>
-    </div>
-    <figure class="fig shot wide">
-      <img src="../cut/onizleme-montaj.png" alt="Solak mini basın önden görünümü: resim alanları, köprü, kapaklar, düğme yeri ve gizli boşluk" loading="lazy">
-      <figcaption>Solak, önden. Sarı çizgi gövdenin içindeki elektronik boşluğu (görünmez), beyaz halka düğmenin sonra açılacağı yer.</figcaption>
-    </figure>
-    <div class="sheets">
-      <figure class="fig shot"><a href="../cut/10-kontrplak-1.png"><img src="../cut/10-kontrplak-1.png" alt="Kontrplak levha 1: A ve B katmanları, 3. katman, klavye ve baskı takozları" loading="lazy"></a><figcaption>Levha 1: A, B, 3. katman, klavye. En düz plaka buna.</figcaption></figure>
-      <figure class="fig shot"><a href="../cut/11-kontrplak-2.png"><img src="../cut/11-kontrplak-2.png" alt="Kontrplak levha 2: 1. ve 2. katman, kılavuzlar, sağ üstte deneme alanı" loading="lazy"></a><figcaption>Levha 2: 1. ve 2. katman, kılavuzlar, mastarlar. Sağ üst köşe deneme kartlarına ayrıldı.</figcaption></figure>
-      <figure class="fig shot"><a href="../cut/20-pleksi.png"><img src="../cut/20-pleksi.png" alt="Siyah pleksi levha: köprü katları, eşikler, taraklar, kapaklar, mastarlar" loading="lazy"></a><figcaption>Pleksi, 50 × 35 cm: köprü katları, beş eşik, tarak, kapaklar. Satın alınıyor; gelince bir akşam kesilir.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="schedule">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Tasarım §5 · Takvim · onay bekliyor</span>
-      <h2>1 Kasım'a on gün</h2>
-      <p>Takvim bir hafta kaydı, elektronik 1 Kasım'dan sonraya kaldı. Boşluk yok: en riskli iş boya. Çarşamba akşamı şekillendirme bitmediyse daha hızlı yedek boyaya geçiliyor (şeffaf kırmızı ahşap boyası + vernik).</p>
-    </div>
-    <ol class="plan">
-      <li class="done"><div class="when"><b>22</b>Ekim, Per</div><div class="what"><b>Gece notu ve ilk alışveriş</b><span>Kesim dosyaları, yapım kılavuzu ve gece notu hazır. Kumpas, tutkal, epoksi, japon yapıştırıcısı alındı. Tel, burgu ve perde teli Taksim'de yoktu, internetten.</span></div></li>
-      <li class="now"><div class="when"><b>23</b>Ekim, Cum</div><div class="what"><b>Kontrplak ve siparişler</b><span>Kontrplak alındı: 16 plaka, 76 × 76. Teller DORE'den, burgular ve perde teli gitarparca'dan. Akşam: kalınlığı 3 yerden ölç, en düz plakayı seç, olcumler.toml'a yaz. Dosyalar yeniden üretilir.</span></div></li>
-      <li><div class="when"><b>24</b>Ekim, Cmt</div><div class="what"><b>Deneme ve kesim (annende, uzun gün)</b><span>Sabah deneme kartları, kerf ve oturmalar ölçülür, dosyalar güncellenir. Öğleden sonra bütün levhalar. Akşam çubuklar A'ya epoksiyle, deneme sapı yapıştırılır. Perde teli yetişmediyse klavye tahmini yuvayla kesilir; tarak teller gelince. Pleksi parçaları pleksi gelince bir akşam.</span></div></li>
-      <li><div class="when"><b>25</b>Ekim, Paz</div><div class="what"><b>Gövde yapıştırma, klavye</b><span>Sabah 1, 2, 3, B, A pimlerin üstünde; sap düz tahtaya işkenceli. Klavye boyanır, perde telleri boyuna kesilir, akşam 21 perde gevşek klavyeye çakılır. Mini gövdede yuvarlatma denemesi.</span></div></li>
-      <li><div class="when"><b>26</b>Ekim, Pzt</div><div class="what"><b>Klavyeyi yapıştır</b><span>Gövde işkenceden çıkar, sap cetvelle kontrol. Perdeli klavye kavela noktalarıyla hizalanıp takozlarla yapıştırılır. Mini gövdeye dolgu astarı.</span></div></li>
-      <li><div class="when"><b>27</b>Ekim, Sal</div><div class="what"><b>Sap arkası ve topuk</b><span>Bölge 2 mastarlarla, bölge 3. Mini gövdede gümüş + kırmızı denemesi.</span></div></li>
-      <li><div class="when"><b>28</b>Ekim, Çar</div><div class="what"><b>Kenarlar, maskeler, astar (arife, öğleden sonra boş)</b><span>Bölge 1 ve 4, perde uçları, 240'a kadar zımpara. Resim alanları ve isim vernikle mühürlenir, maskeler yapıştırılır, dolgu astarı. Karar noktası: bitmediyse yedek boya.</span></div></li>
-      <li class="hold"><div class="when"><b>29</b>Ekim, Per</div><div class="what"><b>Onun doğum günü</b><span>Cumhuriyet Bayramı. Atölye yok.</span></div></li>
-      <li><div class="when"><b>30</b>Ekim, Cum</div><div class="what"><b>Boya</b><span>Astar 320 zımpara, gümüş, şeker kırmızısı katları, ilk vernik. Sıcak, kuru bir oda.</span></div></li>
-      <li><div class="when"><b>31</b>Ekim, Cmt</div><div class="what"><b>Vernik, montaj, teller</b><span>Sabah son vernik katları. Öğleden sonra maskeler, sap yağı, burgular, tarak, köprü şablonla, oktav ayarı, teller. Gün boyu akort, gece testi için akşam akort.</span></div></li>
-      <li class="gift"><div class="when"><b>1</b>Kasım, Paz</div><div class="what"><b>Yıldönümü</b><span>Sabah: gece testi, son akort, paketleme. Not: yeni teller bir hafta her gün akort ister; amfi ve piezo yakında geliyor.</span></div></li>
-    </ol>
+    <details class="more">
+      <summary>21 perdenin sıfır perdeden uzaklığı</summary>
+      <div class="frets" id="fretgrid"></div>
+    </details>
   </div>
 </section>
 
 <section id="usable">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Bitti sayılması için</span>
-      <h2>Ne zaman kullanılabilir</h2>
+      <h2>Teslim testleri</h2>
       <p>Paketlenmeden önce altısı da geçmeli. Test ettikçe işaretle. İşaretler bu tarayıcıda kalır.</p>
     </div>
     <ul class="checks">
@@ -652,8 +718,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
 <section id="open">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Hâlâ açık</span>
-      <h2>Tasarım belgesi kesinleşmeden önce</h2>
+      <h2>Açık maddeler</h2>
     </div>
     <ul class="open">
       <li><div><b>Gece kararları</b><span>22 Ekim gecesi verilen tasarım kararları (arka kapak, noktalar = pimler, katları değişen köprü, jak deliği sonra): <a href="GECE-NOTU-22-EKIM.md">GECE-NOTU-22-EKIM.md</a>. Onay ya da değişiklik.</span></div></li>
@@ -665,6 +730,25 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
       <li><div><b>Perde teli ve teller ne zaman gelir</b><span>Perde teli Cumartesi deneme kartında, Pazar çakmada lazım. Teller tarak ve eşik için; ölçülene kadar tahmin.</span></div></li>
       <li><div><b>Elektronik (sonra)</b><span>Artec'in ses ayarı düğme mi tekerlek mi, gelince ölçülecek. Gövdedeki boşluk ikisine de yetiyor.</span></div></li>
     </ul>
+  </div>
+</section>
+
+<section id="renders">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Eski görseller</h2>
+      <p>Metalik zemin üstünde vernikli şeker kırmızısı, yağlanmış huş sap, boyanmış klavye, siyah pleksi ve krom. <b>15 Ekim tasarımından, sağ elle:</b> düğme, pil kapağı ve köprü eski halinde, resim alanları yok. Renk ve parlaklık fikri vermek için duruyor; güncel biçim yukarıdaki çizimde ve aşağıdaki kesim önizlemelerinde.</p>
+    </div>
+    <details class="more">
+      <summary>Görselleri göster</summary>
+    <div class="shots">
+      <figure class="fig shot wide"><img src="renders/hero.png" alt="Gri fonda şeker elma kırmızısı mini basın çapraz görünümü" loading="lazy"><figcaption>Ana görünüm</figcaption></figure>
+      <figure class="fig shot wide"><img src="renders/compare_sr300eb.png" alt="Üstte gerçek Ibanez SR300EB, altta mini bas, ikisi aynı ölçekte" loading="lazy"><figcaption>Gerçek SR300EB'nin yanında, piksel başına aynı milimetre</figcaption></figure>
+      <figure class="fig shot"><img src="renders/headstock.png" alt="Kafanın yakın çekimi, kırmızı boyanın içinden çıplak ahşap olarak onun adı" loading="lazy"><figcaption>Onun adıyla kafa</figcaption></figure>
+      <figure class="fig shot"><img src="renders/body_closeup.png" alt="Köprü, manyetik kapakları ve ses düğmesinin yakın çekimi" loading="lazy"><figcaption>Köprü, kapaklar ve tek gerçek düğme</figcaption></figure>
+      <figure class="fig shot wide"><video src="renders/turntable.mp4" controls loop muted playsinline preload="metadata" poster="renders/turntable/f000.png"></video><figcaption>360° dönüş, 72 kare</figcaption></figure>
+    </div>
+    </details>
   </div>
 </section>
 
@@ -862,7 +946,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     var lt = el('text', { x: f(d), y: -14, 'text-anchor': 'middle', style: 'font:500 5.5px var(--f-mono);fill:var(--ink)' }, R);
     lt.textContent = String(k);
     var cell = document.createElement('div');
-    cell.innerHTML = '<div class="n">Perde ' + k + '</div><div class="d">' + dec(d) + ' mm</div><div class="g">' + (k - 1) + '. perdeden' + ' +' + dec(d - prev) + '</div>';
+    cell.innerHTML = '<div class="n">' + k + '. perde</div><div class="d">' + dec(d) + ' mm</div><div class="g">' + (k - 1) + '. perdeden' + ' +' + dec(d - prev) + '</div>';
     grid.appendChild(cell);
     prev = d;
   }
@@ -1074,7 +1158,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     var nc = document.createElement('canvas'); nc.width = 512; nc.height = Math.max(64, Math.round(512 * nW / nD));
     var nctx = nc.getContext('2d'), ntex = new THREE.CanvasTexture(nc);
     function drawName(){
-      var face = '"Big Shoulders Display", Impact, sans-serif';
+      var face = '"Atkinson Hyperlegible Next", Impact, sans-serif';
       nctx.clearRect(0, 0, nc.width, nc.height);
       nctx.font = '800 100px ' + face;
       var size = Math.min(nc.height * .8, 460 / nctx.measureText('ONUN ADI').width * 100);
@@ -1274,7 +1358,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   var btns = STEPS.map(function(s, i){
     var li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.id = 'evo-step-' + (i + 1);
-    b.innerHTML = '<span class="sn">Adım ' + (i + 1) + ' · ' + s.day + '</span><span>' + s.t + '</span>';
+    b.innerHTML = '<span class="sn">' + (i + 1) + '. adım, ' + s.day + '</span><span>' + s.t + '</span>';
     b.addEventListener('click', function(){ T = ST[i]; playing = true; tick(); });
     li.appendChild(b); list.appendChild(li); return b;
   });
@@ -1282,7 +1366,7 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
     var i = stepAt(T);
     tl.value = Math.round(T / TOTAL * 1000);
     titleEl.textContent = STEPS[i].t; textEl.textContent = STEPS[i].d;
-    timeEl.textContent = 'Adım ' + (i + 1) + ' / ' + STEPS.length + ' · ' + STEPS[i].day;
+    timeEl.textContent = (i + 1) + ' / ' + STEPS.length + ', ' + STEPS[i].day;
     btns.forEach(function(b, k){ if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     playBtn.textContent = playing ? 'Duraklat' : (T >= TOTAL ? 'Yapımı oynat' : 'Devam et');
   }
@@ -1300,6 +1384,93 @@ footer .wrap{padding-block:28px 48px;font-size:.85rem;color:var(--muted);border-
   }
   tick();
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  /* Menu, theme and text size; the strip of days drawn as a fretboard; today's work */
+  var root = document.documentElement;
+  function load(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function store(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+
+  var theme = load('cam-theme');
+  if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
+  document.getElementById('theme-btn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); store('cam-theme', next);
+  });
+  var sizes = [1, 1.12, 1.25], si = Math.max(0, sizes.indexOf(parseFloat(load('cam-size'))));
+  function setSize(){ root.style.setProperty('--scale', String(sizes[si])); }
+  setSize();
+  document.getElementById('size-btn').addEventListener('click', function(){ si = (si + 1) % sizes.length; setSize(); store('cam-size', String(sizes[si])); });
+
+  /* Current section in the menu */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
+  var bar = document.getElementById('navlinks');
+  if (window.IntersectionObserver){
+    var seen = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ seen[e.target.id] = e.isIntersecting ? e.boundingClientRect.top : null; });
+      var best = null, top = 1e9;
+      Object.keys(seen).forEach(function(id){ if (seen[id] !== null && Math.abs(seen[id]) < top){ top = Math.abs(seen[id]); best = id; } });
+      links.forEach(function(a){
+        var on = a.getAttribute('href') === '#' + best;
+        if (on){ a.setAttribute('aria-current', 'true'); bar.scrollLeft = Math.max(0, a.offsetLeft - 40); }
+        else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-60px 0px -55% 0px' });
+    links.forEach(function(a){ var el = document.querySelector(a.getAttribute('href')); if (el) io.observe(el); });
+  }
+
+  /* Days: one fret space each, narrowing toward 1 November like real frets */
+  var WEEK = { Per: 'Perşembe', Cum: 'Cuma', Cmt: 'Cumartesi', Paz: 'Pazar', Pzt: 'Pazartesi', Sal: 'Salı', 'Çar': 'Çarşamba' };
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.plan li[data-date]'));
+  var board = document.getElementById('board');
+  var d = new Date();
+  var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  var cells = [];
+  function parts(r){
+    var when = r.querySelector('.when'), day = when.querySelector('b').textContent;
+    var rest = when.textContent.slice(day.length).split(',');
+    return { day: day, month: rest[0].trim(), wk: (rest[1] || '').trim() };
+  }
+  function select(i){
+    var r = rows[i], q = parts(r), isToday = r.getAttribute('data-date') === today;
+    cells.forEach(function(c, k){ c.setAttribute('aria-pressed', String(k === i)); });
+    document.getElementById('today-when').textContent = (isToday ? 'Bugün, ' : '') + q.day + ' ' + q.month + ' ' + (WEEK[q.wk] || q.wk);
+    document.getElementById('today-title').textContent = r.querySelector('.what b').textContent;
+    document.getElementById('today-text').textContent = r.querySelector('.what span').textContent;
+  }
+  rows.forEach(function(r, i){
+    var iso = r.getAttribute('data-date'), q = parts(r);
+    if (iso < today) r.classList.add('past');
+    if (iso === today) r.classList.add('today');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fret-cell';
+    b.style.flexGrow = (Math.pow(2, -i / 12)).toFixed(3);
+    if (iso < today) b.classList.add('past');
+    if (iso === today) b.classList.add('is-today');
+    if (r.classList.contains('gift')) b.classList.add('gift');
+    if (r.classList.contains('hold')) b.classList.add('hold');
+    var dd = document.createElement('span'); dd.className = 'd'; dd.textContent = q.day;
+    var ww = document.createElement('span'); ww.className = 'w'; ww.textContent = q.wk;
+    b.appendChild(dd); b.appendChild(ww);
+    b.setAttribute('aria-label', q.day + ' ' + q.month + ' ' + (WEEK[q.wk] || q.wk) + ': ' + r.querySelector('.what b').textContent);
+    b.addEventListener('click', function(){ select(i); });
+    board.appendChild(b); cells.push(b);
+  });
+  var pick = 0;
+  for (var k = 0; k < rows.length; k++){ if (rows[k].getAttribute('data-date') >= today){ pick = k; break; } pick = k; }
+  if (rows.length){
+    select(pick);
+    var wrapEl = board.parentNode, c = cells[pick];   /* phones: bring the selected day into view */
+    if (wrapEl.scrollWidth > wrapEl.clientWidth) wrapEl.scrollLeft = Math.max(0, c.offsetLeft - (wrapEl.clientWidth - c.offsetWidth) / 2);
+  }
+
+  /* Paper copy: open every folded block */
+  window.addEventListener('beforeprint', function(){ document.querySelectorAll('details').forEach(function(x){ x.setAttribute('open', ''); }); });
 })();
 </script>
 </body>

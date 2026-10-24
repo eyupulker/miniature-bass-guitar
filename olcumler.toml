@@ -49,7 +49,7 @@ tac_genisligi = 2.5       # tacın genişliği, mm
 
 [cubuk]
 olculdu = false
-cap = 6.0                 # sap çubuğunun çapı, mm
+cap = 5.0                 # sap çubuğunun çapı, mm (M5 saplama alındı; gelince kumpasla ölç)
 
 [kavela]
 olculdu = false

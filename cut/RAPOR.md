@@ -137,7 +137,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 ## Sayılar
 
 - Kontrplak 6.00 mm → gövde 30.0 mm, sap derinliği 18.0 mm (klavye dahil, perdesiz), kafa 12.0 mm.
-- Sap çubukları: **2 × 345 mm** kes (kanal 346 mm), çap 6.0 mm, merkezleri sap ekseninden ±11 mm.
+- Sap çubukları: **2 × 345 mm** kes (kanal 346 mm), çap 5.0 mm, merkezleri sap ekseninden ±11 mm.
 - Kavela: gövde pimi 3 × 29 mm (kumpasla işaretle); klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.
 - Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).
 - Köprü ayar aralığı: kuyruğa doğru 10 mm, sapa doğru 1.3 mm (şablondaki çentikler).
@@ -194,8 +194,8 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 - ✅ manyetik kapağı 1 vidası pime 48.2 mm uzak
 - ✅ manyetik kapağı 2 vidası pime 47.8 mm uzak
 - ✅ manyetik kapağı 2 vidası pime 7.8 mm uzak
-- ❌ çubuk 6 mm, kontrplak 6 mm: çubuk A'dan en az 0,1 mm ince olmalı (değilse 5 mm çubuk al ya da B'ye sığ kanal kazınır)
-- ✅ çubuklar biten sap profilinin içinde, kenara en az 5.1 mm
+- ✅ çubuk 5 mm, kontrplak 6 mm: çubuk A'dan en az 0,1 mm ince olmalı (değilse 5 mm çubuk al ya da B'ye sığ kanal kazınır)
+- ✅ çubuklar biten sap profilinin içinde, kenara en az 5.6 mm
 - ✅ çubuk kanalları klavyenin altında başlıyor, gövde üstünde görünmüyor
 - ✅ klavye A katmanının dışına taşmıyor (kafa boğazı dahil)
 - ✅ resim alanı A: 34.6 cm², kapaklara 10.0 mm, yuvarlatma çizgisinin içinde
