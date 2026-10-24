@@ -3,9 +3,13 @@
 The Turkish page also gets the current design from tools/cutfiles.py (cavity, pockets, back
 cover, dots, dowels, rods, comb, bridge) and is drawn left- or right-handed like the cut files.
 """
+import html
 import json
 import pathlib
+import re
 import sys
+
+import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -143,6 +147,48 @@ def plates_html():
             "      <ul class=\"plate-notes\">\n" + "\n".join(f"        <li>{n}</li>" for n in notes) + "\n      </ul>\n    </div>")
 
 
+def md_html(text):
+    """Markdown from the shopping list, shaped for the page: tables scroll, prices align right,
+    '- [ ]' items become checkboxes with ids that follow their text."""
+    lines, prev = [], ""
+    for line in text.splitlines():          # a table or list right under a paragraph needs a blank line first
+        starts = line.startswith("|") and not prev.startswith("|") or line.startswith("- ") and not prev.startswith("- ")
+        if starts and prev.strip():
+            lines.append("")
+        lines.append(line)
+        prev = line
+    out = markdown.markdown("\n".join(lines), extensions=["tables", "sane_lists"])
+    out = out.replace("<table>", '<div class="tbl-wrap"><table>').replace("</table>", "</table></div>")
+    out = re.sub(r"<th>([^<]*TL)</th>\s*</tr>", r'<th class="num">\1</th>\n</tr>', out)
+    out = re.sub(r"<td>((?:(?!</td>).)*)</td>\s*</tr>", r'<td class="num">\1</td>\n</tr>', out, flags=re.S)
+
+    def check(m):
+        label = m.group(1)
+        slug = re.sub(r"\W+", "-", re.sub(r"<[^>]+>", "", label).lower()).strip("-")[:48]
+        return f'<li class="shop-check"><input type="checkbox" id="shop-{slug}"><label for="shop-{slug}">{label}</label></li>'
+    return re.sub(r"<li>\[ \] (.*?)</li>", check, out, flags=re.S)
+
+
+def shopping_html():
+    """The whole shopping list: legend and totals open, every shop folded with an item count."""
+    src = (ROOT / "docs" / "alisveris-listesi.md").read_text()
+    parts = re.split(r"(?m)^## ", src)
+    intro = "\n".join(line for line in parts[0].splitlines() if not line.startswith("# "))
+    out = [f'<div class="shop-intro">{md_html(intro)}</div>']
+    for part in parts[1:]:
+        title, _, body = part.partition("\n")
+        title, body_html = html.escape(title.strip()), md_html(body)
+        if title.startswith("Tahmini toplam"):
+            out.append(f'<div class="shop-total"><h3>{title}</h3>{body_html}</div>')
+            continue
+        rows = re.findall(r"<tr>\s*<td>(.*?)</tr>", body_html, flags=re.S)
+        got = sum("✅" in r for r in rows)
+        count = (f"{len(rows)} kalem" + (f", {got} alındı" if got else "")) if rows else ""
+        badge = f' <span class="shop-count">{count}</span>' if count else ""
+        out.append(f'<details class="more shop"><summary>{title}{badge}</summary>\n<div class="shop-body">{body_html}</div></details>')
+    return "\n    ".join(out)
+
+
 def mirror(v):
     """Flip y everywhere: the page shows the front view the same way the cut-file preview does."""
     if isinstance(v, list):
@@ -170,8 +216,8 @@ for template, name in PAGES:
     page = (ROOT / "tools" / template).read_text()
     data = tr_geo if name.startswith("seker") else geo
     page = page.replace("__GEO__", json.dumps(data, separators=(",", ":")))
-    page = page.replace("__LEN__", str(length)).replace("__PLAKALAR__", plates_html())
-    assert "__GEO__" not in page and "__LEN__" not in page and "__PLAKALAR__" not in page
+    page = page.replace("__LEN__", str(length)).replace("__PLAKALAR__", plates_html()).replace("__ALISVERIS__", shopping_html())
+    assert "__GEO__" not in page and "__LEN__" not in page and "__PLAKALAR__" not in page and "__ALISVERIS__" not in page
 
     out = ROOT / "docs" / name
     out.write_text(page)

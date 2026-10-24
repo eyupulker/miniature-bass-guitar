@@ -272,6 +272,19 @@ tr.sub td,tr.sub th{font-weight:700;border-bottom-width:2px}
 .status li small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
 .status .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
 .plates{margin-top:26px;display:grid;gap:10px}
+.shop-intro{display:grid;gap:8px;margin-bottom:14px;max-width:72ch}
+.shop-intro ul{margin:0;padding-left:20px}
+.shop-total{display:grid;gap:10px;margin-bottom:8px}
+.shop-total p{max-width:72ch;color:var(--muted);font-size:.95rem}
+#costs .more > summary{flex-wrap:wrap}
+.shop-count{margin-left:auto;font-weight:400;color:var(--muted);font-size:.9rem}
+.shop-body{display:grid;gap:10px}
+.shop-body > p{max-width:72ch}
+.shop-body ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.shop-check{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.shop-check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok)}
+.shop-check label{cursor:pointer}
+#costs td:first-child{white-space:nowrap}
 .plate-tbl{min-width:560px}
 .plate-notes{margin:4px 0 0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
 .next-step{margin-top:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--candy);border-radius:6px}
@@ -477,45 +490,9 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
   <div class="wrap">
     <div class="sec-head">
       <h2>Alışveriş ve maliyet</h2>
-      <p>Özet. Bütün kalemler, dükkân sırası ve dikkat edilecekler <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında. Fiyatlar 22–23 Ekim'de görülen ya da ödenen fiyatlar. Tutarlar basın maliyeti: toplu alınan kontrplağın sadece kullanılan kısmı sayıldı.</p>
+      <p>Alışveriş listesinin tamamı, dükkân dükkân. Bu bölüm <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasından üretiliyor; liste değişince burası da değişir. Kontrol listelerindeki işaretler bu tarayıcıda kalır.</p>
     </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Parça</th><th>Seçim</th><th>Durum</th><th class="num">TL</th></tr></thead>
-        <tbody>
-          <tr class="group"><th colspan="4">Kritik: kesim dosyaları buna bağlı</th></tr>
-          <tr><th>Kontrplak</th><td>6 mm huş, 76 × 76 cm, iç mekân tutkallı. Bas 2 plaka kullanıyor <span class="tr-note">· 16 plaka alındı, 5.600 ödendi; 14 plaka elde kalıyor</span></td><td><span class="tag ok">alındı</span></td><td class="num">700</td></tr>
-          <tr><th>Kumpas, tutkal, epoksi</th><td>Dijital kumpas, D3 ahşap tutkalı, iki bileşenli epoksi</td><td><span class="tag ok">alındı</span></td><td class="num">830–2.140</td></tr>
-          <tr><th>Teller</th><td><a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">Kala Road Toad Pahoehoe U-Bass</a>, 4 telli, DORE</td><td><span class="tag go">sipariş</span></td><td class="num">2.552</td></tr>
-          <tr><th>Burgular, 2+2</th><td>DerJung DJ242B siyah, <a href="https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black">2 sol</a> + <a href="https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca">2 sağ</a>, gitarparca <span class="tr-note">· yedek: Extreme GABBL/GABBR, Trendyol ~2.300</span></td><td><span class="tag go">sipariş</span></td><td class="num">~2.000</td></tr>
-          <tr><th>Perde teli</th><td><a href="https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret">Fender Standard Medium Jumbo bas</a>, 24 adet, gitarparca</td><td><span class="tag go">sipariş</span></td><td class="num">1.089</td></tr>
-          <tr><th>Sap çubuğu</th><td>M5 saplama (gijon), 1 m; 2 × 345 mm kesilir. Çubuklar sapın ortasına yakın durduğu için sertliğe katkıları küçük, hafif olan seçildi.</td><td><span class="tag go">seçildi</span></td><td class="num">50–100</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 7.960</td></tr>
-
-          <tr class="group"><th colspan="4">Gerekli: yapımda lazım, birkaç gün kayabilir</th></tr>
-          <tr><th>Küçük malzemeler</th><td>Kavela 6 mm yivsiz, vidalar, bant, zımpara (1000'e kadar), eldiven ve maske, cetvel, metal eğe, küçük matkap uçları, askı pimleri; perde düzleme için keçeli kalem ve ince çift taraflı bant</td><td><span class="tag wait">alınacak</span></td><td class="num">~2.150</td></tr>
-          <tr><th>Boya ve vernik</th><td>Gri dolgu astarı, metalik gümüş, transparan kırmızı ×2, parlak vernik ×2 (aynı marka ve seri), klavye boyası, mat vernik</td><td><span class="tag wait">alınacak</span></td><td class="num">~3.400</td></tr>
-          <tr><th>Akort cihazı</th><td>Mandallı, kromatik, bası destekleyen</td><td><span class="tag wait">alınacak</span></td><td class="num">670–1.090</td></tr>
-          <tr><th>Siyah pleksi</th><td>2,8 ya da 3 mm, en az 50 × 35 cm, <a href="https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi">Pleksi Online</a>, Kağıthane <span class="tr-note">· annende yok; yedek: Hepsiburada 50 × 70, 759</span></td><td><span class="tag wait">alınacak</span></td><td class="num">~600</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 7.040</td></tr>
-
-          <tr class="group"><th colspan="4">Koşullu</th></tr>
-          <tr><th>Aletler</th><td>İşkence + düz tahta, raspa, tepe keski, testere, tokmak <span class="tr-note">· annende yoksa</span></td><td><span class="tag wait">sor</span></td><td class="num">~2.310</td></tr>
-          <tr><th>Elektronik</th><td>Piezo ve preamfi (Artec seti ya da kendi TL072 preamfin + Artec PP607 şerit; karar sonra), Midex RPA-20 bas amfisi, pil</td><td><span class="tag wait">1 Kasım'dan sonra</span></td><td class="num">~9.150</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 style="margin-top:32px">Toplam, annende ne olduğuna göre</h3>
-    <div class="scen" aria-label="Toplam maliyet senaryoları, çubuklar ölçekli">
-      <div class="row"><span class="lab">En az<small>kritik + gerekli; aletler annende, elektronik sonra</small></span><span class="track"><i style="width:50%"></i></span><span class="val">≈ 15.000 TL</span></div>
-      <div class="row"><span class="lab">+ aletler</span><span class="track"><i style="width:57.7%"></i></span><span class="val">≈ 17.310 TL</span></div>
-      <div class="row"><span class="lab">+ elektronik<small>aletler annende</small></span><span class="track"><i style="width:80.5%"></i></span><span class="val">≈ 24.150 TL</span></div>
-      <div class="row"><span class="lab">Hepsi</span><span class="track"><i style="width:88.2%"></i></span><span class="val">≈ 26.460 TL</span></div>
-      <div class="row"><span class="lab">Hazır Kala U-Bass + aynı amfi<small>karşılaştırma için, 15 Ekim fiyatı</small></span><span class="track"><i class="cmp" style="width:64.6%"></i></span><span class="val">≈ 19.390 TL</span></div>
-      <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:33.3%">10 bin</span><span style="left:66.7%">20 bin</span></span><span class="ghost">≈ 26.460 TL</span></div>
-    </div>
-    <p class="tr-note" style="margin-top:12px">Kontrplak: dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi. Basa düşen 2 plaka, 700 TL. Kalan 14 plaka (4.900 TL) yedek, deneme ve sonraki işler için elde. Yani cepten çıkan para, toplamdaki rakamdan 4.900 TL fazla.</p>
+    __ALISVERIS__
   </div>
 </section>
 
@@ -1555,6 +1532,14 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
     var wrapEl = board.parentNode, c = cells[pick];   /* phones: bring the selected day into view */
     if (wrapEl.scrollWidth > wrapEl.clientWidth) wrapEl.scrollLeft = Math.max(0, c.offsetLeft - (wrapEl.clientWidth - c.offsetWidth) / 2);
   }
+
+  /* Shopping checklists from alisveris-listesi.md: remember the ticks */
+  var shop = {};
+  try { shop = JSON.parse(load('cam-shop') || '{}') || {}; } catch (e) { shop = {}; }
+  document.querySelectorAll('.shop-check input').forEach(function(b){
+    b.checked = !!shop[b.id];
+    b.addEventListener('change', function(){ shop[b.id] = b.checked; store('cam-shop', JSON.stringify(shop)); });
+  });
 
   /* Paper copy: open every folded block */
   var printOpened = [];

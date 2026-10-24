@@ -272,6 +272,19 @@ tr.sub td,tr.sub th{font-weight:700;border-bottom-width:2px}
 .status li small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
 .status .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
 .plates{margin-top:26px;display:grid;gap:10px}
+.shop-intro{display:grid;gap:8px;margin-bottom:14px;max-width:72ch}
+.shop-intro ul{margin:0;padding-left:20px}
+.shop-total{display:grid;gap:10px;margin-bottom:8px}
+.shop-total p{max-width:72ch;color:var(--muted);font-size:.95rem}
+#costs .more > summary{flex-wrap:wrap}
+.shop-count{margin-left:auto;font-weight:400;color:var(--muted);font-size:.9rem}
+.shop-body{display:grid;gap:10px}
+.shop-body > p{max-width:72ch}
+.shop-body ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.shop-check{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.shop-check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok)}
+.shop-check label{cursor:pointer}
+#costs td:first-child{white-space:nowrap}
 .plate-tbl{min-width:560px}
 .plate-notes{margin:4px 0 0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
 .next-step{margin-top:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--candy);border-radius:6px}
@@ -508,45 +521,482 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
   <div class="wrap">
     <div class="sec-head">
       <h2>Alışveriş ve maliyet</h2>
-      <p>Özet. Bütün kalemler, dükkân sırası ve dikkat edilecekler <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasında. Fiyatlar 22–23 Ekim'de görülen ya da ödenen fiyatlar. Tutarlar basın maliyeti: toplu alınan kontrplağın sadece kullanılan kısmı sayıldı.</p>
+      <p>Alışveriş listesinin tamamı, dükkân dükkân. Bu bölüm <a href="alisveris-listesi.md">alisveris-listesi.md</a> dosyasından üretiliyor; liste değişince burası da değişir. Kontrol listelerindeki işaretler bu tarayıcıda kalır.</p>
     </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Parça</th><th>Seçim</th><th>Durum</th><th class="num">TL</th></tr></thead>
-        <tbody>
-          <tr class="group"><th colspan="4">Kritik: kesim dosyaları buna bağlı</th></tr>
-          <tr><th>Kontrplak</th><td>6 mm huş, 76 × 76 cm, iç mekân tutkallı. Bas 2 plaka kullanıyor <span class="tr-note">· 16 plaka alındı, 5.600 ödendi; 14 plaka elde kalıyor</span></td><td><span class="tag ok">alındı</span></td><td class="num">700</td></tr>
-          <tr><th>Kumpas, tutkal, epoksi</th><td>Dijital kumpas, D3 ahşap tutkalı, iki bileşenli epoksi</td><td><span class="tag ok">alındı</span></td><td class="num">830–2.140</td></tr>
-          <tr><th>Teller</th><td><a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">Kala Road Toad Pahoehoe U-Bass</a>, 4 telli, DORE</td><td><span class="tag go">sipariş</span></td><td class="num">2.552</td></tr>
-          <tr><th>Burgular, 2+2</th><td>DerJung DJ242B siyah, <a href="https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black">2 sol</a> + <a href="https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca">2 sağ</a>, gitarparca <span class="tr-note">· yedek: Extreme GABBL/GABBR, Trendyol ~2.300</span></td><td><span class="tag go">sipariş</span></td><td class="num">~2.000</td></tr>
-          <tr><th>Perde teli</th><td><a href="https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret">Fender Standard Medium Jumbo bas</a>, 24 adet, gitarparca</td><td><span class="tag go">sipariş</span></td><td class="num">1.089</td></tr>
-          <tr><th>Sap çubuğu</th><td>M5 saplama (gijon), 1 m; 2 × 345 mm kesilir. Çubuklar sapın ortasına yakın durduğu için sertliğe katkıları küçük, hafif olan seçildi.</td><td><span class="tag go">seçildi</span></td><td class="num">50–100</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 7.960</td></tr>
-
-          <tr class="group"><th colspan="4">Gerekli: yapımda lazım, birkaç gün kayabilir</th></tr>
-          <tr><th>Küçük malzemeler</th><td>Kavela 6 mm yivsiz, vidalar, bant, zımpara (1000'e kadar), eldiven ve maske, cetvel, metal eğe, küçük matkap uçları, askı pimleri; perde düzleme için keçeli kalem ve ince çift taraflı bant</td><td><span class="tag wait">alınacak</span></td><td class="num">~2.150</td></tr>
-          <tr><th>Boya ve vernik</th><td>Gri dolgu astarı, metalik gümüş, transparan kırmızı ×2, parlak vernik ×2 (aynı marka ve seri), klavye boyası, mat vernik</td><td><span class="tag wait">alınacak</span></td><td class="num">~3.400</td></tr>
-          <tr><th>Akort cihazı</th><td>Mandallı, kromatik, bası destekleyen</td><td><span class="tag wait">alınacak</span></td><td class="num">670–1.090</td></tr>
-          <tr><th>Siyah pleksi</th><td>2,8 ya da 3 mm, en az 50 × 35 cm, <a href="https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi">Pleksi Online</a>, Kağıthane <span class="tr-note">· annende yok; yedek: Hepsiburada 50 × 70, 759</span></td><td><span class="tag wait">alınacak</span></td><td class="num">~600</td></tr>
-          <tr class="sub"><th>Ara toplam</th><td></td><td></td><td class="num">≈ 7.040</td></tr>
-
-          <tr class="group"><th colspan="4">Koşullu</th></tr>
-          <tr><th>Aletler</th><td>İşkence + düz tahta, raspa, tepe keski, testere, tokmak <span class="tr-note">· annende yoksa</span></td><td><span class="tag wait">sor</span></td><td class="num">~2.310</td></tr>
-          <tr><th>Elektronik</th><td>Piezo ve preamfi (Artec seti ya da kendi TL072 preamfin + Artec PP607 şerit; karar sonra), Midex RPA-20 bas amfisi, pil</td><td><span class="tag wait">1 Kasım'dan sonra</span></td><td class="num">~9.150</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 style="margin-top:32px">Toplam, annende ne olduğuna göre</h3>
-    <div class="scen" aria-label="Toplam maliyet senaryoları, çubuklar ölçekli">
-      <div class="row"><span class="lab">En az<small>kritik + gerekli; aletler annende, elektronik sonra</small></span><span class="track"><i style="width:50%"></i></span><span class="val">≈ 15.000 TL</span></div>
-      <div class="row"><span class="lab">+ aletler</span><span class="track"><i style="width:57.7%"></i></span><span class="val">≈ 17.310 TL</span></div>
-      <div class="row"><span class="lab">+ elektronik<small>aletler annende</small></span><span class="track"><i style="width:80.5%"></i></span><span class="val">≈ 24.150 TL</span></div>
-      <div class="row"><span class="lab">Hepsi</span><span class="track"><i style="width:88.2%"></i></span><span class="val">≈ 26.460 TL</span></div>
-      <div class="row"><span class="lab">Hazır Kala U-Bass + aynı amfi<small>karşılaştırma için, 15 Ekim fiyatı</small></span><span class="track"><i class="cmp" style="width:64.6%"></i></span><span class="val">≈ 19.390 TL</span></div>
-      <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span style="left:33.3%">10 bin</span><span style="left:66.7%">20 bin</span></span><span class="ghost">≈ 26.460 TL</span></div>
-    </div>
-    <p class="tr-note" style="margin-top:12px">Kontrplak: dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi. Basa düşen 2 plaka, 700 TL. Kalan 14 plaka (4.900 TL) yedek, deneme ve sonraki işler için elde. Yani cepten çıkan para, toplamdaki rakamdan 4.900 TL fazla.</p>
+    <div class="shop-intro"><p><strong>Önem dereceleri</strong></p>
+<ul>
+<li>🔴 <strong>A · Kritik:</strong> kesim dosyaları buna bağlı ya da başka yerde bulunmuyor. Önce al.</li>
+<li>🟠 <strong>B · Gerekli:</strong> yapımda lazım, ama birkaç gün kayabilir.</li>
+<li>🟡 <strong>C · Koşullu:</strong> annende yoksa al, ya da elektronik şimdi takılacaksa al.</li>
+<li>⚪ <strong>D · İsteğe bağlı:</strong> olursa iyi olur.</li>
+<li>🆕 = 22–24 Ekim'de eklendi ya da değişti.</li>
+<li>✅ = alındı.</li>
+</ul>
+<p>Fiyatlar internette görülen yaklaşık fiyatlardır, dükkânda farklı olabilir.
+<strong>Sıra (kalanlar, 24 Ekim):</strong> Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). Teller, burgular ve perde teli internetten geliyor.</p></div>
+    <div class="shop-total"><h3>Tahmini toplam</h3><p>Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralığın ortası.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Grup</th>
+<th>İçinde ne var</th>
+<th>Aralık (TL)</th>
+<th>~Orta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 A · Kritik</td>
+<td>kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli</td>
+<td>7.220 – 8.700</td>
+<td class="num"><strong>~7.960</strong></td>
+</tr>
+<tr>
+<td>🟠 B · Gerekli</td>
+<td>küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı, 🆕 siyah pleksi, 🆕 perde düzleme (keçeli kalem, çift taraflı bant, 1000 zımpara)</td>
+<td>5.730 – 8.340</td>
+<td class="num"><strong>~7.040</strong></td>
+</tr>
+<tr>
+<td>🟡 C · Aletler</td>
+<td>işkence + tahta, raspa, tepe keski, testere, tokmak (annende yoksa)</td>
+<td>1.720 – 2.900</td>
+<td class="num">~2.310</td>
+</tr>
+<tr>
+<td>🟡 C · Burgu deliği</td>
+<td>HSS uçlar + havşa (gerekirse)</td>
+<td>150 – 300</td>
+<td class="num">~230</td>
+</tr>
+<tr>
+<td>🟡 C · Elektronik</td>
+<td>piezo + preamfi, bas amfisi, pil, mıknatıs (1 Kasım'dan sonra)</td>
+<td>8.510 – 9.780</td>
+<td class="num">~9.150</td>
+</tr>
+<tr>
+<td>⚪ D · İsteğe bağlı</td>
+<td>ahşap yağı, Tusq (düğme sonra)</td>
+<td>660 – 1.060</td>
+<td class="num">~860</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Senaryo</th>
+<th>Toplam (TL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>En az:</strong> A + B (aletler annende, elektronik sonra)</td>
+<td class="num"><strong>~15.000</strong> (12.950 – 17.040)</td>
+</tr>
+<tr>
+<td>+ aletler de alınırsa</td>
+<td class="num">~17.310 (14.670 – 19.940)</td>
+</tr>
+<tr>
+<td>+ elektronik şimdi</td>
+<td class="num">~24.150 (21.460 – 26.820)</td>
+</tr>
+<tr>
+<td>Hepsi (aletler + elektronik)</td>
+<td class="num">~26.460 (23.180 – 29.720)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Toplamlar <strong>basın maliyeti</strong>: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı. Pleksi annende yok, B grubuna geçti (~600). 🆕 Perde düzleme malzemeleri (kart 27-P) ~100–180 TL ekledi.</p></div>
+    <details class="more shop"><summary>1. Koçtaş (ilk durak) <span class="shop-count">24 kalem, 5 alındı</span></summary>
+<div class="shop-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Önem</th>
+<th>Ürün</th>
+<th>Özellik / dikkat</th>
+<th class="num">~TL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 A</td>
+<td>✅ <strong>Dijital kumpas</strong></td>
+<td>150 mm, 0,01 mm. <strong>Önce bunu al</strong>, sonraki her şeyi dükkânda ölçebilirsin.</td>
+<td class="num">470–900</td>
+</tr>
+<tr>
+<td>🔴 A</td>
+<td>✅ <strong>Ahşap tutkalı</strong></td>
+<td>D3 PVA (Titebond varsa o). 250–500 g yeter.</td>
+<td class="num">200–980</td>
+</tr>
+<tr>
+<td>🔴 A</td>
+<td>✅ <strong>Sap çubuğu: M5 saplama (gijon), 1 m</strong></td>
+<td>🆕 <strong>Seçildi (23 Ekim, Bauhaus):</strong> 2 × 345 mm kesilir. M5 her kontrplak kalınlığına sığıyor (bizimki ~5,8 mm). Çubuklar sapın kesitinde ortaya yakın durduğu için sertliğe katkıları küçük (%3–7); bu yüzden hafif ve ucuz olan seçildi, 6 mm ya da içi boş alüminyum boru değil. Dişleri epoksiyi iyi tutar. Kanal 5,1 mm çiziliyor; deneme kartındaki 4,8–5,2 mm'lik beş kanaldan çubuğun hafif zorla girdiğini seç.</td>
+<td class="num">50–100</td>
+</tr>
+<tr>
+<td>🔴 A</td>
+<td>✅ <strong>İki bileşenli epoksi</strong></td>
+<td>Metali (alüminyum) de yapıştırsın. Yavaş kürlenen (çalışma süresi ≥ 30 dk) daha güçlü, 5 dakikalık da olur. Çubuklar tek tek yapıştırılır.</td>
+<td class="num">160–260</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>✅ Japon yapıştırıcısı</td>
+<td>Sıvı (ince) tip, <strong>sadece perdeler için</strong>. 🆕 Pleksi parçalarda kullanma: siyah pleksinin üstünde beyaz buğu bırakıyor. Pleksi parçalar zaten vidalı.</td>
+<td class="num">60</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td><strong>Maskeleme bandı</strong></td>
+<td><strong>Kâğıt (krep) bant, keskin kenarlı/hassas tip.</strong> 1 geniş (48–50 mm) + 1 normal. <strong>PVC ya da vinil olmasın</strong>, lazerde kesilecek.</td>
+<td class="num">150–300</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>Zımpara kağıdı</td>
+<td>120, 180, 240, 320, 400, 600, 🆕 1000 (perde parlatma, kart 27-P)</td>
+<td class="num">170–510</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>Siyah keçeli kalem</strong> (asetat ya da permanent)</td>
+<td>Perde düzlemede perde tepelerini boyamak için (kart 27-P).</td>
+<td class="num">30–50</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>İnce çift taraflı bant</strong></td>
+<td>320 zımparayı su terazisine yapıştırmak için (kart 27-P). Halı bandı gibi kalın olmasın.</td>
+<td class="num">50–110</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>Vidalar</strong></td>
+<td><strong>Köprü:</strong> 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). <strong>Arka kapak:</strong> 3 × 12 yuvarlak başlı, 4 tane. <strong>Manyetik kapakları:</strong> 2,5 × 8, 4 tane (delikleri 2,5 mm vidaya göre; 10 mm'lik içerideki pil cebine taşar). Küçük karışık vida kutusu da olur.</td>
+<td class="num">100–200</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>Kavela, 6 mm, yivsiz (düz)</strong></td>
+<td><strong>6 mm olsun</strong>: hizalama pimleri ve klavyedeki açık renkli noktalar bundan çıkıyor (8 mm nokta üst perdelerde sığmıyor). <strong>Yivsiz</strong> olanı tercih et, noktanın kenarında yiv izi görünmez. Toplam ~20 cm lazım: uzun çubuk (20 cm) ya da 30 mm'lik pimlerden 8–10 tane.</td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>Alüminyum düz cetvel ya da su terazisi, 40–60 cm</strong></td>
+<td>Sapın ve perdelerin düzlüğünü kontrol etmek için. Kenarı düz ve çiziksiz olanı seç; iki tane yan yana koyup ışığa tut, arada boşluk görünmesin. 🆕 <strong>Perde düzlemede (kart 27-P) zımpara bunun üstüne yapıştırılıp perdelerin üstünde sürülecek; bu iş için su terazisi daha iyi</strong> (kutu profil, eğilmez, tutması kolay). En az 40 cm, 60 cm daha rahat.</td>
+<td class="num">150–400</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>İnce metal eğe</strong></td>
+<td>Yassı, ince dişli (ahşap raspası değil). Perde uçlarını yuvarlamak için. Raspa setinde metal eğe varsa gerekmez.</td>
+<td class="num">100–250</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>HSS matkap ucu 2 mm + 2,5 mm</strong></td>
+<td>Vida öncü delikleri ve sapın yan noktaları için.</td>
+<td class="num">50–100</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>Nitril eldiven + boya maskesi</td>
+<td>Epoksi, boya ve sprey için. Maske organik buhar filtreli olsun.</td>
+<td class="num">150–400</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>İzopropil alkol</td>
+<td>Çubukları ve boya öncesi yüzeyleri temizlemek için. 🆕 <strong>Lazerle kesilmiş pleksiye sürme</strong>, kesim kenarlarında ince çatlaklar açabiliyor. Eczanede de bulunur.</td>
+<td class="num">100</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>HSS metal matkap ucu 4,5 / 5 / 5,5 / 6 mm + havşa ucu</td>
+<td>Burgu deliği genişletmek gerekirse.</td>
+<td class="num">150–300</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>İşkence ×6 + 2 düz kalın tahta</td>
+<td>Annende yoksa. F tipi, 200 mm. Tahtalar (18 mm MDF/kontrplak artığı) baskıyı gövdeye yayar. 🆕 Tahtalardan biri <strong>en az 40 cm uzun ve düz</strong> olsun: sap onun üstünde yapıştırılacak.</td>
+<td class="num">750–1.100</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>Ahşap raspası + eğe seti</td>
+<td>Annende yoksa</td>
+<td class="num">270–950</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>Tepe keski 140–160 mm</td>
+<td>Annende yoksa. Elektronikçi tipi değil, perde teline yetmez.</td>
+<td class="num">400</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>Demir testeresi</td>
+<td>Annende yoksa. Çubuğu kesmek için.</td>
+<td class="num">150–300</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>Plastik tokmak</td>
+<td>Annende yoksa. Perdeleri yuvaya oturtmak için.</td>
+<td class="num">150</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>9V alkalin pil, 10 × 3 mm mıknatıs ×4</td>
+<td>Elektronikle birlikte, 1 Kasım'dan sonra.</td>
+<td class="num">130 + 150</td>
+</tr>
+<tr>
+<td>⚪ D</td>
+<td>Ahşap yağı</td>
+<td>Sap için, gıdaya uygun. Koçtaş'ta yoksa hobi dükkânından.</td>
+<td class="num">150–550</td>
+</tr>
+</tbody>
+</table></div></div></details>
+    <details class="more shop"><summary>2. Kontrplakçı / ahşap levha satıcısı <span class="shop-count">1 kalem, 1 alındı</span></summary>
+<div class="shop-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Önem</th>
+<th>Ürün</th>
+<th>Özellik / dikkat</th>
+<th class="num">~TL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 A</td>
+<td>✅ <strong>6 mm huş kontrplak</strong></td>
+<td><strong>Alındı (23 Ekim): 16 plaka, 76 × 76 cm, iç mekân tutkallı (marin değil).</strong> Kesim için 2 plaka yetiyor, gerisi yedek ve deneme. <strong>En düz plakayı 1. levhaya ayır</strong> (A, B, klavye): plakayı dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku çiz. Plakaları üst üste, düz sakla. ✅ <strong>Kalınlık ölçüldü (24 Ekim):</strong> 12, 15 ve 16 hariç 5,75–5,94 mm, ortalama 5,83; en düzgünleri 5, 2 ve 11. 15 ve 16 düzensiz (5,52–6,00), lazer ayarı denemesine ayır; 12'nin bir köşesi 6,06, ana parçalara kullanma. Çubuk M5 seçildi.</td>
+<td class="num"><strong>700</strong> (2 plaka; 5.600 ödendi)</td>
+</tr>
+</tbody>
+</table></div></div></details>
+    <details class="more shop"><summary>3. Müzik malzemeleri (internetten: DORE, gitarparca) <span class="shop-count">10 kalem</span></summary>
+<div class="shop-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Önem</th>
+<th>Ürün</th>
+<th>Nereden / dikkat</th>
+<th class="num">~TL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 A</td>
+<td><strong>Kala Road Toad Pahoehoe U-Bass tel seti</strong></td>
+<td><strong>DORE</strong> (Kala'nın resmî distribütörü), <a href="https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti">ürün sayfası</a>. 🆕 <strong>4 telli</strong> olanı seç (sayfada 5 telli içerik de yazıyor). BTS2026 koduyla 2.475. 20–21 inç sapa uygun, bizimki 20 inç.</td>
+<td class="num">2.552</td>
+</tr>
+<tr>
+<td>🔴 A</td>
+<td><strong>Bas burgusu ×4 (2 sol + 2 sağ)</strong></td>
+<td>🆕 <strong>DerJung DJ242B siyah</strong>, tek tek: <a href="https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black">sol</a> 503 + <a href="https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca">sağ</a> 495, ikişer tane. gitarparca = Luthier Rıfat Türen, Tünel, <strong>0532 697 35 97</strong>, hafta içi ve Cmt 10–20. Sitedeki stok güvenilir değil, telefonla teyit; tartmalarını iste. Yedek: aynı modelin kromu DJ242C (~1.800), DJ230N açık dişli (~2.180), Extreme GABBL/GABBR Trendyol (~2.300). DORE'deki Dr Parts R4 dördü sağ, <strong>uymaz.</strong> Kontrol listesi aşağıda.</td>
+<td class="num">~2.000</td>
+</tr>
+<tr>
+<td>🔴 A</td>
+<td><strong>Perde teli</strong></td>
+<td>🆕 <strong><a href="https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret">Fender Standard Medium Jumbo bas perde teli</a></strong> (0991997000), 24 adet, gitarparca, burgularla aynı kuryede. Vintage-Style'a göre daha az kavisli (9,5") ve tacı daha geniş, düzleştirmesi kolay. Yedek: Hepsiburada Ezgican Müzik, aynı ürün 2.102. <strong>Cumartesi deneme kartında lazım.</strong> Kavisli gelir, elle düzleştirilir; uçlar kalkmaya çalışır, onu japon yapıştırıcısı ve işkenceyle çözeceğiz.</td>
+<td class="num">1.089</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>Askı pimi ×3</td>
+<td>Siyah. Üçüncüsü ters çevirme ihtimaline yedek.</td>
+<td class="num">150–300</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>Mandallı (clip-on) akort cihazı</td>
+<td>Zuhal: Ibanez Tunano 670 ya da Boss TU-02 1.090. Kromatik ve bası destekleyen bir model.</td>
+<td class="num">670–1.090</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td><strong>Piezo + uç preamfisi</strong></td>
+<td>1 Kasım'dan sonra. Artec EPP-PLUS-A <strong>sadece internette</strong> (Hepsiburada, ~3.610). Dükkânda bir set bulursan <strong>piezo şeridi kutuda gör.</strong> Şerit ≥ 60 mm boy, ≤ 3,2 mm en. Jak gövdesinin çapını ve preamfinin boyunu ölç. DORE'deki Fishman MAN N40'ın preamfisi olup olmadığını sor.</td>
+<td class="num">3.610</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td><strong>Bas amfisi 15–20 W</strong></td>
+<td>1 Kasım'dan sonra. Midex RPA-20 sadece internette (Trendyol ~4.620, kulaklık ve kablo dahil). Zuhal'de Kozmos DeepTone-15 5.890. <strong>Gitar amfisi değil, bas amfisi.</strong></td>
+<td class="num">4.620–5.890</td>
+</tr>
+<tr>
+<td>⚪ D</td>
+<td>🆕 Perde taç eğesi (crowning file)</td>
+<td><strong>Şimdi alma.</strong> Sadece kart 27-P'de bir perde fazla düzlenirse lazım. gitarparca'da bulamadım, gerekirse sorarız.</td>
+<td class="num">—</td>
+</tr>
+<tr>
+<td>⚪ D</td>
+<td>Tusq alt eşik bloğu</td>
+<td>Deneme gününde pleksi ve huşla karşılaştırmak için.</td>
+<td class="num">~514</td>
+</tr>
+<tr>
+<td>⚪ D</td>
+<td>Ses düğmesi başlığı</td>
+<td>🆕 <strong>Alınmıyor:</strong> lazerle huştan kesiliyor (levha 2'de düğme-1/2/3, iki takım), klavye boyasıyla boyanır. Elektronikle birlikte takılır, kart S-2.</td>
+<td class="num">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Burgu kontrol listesi</strong> (dükkânda, tellerle ve kumpasla):</p>
+<ul>
+<li class="shop-check"><input type="checkbox" id="shop-e-teli-en-kalını-milin-deliğinden-geçiyor-mu-uç-"><label for="shop-e-teli-en-kalını-milin-deliğinden-geçiyor-mu-uç-"><strong>E teli (en kalını) milin deliğinden geçiyor mu?</strong> Uç gerilip incelerek geçse de olur.</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-milin-deliği-enine-de-olabilir-tepeden-dikey-yar"><label for="shop-milin-deliği-enine-de-olabilir-tepeden-dikey-yar">Milin deliği <strong>enine</strong> de olabilir, <strong>tepeden dikey + yarıklı</strong> (Fender tipi) da. 🆕 Kala'nın kendi U-Bass burgusu (özel Hipshot Ultralite) da tepeden delikli. Tel deliğe sığmazsa delik matkapla 4–4,5 mm'ye büyütülür.</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-mil-çapı-9-10-mm-mi-gerekirse-delik-6-mm-ye-kada"><label for="shop-mil-çapı-9-10-mm-mi-gerekirse-delik-6-mm-ye-kada"><strong>Mil çapı ≥ 9–10 mm</strong> mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-2-sol-2-sağ-mı-ya-da-yönü-çevrilebilen-tipte-mi"><label for="shop-2-sol-2-sağ-mı-ya-da-yönü-çevrilebilen-tipte-mi"><strong>2 sol + 2 sağ</strong> mı (ya da yönü çevrilebilen tipte mi)?</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-burgu-gövdesi-sap-boyunca-40-mm-mi-aynı-taraftak"><label for="shop-burgu-gövdesi-sap-boyunca-40-mm-mi-aynı-taraftak">Burgu gövdesi sap boyunca <strong>≤ 40 mm</strong> mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-kafa-kalınlığı-uyuyor-mu-bizim-kafa-12-mm-i-nce-"><label for="shop-kafa-kalınlığı-uyuyor-mu-bizim-kafa-12-mm-i-nce-">Kafa kalınlığı uyuyor mu? Bizim kafa 12 mm. İnce kalırsa arkaya lazerle pul keseriz.</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-ağırlığı-dükkândan-tartmasını-iste-kargo-terazis"><label for="shop-ağırlığı-dükkândan-tartmasını-iste-kargo-terazis">🆕 <strong>Ağırlığı:</strong> dükkândan tartmasını iste (kargo terazisi çoğu yerde var) ya da iki modeli elinde karşılaştır. <strong>En hafif olanı al.</strong> Dört bas burgusu enstrümanın toplam ağırlığının dörtte biri kadar ve hepsi en uçta; ağır burgu sapın aşağı düşmesi demek.</label></li>
+<li>Burgular kesimden önce elindeyse delikleri lazer tam ölçüde keser. Değilse öncü delik açılır, sonra matkapla büyütülür.</li>
+</ul></div></details>
+    <details class="more shop"><summary>4. Oto boya / oto yedek parça <span class="shop-count">5 kalem</span></summary>
+<div class="shop-body"><p>Dört kutunun <strong>hepsi aynı marka ve aynı seri</strong> olsun (Motip, Bosny ya da Dupli-Color). Farklı markalar birbirini eritebilir.</p>
+<div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Önem</th>
+<th>Ürün</th>
+<th>Özellik / dikkat</th>
+<th class="num">~TL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟠 B</td>
+<td>🆕 <strong>Gri dolgu astarı</strong> (yoksa normal gri astar)</td>
+<td>Akrilik. "Dolgu" (filler) tipi kalın atar: kontrplağın yuvarlatılmış kenarlarındaki gözenekli kat çizgilerini doldurur. Şeker elma parlak yüzde her pürüzü gösterir.</td>
+<td class="num">430–550</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>Metalik gümüş</td>
+<td>Şeker elma etkisinin zemini</td>
+<td class="num">444</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td><strong>Transparan kırmızı ×2</strong></td>
+<td>"Stop lambası boyası". Şeker elma rengi buradan geliyor.</td>
+<td class="num">1.200</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td><strong>Parlak akrilik vernik ×2</strong></td>
+<td>İkincisi onun resimlerinin üstüne.</td>
+<td class="num">880</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>Toz alma bezi</td>
+<td>Her kattan önce. Şeker elma her toz tanesini gösterir.</td>
+<td class="num">50–100</td>
+</tr>
+</tbody>
+</table></div></div></details>
+    <details class="more shop"><summary>5. Hobi / kırtasiye <span class="shop-count">3 kalem</span></summary>
+<div class="shop-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Önem</th>
+<th>Ürün</th>
+<th>Özellik / dikkat</th>
+<th class="num">~TL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟠 B</td>
+<td>Siyaha yakın su bazlı ahşap boyası</td>
+<td>Klavye için, venge ya da abanoz. Cadence renkli vernik de olur.</td>
+<td class="num">145</td>
+</tr>
+<tr>
+<td>🟡 C</td>
+<td>🆕 <strong>Şeffaf kırmızı su bazlı renkli vernik / ahşap boyası</strong>, küçük kutu</td>
+<td><strong>Yedek boya planı</strong> için (Çarşamba akşamı şekillendirme bitmezse). Kullanılmazsa dursun.</td>
+<td class="num">~150</td>
+</tr>
+<tr>
+<td>🟠 B</td>
+<td>Küçük boy su bazlı mat vernik</td>
+<td>Resim alanlarını kirlenmeden korumak için. 🆕 Boya bandından <strong>önce</strong> sürülüyor, bant kenarından boya sızmasın diye.</td>
+<td class="num">100–200</td>
+</tr>
+</tbody>
+</table></div></div></details>
+    <details class="more shop"><summary>6. Pleksi (🆕 annende yok, satın alınacak) <span class="shop-count">1 kalem</span></summary>
+<div class="shop-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Önem</th>
+<th>Ürün</th>
+<th>Özellik / dikkat</th>
+<th class="num">~TL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟠 B</td>
+<td><strong>Siyah pleksi, 2,8 ya da 3 mm, en az 50 × 35 cm</strong></td>
+<td>🆕 <strong>Pleksi Online, Kağıthane</strong> (Yeşilce Mah. Emektar Çıkmazı Sk. No:1/1a), 0212 296 81 46, WhatsApp 0532 219 48 82. <a href="https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi">2,8 mm siyah</a> m² üzerinden satılıyor, ~2.335 TL/m²: 50 × 35 ≈ 410 TL. Sitede "İstanbul aynı gün kargo" yazıyor; gidip almayı da sor, çalışma saati sitede yok. Yedek: Hepsiburada, Mazeron Reklam, 50 × 70 3 mm siyah, 759 TL. Döküm olursa daha iyi (lazerde temiz kenar, sert eşik), yoksa ekstrüzyon da olur. 2,8 mm sorun değil: gerçek kalınlık <code>olcumler.toml</code>'a yazılır, eşikler ona göre çizilir. Köprü katları, eşikler, tarak, manyetik kapakları ve arka kapak bundan çıkıyor; <strong>mastarlar artık kontrplakta.</strong> Cumartesi 31'deki montaja kadar lazım.</td>
+<td class="num">~600</td>
+</tr>
+</tbody>
+</table></div></div></details>
+    <details class="more shop"><summary>7. Market <span class="shop-count">1 kalem</span></summary>
+<div class="shop-body"><div class="tbl-wrap"><table>
+<thead>
+<tr>
+<th>Önem</th>
+<th>Ürün</th>
+<th>Not</th>
+<th class="num">~TL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟠 B</td>
+<td>Pişirme kağıdı</td>
+<td>Lazerle kesilecek boya maskelerinin taşıyıcısı. Bant onun üstüne şerit şerit, 5 mm bindirerek yapıştırılıyor (resim alanları bandın eninden geniş).</td>
+<td class="num">50</td>
+</tr>
+</tbody>
+</table></div></div></details>
+    <details class="more shop"><summary>Evde zaten olabilecekler</summary>
+<div class="shop-body"><p>Kürdan (sapın yan noktaları), mutfak tartısı (burgu ve parça tartmak için), saç kurutma makinesi (boya ve tutkal soğuk havada yavaş kurur), eski çarşaf ya da karton (boya yaparken toz önlemek için).</p></div></details>
+    <details class="more shop"><summary>Eve gelince ölç ve yaz</summary>
+<div class="shop-body"><p>Hepsi <code>olcumler.toml</code> dosyasına giriyor. Kesim dosyaları bu sayılarla yeniden üretiliyor.</p>
+<ul>
+<li class="shop-check"><input type="checkbox" id="shop-dört-telin-kalınlığı-e-a-d-g-ve-ucundaki-düğüm-y"><label for="shop-dört-telin-kalınlığı-e-a-d-g-ve-ucundaki-düğüm-y">Dört telin kalınlığı (E, A, D, G) ve ucundaki düğüm ya da topun çapı</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-burgu-mil-çapı-burç-ön-yüzdeki-halka-dış-çapı-gö"><label for="shop-burgu-mil-çapı-burç-ön-yüzdeki-halka-dış-çapı-gö">Burgu: mil çapı, burç (ön yüzdeki halka) dış çapı, gövde ölçüleri, vida delikleri, arka somun ve pul çapı, 🆕 bir burgunun ağırlığı</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-perde-teli-diş-genişliği-tırtıllar-dahil-ve-hari"><label for="shop-perde-teli-diş-genişliği-tırtıllar-dahil-ve-hari">Perde teli: diş genişliği (tırtıllar dahil ve hariç), diş derinliği, taç genişliği ve yüksekliği</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-alüminyum-çubuk-ya-da-saplama-çapı"><label for="shop-alüminyum-çubuk-ya-da-saplama-çapı">Alüminyum çubuk ya da saplama çapı</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-kavela-çapı-ve-boyu"><label for="shop-kavela-çapı-ve-boyu">Kavela çapı ve boyu</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-kontrplak-kalınlığı-3-yerden"><label for="shop-kontrplak-kalınlığı-3-yerden">Kontrplak kalınlığı (3 yerden)</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-pleksi-kalınlığı"><label for="shop-pleksi-kalınlığı">Pleksi kalınlığı</label></li>
+<li class="shop-check"><input type="checkbox" id="shop-elektronik-alındıysa-piezo-şeridin-boyu-eni-ve-k"><label for="shop-elektronik-alındıysa-piezo-şeridin-boyu-eni-ve-k">Elektronik alındıysa: piezo şeridin boyu, eni ve kalınlığı; jak gövdesinin çapı ve boyu; ses ayarının şekli (düğme mi tekerlek mi)</label></li>
+</ul></div></details>
   </div>
 </section>
 
@@ -1586,6 +2036,14 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
     var wrapEl = board.parentNode, c = cells[pick];   /* phones: bring the selected day into view */
     if (wrapEl.scrollWidth > wrapEl.clientWidth) wrapEl.scrollLeft = Math.max(0, c.offsetLeft - (wrapEl.clientWidth - c.offsetWidth) / 2);
   }
+
+  /* Shopping checklists from alisveris-listesi.md: remember the ticks */
+  var shop = {};
+  try { shop = JSON.parse(load('cam-shop') || '{}') || {}; } catch (e) { shop = {}; }
+  document.querySelectorAll('.shop-check input').forEach(function(b){
+    b.checked = !!shop[b.id];
+    b.addEventListener('change', function(){ shop[b.id] = b.checked; store('cam-shop', JSON.stringify(shop)); });
+  });
 
   /* Paper copy: open every folded block */
   var printOpened = [];

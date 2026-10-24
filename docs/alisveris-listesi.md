@@ -1,7 +1,7 @@
 # Alışveriş listesi (23–24 Ekim)
 
 **Önem dereceleri**
-- 🔴 **A · Kritik:** kesim dosyaları buna bağlı ya da başka yerde bulunmuyor. Yarın al.
+- 🔴 **A · Kritik:** kesim dosyaları buna bağlı ya da başka yerde bulunmuyor. Önce al.
 - 🟠 **B · Gerekli:** yapımda lazım, ama birkaç gün kayabilir.
 - 🟡 **C · Koşullu:** annende yoksa al, ya da elektronik şimdi takılacaksa al.
 - ⚪ **D · İsteğe bağlı:** olursa iyi olur.
@@ -9,7 +9,7 @@
 - ✅ = alındı.
 
 Fiyatlar internette görülen yaklaşık fiyatlardır, dükkânda farklı olabilir.
-**Sıra:** Koçtaş (önce kumpas) → kontrplakçı (kalınlığı ölç) → 🆕 **çubuk, kontrplak ölçüldükten sonra** → DORE (teller) → burgucu (telle dene) → oto boyacı → hobi.
+**Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). Teller, burgular ve perde teli internetten geliyor.
 
 ## Tahmini toplam
 Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralığın ortası.
