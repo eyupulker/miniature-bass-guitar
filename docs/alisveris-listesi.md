@@ -85,7 +85,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 - [ ] **Mil çapı ≥ 9–10 mm** mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
 - [ ] **2 sol + 2 sağ** mı (ya da yönü çevrilebilen tipte mi)?
 - [ ] Burgu gövdesi sap boyunca **≤ 40 mm** mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)
-- [ ] Kafa kalınlığı uyuyor mu? 🆕 Bizim kafa 2 × 5,82 = **11,6 mm**; DJ242B'nin kafaya giren boynu üretici çizimine göre **12 mm** (Ø14). Boyun 0,4 mm taşar: her burgunun arkasına **~0,5 mm pul** gerekir (kutuda yoksa ince karton ya da plastikten 14 mm delikli halka).
+- [ ] Kafa kalınlığı uyuyor mu? 🆕 Bizim kafa 2 × 5,82 = **11,6 mm**. Üretici çiziminden ve bir satıcı çiziminden boyun 12 mm sanılıyordu; 24 Ekim fotoğraflarında boyun kısa (~7 mm), kutu kalın (~14 mm). Boyun kafadan kısaysa pul gerekmez, ama ön burcun dişli kısmı kafanın içinden inip boyna yetişmeli; kafanın önünde sargıya ne kadar mil kaldığı da önemli. Hepsi [burgu-olcum.html](burgu-olcum.html) 2. maddede.
 - [ ] 🆕 **Ağırlığı:** dördünü birlikte mutfak tartısında tart, dörde böl. Üretici 55 g diyor; 80 g altı rahat. Dört bas burgusu enstrümanın toplam ağırlığının dörtte biri kadar ve hepsi en uçta.
 - [ ] 🆕 **Kutunun yeri:** arkadan bak. Boynun kenarından kutunun dört kenarına mesafeyi ölç, vida deliğinin merkezinden boynun kenarına da. Sol ve sağ modelde anahtarın milinin (sonsuz vida) boynun hangi yanından geçtiğine bak. Kafada kutular arasında ~1 mm pay var; bu ölçülerle yeniden hesaplanıyor.
 - Burgular kesimden önce elde: delikleri lazer tam ölçüde keser. Önce deneme kartındaki üç "BURGU" deliğinde dene.
