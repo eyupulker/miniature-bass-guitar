@@ -81,8 +81,8 @@ cap = 6.0                 # mm
 
 [burgu]
 olculdu = false
-burc_capi = 0.0           # ön yüzdeki burcun (halkanın) dış çapı. 0 = bilinmiyor: 3 mm öncü delik kesilir
-agirlik = 0               # bir burgunun ağırlığı, gram (denge hesabı için). 0 = bilinmiyor
+burc_capi = 14.0          # kafaya giren boynun çapı = kafa deliği. DJ242B üretici çiziminden (24 Ekim), burgu gelince kumpasla doğrula. 0 = bilinmiyor: 3 mm öncü delik
+agirlik = 55              # gram, DJ242B üretici sayfası (denge için 80 g altı rahat). Gelince tart.
 
 [ayar]
 aksiyon_12 = 3.0          # 12. perdede perde ile tel altı arası, mm (eşik seti bunun çevresinde)

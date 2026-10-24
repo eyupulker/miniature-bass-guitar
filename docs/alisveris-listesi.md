@@ -85,7 +85,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 - [ ] **Mil çapı ≥ 9–10 mm** mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
 - [ ] **2 sol + 2 sağ** mı (ya da yönü çevrilebilen tipte mi)?
 - [ ] Burgu gövdesi sap boyunca **≤ 40 mm** mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)
-- [ ] Kafa kalınlığı uyuyor mu? Bizim kafa 12 mm. İnce kalırsa arkaya lazerle pul keseriz.
+- [ ] Kafa kalınlığı uyuyor mu? 🆕 Bizim kafa 2 × 5,82 = **11,6 mm**; DJ242B'nin kafaya giren boynu üretici çizimine göre **12 mm** (Ø14). Boyun 0,4 mm taşar: her burgunun arkasına **~0,5 mm pul** gerekir (kutuda yoksa ince karton ya da plastikten 14 mm delikli halka).
 - [ ] 🆕 **Ağırlığı:** dükkândan tartmasını iste (kargo terazisi çoğu yerde var) ya da iki modeli elinde karşılaştır. **En hafif olanı al.** Dört bas burgusu enstrümanın toplam ağırlığının dörtte biri kadar ve hepsi en uçta; ağır burgu sapın aşağı düşmesi demek.
 - Burgular kesimden önce elindeyse delikleri lazer tam ölçüde keser. Değilse öncü delik açılır, sonra matkapla büyütülür.
 

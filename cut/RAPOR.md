@@ -143,7 +143,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 - Kavela: gövde pimi 3 × 28 mm (kumpasla işaretle); klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.
 - Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).
 - Köprü ayar aralığı: kuyruğa doğru 10 mm, sapa doğru 1.3 mm (şablondaki çentikler).
-- Burgu deliği: 3.0 mm (öncü delik, burgu ölçülünce büyür).
+- Burgu deliği: 14.1 mm.
 - Eşik yüksekliği (aksiyon 3.00 mm için): 10.72 mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.
 - Tel altı yüksekliği eşikte 42.2 mm (gövde üstünden 13.1 mm).
 - Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).
@@ -210,8 +210,8 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 - ✅ resim alanı A: 34.6 cm², kapaklara 10.0 mm, yuvarlatma çizgisinin içinde
 - ✅ resim alanı B: 39.4 cm², kapaklara 20.8 mm, yuvarlatma çizgisinin içinde
 - ✅ isim alanı kafanın içinde (25 mm uzunluk)
-- ✅ A teli E burgusunun sargısını 2.9 mm ile geçiyor
-- ✅ D teli G burgusunun sargısını 3.1 mm ile geçiyor
+- ✅ A teli E burgusunun sargısını 2.0 mm ile geçiyor
+- ✅ D teli G burgusunun sargısını 2.1 mm ile geçiyor
 - ✅ klavyede en ince tahta 2.4 mm (nokta ile perde yuvası); nokta ile perde yuvası 2.4, sıfır perde ile tarak yuvası 3.1, tarak yuvasının yanları 3.3, yuva uçlarındaki kenar şeridi 2.9
 - ✅ köprüde telin arkaya kırılma açısı ~16° (piezo için ≥15°)
 - ✅ en kısa eşik yuvadan 3.7 mm çıkıyor
