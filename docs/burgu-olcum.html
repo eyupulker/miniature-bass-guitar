@@ -137,7 +137,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
 
   <div class="list-col">
     <h1>Burguda ne ölçülecek</h1>
-    <p class="lead">Model senin fotoğraflarından çizildi: kalın kutu, kısa boyun, kademeli mil, arkada içe gömülü gri disk, anahtar milinin tarafında eğimli arka kenar, anahtarın karşı yanında küçük yuvarlak kapak. Ölçüler şimdilik tahmin; yazdıkça model senin sayılarınla değişir. İlk dört madde levha 1'den önce lazım, gerisi montajdan önce.</p>
+    <p class="lead">Model senin fotoğraflarından çizildi: kalın kutu, kısa boyun, kademeli mil, arkada içe gömülü gri disk, anahtar milinin tarafında milin eğrisiyle yuvarlanan arka kenar, anahtarın karşı yanında küçük yuvarlak kapak. Ölçüler şimdilik tahmin; yazdıkça model senin sayılarınla değişir. İlk dört madde levha 1'den önce lazım, gerisi montajdan önce.</p>
     <p class="lead">Değerler bu tarayıcıda saklanır. En alttaki metni kopyalayıp bana yapıştır.</p>
 
     <ol class="meas" id="meas">
@@ -296,7 +296,8 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     var slot = clamp(val('slot'), 0.6, postD - 2.5);
     var p = L > HEAD ? Math.ceil((L - HEAD + 0.1) * 10) / 10 : 0;     // rear washer
     var bush = clamp(val('bush'), 6, 30);
-    return { neckD: neckD, nr: neckD / 2, H: H, L: L, T: T, w: w, hx: w / 2, r: r, zt: zt, zw: zt - 4.7,
+    var rs = clamp(Math.min(4.7, H / 2 - 0.5), 2, 6);                 // shank radius at the housing
+    return { neckD: neckD, nr: neckD / 2, H: H, L: L, T: T, w: w, hx: w / 2, r: r, zt: zt, rs: rs, zw: zt - rs, yw: -H + rs,
              earOut: earOut, zh: r + earOut - 2.4, postD: postD, slot: slot, p: p,
              washer: clamp(val('washer'), 12, 26), hex: clamp(val('hex'), 10, 22), bush: bush, barrel: bush - 2.5,
              screw: clamp(val('screw'), 3, 20), gap: clamp(val('gap'), 2, 30) };
@@ -550,24 +551,28 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       P = params(); C = colors();
       var black = function(){ return mat(C.hw, 0.4, 0.3); };
 
-      // The worm side's back edge is sloped, tangent to the key shank, so the shank's cone runs into it
-      var rs = Math.min(4.2, P.H / 2 - 0.3), k45 = Math.SQRT1_2;
-      var Zb = clamp(P.zw + rs / k45 - P.H / 2, 2, P.zt - 1);            // where the slope leaves the back face
-      var Yc = clamp(-P.H / 2 + (P.zt - P.zw) - rs / k45, -P.H + 1, -1.5); // where it meets the worm-side face
+      // The key shank is flush with the back face and the worm-side face; the edge between them is rounded
+      // around the shank's own axis with the shank's radius, so housing and shank read as one piece
+      var rs = P.rs, Zb = P.zw;                                          // the round edge leaves the back face at the worm axis
       var zl = Zb - 0.2, rd = Math.min(P.r - 0.9, Zb - 0.5, 7.8);
       var ringS = housingShape(0.3, zl, 0.5), hole = new THREE.Path();
       hole.absarc(0, 0, rd + 0.15, 0, Math.PI * 2, true); ringS.holes.push(hole);
       add('housing', extrudeY(ringS, -P.H, 0.8, 0.3), black());
       add('housing', extrudeY(housingShape(0.8, zl, 0.5), -P.H + 0.6, P.H - 0.6, 0.8), black());
       add('disc', cylY(rd, rd, -P.H + 0.55, -P.H + 0.7, 56), mat(C.disc, 0.75, 0.1));    // sits 0,55 mm inside the back face
-      var b8 = 0.8, prof = [[-b8, zl - 1], [-b8, P.zt - b8], [Yc + b8 * 0.41, P.zt - b8], [-P.H + b8, Zb + b8 * 0.41], [-P.H + 1.6, zl - 1]];
-      var upS = new THREE.Shape(prof.map(function(q){ return new THREE.Vector2(q[0], q[1]); }));
-      var up = new THREE.ExtrudeGeometry(upS, { depth: P.w - 2 * b8, bevelEnabled: true, bevelThickness: b8, bevelSize: b8, bevelSegments: 3, curveSegments: 12 });
+      var b8 = 0.8, upS = new THREE.Shape();
+      upS.moveTo(-b8, zl - 1);
+      upS.lineTo(-b8, P.zt - b8);
+      upS.lineTo(P.yw, P.zt - b8);
+      upS.absarc(P.yw, P.zw, rs - b8, Math.PI / 2, Math.PI, false);
+      upS.lineTo(-P.H + b8, zl - 0.1);
+      upS.lineTo(-P.H + 2, zl - 1);
+      var up = new THREE.ExtrudeGeometry(upS, { depth: P.w - 2 * b8, bevelEnabled: true, bevelThickness: b8, bevelSize: b8, bevelSegments: 3, curveSegments: 32 });
       up.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1));
       up.translate(-P.hx + b8, 0, 0);
       add('housing', up, black());
       // round cap at the far end of the worm, on the side opposite the key
-      var we = cylX(3.6, 3.6, 0.6, 40); we.translate(-P.hx - 0.1, -P.H / 2, P.zw);
+      var we = cylX(rs - 1.1, rs - 1.1, 0.6, 40); we.translate(-P.hx - 0.1, P.yw, P.zw);
       add('wormend', we, mat(C.disc, 0.6, 0.2));
 
       var ear = new THREE.Shape(hull(circlePts(0, 0, P.r - 1.5, 40).concat(circlePts(0, -P.zh, 2.4, 28))).map(function(p){ return new THREE.Vector2(p[0], p[1]); }));
@@ -593,9 +598,9 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
 
       // worm shank, ring, butterfly
       var rBot = rs, rTop = rBot - 0.7, x0 = P.hx - 0.5;
-      var shank = cylX(rBot, rTop, 15.5); shank.translate(x0 + 7.75, -P.H / 2, P.zw);
+      var shank = cylX(rBot, rTop, 15.5); shank.translate(x0 + 7.75, P.yw, P.zw);
       add('shank', shank, black());
-      var ring = cylX(rTop + 0.15, rTop + 0.15, 1.2); ring.translate(x0 + 16.1, -P.H / 2, P.zw);
+      var ring = cylX(rTop + 0.15, rTop + 0.15, 1.2); ring.translate(x0 + 16.1, P.yw, P.zw);
       add('ring', ring, mat(C.silver, 0.3, 0.8));
       var k0 = x0 + 16.7, kw = rTop - 0.2;
       var keyS = new THREE.Shape();
@@ -605,7 +610,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       keyS.quadraticCurveTo(k0 + 28.5, 0, k0 + 27, 9);
       keyS.quadraticCurveTo(k0 + 25, 13.5, k0 + 21, 11.5);
       keyS.quadraticCurveTo(k0 + 12, kw + 0.6, k0, kw);
-      var keyG = extrudeY(keyS, -P.H / 2 - 1.9, 3.8, 0.9); keyG.translate(0, 0, P.zw);
+      var keyG = extrudeY(keyS, P.yw - 1.9, 3.8, 0.9); keyG.translate(0, 0, P.zw);
       add('key', keyG, black());
 
       // front washer and bushing: beside the tuner (they come loose) or tightened on the head
@@ -709,8 +714,8 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
         dim(V(5, y, -P.r), V(5, y, -P.r - P.earOut), '', [[V(2, y, -P.r - P.earOut), V(6, y, -P.r - P.earOut)]]);
         label(V(11, y, -P.r - P.earOut / 2), 'taşma ' + (mm('ear') || '?'), 'dim');
         label(V(-8, -1.5, -P.zh - 1), 'kulak');
-        label(V(P.hx + 8, -P.H / 2, P.zw + 6.5), 'anahtarın mili');
-        label(V(P.hx + 40, -P.H / 2, P.zw), 'anahtar sağda');
+        label(V(P.hx + 8, P.yw, P.zw + 6.5), 'anahtarın mili');
+        label(V(P.hx + 40, P.yw, P.zw), 'anahtar sağda');
         label(V(0, y, 0), 'gri disk');
       } else if (i === 4) {
         var F = P.T - P.L;
@@ -723,7 +728,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
             [[V(1.5, P.screw, -P.zh), V(5.5, P.screw, -P.zh)]]);
         label(V(0, -5, -P.zh), 'arkadan tak');
       } else if (i === 6) {
-        label(V(P.hx + 34, -P.H / 2 + 6, P.zw), 'dördünü birlikte tart');
+        label(V(P.hx + 34, P.yw + 6, P.zw), 'dördünü birlikte tart');
       } else if (i === 7) {
         var R = P.washer / 2;
         if (state.head) {
@@ -747,7 +752,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       function(){ return V(0, -1.75, -P.zh); },
       function(){ return V(P.postD / 2 + 0.4, P.L + 0.2 * (P.T - P.L), 0); },
       function(){ return V(2.6, 0.3, -P.zh - 1.2); },
-      function(){ return V(P.hx + 36, -P.H / 2 - 2.4, P.zw); },
+      function(){ return V(P.hx + 36, P.yw - 2.4, P.zw); },
       function(){ return V(P.washer / 2, state.head ? P.p + HEAD + 0.75 : state.item === 7 ? P.gap + 0.75 : 0.75, state.head || state.item === 7 ? 0 : 0).add(V(state.head || state.item === 7 ? 0 : LOOSE_X, 0, 0)); }
     ];
     SPOTS.forEach(function(f, i){
