@@ -86,7 +86,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 - [ ] **2 sol + 2 sağ** mı (ya da yönü çevrilebilen tipte mi)?
 - [ ] Burgu gövdesi sap boyunca **≤ 40 mm** mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)
 - [ ] Kafa kalınlığı uyuyor mu? 🆕 Bizim kafa 2 × 5,82 = **11,6 mm**. Üretici çiziminden ve bir satıcı çiziminden boyun 12 mm sanılıyordu; 24 Ekim fotoğraflarında boyun kısa (~7 mm), kutu kalın (~14 mm). Boyun kafadan kısaysa pul gerekmez, ama ön burcun dişli kısmı kafanın içinden inip boyna yetişmeli; kafanın önünde sargıya ne kadar mil kaldığı da önemli. Hepsi [burgu-olcum.html](burgu-olcum.html) 2. maddede.
-- [ ] 🆕 **Ağırlığı:** dördünü birlikte mutfak tartısında tart, dörde böl. Üretici 55 g diyor; 80 g altı rahat. Dört bas burgusu enstrümanın toplam ağırlığının dörtte biri kadar ve hepsi en uçta.
+- [x] 🆕 **Ağırlığı:** ✅ tartıldı (24 Ekim): dördü **250 g**, tanesi ~62,5 g (üretici 55 diyordu). 80 g altında, denge rahat.
 - [ ] 🆕 **Kutunun yeri:** arkadan bak. Boynun kenarından kutunun dört kenarına mesafeyi ölç, vida deliğinin merkezinden boynun kenarına da. Sol ve sağ modelde anahtarın milinin (sonsuz vida) boynun hangi yanından geçtiğine bak. Kafada kutular arasında ~1 mm pay var; bu ölçülerle yeniden hesaplanıyor.
 - Burgular kesimden önce elde: delikleri lazer tam ölçüde keser. Önce deneme kartındaki üç "BURGU" deliğinde dene.
 

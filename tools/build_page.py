@@ -150,7 +150,7 @@ def plates_html():
 
 def md_html(text):
     """Markdown from the shopping list, shaped for the page: tables scroll, prices align right,
-    '- [ ]' items become checkboxes with ids that follow their text."""
+    '- [ ]' items become checkboxes with ids that follow their text, '- [x]' ones come ticked."""
     lines, prev = [], ""
     for line in text.splitlines():          # a table or list right under a paragraph needs a blank line first
         starts = line.startswith("|") and not prev.startswith("|") or line.startswith("- ") and not prev.startswith("- ")
@@ -164,10 +164,11 @@ def md_html(text):
     out = re.sub(r"<td>((?:(?!</td>).)*)</td>\s*</tr>", r'<td class="num">\1</td>\n</tr>', out, flags=re.S)
 
     def check(m):
-        label = m.group(1)
+        done, label = m.group(1) == "x", m.group(2)
         slug = re.sub(r"\W+", "-", re.sub(r"<[^>]+>", "", label).lower()).strip("-")[:48]
-        return f'<li class="shop-check"><input type="checkbox" id="shop-{slug}"><label for="shop-{slug}">{label}</label></li>'
-    return re.sub(r"<li>\[ \] (.*?)</li>", check, out, flags=re.S)
+        return (f'<li class="shop-check"><input type="checkbox" id="shop-{slug}"{" checked" if done else ""}>'
+                f'<label for="shop-{slug}">{label}</label></li>')
+    return re.sub(r"<li>\[([ x])\] (.*?)</li>", check, out, flags=re.S)
 
 
 def shopping_html():
