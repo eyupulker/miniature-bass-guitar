@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="tr" data-look="odak">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perde teli ölçümü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --soft:#F4F4F4; --line:#E4E4E4; --ink:#1B1B1B; --muted:#5E5E5E;
+  --candy:#B3131D; --etch:#1F5BD0; --link:#1F5BD0; --ok:#2E7D4F; --wait:#9A6200;
+  --stage:#EEF0F2; --stage-2:#FFFFFF;
+  --f-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"Atkinson Hyperlegible Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141414; --surface:#141414; --soft:#1F1F1F; --line:#2C2C2C; --ink:#E8E8E8; --muted:#A3A3A3;
+    --candy:#FF6B72; --etch:#8AB0FF; --link:#8AB0FF; --ok:#5BC48A; --wait:#E3A94A;
+    --stage:#232527; --stage-2:#3A3D40; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141414; --surface:#141414; --soft:#1F1F1F; --line:#2C2C2C; --ink:#E8E8E8; --muted:#A3A3A3;
+  --candy:#FF6B72; --etch:#8AB0FF; --link:#8AB0FF; --ok:#5BC48A; --wait:#E3A94A;
+  --stage:#232527; --stage-2:#3A3D40; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--etch);outline-offset:2px;border-radius:2px}
+p{margin:0}
+
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:52px;max-width:1240px;margin:0 auto;padding:0 16px}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+.crumb{color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar button{font:600 .88rem var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;min-height:34px}
+.topbar button:hover{background:var(--soft)}
+
+.layout{max-width:1240px;margin:0 auto;padding:0 16px 48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.stage-col{position:sticky;top:68px;padding-top:16px}
+.stage{position:relative;height:calc(100vh - 150px);min-height:420px;border-radius:10px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 35%,var(--stage-2),var(--stage))}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 .82rem/1.25 var(--f-body);color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:2px 7px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.lbl.dim{color:var(--etch);border-color:var(--etch)}
+.lbl.verdict{color:var(--candy);border-color:var(--candy)}
+.hs{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;pointer-events:auto;cursor:pointer;
+  font:700 .85rem var(--f-body);color:var(--ink);background:var(--surface);border:2px solid var(--muted);display:grid;place-items:center;padding:0}
+.hs:hover{border-color:var(--ink)}
+.hs:not(.on){width:22px;height:22px;margin:-11px 0 0 -11px;font-size:.72rem;border-width:1.5px;opacity:.9}
+.hs.on{background:var(--candy);border-color:var(--candy);color:#fff;z-index:2}
+.vbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.vbar button{pointer-events:auto;font:600 .85rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:34px}
+.vbar button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.vbar button:disabled{opacity:.45;cursor:default}
+.cap{position:absolute;left:12px;top:10px;right:12px;font-size:.88rem;color:var(--muted);pointer-events:none}
+.hint{font-size:.85rem;color:var(--muted);margin-top:8px}
+.noweb{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+
+.list-col{padding-top:24px}
+h1{font-weight:800;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:62ch}
+.lead + .lead{margin-top:8px}
+h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
+.meas{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.m{border:1px solid var(--line);border-radius:8px;background:var(--surface);transition:border-color .15s}
+.m.on{border-color:var(--candy);box-shadow:inset 3px 0 0 var(--candy)}
+.m-head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:12px 14px 4px;cursor:pointer}
+.m-head:focus-visible{outline:2px solid var(--etch);outline-offset:-2px;border-radius:8px}
+.m-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;border:2px solid var(--muted)}
+.m.on .m-n{background:var(--candy);border-color:var(--candy);color:#fff}
+.m-t{font-weight:700}
+.m-tag{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.m-tag.key{color:var(--candy)}
+.m-body{padding:2px 14px 14px 54px}
+.how{font-size:.95rem;color:var(--muted)}
+.how b{color:var(--ink);font-weight:600}
+.fields{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.fields label{display:flex;align-items:center;gap:7px;font-size:.92rem}
+.fields input{width:84px;font:600 1rem var(--f-mono);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.fields select{font:600 .92rem var(--f-body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.exp{font-size:.82rem;color:var(--muted)}
+.res{margin-top:8px;font-size:.93rem}
+.res:empty{display:none}
+.res.ok{color:var(--ok)} .res.warn{color:var(--wait)} .res.bad{color:var(--candy)}
+.sum{margin-top:10px}
+.sum textarea{width:100%;min-height:200px;font:400 .9rem/1.5 var(--f-mono);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+.sum-row{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.sum-row button{font:600 .92rem var(--f-body);color:#fff;background:var(--ink);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:38px}
+:root[data-theme="dark"] .sum-row button{color:#141414}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sum-row button{color:#141414} }
+.sum-row span{font-size:.88rem;color:var(--muted)}
+.foot{margin-top:28px;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:8px}
+  .stage-col{top:52px;z-index:5;background:var(--bg);padding-top:8px;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px}
+  .stage{height:46vh;min-height:280px}
+  .hint{display:none}
+  .list-col{padding-top:8px}
+  .m-body{padding-left:14px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Sayfa">
+  <div class="topbar-in">
+    <a class="brand" href="seker-elma-mini-bas.html">Şeker Elma</a>
+    <span class="crumb">Perde teli ölçümü, Fender 0991997000</span>
+    <button type="button" id="theme-btn">Tema</button>
+  </div>
+</nav>
+
+<main class="layout">
+  <div class="stage-col">
+    <div class="stage" id="stage">
+      <p class="cap" id="cap"></p>
+      <div class="ov" id="ov"></div>
+      <div class="vbar">
+        <button type="button" id="bent-btn" aria-pressed="false">Paketteki gibi kavisli</button>
+        <button type="button" id="reset-btn">Bakışı sıfırla</button>
+      </div>
+      <p class="noweb" id="noweb">3B görünüm açılamadı (WebGL ya da internet yok). Ölçü listesi yine çalışır.</p>
+    </div>
+    <p class="hint">Sürükleyerek döndür, tekerlekle yakınlaş, sağ tuşla kaydır. Modeldeki numaraya ya da listedeki maddeye tıkla.</p>
+  </div>
+
+  <div class="list-col">
+    <h1>Perde telinde ne ölçülecek</h1>
+    <p class="lead">Perde telinin iki kısmı var: üstte görünen yuvarlak <b>taç</b> (teller ona basar) ve altındaki ince, tırtıllı <b>diş</b> (klavyedeki yuvaya o girer). İlk üç madde şimdi evde, kumpasla; son ikisi deneme kartında. Ölçüler kaba tahminle başlıyor; yazdıkça model senin sayılarınla değişir.</p>
+    <p class="lead">Değerler bu tarayıcıda saklanır. En alttaki metni kopyalayıp bana yapıştır.</p>
+
+    <ol class="meas" id="meas">
+      <li class="m" data-i="0">
+        <button type="button" class="m-head"><span class="m-n">1</span><span class="m-t">Taç genişliği</span><span class="m-tag key">Levha 1'den önce</span></button>
+        <div class="m-body">
+          <p class="how">Tacı kumpasın <b>büyük (dış) çeneleriyle</b> enine kavra: çeneler tacın iki yanına değsin, diş çenelerin arasından aşağı sarksın. İki ayrı yerden ölç, büyüğünü yaz. Levha 1'deki takoz1'in perde yuvaları buna göre çiziliyor.</p>
+          <div class="fields"><label>Taç <input data-k="W" inputmode="decimal" autocomplete="off"> mm</label><span class="exp">Tahmin 2,5</span></div>
+          <p class="res" data-res="W"></p>
+        </div>
+      </li>
+      <li class="m" data-i="1">
+        <button type="button" class="m-head"><span class="m-n">2</span><span class="m-t">Diş kalınlığı</span><span class="m-tag">Deneme kartından önce</span></button>
+        <div class="m-body">
+          <p class="how">Diş yarım milimetre civarı, çok ince: çeneleri <b>sıkmadan</b>, değene kadar kapat. İki kez ölç: <b>tırtılsız</b> yerden (dişin tacın hemen altındaki düz kısmı) ve <b>tırtılların üstünden</b>. Kartta hangi yuvanın tutacağını buradan tahmin ederim; asıl kararı kart verir.</p>
+          <div class="fields">
+            <label>Tırtılsız <input data-k="t" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Tırtıllı <input data-k="b" inputmode="decimal" autocomplete="off"> mm</label>
+          </div>
+          <p class="res" data-res="t"></p>
+        </div>
+      </li>
+      <li class="m" data-i="2">
+        <button type="button" class="m-head"><span class="m-n">3</span><span class="m-t">Parça boyu ve sayısı</span><span class="m-tag">Şimdi</span></button>
+        <div class="m-body">
+          <p class="how">Paketteki parçalardan birinin boyu, uçtan uca. Parçalar kavisli gelir; kumpası düz tut, iki ucun arasını ölç. Bir de kaç parça olduğunu say. 21 perde lazım: sıfır perde ve 20 perde.</p>
+          <div class="fields">
+            <label>Boy <input data-k="len" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Sayı <input data-k="count" inputmode="numeric" autocomplete="off"> adet</label>
+          </div>
+          <p class="res" data-res="len"></p>
+        </div>
+      </li>
+      <li class="m" data-i="3">
+        <button type="button" class="m-head"><span class="m-n">4</span><span class="m-t">Taç yüksekliği</span><span class="m-tag">Deneme kartında</span></button>
+        <div class="m-body">
+          <p class="how">5. maddedeki yuvaya perdeyi bastırdıktan sonra, dış çenelerle iki ölçü. <b>Kart:</b> kartın kalınlığı, perdeden uzak bir yerde. <b>Kart + perde:</b> çenenin biri kartın altında, öbürü perdenin tepesinde. Aradaki fark taç yüksekliği; köprüdeki eşikler ve taraktaki tel yuvaları buna göre çiziliyor.</p>
+          <div class="fields">
+            <label>Kart <input data-k="K" inputmode="decimal" autocomplete="off"> mm</label>
+            <label>Kart + perde <input data-k="KF" inputmode="decimal" autocomplete="off"> mm</label>
+          </div>
+          <p class="res" data-res="H"></p>
+        </div>
+      </li>
+      <li class="m" data-i="4">
+        <button type="button" class="m-head"><span class="m-n">5</span><span class="m-t">Tutan yuva</span><span class="m-tag key">Deneme kartında</span></button>
+        <div class="m-body">
+          <p class="how">Kartta "PERDE" yazısının üstünde 5 yuva var, altlarında genişlikleri yazıyor: çizgi, ,10, ,20, ,30, ,40. Perde teli parçasını yuvalara parmakla ya da işkenceyle bastır. <b>Doğru yuva:</b> hafif baskıyla giriyor, kartı ters çevirince düşmüyor, tokmak gerekmiyor, yuvanın ucunda çatlak yok. Kama gibi sıkı olanı seçme: 21 sıkı perde klavyeyi uzatıp eğebilir. Hafif bol kalanı japon yapıştırıcısı tutar.</p>
+          <div class="fields">
+            <label>Tutan yuva <select data-k="pick"><option value="">seç</option><option value="0">çizgi</option><option value="1">,10</option><option value="2">,20</option><option value="3">,30</option><option value="4">,40</option><option value="bol">hepsi bol</option><option value="sıkı">hepsi çok sıkı</option></select></label>
+          </div>
+          <p class="res" data-res="pick"></p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Bana gönderilecek metin</h2>
+    <div class="sum">
+      <textarea id="sum" readonly aria-label="Ölçülerin özeti"></textarea>
+      <div class="sum-row"><button type="button" id="copy-btn">Kopyala</button><span id="copy-msg" role="status"></span></div>
+    </div>
+    <p class="foot">Perde teli: Fender Standard Medium Jumbo bas (0991997000), gitarparca, 24 Ekim. Başlangıç ölçüleri kaba tahmin (taç 2,5 × 1,3, diş 0,5). Model ölçekli; taç ve diş, okunsun diye yakından gösteriliyor. Ölçüler <code>olcumler.toml</code>'a girince kesim dosyaları yeniden üretilir.</p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" integrity="sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf" crossorigin="anonymous"></script>
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function load(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function store(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* Theme, shared with the main page */
+  var theme = load('cam-theme');
+  if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  document.getElementById('theme-btn').addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); store('cam-theme', next);
+  });
+
+  /* ---------------------------------------------------------------- measurements */
+  var BOARD_MAX = 55.6;             // fretboard width at the 20th fret, the widest one (cutfiles.py)
+  var FRETS = 21;                   // zero fret + 20
+  var KERF = 0.2;                   // laser kerf, assumed until the card's 20 mm square is measured
+  var SLOTS = [0, 0.1, 0.2, 0.3, 0.4];                    // PERDE slots on the test card, drawn widths
+  var SLOT_NAMES = ['çizgi', ',10', ',20', ',30', ',40'];
+  var CROWN_FILE = 1.3;             // tac_yuksekligi in olcumler.toml
+  var RADIUS = 241;                 // the wire comes bent to a 9,5" fretboard radius
+  var DEF = { W: 2.5, t: 0.5, b: 0.62, len: 66, K: 5.82 };
+  var KEY = 'perde-olcum-1';
+  var vals = {};
+  try { vals = JSON.parse(load(KEY) || '{}') || {}; } catch (e) { vals = {}; }
+  function num(s){
+    if (s == null) return NaN;
+    s = String(s).trim().replace(',', '.');
+    if (!s) return NaN;
+    var v = parseFloat(s);
+    return isFinite(v) && v > 0 ? v : NaN;
+  }
+  function has(k){ return isFinite(num(vals[k])); }
+  function val(k){ return has(k) ? num(vals[k]) : DEF[k]; }
+  function fmt(v, d){ return v.toFixed(d == null ? 1 : d).replace('.', ','); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function crown(){ return has('K') && has('KF') ? num(vals.KF) - num(vals.K) : NaN; }
+
+  function params(){
+    var t = clamp(val('t'), 0.25, 1.2);
+    var H = crown();
+    return { W: clamp(val('W'), 1.5, 4.5), t: t, b: clamp(Math.max(val('b'), t + 0.06), t + 0.06, 1.6),
+             H: isFinite(H) ? clamp(H, 0.6, 2.2) : CROWN_FILE, D: 1.6, len: clamp(val('len'), 30, 90), K: clamp(val('K'), 3, 8) };
+  }
+
+  /* the card slots the tang should hold in: a little wider than the tang, narrower than the barbs */
+  function likelySlots(t, b){
+    var ok = [];
+    SLOTS.forEach(function(d, i){ var f = d + KERF; if (f >= t - 0.02 && f <= b - 0.03) ok.push(SLOT_NAMES[i]); });
+    if (ok.length) return ok;
+    var best = 0, mid = (t + b) / 2;
+    SLOTS.forEach(function(d, i){ if (Math.abs(d + KERF - mid) < Math.abs(SLOTS[best] + KERF - mid)) best = i; });
+    return [SLOT_NAMES[best]];
+  }
+
+  /* ---------------------------------------------------------------- results and the text for me */
+  function setRes(name, text, cls){
+    var el = document.querySelector('[data-res="' + name + '"]');
+    el.textContent = text || '';
+    el.className = 'res' + (cls ? ' ' + cls : '');
+  }
+  function results(){
+    if (has('W')) {
+      var W = num(vals.W);
+      setRes('W', W > 3.6 || W < 1.8 ? 'Taç ' + fmt(W, 2) + ' mm, beklenenden ' + (W > 3.6 ? 'geniş' : 'dar') + ': bir kez daha ölç, öyleyse bana yaz.'
+        : 'Takoz1\'in perde yuvaları ' + fmt(W + 0.7, 2) + ' mm çizilir: taç iki yanda 0,35 mm boşlukla girer. Perde arası maskeler de tacın iki yanında 0,3 mm açık kalır.',
+        W > 3.6 || W < 1.8 ? 'warn' : 'ok');
+    } else setRes('W', '');
+
+    if (has('t')) {
+      var t = num(vals.t), b = has('b') ? num(vals.b) : NaN;
+      if (isFinite(b) && b <= t) setRes('t', 'Tırtıllı ölçü tırtılsızdan büyük çıkmalı. Çeneleri sıkmadan, tırtılların tam üstünden tekrar ölç.', 'bad');
+      else if (t > 1.0 || t < 0.3) setRes('t', 'Diş ' + fmt(t, 2) + ' mm, beklenen 0,5 civarı: tacı değil dişi ölçtüğünden emin ol.', 'warn');
+      else setRes('t', 'Diş ' + fmt(t, 2) + (isFinite(b) ? ', tırtıllarla ' + fmt(b, 2) : '') + ' mm. Lazer yuvayı çizimden ~0,2 mm geniş keser; tutan yuva dişten biraz geniş, tırtıllardan dar olur. Kartta muhtemelen ' +
+        likelySlots(t, isFinite(b) ? b : t + 0.12).join(' ya da ') + ' tutar.' + (isFinite(b) ? '' : ' Tırtıllıyı da yazarsan tahmin netleşir.'), 'ok');
+    } else setRes('t', has('b') ? 'Tırtılsız ölçü de lazım.' : '');
+
+    var lt = [], lc = '';
+    if (has('len')) {
+      var L = num(vals.len);
+      if (L >= BOARD_MAX + 1.5) { lt.push('En geniş perde (20.) klavyede ' + fmt(BOARD_MAX, 1) + ' mm: parça yetiyor, iki uçtan ' + fmt((L - BOARD_MAX) / 2, 1) + ' mm taşar, takınca kesilir.'); lc = 'ok'; }
+      else if (L >= BOARD_MAX) { lt.push('Ancak yetiyor: en geniş perde ' + fmt(BOARD_MAX, 1) + ' mm. 20. perdeyi kesmeden, tam ortalayarak tak.'); lc = 'warn'; }
+      else { lt.push('Kısa: en geniş perde (20.) ' + fmt(BOARD_MAX, 1) + ' mm. Bana yaz.'); lc = 'bad'; }
+    }
+    if (has('count')) {
+      var n = Math.round(num(vals.count)), spare = n - FRETS;
+      if (spare >= 1) lt.push(spare + ' yedek var. Birini deneme kartına ayır.');
+      else if (spare === 0) { lt.push('Tam 21, yedek yok: deneme kartı için en kısa perdelerden (sıfır ve 1.) artan uçları kullan.'); if (lc !== 'bad') lc = 'warn'; }
+      else { lt.push('21 perde lazım, ' + (-spare) + ' eksik. Bana yaz.'); lc = 'bad'; }
+    }
+    setRes('len', lt.join(' '), lc);
+
+    var H = crown();
+    if (isFinite(H)) {
+      var K = num(vals.K);
+      if (H < 0.6 || H > 2.2) setRes('H', 'Fark ' + fmt(H, 2) + ' mm: taç için olmaz. Kart + perdede çenenin perdenin tepesine değdiğinden emin ol, tekrar ölç.', 'bad');
+      else setRes('H', 'Taç ' + fmt(H, 2) + ' mm (dosyalarda ' + fmt(CROWN_FILE, 1) + '). ' + (Math.abs(H - CROWN_FILE) <= 0.1 ? 'Aynı sayılır.' : 'Eşikler ve tarak buna göre yeniden çizilir.') +
+        (K < 5.5 || K > 6.2 ? ' Kart ' + fmt(K, 2) + ' mm, plakalar 5,8 civarıydı: kartı bir kez daha ölç.' : ''), K < 5.5 || K > 6.2 ? 'warn' : 'ok');
+    } else setRes('H', has('K') || has('KF') ? 'İki ölçü de lazım: kart ve kart + perde.' : '');
+
+    var pk = vals.pick;
+    if (pk === 'bol') setRes('pick', 'En dar yuva (çizgi) bile bolsa onu seç: perdeleri japon yapıştırıcısı tutar. Bana yaz, kartı yine de daha dar yuvalarla üretebilirim.', 'warn');
+    else if (pk === 'sıkı') setRes('pick', 'En geniş yuva (,40) bile kama gibiyse kartı daha geniş yuvalarla yeniden üretirim: bana yaz, dişin ölçüsünü de (2. madde).', 'bad');
+    else if (pk !== '' && pk != null && SLOTS[+pk] != null) setRes('pick', 'Klavyenin 21 yuvası bu genişlikte çizilir: olcumler.toml\'da perde_yuvasi = ' + SLOTS[+pk].toFixed(2) + '.', 'ok');
+    else setRes('pick', '');
+
+    summary();
+  }
+
+  function m(k, d, u){ return has(k) ? fmt(num(vals[k]), d == null ? 2 : d) + ' ' + (u || 'mm') : '—'; }
+  function summary(){
+    var H = crown(), pk = vals.pick;
+    var lines = [
+      'Perde teli ölçüleri (Fender 0991997000):',
+      '1. Taç genişliği: ' + m('W'),
+      '2. Diş: tırtılsız ' + m('t') + '; tırtıllı ' + m('b'),
+      '3. Parça boyu: ' + m('len', 1) + '; sayı: ' + (has('count') ? Math.round(num(vals.count)) + ' adet' : '—'),
+      '4. Kart: ' + m('K') + '; kart + perde: ' + m('KF') + (isFinite(H) ? ' → taç ' + fmt(H, 2) + ' mm' : ''),
+      '5. Tutan PERDE yuvası: ' + (pk === 'bol' ? 'hepsi bol' : pk === 'sıkı' ? 'hepsi çok sıkı' : (pk !== '' && pk != null && SLOT_NAMES[+pk]) || '—')
+    ];
+    document.getElementById('sum').value = lines.join('\n');
+  }
+
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var ta = document.getElementById('sum'), msg = document.getElementById('copy-msg');
+    function done(ok){ msg.textContent = ok ? 'Kopyalandı.' : 'Kopyalanamadı; metni seçip kendin kopyala.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function(){ done(true); }, function(){ ta.select(); done(false); });
+    else { ta.select(); try { done(document.execCommand('copy')); } catch (e) { done(false); } }
+  });
+
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('[data-k]'));
+  inputs.forEach(function(el){
+    var k = el.getAttribute('data-k');
+    if (vals[k] != null) el.value = vals[k];
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function(){
+      vals[k] = el.value; store(KEY, JSON.stringify(vals));
+      results(); if (view3d) view3d.rebuild();
+    });
+    el.addEventListener('focus', function(){ select(+el.closest('.m').getAttribute('data-i'), false); });
+  });
+
+  /* ---------------------------------------------------------------- the list */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.m'));
+  var active = -1;
+  function select(i, scroll){
+    if (i === active) return;
+    active = i;
+    items.forEach(function(li, j){ li.classList.toggle('on', j === i); });
+    if (scroll) items[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (view3d) view3d.show(i);
+  }
+  items.forEach(function(li, i){
+    li.querySelector('.m-head').addEventListener('click', function(){ select(i, false); });
+  });
+
+  results();
+
+  /* ---------------------------------------------------------------- 3D */
+  var view3d = null;
+  if (!window.THREE || !THREE.OrbitControls) { document.getElementById('noweb').style.display = 'grid'; select(0, false); return; }
+  try { view3d = makeView(); } catch (err) { document.getElementById('noweb').style.display = 'grid'; view3d = null; }
+  select(0, false);
+
+  function makeView(){
+    var stage = document.getElementById('stage'), ov = document.getElementById('ov'), cap = document.getElementById('cap');
+    var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    stage.insertBefore(renderer.domElement, ov);
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
+    var controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = 0.12;
+    controls.minDistance = 3; controls.maxDistance = 250;
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x5a5a60, 0.85));
+    var key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(-40, 90, 70); scene.add(key);
+    var fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(70, -50, -60); scene.add(fill);
+    var rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(60, 20, -90); scene.add(rim);
+
+    // Fret coords: x along the wire, y up (crown on top, the tang below y = 0), z across the crown.
+    // On the card the card's top face is y = 0 and the slots run along x.
+    var model = new THREE.Group();
+    scene.add(model);
+    var parts = new THREE.Group(), dims = new THREE.Group();
+    model.add(parts); model.add(dims);
+
+    var state = { bent: false, item: 0 };
+    var CARD_ITEMS = [3, 4];
+    var SLOT_LEN = 24, SLOT_GAP = 8;        // the card's PERDE slots: 24 mm long, 8 mm apart
+    var CUT_X = 4;                          // where the card is cut for the crown-height view
+    var labels = [], hotspots = [];
+    var P = params();
+
+    function css(name){ return getComputedStyle(root).getPropertyValue(name).trim() || '#1F5BD0'; }
+    function colors(){
+      return { wire: isDark() ? 0xd6d9de : 0xc4c8ce, birch: 0xead7b5, birch2: 0xdcc39a,
+               dim: new THREE.Color(css('--etch')), hi: new THREE.Color(css('--candy')) };
+    }
+    var C = colors();
+    function onCard(){ return CARD_ITEMS.indexOf(state.item) >= 0; }
+    function shown(){ return state.item === 2 ? P.len : 14; }   // a short piece for the end views, so the far end does not crowd them
+    function pickIndex(){ var k = vals.pick; return k !== '' && k != null && SLOTS[+k] != null ? +k : 2; }
+    function slotZ(i){ return (i - 2) * SLOT_GAP; }
+
+    function mat(color, rough, metal){
+      return new THREE.MeshStandardMaterial({ color: color, roughness: rough == null ? 0.42 : rough, metalness: metal == null ? 0.25 : metal });
+    }
+    function add(part, geo, material, pos){
+      var mesh = new THREE.Mesh(geo, material);
+      mesh.userData.part = part;
+      if (pos) mesh.position.set(pos[0], pos[1], pos[2]);
+      parts.add(mesh);
+      return mesh;
+    }
+    // a profile drawn in (z, y) and run along x for len
+    var ALONG = new THREE.Matrix4().set(0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1);
+    function along(shape, len, steps){
+      var g = new THREE.ExtrudeGeometry(shape, { depth: len, bevelEnabled: false, steps: steps || 1, curveSegments: 28 });
+      g.applyMatrix4(ALONG);
+      return g;
+    }
+    // the wire as it comes: bent to the fretboard radius, the ends lower than the middle
+    function bend(g, len){
+      if (!state.bent) return g;
+      var p = g.attributes.position;
+      for (var i = 0; i < p.count; i++) { var dx = p.getX(i) - len / 2; p.setY(i, p.getY(i) - dx * dx / (2 * RADIUS)); }
+      p.needsUpdate = true; g.computeVertexNormals();
+      return g;
+    }
+
+    function fret(len, ox, oz, bent){
+      var wire = function(){ return mat(C.wire, 0.32, 0.35); };
+      var steps = bent ? 60 : 1;
+      var cr = new THREE.Shape();
+      cr.moveTo(P.W / 2, 0);
+      cr.absellipse(0, 0, P.W / 2, P.H, 0, Math.PI, false);
+      cr.lineTo(P.W / 2, 0);
+      var tg = new THREE.Shape();
+      tg.moveTo(-P.t / 2, -P.D); tg.lineTo(P.t / 2, -P.D); tg.lineTo(P.t / 2, 0.02); tg.lineTo(-P.t / 2, 0.02); tg.lineTo(-P.t / 2, -P.D);
+      var g1 = bend(along(cr, len, steps), len), g2 = bend(along(tg, len, steps), len);
+      add('crown', g1, wire(), [ox, 0, oz]);
+      add('tang', g2, wire(), [ox, 0, oz]);
+      // barbs: saw teeth on both faces of the tang, in its lower part
+      var e = (P.b - P.t) / 2, pitch = 1.3, top = -0.28 * P.D, lo = -0.42 * P.D, bot = -0.86 * P.D;
+      var s = new THREE.Shape(), x0 = 0.4, x1 = len - 0.4, x;
+      s.moveTo(x0, top);
+      for (x = x0 + pitch; x < x1; x += pitch) s.lineTo(x, top);
+      s.lineTo(x1, top); s.lineTo(x1, bot);
+      for (x = x1 - pitch; x > x0; x -= pitch) { s.lineTo(x, lo); s.lineTo(x, bot); }
+      s.lineTo(x0, lo); s.lineTo(x0, top);
+      [1, -1].forEach(function(side){
+        var g = new THREE.ExtrudeGeometry(s, { depth: e, bevelEnabled: false });
+        g.translate(0, 0, side > 0 ? P.t / 2 - 0.01 : -P.t / 2 - e + 0.01);
+        add('barb', bend(g, len), wire(), [ox, 0, oz]);
+      });
+    }
+
+    // cut: the card ends inside the slots, so the cut face shows the slots and the tang in its slot
+    function card(cut){
+      var half = SLOT_LEN / 2 + 4, w = 2 * SLOT_GAP + 6, x1 = cut ? CUT_X : half, sx1 = cut ? CUT_X + 1 : SLOT_LEN / 2;
+      var s = new THREE.Shape();
+      s.moveTo(-half, -w);
+      s.lineTo(x1, -w);
+      if (cut) SLOTS.slice().reverse().forEach(function(d, j){   // the slots open into the cut face
+        var i = SLOTS.length - 1 - j, sw = Math.max(0.12, d + KERF) / 2, z = -slotZ(i);
+        s.lineTo(x1, z - sw); s.lineTo(-SLOT_LEN / 2, z - sw); s.lineTo(-SLOT_LEN / 2, z + sw); s.lineTo(x1, z + sw);
+      });
+      s.lineTo(x1, w); s.lineTo(-half, w); s.lineTo(-half, -w);
+      if (!cut) SLOTS.forEach(function(d, i){
+        var sw = Math.max(0.12, d + KERF) / 2, z = slotZ(i), h = new THREE.Path();
+        h.moveTo(-SLOT_LEN / 2, -z - sw); h.lineTo(-SLOT_LEN / 2, -z + sw); h.lineTo(sx1, -z + sw); h.lineTo(sx1, -z - sw); h.lineTo(-SLOT_LEN / 2, -z - sw);
+        s.holes.push(h);
+      });
+      var g = new THREE.ExtrudeGeometry(s, { depth: P.K, bevelEnabled: false });
+      g.rotateX(-Math.PI / 2);
+      g.translate(0, -P.K, 0);
+      add('card', g, mat(C.birch, 0.85, 0));
+    }
+
+    function build(){
+      while (parts.children.length) { var o = parts.children.pop(); o.geometry.dispose(); o.material.dispose(); }
+      P = params(); C = colors();
+      if (onCard()) {
+        var cut = state.item === 3;
+        card(cut);
+        var fx0 = -SLOT_LEN / 2 + 0.5;
+        fret((cut ? CUT_X : SLOT_LEN / 2 - 0.5) - fx0, fx0, slotZ(pickIndex()), false);
+      } else {
+        fret(shown(), 0, 0, state.bent && state.item === 2);
+      }
+      highlight();
+    }
+
+    /* dimension lines, labels and the numbered spots */
+    function clearDims(){
+      while (dims.children.length) { var o = dims.children.pop(); o.traverse(function(c){ if (c.geometry) c.geometry.dispose(); if (c.material) c.material.dispose(); }); }
+      labels.forEach(function(l){ l.el.remove(); }); labels = [];
+    }
+    function V(x, y, z){ return new THREE.Vector3(x, y, z); }
+    function line(a, b){
+      var g = new THREE.BufferGeometry().setFromPoints([a, b]);
+      var l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: C.dim, depthTest: false, transparent: true }));
+      l.renderOrder = 10; dims.add(l);
+    }
+    function arrow(at, dir, k){
+      var c = new THREE.Mesh(new THREE.ConeGeometry(0.55 * k, 2.2 * k, 14), new THREE.MeshBasicMaterial({ color: C.dim, depthTest: false, transparent: true }));
+      c.position.copy(at).addScaledVector(dir, -1.1 * k);
+      c.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
+      c.renderOrder = 10; dims.add(c);
+    }
+    // arrows scale with the dimension, so a 0,5 mm tang still shows two arrowheads
+    function dim(a, b, text, ext, lpos){
+      line(a, b);
+      var len = a.distanceTo(b), d = b.clone().sub(a).normalize(), k = clamp(len / 14, 0.04, 1);
+      arrow(b, d, k); arrow(a, d.clone().negate(), k);
+      (ext || []).forEach(function(e){ line(e[0], e[1]); });
+      if (text) label(lpos || a.clone().add(b).multiplyScalar(0.5), text, 'dim');
+    }
+    function label(pos, text, cls){
+      var el = document.createElement('div');
+      el.className = 'lbl' + (cls ? ' ' + cls : '');
+      el.textContent = text;
+      ov.appendChild(el);
+      labels.push({ el: el, pos: pos });
+    }
+    function mm(k, d){ return has(k) ? fmt(num(vals[k]), d == null ? 2 : d) : null; }
+
+    function makeDims(i){
+      clearDims();
+      var x = shown() + 0.25, y, z;
+      if (i === 0) {
+        y = P.H + 0.9;
+        dim(V(x, y, -P.W / 2), V(x, y, P.W / 2), '', [[V(x, 0.15, -P.W / 2), V(x, y + 0.35, -P.W / 2)], [V(x, 0.15, P.W / 2), V(x, y + 0.35, P.W / 2)]]);
+        label(V(x, y + 0.75, 0), 'taç ' + (mm('W') || '≈ 2,5'), 'dim');
+        label(V(x, -P.D * 0.55, P.W / 2 + 0.9), 'diş');
+      } else if (i === 1) {
+        y = -0.14 * P.D; z = P.b / 2 + 0.35;
+        dim(V(x, y, -P.t / 2), V(x, y, P.t / 2), '', [[V(x, y, -P.t / 2), V(x, y, -P.t / 2 - 0.7)]]);
+        label(V(x, y, -P.t / 2 - 1.5), 'tırtılsız ' + (mm('t') || '≈ 0,5'), 'dim');
+        y = -0.66 * P.D;
+        dim(V(x, y, -P.b / 2), V(x, y, P.b / 2), '', [[V(x, y, -P.b / 2), V(x, y, -P.b / 2 - 0.5)]]);
+        label(V(x, y, -P.b / 2 - 1.4), 'tırtıllı ' + (mm('b') || '?'), 'dim');
+        label(V(x, -P.D - 0.4, 0), 'tırtıllar');
+        label(V(x, P.H * 0.6, P.W / 2 + 0.8), 'taç');
+      } else if (i === 2) {
+        z = P.W / 2 + 4;
+        var sag = state.bent ? (P.len / 2) * (P.len / 2) / (2 * RADIUS) : 0;
+        dim(V(0, -sag, z), V(P.len, -sag, z), '', [[V(0, -sag, P.W / 2), V(0, -sag, z + 1)], [V(P.len, -sag, P.W / 2), V(P.len, -sag, z + 1)]]);
+        label(V(P.len / 2, -sag, z + 2.2), 'boy ' + (mm('len', 1) || '?'), 'dim');
+        if (state.bent) label(V(P.len / 2, P.H + 2.5, 0), 'kavisli gelir, uçlar arası düz ölç', 'verdict');
+      } else if (i === 3) {
+        var zf = slotZ(pickIndex()), xc = CUT_X + 0.15, zk = zf - SLOT_GAP / 2, zp = zf + 2.6;
+        dim(V(xc, -P.K, zk), V(xc, 0, zk), '', null, null);
+        label(V(xc, -P.K / 2, zk - 2.6), 'kart ' + (mm('K') || '≈ 5,8'), 'dim');
+        dim(V(xc, -P.K, zp), V(xc, P.H, zp), '', [[V(xc, P.H, zf), V(xc, P.H, zp + 0.5)], [V(xc, -P.K, zp - 0.5), V(xc, -P.K, zp + 0.5)]]);
+        label(V(xc, -P.K / 2 + 1, zp + 3.2), 'kart + perde ' + (mm('KF') || '?'), 'dim');
+        var H = crown();
+        label(V(xc, P.H + 1.6, zf), isFinite(H) ? 'taç ' + fmt(H, 2) : 'taç', isFinite(H) ? 'verdict' : '');
+      } else if (i === 4) {
+        SLOTS.forEach(function(d, j){ label(V(-SLOT_LEN / 2 - 2.4, 0.1, slotZ(j)), SLOT_NAMES[j], j === pickIndex() && vals.pick !== '' && vals.pick != null ? 'verdict' : 'dim'); });
+        label(V(-SLOT_LEN / 2 - 7, 0.1, 0), 'PERDE');
+      }
+    }
+
+    var SPOTS = [
+      function(){ return onCard() ? null : V(shown(), P.H * 0.85, P.W * 0.25); },
+      function(){ return onCard() ? null : V(shown(), -0.66 * P.D, P.b / 2); },
+      function(){ return onCard() ? null : V(P.len * 0.3, P.H, 0); },
+      function(){ return state.item === 3 ? V(CUT_X - 3, P.H, slotZ(pickIndex())) : null; },
+      function(){ return state.item === 4 ? V(SLOT_LEN / 2 + 2, 0.1, slotZ(0)) : null; }
+    ];
+    SPOTS.forEach(function(f, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hs'; b.textContent = String(i + 1);
+      b.setAttribute('aria-label', items[i].querySelector('.m-t').textContent);
+      b.addEventListener('click', function(){ select(i, true); });
+      ov.appendChild(b);
+      hotspots.push(b);
+    });
+
+    var HIGH = [['crown'], ['tang', 'barb'], [], ['crown'], ['tang', 'barb']];
+    function highlight(){
+      var on = HIGH[state.item] || [];
+      parts.children.forEach(function(o){
+        var hit = on.indexOf(o.userData.part) >= 0;
+        if (o.material.emissive) o.material.emissive.copy(hit ? C.hi : new THREE.Color(0)).multiplyScalar(hit ? 0.5 : 0);
+      });
+    }
+
+    var CAPS = [
+      'Perdenin ucundan bakış: üstte taç, altta diş.',
+      'Ucundan: tacın altındaki ince dil diş, tırtıllar iki yanında.',
+      function(s){ return s.bent ? 'Paketten çıktığı gibi: kavisli. Takmadan önce düzleştirilecek (kart 25-4).' : 'Bir perde parçası, boydan.'; },
+      'Deneme kartı, yuvaların ortasından kesilmiş: perde tutan yuvaya bastırılmış, diş yuvanın içinde.',
+      'Deneme kartındaki 5 PERDE yuvası, soldan sağa genişliyor.'
+    ];
+    function viewFor(i){
+      switch (i) {
+        case 0: return { t: [shown(), P.H * 0.35, 0], dir: [1, 0.32, 0.42], d: 15 };
+        case 1: return { t: [shown(), -P.D * 0.3, -0.6], dir: [1, -0.05, 0.08], d: 10 };
+        case 2: return { t: [P.len / 2, 0, 0], dir: [0.12, 0.75, 1], d: P.len * 1.75 };
+        case 3: return { t: [CUT_X, -P.K / 2 + 1, slotZ(pickIndex())], dir: [1, 0.32, 0.38], d: 34 };
+        case 4: return { t: [-5, 0, 0], dir: [-0.5, 1, 0.001], d: 98 };
+      }
+    }
+    var anim = null;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function caption(){ var c = CAPS[state.item]; cap.textContent = typeof c === 'function' ? c(state) : c; }
+    function go(i, instant){
+      var v = viewFor(i), t = V(v.t[0], v.t[1], v.t[2]);
+      var pos = t.clone().add(V(v.dir[0], v.dir[1], v.dir[2]).normalize().multiplyScalar(v.d));
+      caption();
+      if (instant || reduce) { camera.position.copy(pos); controls.target.copy(t); controls.update(); anim = null; return; }
+      anim = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: pos, q1: t };
+    }
+
+    var bentBtn = document.getElementById('bent-btn');
+    function show(i){
+      var prev = state.item;
+      state.item = i;
+      bentBtn.disabled = onCard(); bentBtn.setAttribute('aria-pressed', String(state.bent && !onCard()));
+      build(); makeDims(i);
+      hotspots.forEach(function(b, j){ b.classList.toggle('on', j === i); });
+      go(i, prev === -1);
+    }
+    bentBtn.addEventListener('click', function(){
+      state.bent = !state.bent; bentBtn.setAttribute('aria-pressed', String(state.bent));
+      if (state.item !== 2) { select(2, true); return; }
+      build(); makeDims(state.item); go(state.item);
+    });
+    document.getElementById('reset-btn').addEventListener('click', function(){ go(state.item); });
+    new MutationObserver(function(){ build(); makeDims(state.item); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ build(); makeDims(state.item); });
+
+    function resize(){
+      var w = stage.clientWidth, h = stage.clientHeight;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+    resize();
+
+    var tmp = new THREE.Vector3(), ray = new THREE.Raycaster();
+    function hidden(local){
+      var wp = local.clone(); model.localToWorld(wp);
+      var dir = wp.sub(camera.position), dist = dir.length();
+      ray.set(camera.position, dir.normalize()); ray.far = Math.max(0.01, dist - 0.3);
+      return ray.intersectObjects(parts.children, false).length > 0;
+    }
+    function place(el, local, cull){
+      if (!local) { el.style.display = 'none'; return; }
+      tmp.copy(local); model.localToWorld(tmp); tmp.project(camera);
+      if (tmp.z > 1 || tmp.z < -1 || (cull && hidden(local))) { el.style.display = 'none'; return; }
+      el.style.display = '';
+      var w = stage.clientWidth, h = stage.clientHeight;
+      el.style.left = ((tmp.x + 1) / 2 * w).toFixed(1) + 'px';
+      el.style.top = ((1 - tmp.y) / 2 * h).toFixed(1) + 'px';
+    }
+    function frame(now){
+      if (anim) {
+        var k = Math.min(1, (now - anim.t0) / 650), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        camera.position.lerpVectors(anim.p0, anim.p1, e);
+        controls.target.lerpVectors(anim.q0, anim.q1, e);
+        if (k >= 1) anim = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      model.updateMatrixWorld();
+      labels.forEach(function(l){ place(l.el, l.pos); });
+      hotspots.forEach(function(b, j){ place(b, SPOTS[j](), j !== state.item); });
+      requestAnimationFrame(frame);
+    }
+    state.item = -1;
+    requestAnimationFrame(frame);
+    return { show: show, rebuild: function(){ build(); makeDims(state.item); } };
+  }
+})();
+</script>
+</body>
+</html>
