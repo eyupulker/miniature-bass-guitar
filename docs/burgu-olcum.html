@@ -166,11 +166,12 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
         <button type="button" class="m-head"><span class="m-n">3</span><span class="m-t">Kutunun ölçüsü</span><span class="m-tag key">Levha 1'den önce</span></button>
         <div class="m-body">
           <p class="how">Arkadan bak, gri disk sana dönük. <b>En:</b> anahtar yönünde; anahtarın çıktığı yan ile karşısındaki küçük yuvarlak kapaklı yan arası (anahtarın milini sayma, çeneyi onun altından kavra). <b>Boy:</b> öbür yönde; diskin altındaki yuvarlak uçtan anahtar milinin tarafındaki düz yüze, kulağı sayma. Diskin kutuya göre yerini görmek için arkadan dik bir fotoğraf da iyi olur: kumpası 20,00 mm açıp kutunun yanına koy.</p>
+          <p class="how"><b>Kenar şeridi sorusu:</b> arkadan bakınca gri diskin çevresinde kutunun ince bir kenarı kalıyor. Kulak tarafındaki alt uç diskin eğrisini izliyorsa bu şerit orada her yerde aynı kalınlıktadır, bozuk paranın çevresindeki eşit pay gibi. Öyleyse mil (diskin merkezi) alt uca tam en/2 uzakta demek; iki ölçüden milin kutudaki yeri hesaplanır.</p>
           <div class="fields">
             <label>En <input data-k="W" inputmode="decimal" autocomplete="off"> mm</label>
             <label>Boy <input data-k="Lz" inputmode="decimal" autocomplete="off"> mm</label>
-            <label>Yuvarlak uç diskle aynı merkezde mi?
-              <select data-k="round"><option value="">seç</option><option value="evet">evet</option><option value="hayır">hayır</option></select></label>
+            <label>Diskin etrafındaki kenar şeridi, kulak tarafındaki alt uçta
+              <select data-k="round"><option value="">seç</option><option value="evet">her yerde aynı kalınlıkta</option><option value="hayır">bir yerde kalınlaşıyor</option><option value="köşeli">alt uç yuvarlak değil, köşeli</option></select></label>
           </div>
           <p class="res" data-res="box"></p>
         </div>
@@ -347,8 +348,8 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       var dd = Math.max(s - 17, l - 22.5);
       var tb = 'Mil anahtar yönünde iki yana ' + fmt(s / 2, 1) + ' mm (çizimde 8,5), anahtar milinin tarafındaki yüze ' + fmt(top, 1) + ' mm (çizimde 14,0). ';
       tb += dd <= 0.3 ? 'Çizimden büyük değil: kafaya sığıyor.' : 'Çizimden ' + fmt(dd, 1) + ' mm büyük. Kafada A ile D kutuları arası çizime göre ~1 mm; bu ölçüyle yeniden hesaplarım, gerekirse burgu yerlerini kaydırırım.';
-      if (vals.round === 'hayır') tb += ' Yuvarlak uç diskle aynı merkezde değilse arkadan dik fotoğraf şart.';
-      setRes('box', tb, dd <= 0.3 && vals.round !== 'hayır' ? 'ok' : 'warn');
+      if (vals.round === 'hayır' || vals.round === 'köşeli') tb += ' Şerit eşit değilse milin yeri bu iki ölçüden çıkmaz: arkadan dik bir fotoğraf şart.';
+      setRes('box', tb, dd <= 0.3 && vals.round === 'evet' ? 'ok' : 'warn');
     } else setRes('box', '');
 
     var st = [], cls = '';
@@ -402,7 +403,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       'DJ242B ölçüleri:',
       '1. Boyun çapı: ' + m('neck'),
       '2. Arka yüzden A (boyun ucu): ' + m('A') + '; B (ön yüz): ' + m('B') + '; C (mil ucu): ' + m('C') + L,
-      '3. Kutu en (anahtar yönü): ' + m('W') + '; boy: ' + m('Lz') + '; yuvarlak uç diskle aynı merkezde: ' + (vals.round || '—'),
+      '3. Kutu en (anahtar yönü): ' + m('W') + '; boy: ' + m('Lz') + '; diskin etrafındaki şerit alt uçta: ' + ({ 'evet': 'her yerde aynı', 'hayır': 'bir yerde kalınlaşıyor', 'köşeli': 'alt uç köşeli' }[vals.round] || '—'),
       '4. Sol: kulak ' + (vals.sol || '—') + '; sağ: kulak ' + (vals.sag || '—') + ' (arkadan, anahtar sağda); kulak taşması: ' + m('ear', 1),
       '5. Mil: ' + m('post') + '; yarık: ' + m('slot'),
       '6. Vida taşan: ' + m('screw', 1) + '; kalınlık: ' + m('screwd'),
@@ -708,7 +709,8 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
             [[V(0, y, -P.r), V(-P.hx - 6, y, -P.r)], [V(-P.hx + 1, y, P.zt), V(-P.hx - 6, y, P.zt)]]);
         line(V(-1.5, y, 0), V(1.5, y, 0)); line(V(0, y, -1.5), V(0, y, P.zt));
         label(V(0, y, P.zt * 0.55), 'milden düz yüze ' + fmt(P.zt, 1));
-        label(V(0, y, -P.r * 0.45), 'gri disk');
+        label(V(-P.r * 0.35, y, P.r * 0.3), 'gri disk');
+        label(V(P.r * 0.72, y, -P.r * 0.72), 'kenar şeridi');
       } else if (i === 3) {
         y = -P.H - 2;
         dim(V(5, y, -P.r), V(5, y, -P.r - P.earOut), '', [[V(2, y, -P.r - P.earOut), V(6, y, -P.r - P.earOut)]]);
