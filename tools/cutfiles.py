@@ -78,7 +78,7 @@ DOT_FRETS = [3, 5, 7, 9, 15, 17]        # no 19th dot: it would leave 1.7 mm wal
 ROD_Y, ROD_X0, ROD_X1 = 11.0, FB_END + 2, NUT - 6  # rods start under the fretboard, never on the body top
 DOWELS = [(35, -26), (85, -20), (140, 20)]   # under the bridge and the two pickup covers, clear of their screws
 WIRE_SLOT = box(34, 26.5, 50, 31.5)     # piezo wire, under the treble end of the saddle
-HEAD_T = 2 * T                          # head thickness at the tuners: A + B
+HEAD_T = 3 * T                          # head thickness at the tuners: A + B + head plate (the bushing needs more than 2 plies)
 STOP_BODY, STOP_HEAD = 6.0, 3.0         # roundover widths, mm
 SLOT_EDGE = 3.0                         # fret slots stop this far from the fretboard edge
 BRIDGE_BACK, BRIDGE_FWD = 10.0, 1.3     # how far the bridge may move from nominal, toward the tail / the neck
@@ -300,6 +300,8 @@ class Part:
 # ---------------------------------------------------------------- shared shapes
 NECK_ZONE = strip(HEEL_X - 12, NUT + 20, lambda x: hw(x) + 6)
 HEAD_ONLY = HEAD.difference(box(0, -200, NUT + 12, 200))
+PLATE_X0, PLATE_RAMP = NUT + 12, 22.0    # head plate on the back of B: thin end at x0, full thickness after the ramp
+PLATE_HOLE = 0.6                        # plate holes this much over the tuner hole: B locates the tuner, the plate only needs clearance
 A_OUT = smooth(unary_union([BODY, strip(190, FB_TAIL + 2, hw), HEAD]), 3)
 B_OUT = smooth(unary_union([BODY, strip(190, FB_TAIL + 2, hw_b), HEAD]), 3)
 
@@ -448,12 +450,26 @@ def layer_b(clip=None):
     p.etch += lines
     for m in marks:
         zone_mark(p, 2, m, 0)
-    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, NUT + 12 + STOP_HEAD + 2, 200))
     p.label("B ARKA", 160, -70, 5)
     if clip is not None:
         p.region = p.region.intersection(clip)
         p.etch = [g.intersection(clip) for g in p.etch if not g.intersection(clip).is_empty]
         p.texts = []
+    return p
+
+
+def head_plate():
+    holes = unary_union([circle(x, y, (tuner_hole_d() + PLATE_HOLE) / 2) for x, y in POSTS])
+    region = B_OUT.intersection(box(PLATE_X0, -200, 900, 200))
+    p = Part("kafa-arkası", "ply", region.difference(holes), "back",
+             note="kafanın arkasına 3. kat: burgu burcu ancak 3 kat kalınlığı sıkar. Yazılı yüz ARKAYA, taralı uç sapa")
+    x1 = PLATE_X0 + PLATE_RAMP
+    ramp = region.intersection(box(PLATE_X0 - 1, -200, x1, 200))
+    p.etch += hatch(ramp, 3.0, -45)
+    p.etch += polys(region.intersection(LineString([(x1, -200), (x1, 200)])))
+    p.etch += ring_lines(HEAD_ONLY.buffer(-STOP_HEAD), box(0, -200, x1 + STOP_HEAD + 2, 200))
+    zone_mark(p, 2, *free_spot((x1 + 8, 0), region.buffer(-STOP_HEAD - 1), holes.buffer(2), r=5))
+    p.label("KAFA ARKA", *free_spot((690, 0), region.buffer(-STOP_HEAD - 1), holes.buffer(1), r=4), 3.2, angle=90)
     return p
 
 
@@ -860,6 +876,15 @@ def test_card_acrylic():
     return p
 
 
+def tuner_stack_strip():
+    """Two strips with the card's BURGU holes: card + 2 strips = the 3-ply head at the tuners."""
+    p = Part("burgu-şeridi", "ply", box(0, 0, 56, 24), handed=False, qty=2,
+             note="deneme kartının BURGU delikleriyle aynı: kart + 2 şerit = burgu yerindeki kafa (3 kat), burç sıkıyor mu diye")
+    for i, d in enumerate(BUSHING + v for v in (-0.3, -0.1, 0.1)):
+        p.drawn.append(LineString(circle(12 + i * 16, 12, d / 2).exterior.coords))
+    return p
+
+
 def test_saddle_strip():
     p = Part("deneme-eşik", "acr", box(0, 0, 20, 10), handed=False, note="eşik yuvası denemesi için şerit")
     p.label("EŞİK", 10, 5, 2.6)
@@ -958,6 +983,7 @@ def build():
     p1.put(FB, 385, 485)
     p1.put(caul(1), 385, 550)
     p1.put(caul(2), 385, 635)
+    p1.put(head_plate(), 380, 10)          # above A's neck, right of the upper horn
     sheets.append(p1)
 
     p2 = Sheet("11-kontrplak-2", f"Kontrplak levha 2 ({PW / 10:g} × {PH / 10:g} cm, damar yatay)", "ply", PW, PH)
@@ -973,7 +999,7 @@ def build():
 
     t1 = Sheet("00-deneme-kontrplak", "DENEME: kontrplak levha 2'nin sağ üst köşesi (önce bu)", "ply", PW, PH)
     t1.reserved.append((10, 10, 370, PH - 10))
-    t1.pack([test_card_ply()] + practice_neck() + mini_body(), test_area)
+    t1.pack([test_card_ply()] + ([tuner_stack_strip()] if BUSHING > 0 else []) + practice_neck() + mini_body(), test_area)
     sheets.append(t1)
 
     acr = Sheet("20-pleksi", "Pleksi 3 mm siyah döküm (50 × 35 cm)", "acr", 500, 350)
@@ -1173,10 +1199,13 @@ def checks(parts):
             f"{TUNER['bosluk']:.2f} mm uzakta (pay {clamp:+.1f} mm; 0,8 ile 5 arası olmalı)")
         hex_top = TUNER["pul_kalinligi"] + TUNER["altigen_yuksekligi"]
         comb_base = T + FRET_H - 0.8
-        add(hex_top <= comb_base - 1.0, f"burçun üstü kafa yüzünden {hex_top:.1f} mm, tarak yuva tabanı {comb_base:.1f} mm: en alt sargı taraktan aşağıda, "
+        add(hex_top <= comb_base - 1.0, f"burcun üstü kafa yüzünden {hex_top:.1f} mm, tarak yuva tabanı {comb_base:.1f} mm: en alt sargı taraktan aşağıda, "
             "tel sıfır perdeye bastırır")
         zone = TUNER["mil_boyu"] - HEAD_T - hex_top - TUNER["yarik_derinligi"]
         add(zone >= 1.5 * STR_D[0], f"milde sargıya {zone:.1f} mm yer: E teli {zone / STR_D[0]:.1f} tur (en az 1,5)")
+        reach = TUNER["kutu"][1] - TUNER["kutu"][0] / 2          # housing from the post toward the zero fret (worm side)
+        d = min(x for x, _ in POSTS) - reach - (PLATE_X0 + PLATE_RAMP)
+        add(d >= 2, f"burgu kutuları kafa arkası plakasının tam kalın yerinde: rampanın bitişine en yakın kutu {d:.1f} mm")
         add(TUNER["vida_tasma"] <= HEAD_T - 2, f"kulak vidası {TUNER['vida_tasma']:g} mm giriyor, kafanın önünde {HEAD_T - TUNER['vida_tasma']:.1f} mm tahta kalır")
     # string vs neighbouring post
     for a, b in ((0, 1), (3, 2)):
@@ -1248,7 +1277,7 @@ def report(sheets, parts, results):
         L.append("")
     zs = 6 * T + FRET_H + 2 * ACTION
     L += ["## Sayılar", "",
-          f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {HEAD_T:.1f} mm.",
+          f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {2 * T:.1f} mm, burgu yerinde kafa arkası plakasıyla {HEAD_T:.1f} mm.",
           f"- Sap çubukları: **2 × {ROD_X1 - ROD_X0 - 1:.0f} mm** kes (kanal {ROD_X1 - ROD_X0:.0f} mm), çap {ROD} mm, merkezleri sap ekseninden ±{ROD_Y:g} mm.",
           f"- Kavela: gövde pimi 3 × {5 * T - 1:.0f} mm (kumpasla işaretle); klavye noktası {len(DOT_FRETS)} × {2 * T:.0f} mm (A'ya da girer) + 2 × {T:.0f} mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.",
           f"- Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).",

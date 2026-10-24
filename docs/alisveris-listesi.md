@@ -69,7 +69,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 | Önem | Ürün | Nereden / dikkat | ~TL |
 |---|---|---|---|
 | 🔴 A | **Kala Road Toad Pahoehoe U-Bass tel seti** | 🆕 **Sipariş verildi, kargoda (24 Ekim).** Gelince dört telin çapını ve ucundaki düğümü ölç: tarak ve eşikler buna göre çiziliyor. **DORE** (Kala'nın resmî distribütörü), [ürün sayfası](https://www.do-re.com.tr/kala-road-toad-pahoehoe-ubass-tel-seti). 🆕 **4 telli** olanı seç (sayfada 5 telli içerik de yazıyor). BTS2026 koduyla 2.475. 20–21 inç sapa uygun, bizimki 20 inç. | 2.552 |
-| 🔴 A | ✅ **Bas burgusu ×4 (2 sol + 2 sağ)** | 🆕 **Alındı (24 Ekim): DerJung DJ242B siyah, 2 sol + 2 sağ.** Kumpasla kontrol listesi aşağıda; levha 1 bu ölçülerden sonra kesiliyor. Tek tek: [sol](https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black) 503 + [sağ](https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca) 495, ikişer tane. gitarparca = Luthier Rıfat Türen, Tünel, **0532 697 35 97**, hafta içi ve Cmt 10–20. Sitedeki stok güvenilir değil, telefonla teyit; tartmalarını iste. Yedek: aynı modelin kromu DJ242C (~1.800), DJ230N açık dişli (~2.180), Extreme GABBL/GABBR Trendyol (~2.300). DORE'deki Dr Parts R4 dördü sağ, **uymaz.** Kontrol listesi aşağıda. | ~2.000 |
+| 🔴 A | ✅ **Bas burgusu ×4 (2 sol + 2 sağ)** | 🆕 **Alındı (24 Ekim): DerJung DJ242B siyah, 2 sol + 2 sağ.** 🆕 25 Ekim kumpasla ölçüldü: kafa arkasına üçüncü kat geldi, kontrol listesi aşağıda. Tek tek: [sol](https://www.gitarparca.com/derjung-dj242b-tekli-bas-gitar-burgu-sol-black) 503 + [sağ](https://www.gitarparca.com/derjung-dj242b-la-burgusu-tek-yedek-parca) 495, ikişer tane. gitarparca = Luthier Rıfat Türen, Tünel, **0532 697 35 97**, hafta içi ve Cmt 10–20. Sitedeki stok güvenilir değil, telefonla teyit; tartmalarını iste. Yedek: aynı modelin kromu DJ242C (~1.800), DJ230N açık dişli (~2.180), Extreme GABBL/GABBR Trendyol (~2.300). DORE'deki Dr Parts R4 dördü sağ, **uymaz.** Kontrol listesi aşağıda. | ~2.000 |
 | 🔴 A | ✅ **Perde teli** | 🆕 **Alındı (24 Ekim).** **[Fender Standard Medium Jumbo bas perde teli](https://www.gitarparca.com/fender-standard-medium-jumbo-bas-fret)** (0991997000), 24 adet, gitarparca, burgularla aynı kuryede. Vintage-Style'a göre daha az kavisli (9,5") ve tacı daha geniş, düzleştirmesi kolay. Yedek: Hepsiburada Ezgican Müzik, aynı ürün 2.102. **Cumartesi deneme kartında lazım.** Kavisli gelir, elle düzleştirilir; uçlar kalkmaya çalışır, onu japon yapıştırıcısı ve işkenceyle çözeceğiz. | 1.089 |
 | 🟠 B | Askı pimi ×3 | Siyah. Üçüncüsü ters çevirme ihtimaline yedek. | 150–300 |
 | 🟠 B | Mandallı (clip-on) akort cihazı | Zuhal: Ibanez Tunano 670 ya da Boss TU-02 1.090. Kromatik ve bası destekleyen bir model. | 670–1.090 |
@@ -81,14 +81,14 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 
 **Burgu kontrol listesi** 🆕 (burgular geldi: evde, kumpasla; E teli gelince ilk madde). Neyin nereden ölçüleceği 3B modelde: [burgu-olcum.html](burgu-olcum.html).
 - [ ] **E teli (en kalını) milin deliğinden geçiyor mu?** Uç gerilip incelerek geçse de olur.
-- [ ] Milin deliği **enine** de olabilir, **tepeden dikey + yarıklı** (Fender tipi) da. 🆕 Kala'nın kendi U-Bass burgusu (özel Hipshot Ultralite) da tepeden delikli. Tel deliğe sığmazsa delik matkapla 4–4,5 mm'ye büyütülür.
-- [ ] **Mil çapı ≥ 9–10 mm** mi? Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
+- [ ] Milin deliği **enine** de olabilir, **tepeden dikey + yarıklı** (Fender tipi) da. 🆕 Kala'nın kendi U-Bass burgusu (özel Hipshot Ultralite) da tepeden delikli. Tel deliğe sığmazsa delik matkapla 4–4,5 mm'ye büyütülür. 🆕 25 Ekim: tepeden yarıklı (Fender tipi), yarık **2,35 mm**, E telinden (3,2) dar. Teller gelince dene; gerekirse yarık ince eğeyle biraz açılır.
+- [x] **Mil çapı ≥ 9–10 mm** mi? ✅ 25 Ekim: **9,00 mm**. Gerekirse delik 6 mm'ye kadar genişletilebilir. Kural: en büyük delik = mil çapı − 4 mm.
 - [ ] **İki tür, ikişer** mi? 🆕 Paketlerde sol ve sağ yazmıyor. Arkadan bak (gri disk sana dönük, anahtar sağda): ikisinin kulağı aşağıda, ikisininki yukarıda olmalı. Aşağıda olanlar E ve A'ya, yukarıda olanlar D ve G'ye; bantla işaretle.
-- [ ] Burgu gövdesi sap boyunca **≤ 40 mm** mi? (Aynı taraftaki burgular 46 mm arayla duruyor.)
-- [ ] Kafa kalınlığı uyuyor mu? 🆕 Bizim kafa 2 × 5,82 = **11,6 mm**. Üretici çiziminden ve bir satıcı çiziminden boyun 12 mm sanılıyordu; 24 Ekim fotoğraflarında boyun kısa (~7 mm), kutu kalın (~14 mm). Boyun kafadan kısaysa pul gerekmez, ama ön burcun dişli kısmı kafanın içinden inip boyna yetişmeli; kafanın önünde sargıya ne kadar mil kaldığı da önemli. Hepsi [burgu-olcum.html](burgu-olcum.html) 2. maddede.
+- [x] Burgu gövdesi sap boyunca **≤ 40 mm** mi? ✅ 25 Ekim: kutu **22,25 mm**. (Aynı taraftaki burgular 46 mm arayla duruyor.)
+- [x] Kafa kalınlığı uyuyor mu? ✅ 🆕 25 Ekim ölçüldü, **uymuyordu, kafa değişti.** Boyun 12,00 mm ama burç, pul kutudan **14,40 mm** uzaktayken dibe oturuyor; iki katlı kafa (11,64 mm) bundan ince, burç sıkmazdı. Çözüm: **kafa arkası plakası**, kafanın arkasına üçüncü kat (levha 1'de, kart 26-1'de yapıştırılır). Burgu yerinde kafa **17,46 mm**: burç dibe oturmadan 3,1 mm önce sıkar, kafanın önünde milde sargıya ~5,7 mm kalır (E teli ~1,8 tur). Kafanın önü değişmedi, tellerin yolu aynı. Önde pulun altına halka konmuyor: sargıları yükseltir, tel sıfır perdeden kalkar.
 - [x] 🆕 **Ağırlığı:** ✅ tartıldı (24 Ekim): dördü **250 g**, tanesi ~62,5 g (üretici 55 diyordu). 80 g altında, denge rahat.
-- [ ] 🆕 **Kutunun yeri:** arkadan bak. Boynun kenarından kutunun dört kenarına mesafeyi ölç, vida deliğinin merkezinden boynun kenarına da. Sol ve sağ modelde anahtarın milinin (sonsuz vida) boynun hangi yanından geçtiğine bak. Kafada kutular arasında ~1 mm pay var; bu ölçülerle yeniden hesaplanıyor.
-- Burgular kesimden önce elde: delikleri lazer tam ölçüde keser. Önce deneme kartındaki üç "BURGU" deliğinde dene.
+- [x] 🆕 **Kutunun yeri:** ✅ 25 Ekim: kutu **16,79 × 22,25 mm**, gri diskin çevresindeki şerit her yerde eşit, kulak kutudan **5,8 mm** taşıyor. Çizimden (17 × 22,5) küçük: kafaya sığıyor, A ile D kutuları arasındaki ~1 mm pay biraz arttı. Kulak vidası 6,4 mm giriyor, kafada 11 mm tahta kalıyor; öncü delik 1,5 mm.
+- Burgular kesimden önce elde: delikleri lazer tam ölçüde keser (boyun 13,78 → delik 13,88). 🆕 Önce deneme kartındaki üç "BURGU" deliğinde dene, sonra kartı ve iki burgu şeridini üst üste koyup (3 kat) burcun sıktığını gör (kart 24-2, madde 8).
 
 ## 4. Oto boya / oto yedek parça
 Dört kutunun **hepsi aynı marka ve aynı seri** olsun (Motip, Bosny ya da Dupli-Color). Farklı markalar birbirini eritebilir.
@@ -123,7 +123,7 @@ Kürdan (sapın yan noktaları), mutfak tartısı (burgu ve parça tartmak için
 ## Eve gelince ölç ve yaz
 Hepsi `olcumler.toml` dosyasına giriyor. Kesim dosyaları bu sayılarla yeniden üretiliyor.
 - [ ] Dört telin kalınlığı (E, A, D, G) ve ucundaki düğüm ya da topun çapı
-- [ ] Burgu: 🆕 kafaya giren boynun çapı ve boyu, mil çapı ve yarığının genişliği, kutunun ölçüleri ve boyuna göre yeri, vida boyu, bir burgunun ağırlığı
+- [x] Burgu: ✅ 25 Ekim, [burgu-olcum.html](burgu-olcum.html) ile; sayılar `olcumler.toml` içinde `[burgu]` altında.
 - [ ] Perde teli: diş genişliği (tırtıllar dahil ve hariç), diş derinliği, taç genişliği ve yüksekliği
 - [ ] Alüminyum çubuk ya da saplama çapı
 - [ ] Kavela çapı ve boyu

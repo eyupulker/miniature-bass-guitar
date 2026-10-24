@@ -36,6 +36,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | klavye | 1 | klavye: 21 perde yuvası, tarak yuvası, 9 nokta | — |
 | takoz1 | 1 | perdeli klavyeyi yapıştırma takozu (perde yuvalı) | kazıma yüzü yukarı = ön |
 | takoz2 | 1 | perdeli klavyeyi yapıştırma takozu (düz) | kazıma yüzü yukarı = ön |
+| kafa-arkası | 1 | kafanın arkasına 3. kat: burgu burcu ancak 3 kat kalınlığı sıkar. Yazılı yüz ARKAYA, taralı uç sapa | kazıma yüzü yukarı = gitarın ARKASI |
 
 ### `11-kontrplak-2` · Kontrplak levha 2 (76 × 76 cm, damar yatay)
 
@@ -86,6 +87,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 | deneme-sap-A | 1 | 10 cm sap örneği, A katmanı | — |
 | deneme-sap-klavye | 1 | 10 cm sap örneği, klavye | — |
 | deneme-sap-B | 1 | 10 cm sap örneği, B katmanı (yüzü arkaya) | kazıma yüzü yukarı = gitarın ARKASI |
+| burgu-şeridi | 2 | deneme kartının BURGU delikleriyle aynı: kart + 2 şerit = burgu yerindeki kafa (3 kat), burç sıkıyor mu diye | — |
 
 ### `20-pleksi` · Pleksi 3 mm siyah döküm (50 × 35 cm)
 
@@ -138,7 +140,7 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 
 ## Sayılar
 
-- Kontrplak 5.82 mm → gövde 29.1 mm, sap derinliği 17.5 mm (klavye dahil, perdesiz), kafa 11.6 mm.
+- Kontrplak 5.82 mm → gövde 29.1 mm, sap derinliği 17.5 mm (klavye dahil, perdesiz), kafa 11.6 mm, burgu yerinde kafa arkası plakasıyla 17.5 mm.
 - Sap çubukları: **2 × 345 mm** kes (kanal 346 mm), çap 5.0 mm, merkezleri sap ekseninden ±11 mm.
 - Kavela: gövde pimi 3 × 28 mm (kumpasla işaretle); klavye noktası 6 × 12 mm (A'ya da girer) + 2 × 6 mm (12. perde, sadece klavye). Nokta parçalarını kavela şablonu verir.
 - Tarak yuvalarının tabanı sıfır perdenin tepesinden 0,8 mm aşağıda: tel sıfır perdeye bastırır (burgularda sargılar aşağı doğru).
@@ -210,10 +212,11 @@ Kullanılan kerf: kontrplak **0.20 mm**, pleksi **0.15 mm**. Parçalar bu kadar 
 - ✅ resim alanı A: 34.6 cm², kapaklara 10.0 mm, yuvarlatma çizgisinin içinde
 - ✅ resim alanı B: 39.4 cm², kapaklara 20.8 mm, yuvarlatma çizgisinin içinde
 - ✅ isim alanı kafanın içinde (25 mm uzunluk)
-- ❌ burgu burcu kafayı sıkıyor: kafa burgu yerinde 11.64 mm, burç dibe oturunca pul kutudan 14.40 mm uzakta (pay -2.8 mm; 0,8 ile 5 arası olmalı)
-- ✅ burçun üstü kafa yüzünden 3.7 mm, tarak yuva tabanı 6.3 mm: en alt sargı taraktan aşağıda, tel sıfır perdeye bastırır
-- ✅ milde sargıya 11.5 mm yer: E teli 3.6 tur (en az 1,5)
-- ✅ kulak vidası 6.4 mm giriyor, kafanın önünde 5.2 mm tahta kalır
+- ✅ burgu burcu kafayı sıkıyor: kafa burgu yerinde 17.46 mm, burç dibe oturunca pul kutudan 14.40 mm uzakta (pay +3.1 mm; 0,8 ile 5 arası olmalı)
+- ✅ burcun üstü kafa yüzünden 3.7 mm, tarak yuva tabanı 6.3 mm: en alt sargı taraktan aşağıda, tel sıfır perdeye bastırır
+- ✅ milde sargıya 5.7 mm yer: E teli 1.8 tur (en az 1,5)
+- ✅ burgu kutuları kafa arkası plakasının tam kalın yerinde: rampanın bitişine en yakın kutu 6.8 mm
+- ✅ kulak vidası 6.4 mm giriyor, kafanın önünde 11.1 mm tahta kalır
 - ✅ A teli E burgusunun sargısını 2.1 mm ile geçiyor
 - ✅ D teli G burgusunun sargısını 2.2 mm ile geçiyor
 - ✅ klavyede en ince tahta 2.4 mm (nokta ile perde yuvası); nokta ile perde yuvası 2.4, sıfır perde ile tarak yuvası 3.1, tarak yuvasının yanları 3.3, yuva uçlarındaki kenar şeridi 2.9

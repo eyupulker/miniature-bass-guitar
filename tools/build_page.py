@@ -60,6 +60,7 @@ def parts_3d():
         out[k + "_body"] = solids(part.region.intersection(cf.BODY))
         out[k + "_strip"] = solids(rest.intersection(nut_side))
         out[k + "_head"] = solids(rest.difference(nut_side))
+    out["plate"] = solids(cf.head_plate().region)
     out["FB"] = solids(fb.region, 0.05)
     out["card"] = solids(card.region, 0.05)
     out["base"] = solids(cf.bridge_base().region)
@@ -90,6 +91,7 @@ def current_design():
         "dowels": [list(p) for p in cf.DOWELS],
         "rods": {"x0": round(cf.ROD_X0, 1), "x1": round(cf.ROD_X1, 1), "y": cf.ROD_Y},
         "comb_x": round(cf.COMB_X, 1), "fb_tail": round(cf.FB_TAIL, 1),
+        "plate": {"x0": round(cf.PLATE_X0, 1), "x1": round(cf.PLATE_X0 + cf.PLATE_RAMP, 1)},
         "bridge": rings(cf.bridge_outline()), "saddle_x": round(cf.XS, 1), "saddle_half": cf.SADDLE_HALF,
         "screws": [list(p) for p in cf.BRIDGE_SCREWS],
         "br_y": list(cf.BR_Y), "nut_y": list(cf.NUT_Y),

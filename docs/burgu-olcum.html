@@ -137,7 +137,8 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
 
   <div class="list-col">
     <h1>Burguda ne ölçülecek</h1>
-    <p class="lead">Model senin fotoğraflarından çizildi: kalın kutu, kısa boyun, kademeli mil, arkada içe gömülü gri disk, anahtar milinin tarafında milin eğrisiyle yuvarlanan arka kenar, anahtarın karşı yanında küçük yuvarlak kapak. Ölçüler şimdilik tahmin; yazdıkça model senin sayılarınla değişir. İlk dört madde levha 1'den önce lazım, gerisi montajdan önce.</p>
+    <p class="lead">Model senin fotoğraflarından çizildi: kalın kutu, kısa boyun, kademeli mil, arkada içe gömülü gri disk, anahtar milinin tarafında milin eğrisiyle yuvarlanan arka kenar, anahtarın karşı yanında küçük yuvarlak kapak. Yazdıkça model senin sayılarınla değişir. İlk dört madde levha 1'den önce lazım, gerisi montajdan önce.</p>
+    <p class="lead"><b>25 Ekim:</b> ölçüldü. Burç, pul kutudan 14,40 mm uzaktayken dibe oturuyor; iki katlı kafa (11,64) ondan ince, burç sıkmazdı. Bu yüzden kafanın arkasına burgu yerinde üçüncü bir kat geldi: kafa arkası plakası. Burgu yerinde kafa artık 17,46 mm; aşağıdaki hesaplar buna göre.</p>
     <p class="lead">Değerler bu tarayıcıda saklanır. En alttaki metni kopyalayıp bana yapıştır.</p>
 
     <ol class="meas" id="meas">
@@ -152,7 +153,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
       <li class="m" data-i="1">
         <button type="button" class="m-head"><span class="m-n">2</span><span class="m-t">Boyun ve mil boyu</span><span class="m-tag key">Levha 1'den önce</span></button>
         <div class="m-body">
-          <p class="how">Üç ölçü, hepsi dış çenelerle ve hepsi <b>arka yüzden</b>: gri disk içeride kalır, çene çevresindeki düz kenara dayanır. <b>A:</b> arka yüzden boynun ucuna; boynun ucu, kalın silindirin incelip Ø9 mile geçtiği basamak. <b>B:</b> arka yüzden kutunun ön yüzüne; ön yüz boynun çıktığı yüz, çeneyi boyna değdirmeden kutunun kenarından kavra. <b>C:</b> arka yüzden milin en ucuna. Boyun = A − B. Kafanın önünde kalan mil = C − B − 11,64.</p>
+          <p class="how">Üç ölçü, hepsi dış çenelerle ve hepsi <b>arka yüzden</b>: gri disk içeride kalır, çene çevresindeki düz kenara dayanır. <b>A:</b> arka yüzden boynun ucuna; boynun ucu, kalın silindirin incelip Ø9 mile geçtiği basamak. <b>B:</b> arka yüzden kutunun ön yüzüne; ön yüz boynun çıktığı yüz, çeneyi boyna değdirmeden kutunun kenarından kavra. <b>C:</b> arka yüzden milin en ucuna. Boyun = A − B. Kafanın önünde kalan mil = C − B − 17,46 (burgu yerinde kafa 3 kat).</p>
           <div class="fields">
             <label>A <input data-k="A" inputmode="decimal" autocomplete="off"> mm</label>
             <label>B <input data-k="B" inputmode="decimal" autocomplete="off"> mm</label>
@@ -264,8 +265,10 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
   });
 
   /* ---------------------------------------------------------------- measurements */
-  var HEAD = 11.64;                 // 2 × 5,82 mm plywood
-  var STACK = 4.0;                  // front washer + hex under the string, until measured
+  var PLY = 5.82;
+  var HEAD = 3 * PLY;               // at the tuners: A + B + head plate. The bushing bottoms out 14,40 mm from the housing, 2 plies were too thin
+  var STACK = 3.7;                  // front washer 1,8 + hex 1,9 (maker's drawing), under the lowest wrap
+  var SLOT_D = 4.2;                 // the slot at the post top takes no wraps (maker's drawing)
   // Starting values: the maker's drawing for the outline and diameters, the photos for the depths
   var DEF = { neck: 14.0, A: 21.0, B: 14.0, C: 36.0, W: 17.0, Lz: 22.5, ear: 5.0, post: 9.0, slot: 3.0,
               washer: 18.0, hex: 15.0, bush: 15.0, screw: 8.0, gap: 11.0 };
@@ -312,16 +315,14 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
   function results(){
     var P = params();
     if (has('neck')) {
-      var d = num(vals.neck), near = Math.abs(d - 14) <= 0.2;
-      setRes('neck', 'Kafa deliği ' + fmt(d + 0.1, 2) + ' mm çizilir. ' + (near
-        ? 'Deneme kartındaki BURGU deliklerinden (13,7 / 13,9 / 14,1) boynun elle sıkıca girdiğini seç.'
-        : 'Deneme kartındaki BURGU delikleri 14 mm\'ye göre; bu ölçüyle kartı yeniden üretirim.'), near ? 'ok' : 'warn');
+      var d = num(vals.neck), card = [d - 0.3, d - 0.1, d + 0.1].map(function(v){ return fmt(v, 1); }).join(' / ');
+      setRes('neck', 'Kafa deliği ' + fmt(d + 0.1, 2) + ' mm çizilir. Deneme kartındaki BURGU delikleri (' + card + ') bu ölçüye göre: boynun elle sıkıca girdiğini seç, kartta yazan sayıyı bana yaz.', 'ok');
     } else setRes('neck', '');
 
     if (has('A') && has('B')) {
       var L = num(vals.A) - num(vals.B);
       if (L <= 0) setRes('len', 'A, B\'den büyük olmalı: A boynun ucuna, B kutunun ön yüzüne.', 'bad');
-      else if (L > HEAD) setRes('len', 'Boyun ' + fmt(L, 2) + ' mm, kafadan (11,64) ' + fmt(L - HEAD, 2) + ' mm uzun. Arkaya en az ' + fmt(P.p, 1) +
+      else if (L > HEAD) setRes('len', 'Boyun ' + fmt(L, 2) + ' mm, kafadan (' + fmt(HEAD, 2) + ') ' + fmt(L - HEAD, 2) + ' mm uzun. Arkaya en az ' + fmt(P.p, 1) +
         ' mm pul gerekir; yoksa burç kafayı değil boynun ucunu sıkar ve burgu oynar.', 'warn');
       else {
         var need = 1.5 + HEAD - L + 3;
@@ -336,10 +337,11 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     } else setRes('len', has('A') || has('B') ? 'A ile B\'nin ikisini de yaz: boyun = A − B.' : '');
 
     if (has('C') && has('B')) {
-      var free = num(vals.C) - num(vals.B) - HEAD - P.p, wind = free - STACK;
-      setRes('wind', 'Kafanın önünde milin ' + fmt(free, 1) + ' mm\'si kalıyor. Pul ve altıgen burçtan (~4 mm) sonra sargıya ~' + fmt(wind, 1) +
-        ' mm: E teli (3,2 mm) ' + (wind >= 9 ? 'rahat 3 tur.' : wind >= 6 ? '2 tur, sıkışık ama olur.' : 'zor sığar; bana yaz, kafayı burgu bölgesinde inceltmeye bakarız.'),
-        wind >= 9 ? 'ok' : wind >= 6 ? 'warn' : 'bad');
+      var free = num(vals.C) - num(vals.B) - HEAD - P.p, wind = free - STACK - SLOT_D, turns = wind / 3.2;
+      setRes('wind', 'Kafanın önünde milin ' + fmt(free, 1) + ' mm\'si kalıyor. Pul ve altıgen (~' + fmt(STACK, 1) + ' mm) ile tepedeki yarık (~' + fmt(SLOT_D, 1) +
+        ' mm) çıkınca sargıya ~' + fmt(Math.max(wind, 0), 1) + ' mm: E teli (3,2 mm) ~' + fmt(Math.max(turns, 0), 1) + ' tur, ince teller daha çok. ' +
+        (turns >= 1.5 ? 'Kauçuk tel için yeter; sargılar burca doğru aşağı insin.' : turns >= 1 ? 'Az ama olur; teli kısa kesme, sargı burca kadar insin.' : 'Sığmaz: bana yaz.'),
+        turns >= 1.5 ? 'ok' : turns >= 1 ? 'warn' : 'bad');
     } else setRes('wind', has('C') ? 'Mil için B de lazım.' : '');
 
     if (has('W') && has('Lz')) {
@@ -383,10 +385,11 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
     if (vals.bushing === 'hayır') setRes('washer', 'Burç yoksa burgu kafaya tutturulamaz: dükkâna sor (gitarparca, 0532 697 35 97).', 'bad');
     else if (has('gap')) {
       var g = num(vals.gap), room = HEAD - g;
-      if (room >= 1.5) setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm, kafa 11,64: pul tahtaya burç dibe oturmadan ' + fmt(room, 1) + ' mm önce değer, burç kafayı sıkar. Ara halka gerekmez.', 'ok');
-      else if (room >= 0.5) setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm: sıkar ama pay az (' + fmt(room, 1) + ' mm). Önde pulun altına 1 mm ara halka koymak daha sağlam; lazerle keserim.', 'warn');
-      else setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm, kafadan (11,64) ' + (room < 0 ? fmt(-room, 1) + ' mm büyük: burç dibe oturur ama pul tahtaya değmez.' : 'neredeyse eşit: burç dibe oturduğu anda pul tahtaya ancak değer, sıkmaz.') + ' Önde pulun altına ' +
-        fmt(Math.ceil((1.5 - room) * 2) / 2, 1) + ' mm ara halka gerekir (lazerle keserim) ya da burcun dişli ucu eğeyle o kadar kısaltılır.', 'bad');
+      var kh = 'kafa burgu yerinde ' + fmt(HEAD, 2) + ' (3 kat)';
+      if (room >= 0.8 && room <= 5) setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm, ' + kh + ': pul tahtaya burç dibe oturmadan ' + fmt(room, 1) + ' mm önce değer, burç kafayı sıkar.', 'ok');
+      else if (room > 5) setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm, ' + kh + ': burç boyna ancak birkaç diş tutar. Bana yaz.', 'warn');
+      else setRes('washer', 'Boşluk ' + fmt(g, 2) + ' mm, ' + kh + ': ' + (room < 0 ? 'burç dibe oturur ama pul tahtaya değmez.' : 'pay az, burç dibe oturduğu anda pul tahtaya ancak değer.') +
+        ' Bana yaz. Önde pulun altına halka koyma: sargıları yükseltir, tel sıfır perdeden ve taraktan kalkar.', 'bad');
     } else if (has('washer')) {
       var dw = num(vals.washer) - 18;
       setRes('washer', Math.abs(dw) <= 0.3 ? 'Pul çizimle aynı.' : 'Pul çizimden ' + fmt(Math.abs(dw), 1) + ' mm ' + (dw > 0 ? 'büyük' : 'küçük') + ': kafa kenarına göre yeniden bakarım.', Math.abs(dw) <= 0.3 ? 'ok' : 'warn');
@@ -637,8 +640,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
         var slab = new THREE.Shape();
         slab.moveTo(0, -26); slab.lineTo(28, -26); slab.lineTo(28, 26); slab.lineTo(0, 26); slab.lineTo(0, rh);
         slab.absarc(0, 0, rh, Math.PI / 2, -Math.PI / 2, true); slab.lineTo(0, -26);
-        add('slab', extrudeY(slab, P.p, 5.82, 0), mat(C.birch2, 0.85, 0));
-        add('slab', extrudeY(slab, P.p + 5.82, 5.82, 0), mat(C.birch, 0.85, 0));
+        for (var k = 0; k < 3; k++) add('slab', extrudeY(slab, P.p + k * PLY, PLY, 0), mat(k % 2 ? C.birch : C.birch2, 0.85, 0));   // plate, B, A
         if (P.p > 0) {
           var rw = new THREE.Shape(); rw.absarc(0, 0, P.nr + 3, 0, Math.PI * 2, false);
           var rwh = new THREE.Path(); rwh.absarc(0, 0, P.nr + 0.1, 0, Math.PI * 2, true); rw.holes.push(rwh);
@@ -695,7 +697,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
         dim(V(x, -P.H, zA), V(x, P.L, zA), 'A ' + (mm('A') || '≈ 21'), [ticksZ(x, -P.H, zA), ticksZ(x, P.L, zA)]);
         dim(V(x, -P.H, zB), V(x, 0, zB), 'B ' + (mm('B') || '≈ 14'), [ticksZ(x, -P.H, zB), ticksZ(x, 0, zB)]);
         if (state.head) {
-          dim(V(-2, P.p, 30), V(-2, P.p + HEAD, 30), 'kafa 11,64');
+          dim(V(-2, P.p, 30), V(-2, P.p + HEAD, 30), 'kafa ' + fmt(HEAD, 2) + ' (3 kat)');
           var free = P.T - HEAD - P.p;
           label(V(-1, P.T + 2.5, 0), 'kafanın önünde mil ~' + fmt(free, 1), 'verdict');
           label(V(-3, P.L, -P.nr - 3), P.L > HEAD ? 'arkaya ' + fmt(P.p, 1) + ' mm pul' : 'boyun ucu', P.L > HEAD ? 'verdict' : '');
@@ -739,7 +741,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
           var xg = -R - 3;
           dim(V(xg, 0, 0), V(xg, P.gap, 0), 'boşluk ' + (mm('gap', 2) || '?'),
               [[V(-P.hx + 0.5, 0, 0), V(xg - 1.5, 0, 0)], [V(-R + 0.5, P.gap, 0), V(xg - 1.5, P.gap, 0)]]);
-          label(V(R + 12, P.gap * 0.45, 0), 'kafa 11,64 buraya girer');
+          label(V(R + 12, P.gap * 0.45, 0), 'kafa (' + fmt(HEAD, 2) + ') buraya girer');
           dim(V(-R, P.gap + 0.75, R * 0.3), V(R, P.gap + 0.75, R * 0.3), 'pul Ø' + (mm('washer') || '18'));
           label(V(R + 7, P.gap + 3.2, 0), 'altıgen ' + (mm('hex') || '15'));
         }
@@ -777,7 +779,7 @@ h2{font-size:1.05rem;font-weight:700;margin:28px 0 8px}
 
     var CAPS = [
       'Boyun: kutudan çıkan kalın silindir.',
-      function(s){ return s.head ? 'Kafanın yarısı kesilmiş: boyun ucu, kafanın ön yüzü ve önde kalan mil.' : 'A, B ve C, hepsi arka yüzden; gri disk içeride.'; },
+      function(s){ return s.head ? 'Kafanın yarısı kesilmiş, burgu yerinde 3 kat: boyun ucu, kafanın ön yüzü ve önde kalan mil.' : 'A, B ve C, hepsi arka yüzden; gri disk içeride.'; },
       'Arkadan bakış, anahtar sağda.',
       function(s){ return 'Arkadan bakış, anahtar sağda: bu modelde kulak ' + (s.mirror ? 'yukarıda.' : 'aşağıda.'); },
       'Milin tepesi: tel yarıktan girer.',
