@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-look="odak">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -306,91 +306,51 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 
 
-/* ---- Looks to compare (Görünüm). Default = boxed workshop sheet. ---- */
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tools select{font:600 .88rem var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-height:34px}
-
-/* Defter: a white page, one reading column, no boxes; space and headings do the separating */
-:root[data-look="defter"],:root[data-look="odak"]{--bg:#FFFFFF;--surface:#FFFFFF;--soft:#F4F4F4;--line:#E4E4E4;--ink:#1B1B1B;--muted:#5E5E5E}
-:root[data-look="defter"][data-theme="dark"],:root[data-look="odak"][data-theme="dark"]{--bg:#141414;--surface:#141414;--soft:#1F1F1F;--line:#2C2C2C;--ink:#E8E8E8;--muted:#A3A3A3}
-@media (prefers-color-scheme: dark){
-  :root[data-look="defter"]:not([data-theme="light"]),:root[data-look="odak"]:not([data-theme="light"]){--bg:#141414;--surface:#141414;--soft:#1F1F1F;--line:#2C2C2C;--ink:#E8E8E8;--muted:#A3A3A3}
-}
-:root[data-look="defter"] .wrap,:root[data-look="odak"] .wrap{max-width:760px}
-:root[data-look="defter"] .topbar,:root[data-look="odak"] .topbar{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
-:root[data-look="defter"] section,:root[data-look="odak"] section{border-top:0}
-:root[data-look="defter"] section > .wrap{padding-block:36px}
-:root[data-look="defter"] h1,:root[data-look="odak"] h1{font-size:clamp(1.8rem,5vw,2.3rem)}
-:root[data-look="defter"] h2,:root[data-look="odak"] h2{font-size:1.35rem}
-:root[data-look="defter"] :is(.fig,.status > div,.today-panel,.next-step,.tbl-wrap,.plan,.checks,.decisions,.more,.specs,.frets,.card),
-:root[data-look="odak"] :is(.fig,.status > div,.today-panel,.next-step,.tbl-wrap,.plan,.checks,.decisions,.more,.specs,.frets,.card){border:0;border-radius:0;background:transparent;box-shadow:none}
-:root[data-look="defter"] :is(.fig-bar,.fig figcaption,.scalecmp,.evo-ctrl,.evo-cap),
-:root[data-look="odak"] :is(.fig-bar,.fig figcaption,.scalecmp,.evo-ctrl,.evo-cap){padding-left:0;padding-right:0;border-color:var(--line)}
-:root[data-look="defter"] .status,:root[data-look="odak"] .status{grid-template-columns:minmax(0,1fr);gap:22px}
-:root[data-look="defter"] .status > div,:root[data-look="odak"] .status > div{padding:0}
-:root[data-look="defter"] :is(.today-panel,.next-step),:root[data-look="odak"] :is(.today-panel,.next-step){padding:2px 0 2px 16px;border-left:3px solid var(--candy)}
-:root[data-look="defter"] .plan,:root[data-look="odak"] .plan{gap:0}
-:root[data-look="defter"] .plan li,:root[data-look="odak"] .plan li{padding:12px 0;border-bottom:1px solid var(--line);background:transparent}
-:root[data-look="defter"] .plan li.today,:root[data-look="odak"] .plan li.today{box-shadow:none}
-:root[data-look="defter"] .checks li,:root[data-look="odak"] .checks li{padding:12px 0;border-bottom:1px solid var(--line)}
-:root[data-look="defter"] :is(.decisions div,.frets > div),:root[data-look="odak"] :is(.decisions div,.frets > div){padding-left:0;background:transparent}
-:root[data-look="defter"] .decisions,:root[data-look="odak"] .decisions{gap:0 28px}
-:root[data-look="defter"] .more > summary,:root[data-look="odak"] .more > summary{padding-left:0}
-:root[data-look="defter"] .more > :not(summary),:root[data-look="odak"] .more > :not(summary){margin-left:0;margin-right:0}
-:root[data-look="defter"] :is(thead th,tr.group th),:root[data-look="odak"] :is(thead th,tr.group th){background:transparent}
-:root[data-look="defter"] :is(th,td),:root[data-look="odak"] :is(th,td){padding-left:0}
-:root[data-look="defter"] .specs,:root[data-look="odak"] .specs{gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
-:root[data-look="defter"] .specs div,:root[data-look="odak"] .specs div{padding:8px 12px 8px 0;background:transparent}
-:root[data-look="defter"] .board,:root[data-look="odak"] .board{background:transparent;border-left:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:560px}
-:root[data-look="defter"] .fret-cell,:root[data-look="odak"] .fret-cell{color:var(--ink);border-right:1px solid var(--line);padding:10px 2px 22px}
-:root[data-look="defter"] .fret-cell .w,:root[data-look="odak"] .fret-cell .w{color:var(--muted)}
-:root[data-look="defter"] .fret-cell.past :is(.d,.w),:root[data-look="odak"] .fret-cell.past :is(.d,.w){color:var(--muted);opacity:.7}
-:root[data-look="defter"] .fret-cell:hover,:root[data-look="odak"] .fret-cell:hover{background:var(--soft)}
-:root[data-look="defter"] .fret-cell[aria-pressed="true"],:root[data-look="odak"] .fret-cell[aria-pressed="true"]{background:transparent;box-shadow:inset 0 -2px 0 var(--ink)}
-:root[data-look="defter"] .fret-cell.is-today .d,:root[data-look="odak"] .fret-cell.is-today .d{color:var(--candy)}
-:root[data-look="defter"] .fret-cell.is-today::after,:root[data-look="odak"] .fret-cell.is-today::after{background:var(--candy)}
-:root[data-look="defter"] .fret-cell.gift::after,:root[data-look="odak"] .fret-cell.gift::after{box-shadow:-8px 0 0 var(--candy),8px 0 0 var(--candy)}
-
-/* Odak: open on today's work and the status; every other section folds under its heading */
-:root[data-look="odak"] .lede,:root[data-look="odak"] .specs,:root[data-look="odak"] .private{display:none}
+/* ---- Odak: a white page with one reading column and no boxes. Today's work and the status stay open;
+   every other section folds under its heading, which opens it. ---- */
+:root[data-look="odak"]{--bg:#FFFFFF;--surface:#FFFFFF;--soft:#F4F4F4;--line:#E4E4E4;--ink:#1B1B1B;--muted:#5E5E5E}
+:root[data-look="odak"][data-theme="dark"]{--bg:#141414;--surface:#141414;--soft:#1F1F1F;--line:#2C2C2C;--ink:#E8E8E8;--muted:#A3A3A3}
+@media (prefers-color-scheme: dark){ :root[data-look="odak"]:not([data-theme="light"]){--bg:#141414;--surface:#141414;--soft:#1F1F1F;--line:#2C2C2C;--ink:#E8E8E8;--muted:#A3A3A3} }
+:root[data-look="odak"] .wrap{max-width:760px}
+:root[data-look="odak"] .topbar{border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
 :root[data-look="odak"] .navlinks{display:none}
+:root[data-look="odak"] .topbar-in{justify-content:space-between}
+:root[data-look="odak"] h1{font-size:clamp(1.8rem,5vw,2.3rem)}
+:root[data-look="odak"] h2{font-size:1.35rem}
+:root[data-look="odak"] .lede,:root[data-look="odak"] .specs,:root[data-look="odak"] .private{display:none}
+:root[data-look="odak"] :is(.fig,.status > div,.today-panel,.next-step,.tbl-wrap,.plan,.checks,.decisions,.more,.frets,.card){border:0;border-radius:0;background:transparent;box-shadow:none}
+:root[data-look="odak"] :is(.fig-bar,.fig figcaption,.scalecmp,.evo-ctrl,.evo-cap){padding-left:0;padding-right:0;border-color:var(--line)}
+:root[data-look="odak"] .status{grid-template-columns:minmax(0,1fr);gap:22px}
+:root[data-look="odak"] .status > div{padding:0}
+:root[data-look="odak"] :is(.today-panel,.next-step){padding:2px 0 2px 16px;border-left:3px solid var(--candy)}
+:root[data-look="odak"] .plan{gap:0}
+:root[data-look="odak"] .plan li{padding:12px 0;border-bottom:1px solid var(--line);background:transparent}
+:root[data-look="odak"] .plan li.today{box-shadow:none}
+:root[data-look="odak"] .checks li{padding:12px 0;border-bottom:1px solid var(--line)}
+:root[data-look="odak"] :is(.decisions div,.frets > div){padding-left:0;background:transparent}
+:root[data-look="odak"] .decisions{gap:0 28px}
+:root[data-look="odak"] .more > summary{padding-left:0}
+:root[data-look="odak"] .more > :not(summary){margin-left:0;margin-right:0}
+:root[data-look="odak"] :is(thead th,tr.group th){background:transparent}
+:root[data-look="odak"] :is(th,td){padding-left:0}
+:root[data-look="odak"] .board{background:transparent;border-left:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:560px}
+:root[data-look="odak"] .fret-cell{color:var(--ink);border-right:1px solid var(--line);padding:10px 2px 22px}
+:root[data-look="odak"] .fret-cell .w{color:var(--muted)}
+:root[data-look="odak"] .fret-cell.past :is(.d,.w){color:var(--muted);opacity:.7}
+:root[data-look="odak"] .fret-cell:hover{background:var(--soft)}
+:root[data-look="odak"] .fret-cell[aria-pressed="true"]{background:transparent;box-shadow:inset 0 -2px 0 var(--ink)}
+:root[data-look="odak"] .fret-cell.is-today .d{color:var(--candy)}
+:root[data-look="odak"] .fret-cell.is-today::after{background:var(--candy)}
+:root[data-look="odak"] .fret-cell.gift::after{box-shadow:-8px 0 0 var(--candy),8px 0 0 var(--candy)}
 :root[data-look="odak"] section > .wrap{padding-block:0}
-:root[data-look="odak"] section{border-top:1px solid var(--line)}
 :root[data-look="odak"] #status > .wrap{padding-block:28px}
 :root[data-look="odak"] section:not(#status) .sec-head{margin:0;padding:16px 0}
-:root[data-look="odak"] section:not(#status) .sec-head h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+:root[data-look="odak"] section:not(#status) .sec-head h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:2px}
 :root[data-look="odak"] section:not(#status) .sec-head h2::after{content:"+";font-weight:400;color:var(--muted);font-size:1.4rem;line-height:1}
-:root[data-look="odak"] section.open .sec-head h2::after{content:"−"}
-:root[data-look="odak"] section:not(#status):not(.open) > .wrap > :not(.sec-head),
-:root[data-look="odak"] section:not(#status):not(.open) .sec-head p{display:none}
-:root[data-look="odak"] section.open > .wrap{padding-bottom:28px}
-
-/* Lazer tablası: the page is the laser bed; etch-blue rules, cut-red for today, mono headings */
-:root[data-look="tabla"]{--bg:#EDEFF1;--surface:#FFFFFF;--soft:#F3F5F7;--line:rgba(31,91,208,.28);--ink:#1C2128;--muted:#525C67}
-:root[data-look="tabla"][data-theme="dark"]{--bg:#121518;--surface:#181C20;--soft:#1F2429;--line:rgba(138,176,255,.28);--ink:#E3E7EB;--muted:#9BA6B1}
-@media (prefers-color-scheme: dark){:root[data-look="tabla"]:not([data-theme="light"]){--bg:#121518;--surface:#181C20;--soft:#1F2429;--line:rgba(138,176,255,.28);--ink:#E3E7EB;--muted:#9BA6B1}}
-:root[data-look="tabla"] body{background-image:linear-gradient(var(--grid-strong) 1px,transparent 1px),linear-gradient(90deg,var(--grid-strong) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
-:root[data-look="tabla"] :is(h1,h2,.brand){font-family:var(--f-mono);letter-spacing:-.03em}
-:root[data-look="tabla"] h1{font-size:clamp(1.8rem,5vw,2.4rem)}
-:root[data-look="tabla"] h2{font-size:1.4rem}
-:root[data-look="tabla"] section{border-top:1px dashed var(--etch)}
-:root[data-look="tabla"] :is(.fig,.status > div,.today-panel,.next-step,.tbl-wrap,.plan,.checks,.more,.specs,.card){border-radius:0;border-color:var(--line)}
-:root[data-look="tabla"] .status > div{border-top-width:1px}
-:root[data-look="tabla"] .status > .st-ok{box-shadow:inset 0 3px 0 var(--ok)}
-:root[data-look="tabla"] .status > .st-go{box-shadow:inset 0 3px 0 var(--etch)}
-:root[data-look="tabla"] .status > .st-wait{box-shadow:inset 0 3px 0 var(--wait)}
-:root[data-look="tabla"] :is(.today-panel,.next-step){border-left:2px solid var(--cut)}
-:root[data-look="tabla"] .plan li.today{box-shadow:inset 2px 0 0 var(--cut)}
-:root[data-look="tabla"] .board{background:var(--surface) repeating-linear-gradient(90deg,var(--etch) 0 1px,transparent 1px 10px) left bottom / 100% 7px no-repeat;border:1px solid var(--line);border-left:1px solid var(--line);min-width:560px}
-:root[data-look="tabla"] .fret-cell{color:var(--ink);border-right:1px solid var(--etch);padding:10px 2px 24px}
-:root[data-look="tabla"] .fret-cell .d{font-family:var(--f-mono)}
-:root[data-look="tabla"] .fret-cell .w{color:var(--muted)}
-:root[data-look="tabla"] .fret-cell.past :is(.d,.w){color:var(--muted);opacity:.7}
-:root[data-look="tabla"] .fret-cell:hover{background:var(--soft)}
-:root[data-look="tabla"] .fret-cell[aria-pressed="true"]{background:var(--soft);box-shadow:inset 0 -2px 0 var(--ink)}
-:root[data-look="tabla"] .fret-cell.is-today .d{color:var(--cut)}
-:root[data-look="tabla"] .fret-cell.is-today::after{width:auto;left:6px;right:6px;margin:0;height:2px;border-radius:0;background:var(--cut);bottom:14px}
-:root[data-look="tabla"] .fret-cell.gift::after{box-shadow:-8px 0 0 var(--cut),8px 0 0 var(--cut)}
+:root[data-look="odak"] section.is-open:not(#status) .sec-head h2::after{content:"−"}
+:root[data-look="odak"] section:not(#status):not(.is-open) > .wrap > :not(.sec-head),
+:root[data-look="odak"] section:not(#status):not(.is-open) .sec-head p{display:none}
+:root[data-look="odak"] section.is-open > .wrap{padding-bottom:28px}
 
 /* Paper copy for the workshop */
 @media print{
@@ -422,9 +382,6 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
       <a href="#renders">Görseller</a>
     </div>
     <div class="tools">
-      <label><span class="vh">Görünüm</span><select id="look-sel" title="Görünüm">
-        <option value="">Şimdiki</option><option value="defter">Defter</option><option value="tabla">Lazer tablası</option><option value="odak">Odak</option>
-      </select></label>
       <button type="button" id="size-btn" title="Yazı boyu">Aa</button>
       <button type="button" id="theme-btn" title="Açık ya da koyu tema">Tema</button>
     </div>
@@ -814,7 +771,7 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
       <li><div><b>Gece kararları</b><span>22 Ekim gecesi verilen tasarım kararları (arka kapak, noktalar = pimler, katları değişen köprü, jak deliği sonra): <a href="GECE-NOTU-22-EKIM.md">GECE-NOTU-22-EKIM.md</a>. Onay ya da değişiklik.</span></div></li>
       <li><div><b>Kafadaki isim</b><span>İsim şablonu ona bağlı, Çarşamba sabahına kadar yeter. <code>olcumler.toml</code> içinde <code>isim = "..."</code> satırına yaz ya da bana söyle.</span></div></li>
       <li><div><b>Atölye günleri</b><span>Takvim Cumartesi 24 uzun gün, Pazar 25, Pazartesi–Çarşamba akşamları, Cuma 30 akşam ve Cumartesi 31 varsayıyor. Uyuyor mu? Lazer programı RDWorks mü LightBurn mü?</span></div></li>
-      <li><div><b>Kontrplak kalınlığı</b><span>Bugün, 3 yerden, en ince değer. Sap çubuğunun çapı ve eşik yüksekliği buna bağlı.</span></div></li>
+      <li><div><b>Kontrplak kalınlığı</b><span>3 yerden, en ince değer. Eşik yükseklikleri ve kesim dosyaları buna göre yeniden üretilir; çubuk M5, her kalınlığa sığar.</span></div></li>
       <li><div><b>Burgular</b><span>DerJung DJ242B siyah seçildi. Dükkânda tartmalarını iste, hafif olanı al; gövde sap boyunca ≤ 40 mm olsun. E teli delikten geçmezse delik 4–4,5 mm'ye büyütülür.</span></div></li>
       <li><div><b>Pleksi</b><span>Annende yok. Pleksi Online (Kağıthane, 0532 219 48 82) 2,8 mm siyahı m² ile satıyor; 50 × 35 cm yeter. Mastarlar kontrplağa taşındı, pleksi sadece montaj için: 31 Ekim'e kadar.</span></div></li>
       <li><div><b>Perde teli ve teller ne zaman gelir</b><span>Perde teli Cumartesi deneme kartında, Pazar çakmada lazım. Teller tarak ve eşik için; ölçülene kadar tahmin.</span></div></li>
@@ -1496,22 +1453,27 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
   setSize();
   document.getElementById('size-btn').addEventListener('click', function(){ si = (si + 1) % sizes.length; setSize(); store('cam-size', String(sizes[si])); });
 
-  /* Look picker (for comparing designs); ?look=defter works too */
-  var looks = ['', 'defter', 'tabla', 'odak'];
-  var q = new URLSearchParams(location.search).get('look');
-  var look = q === 'simdiki' ? '' : looks.indexOf(q) > 0 ? q : (looks.indexOf(load('cam-look')) > 0 ? load('cam-look') : '');
-  if (q) store('cam-look', look);
-  var sel = document.getElementById('look-sel');
-  function setLook(v){ if (v) root.setAttribute('data-look', v); else root.removeAttribute('data-look'); sel.value = v; }
-  setLook(look);
-  sel.addEventListener('change', function(){ setLook(sel.value); store('cam-look', sel.value); });
-  /* Odak: a heading opens its section; the menu links open theirs */
-  function openSection(sec){ if (sec && sec.tagName === 'SECTION') sec.classList.add('open'); }
-  document.querySelectorAll('section .sec-head h2').forEach(function(h){
-    h.addEventListener('click', function(){ if (root.getAttribute('data-look') === 'odak') h.closest('section').classList.toggle('open'); });
+  /* Folded sections: a heading opens its section, links open their target, open ones are remembered */
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var opened = {};
+  try { (JSON.parse(load('cam-open') || '[]') || []).forEach(function(id){ opened[id] = true; }); } catch (e) {}
+  function saveOpen(){ store('cam-open', JSON.stringify(secs.filter(function(x){ return x.classList.contains('is-open'); }).map(function(x){ return x.id; }))); }
+  secs.forEach(function(sec){
+    if (opened[sec.id]) sec.classList.add('is-open');
+    var h = sec.querySelector('.sec-head h2');
+    if (!h || sec.id === 'status') return;
+    h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
+    function sync(){ h.setAttribute('aria-expanded', String(sec.classList.contains('is-open'))); }
+    function toggle(){ sec.classList.toggle('is-open'); sync(); saveOpen(); }
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+    sync();
   });
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(){ if (root.getAttribute('data-look') === 'odak') openSection(document.querySelector(a.getAttribute('href'))); });
+    a.addEventListener('click', function(){
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t && t.tagName === 'SECTION' && !t.classList.contains('is-open')){ t.classList.add('is-open'); var h = t.querySelector('.sec-head h2'); if (h) h.setAttribute('aria-expanded', 'true'); saveOpen(); }
+    });
   });
 
   /* Current section in the menu */
@@ -1578,7 +1540,13 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
   }
 
   /* Paper copy: open every folded block */
-  window.addEventListener('beforeprint', function(){ document.querySelectorAll('details').forEach(function(x){ x.setAttribute('open', ''); }); });
+  var printOpened = [];
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details').forEach(function(x){ x.setAttribute('open', ''); });
+    printOpened = secs.filter(function(x){ return !x.classList.contains('is-open'); });
+    printOpened.forEach(function(x){ x.classList.add('is-open'); });
+  });
+  window.addEventListener('afterprint', function(){ printOpened.forEach(function(x){ x.classList.remove('is-open'); }); });
 })();
 </script>
 </body>
