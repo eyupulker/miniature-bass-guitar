@@ -61,7 +61,7 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 ## 2. Kontrplakçı / ahşap levha satıcısı
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
-| 🔴 A | ✅ **6 mm huş kontrplak** | **Alındı (23 Ekim): 16 plaka, 76 × 76 cm, iç mekân tutkallı (marin değil).** Kesim için 2 plaka yetiyor, gerisi yedek ve deneme. **En düz plakayı 1. levhaya ayır** (A, B, klavye): plakayı dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku çiz. Plakaları üst üste, düz sakla. ✅ **Kalınlık ölçüldü (24 Ekim):** 5,75–5,94 mm, ortalama 5,84; en düzgünleri 5, 2 ve 11. 15 ve 16 düzensiz (5,52–6,00), lazer ayarı denemesine ayır. Çubuk M5 seçildi. | **700** (2 plaka; 5.600 ödendi) |
+| 🔴 A | ✅ **6 mm huş kontrplak** | **Alındı (23 Ekim): 16 plaka, 76 × 76 cm, iç mekân tutkallı (marin değil).** Kesim için 2 plaka yetiyor, gerisi yedek ve deneme. **En düz plakayı 1. levhaya ayır** (A, B, klavye): plakayı dik tut, damar yönünde cetvel daya, aralık 2 mm'den az olsun. Her plakaya damar oku çiz. Plakaları üst üste, düz sakla. ✅ **Kalınlık ölçüldü (24 Ekim):** 12, 15 ve 16 hariç 5,75–5,94 mm, ortalama 5,84; en düzgünleri 5, 2 ve 11. 15 ve 16 düzensiz (5,52–6,00), lazer ayarı denemesine ayır; 12'nin bir köşesi 6,06, ana parçalara kullanma. Çubuk M5 seçildi. | **700** (2 plaka; 5.600 ödendi) |
 
 ## 3. Müzik malzemeleri (internetten: DORE, gitarparca)
 | Önem | Ürün | Nereden / dikkat | ~TL |

@@ -271,6 +271,9 @@ tr.sub td,tr.sub th{font-weight:700;border-bottom-width:2px}
 .status li{font-size:.97rem;line-height:1.45}
 .status li small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
 .status .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.plates{margin-top:26px;display:grid;gap:10px}
+.plate-tbl{min-width:560px}
+.plate-notes{margin:4px 0 0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
 .next-step{margin-top:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--candy);border-radius:6px}
 
 /* Schedule */
@@ -421,7 +424,7 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
       <div class="st-ok">
         <h3>Elde</h3>
         <ul>
-          <li>6 mm huş kontrplak, 16 plaka, 76 × 76 cm <span class="num">5.600 TL ödendi</span><small>İç mekân tutkallı, marin değil. Bas 2 plaka kullanıyor (plaka 350 TL, basa düşen 700 TL); 14 plaka yedek ve sonraki işler için elde kalıyor. Kalınlık ölçüldü: 5,75–5,94 mm, ortalama 5,84. 15 ve 16 düzensiz, lazer ayarı denemesine.</small></li>
+          <li>6 mm huş kontrplak, 16 plaka, 76 × 76 cm <span class="num">5.600 TL ödendi</span><small>İç mekân tutkallı, marin değil. Bas 2 plaka kullanıyor (plaka 350 TL, basa düşen 700 TL); 14 plaka yedek ve sonraki işler için elde kalıyor. Kalınlık ölçüldü: 12, 15 ve 16 hariç 5,75–5,94 mm, ortalama 5,84. 15 ve 16 düzensiz, lazer ayarı denemesine; 12'nin bir köşesi 6,06.</small></li>
           <li>Dijital kumpas, ahşap tutkalı, iki bileşenli epoksi, japon yapıştırıcısı</li>
         </ul>
       </div>
@@ -443,6 +446,7 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
         </ul>
       </div>
     </div>
+    __PLAKALAR__
     <p class="next-step"><b>Sıradaki adım: Cumartesi 24, lazer günü.</b> Önce deneme kartları, sonra levhalar. Perde teli yetişmezse klavye tahmini yuva genişliğiyle kesilir, tutmazsa yedek plakadan yeniden kesilir. Tarak tel kalınlığına göre çiziliyor; teller gelince ayrıca kesilir (küçük bir pleksi parça).</p>
   </div>
 </section>
@@ -456,8 +460,8 @@ footer .wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted);border-
     <ol class="plan">
       <li class="done" id="gun-2026-10-22" data-date="2026-10-22"><div class="when"><b>22</b>Ekim, Per</div><div class="what"><b>Gece notu ve ilk alışveriş</b><span>Kesim dosyaları, yapım kılavuzu ve gece notu hazır. Kumpas, tutkal, epoksi, japon yapıştırıcısı alındı. Tel, burgu ve perde teli Taksim'de yoktu, internetten.</span></div></li>
       <li id="gun-2026-10-23" data-date="2026-10-23"><div class="when"><b>23</b>Ekim, Cum</div><div class="what"><b>Kontrplak ve siparişler</b><span>Kontrplak alındı: 16 plaka, 76 × 76. Teller DORE'den, burgular ve perde teli gitarparca'dan. Akşam: kalınlığı 3 yerden ölç, en düz plakayı seç, olcumler.toml'a yaz. Dosyalar yeniden üretilir.</span></div></li>
-      <li id="gun-2026-10-24" data-date="2026-10-24"><div class="when"><b>24</b>Ekim, Cmt</div><div class="what"><b>Deneme ve kesim (annende, uzun gün)</b><span>Sabah deneme kartları, kerf ve oturmalar ölçülür, dosyalar güncellenir. Öğleden sonra bütün levhalar. Akşam çubuklar A'ya epoksiyle, deneme sapı yapıştırılır. Perde teli yetişmediyse klavye tahmini yuvayla kesilir; tarak teller gelince. Pleksi parçaları pleksi gelince bir akşam.</span></div></li>
-      <li id="gun-2026-10-25" data-date="2026-10-25"><div class="when"><b>25</b>Ekim, Paz</div><div class="what"><b>Gövde yapıştırma, klavye</b><span>Sabah 1, 2, 3, B, A pimlerin üstünde; sap düz tahtaya işkenceli. Klavye boyanır, perde telleri boyuna kesilir, akşam 21 perde gevşek klavyeye çakılır. Mini gövdede yuvarlatma denemesi.</span></div></li>
+      <li id="gun-2026-10-24" data-date="2026-10-24"><div class="when"><b>24</b>Ekim, Cmt</div><div class="what"><b>Deneme ve kesim (annende, uzun gün)</b><span>Sabah deneme kartları, kerf ve oturmalar ölçülür, dosyalar güncellenir. Öğleden sonra bütün levhalar. Akşam çubuklar A'ya epoksiyle, deneme sapı yapıştırılır. Lazer gücünü önce 15 ya da 16 numaralı plakada bul; levha 1'e en düz plaka (adaylar 5, 2, 11). Perde teli yetişmediyse klavye tahmini yuvayla kesilir; tarak teller gelince. Pleksi parçaları pleksi gelince bir akşam.</span></div></li>
+      <li id="gun-2026-10-25" data-date="2026-10-25"><div class="when"><b>25</b>Ekim, Paz</div><div class="what"><b>Gövde yapıştırma, klavye</b><span>Sabah 1, 2, 3, B, A pimlerin üstünde; sap düz tahtaya işkenceli. Tahta 1+2+3 katlarından ~0,5 mm yüksek: farkı gövdenin altına karton. Klavye boyanır, perde telleri boyuna kesilir, akşam 21 perde gevşek klavyeye çakılır. Mini gövdede yuvarlatma denemesi.</span></div></li>
       <li id="gun-2026-10-26" data-date="2026-10-26"><div class="when"><b>26</b>Ekim, Pzt</div><div class="what"><b>Klavyeyi yapıştır</b><span>Gövde işkenceden çıkar, sap cetvelle kontrol. Perdeli klavye kavela noktalarıyla hizalanıp takozlarla yapıştırılır. Mini gövdeye dolgu astarı.</span></div></li>
       <li id="gun-2026-10-27" data-date="2026-10-27"><div class="when"><b>27</b>Ekim, Sal</div><div class="what"><b>Sap arkası ve topuk</b><span>Bölge 2 mastarlarla, bölge 3. Mini gövdede gümüş + kırmızı denemesi.</span></div></li>
       <li id="gun-2026-10-28" data-date="2026-10-28"><div class="when"><b>28</b>Ekim, Çar</div><div class="what"><b>Kenarlar, maskeler, astar (arife, öğleden sonra boş)</b><span>Bölge 1 ve 4, perde uçları, 240'a kadar zımpara. Resim alanları ve isim vernikle mühürlenir, maskeler yapıştırılır, dolgu astarı. Karar noktası: bitmediyse yedek boya.</span></div></li>

@@ -94,6 +94,55 @@ def current_design():
     }
 
 
+def dec(v, n=2):
+    return f"{v:.{n}f}".replace(".", ",")
+
+
+def plates_html():
+    """Plate table for the status board, from [plakalar] in olcumler.toml, evenest first."""
+    pl = cf.S.get("plakalar", {})
+    olc = pl.get("olcum", {})
+    if not olc:
+        return ""
+    l1, l2 = str(pl.get("levha1", 0)), str(pl.get("levha2", 0))
+    rows = sorted(olc.items(), key=lambda kv: (max(kv[1]) - min(kv[1]), -len(kv[1]), int(kv[0])))
+    good = [k for k, v in rows if len(v) >= 3 and max(v) - min(v) <= 0.06][:2] + [k for k, v in rows if len(v) < 3][:1]
+    out = []
+    for k, v in rows:
+        spread = max(v) - min(v)
+        if k == l1:
+            use, cls = "Levha 1: A, B, 3. katman, klavye", "ok"
+        elif k == l2:
+            use, cls = "Levha 2: 1. ve 2. katman, kılavuzlar, mastarlar", "ok"
+        elif spread > 0.25:
+            use, cls = "Gitar parçası değil: lazer ayarı denemesi", "wait"
+        elif spread > 0.15 or max(v) >= 6.0:
+            use, cls = "Ana parçalara kullanma, bir köşesi kalın", "wait"
+        elif k in good and not (l1 != "0" and l2 != "0"):
+            use, cls = "Levha 1–2 adayı: en düzünü seç" + (" (2 ölçüm)" if len(v) < 3 else ""), "go"
+        else:
+            use, cls = "Yedek", ""
+        tag = f'<span class="tag {cls}">{use}</span>' if cls else use
+        out.append(f"<tr><th>{k}</th><td>{' · '.join(dec(x) for x in v)}</td><td class=\"num\">{dec(sum(v) / len(v))}</td>"
+                   f"<td class=\"num\">{dec(spread)}</td><td>{tag}</td></tr>")
+    uneven = [k for k, v in rows if max(v) - min(v) > 0.15]
+    vals = [x for k, v in olc.items() if k not in uneven for x in v]
+    T, stack = cf.T, 3 * cf.T
+    notes = [
+        f"Kesim dosyaları <b>{dec(T)} mm</b>'ye göre üretildi (seçilen plakaların en ince noktası). Gövde {dec(5 * T, 1)} mm, sap {dec(3 * T, 1)} mm.",
+        "Lazerin güç ve hızını önce düzensiz plakalardan birinde (15 ya da 16) bul; iyi plakalar deneme kartına ve asıl kesime kalsın.",
+        "Seçimden önce adayların düzlüğüne bak: plakayı dik tut, damar yönünde cetvel daya. En düzü levha 1'e. Seçince <code>olcumler.toml</code>'da <code>levha1</code> ve <code>levha2</code>'ye numarasını yaz.",
+        f"Pazar gövde yapıştırma: sapın altındaki tahta 1+2+3 katları kadar olmalı, yani ~{dec(stack, 1)} mm. 18 mm'lik tahta ~{dec(18 - stack, 1)} mm yüksek kalır: fark kadar kâğıt ya da kartonu <b>gövdenin altına</b> koy. Tahtayı ve üç katı önce kumpasla ölç.",
+        f"Sap çubuğu M5. Kanal {dec(cf.ROD_SLOT, 1)} mm çiziliyor; deneme kartındaki beş kanaldan çubuğun hafif zorla girdiğini seç.",
+    ]
+    return ('<div class="plates">\n      <h3>Kontrplak plakaları</h3>\n'
+            f'      <p class="tr-note">24 Ekim ölçümü, 3 yerden. Kalınlığı düzensiz plakalar ({", ".join(sorted(uneven, key=int))}) hariç {dec(min(vals))}–{dec(max(vals))} mm, ortalama {dec(sum(vals) / len(vals))}. En düzgün kalınlıktan en düzensize sıralı.</p>\n'
+            '      <div class="tbl-wrap"><table class="plate-tbl">\n'
+            '        <thead><tr><th>Plaka</th><th>Ölçümler (mm)</th><th class="num">Ortalama</th><th class="num">Fark</th><th>Kullanım</th></tr></thead>\n'
+            "        <tbody>\n          " + "\n          ".join(out) + "\n        </tbody>\n      </table></div>\n"
+            "      <ul class=\"plate-notes\">\n" + "\n".join(f"        <li>{n}</li>" for n in notes) + "\n      </ul>\n    </div>")
+
+
 def mirror(v):
     """Flip y everywhere: the page shows the front view the same way the cut-file preview does."""
     if isinstance(v, list):
@@ -121,8 +170,8 @@ for template, name in PAGES:
     page = (ROOT / "tools" / template).read_text()
     data = tr_geo if name.startswith("seker") else geo
     page = page.replace("__GEO__", json.dumps(data, separators=(",", ":")))
-    page = page.replace("__LEN__", str(length))
-    assert "__GEO__" not in page and "__LEN__" not in page
+    page = page.replace("__LEN__", str(length)).replace("__PLAKALAR__", plates_html())
+    assert "__GEO__" not in page and "__LEN__" not in page and "__PLAKALAR__" not in page
 
     out = ROOT / "docs" / name
     out.write_text(page)
