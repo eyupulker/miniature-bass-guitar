@@ -171,7 +171,7 @@ Lazerdeki işaretlerin anlamı:
 **Yap**
 
 1. **Deneme sap:** deneme-sap-A + deneme-sap-B (taramalı yüz dışarıda, alta) + deneme-sap-klavye. 🆕 İki noktaya (3. ve 5. perde) 12 mm kavela tak (kart 25-3), tutkalla, işkencele. İstersen çubuk artığından 2 × 78 mm parçayı A'nın kanallarına epoksiyle koy.
-2. **Mini gövde:** 5 kat, 2 pim (29 mm kavela).
+2. **Mini gövde:** 5 kat, 2 pim (28 mm kavela).
    - Mini-gövde-1'in kazıma yüzü **aşağıda**.
    - Mini-gövde-5'in (elipsli) kazıma yüzü **yukarıda**.
 
@@ -190,7 +190,7 @@ Lazerdeki işaretlerin anlamı:
 **Alet**
 
 - Tutkal ve karton (sürmek için).
-- 3 adet 29 mm kavela pimi.
+- 3 adet 28 mm kavela pimi.
 - 6 işkence, 2 kalın düz tahta.
 - **Sap tahtası: 45–50 cm uzun, düz, ~18 mm kalın, 🆕 en fazla 4 cm geniş.** Topukta boynuzların arasına girmeli: bas tarafındaki boynuzun iç kenarı sapın ortasından 22,7 mm uzakta. Bu tahta kart 26-2 ve 27-P'de de kullanılıyor; kafa arkası plakası ancak kart 27-K'de yapıştırılacağı için kafanın altına kadar uzanır.
 - Alüminyum cetvel, nemli bez.
@@ -241,7 +241,7 @@ Lazerdeki işaretlerin anlamı:
 3. Kes:
    - **6 × 12 mm**: 3, 5, 7, 9, 15, 17. perde noktaları. Klavyeden A'ya geçer, hizalama pimi olur. (19. perdede nokta yok: perde yuvalarına çok yakın düşüyordu.)
    - **8 × 6 mm** (sağdaki 1 kat derin delikler): 2'si 12. perdenin çift noktası, sadece klavyede. 🆕 6'sı perde basarken nokta deliklerine konan geçici destek (kart 25-4); sonra kutuda dursun.
-   - **3 × 29 mm**: gövde pimleri (şablonsuz, kumpasla işaretle). Kart 25-1 için bunları sabah kes.
+   - **3 × 28 mm**: gövde pimleri (şablonsuz, kumpasla işaretle). Kart 25-1 için bunları sabah kes.
 
 **Bitti, eğer** 12 mm'lik parça klavye + A deliğinde dibe oturunca üst yüzü klavyeyle aynı hizada.
 
