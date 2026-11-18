@@ -13,6 +13,11 @@ from .shapes import (
 
 COLORS = {"etch": "#0000FF", "inner": "#FF00FF", "outer": "#FF0000"}
 DXF_LAYERS = {"etch": ("1_KAZIMA_mavi", 5), "inner": ("2_IC_KESIM_mor", 6), "outer": ("3_DIS_KESIM_kirmizi", 1)}
+R12_LAYERS = {"etch": "1_KAZIMA_MAVI", "inner": "2_IC_KESIM_MOR", "outer": "3_DIS_KESIM_KIRMIZI"}
+
+# Fixed creation dates and GUIDs: a DXF only changes in git when its drawing changes.
+ezdxf.options.write_fixed_meta_data_for_testing = True
+logging.getLogger("ezdxf").setLevel(logging.ERROR)          # R12 warns that it has no $INSUNITS
 
 
 def coords(g):
@@ -46,38 +51,35 @@ def write_svg(sheet, paths):
     (OUT / f"{sheet.name}.svg").write_text("\n".join(lines))
 
 
-def write_dxf(sheet, paths):
-    doc = ezdxf.new("R2010")
-    doc.units = ezdxf.units.MM
+def _write_dxf(sheet, paths, version, path):
+    """One sheet as a DXF: a layer per operation, closed paths as closed polylines, y flipped (DXF y points up)."""
+    r12 = version == "R12"                                   # R12 has POLYLINE only and no $INSUNITS; the drawing is mm, 1:1
+    doc = ezdxf.new(version)
+    if not r12:
+        doc.units = ezdxf.units.MM
     msp = doc.modelspace()
+    add = msp.add_polyline2d if r12 else msp.add_lwpolyline
     for op, (name, aci) in DXF_LAYERS.items():
-        doc.layers.add(name, color=aci)
-        for g in paths[op]:
-            pts = [(x, sheet.h - y) for x, y in coords(g)]      # DXF y points up
-            closed = len(pts) > 2 and pts[0] == pts[-1]
-            msp.add_lwpolyline(pts[:-1] if closed else pts, close=closed, dxfattribs={"layer": name, "color": aci})
-    doc.header["$EXTMIN"] = (0, 0, 0)
-    doc.header["$EXTMAX"] = (sheet.w, sheet.h, 0)
-    doc.saveas(OUT / f"{sheet.name}.dxf")
-
-
-R12_LAYERS = {"etch": "1_KAZIMA_MAVI", "inner": "2_IC_KESIM_MOR", "outer": "3_DIS_KESIM_KIRMIZI"}
-
-
-def write_dxf_r12(sheet, paths):
-    """The same drawing as an R12 DXF (POLYLINE entities), for laser software that will not open R2010."""
-    logging.getLogger("ezdxf").setLevel(logging.ERROR)        # R12 has no $INSUNITS header; the drawing is mm, 1:1
-    doc = ezdxf.new("R12")
-    msp = doc.modelspace()
-    for op, (_, aci) in DXF_LAYERS.items():
-        name = R12_LAYERS[op]
+        name = R12_LAYERS[op] if r12 else name
         doc.layers.add(name, color=aci)
         for g in paths[op]:
             pts = [(x, sheet.h - y) for x, y in coords(g)]
             closed = len(pts) > 2 and pts[0] == pts[-1]
-            msp.add_polyline2d(pts[:-1] if closed else pts, close=closed, dxfattribs={"layer": name, "color": aci})
-    (OUT / "r12").mkdir(exist_ok=True)
-    doc.saveas(OUT / "r12" / f"{sheet.name}.dxf")
+            add(pts[:-1] if closed else pts, close=closed, dxfattribs={"layer": name, "color": aci})
+    if not r12:
+        doc.header["$EXTMIN"] = (0, 0, 0)
+        doc.header["$EXTMAX"] = (sheet.w, sheet.h, 0)
+    path.parent.mkdir(exist_ok=True)
+    doc.saveas(path)
+
+
+def write_dxf(sheet, paths):
+    _write_dxf(sheet, paths, "R2010", OUT / f"{sheet.name}.dxf")
+
+
+def write_dxf_r12(sheet, paths):
+    """The same drawing as an R12 DXF, for laser software that will not open R2010."""
+    _write_dxf(sheet, paths, "R12", OUT / "r12" / f"{sheet.name}.dxf")
 
 
 def write_png(sheet, paths, feet, px=1.6):

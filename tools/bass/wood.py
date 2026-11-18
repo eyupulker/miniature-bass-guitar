@@ -39,9 +39,7 @@ def layer_a(clip=None):
     for x, y in ((x0, y0), (x1, y1)):
         p.etch += [LineString([(x - 2, y), (x + 2, y)]), LineString([(x, y - 2), (x, y + 2)])]
     if clip is not None:
-        p.region = p.region.intersection(clip)
-        p.etch = [g.intersection(clip) for g in p.etch if not g.intersection(clip).is_empty]
-        p.texts = []
+        p.clip(clip)
     return p
 
 
@@ -65,9 +63,7 @@ def layer_b(clip=None):
         zone_mark(p, 2, x, y)
     p.label("B ARKA", 160, -70, 5)
     if clip is not None:
-        p.region = p.region.intersection(clip)
-        p.etch = [g.intersection(clip) for g in p.etch if not g.intersection(clip).is_empty]
-        p.texts = []
+        p.clip(clip)
     return p
 
 
@@ -124,8 +120,7 @@ def fretboard(clip=None):
         else:
             p.drawn.append(LineString(box(x - w / 2, -half, x + w / 2, half).exterior.coords))
     if clip is not None:
-        p.region = p.region.intersection(clip)
-        p.drawn = [g.intersection(clip) for g in p.drawn if not g.intersection(clip).is_empty]
+        p.clip(clip)
     return p
 
 

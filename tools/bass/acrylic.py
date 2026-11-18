@@ -7,7 +7,7 @@ from .part import Part
 from .settings import ACTION, FRET_H, G, KA, PIEZO, SADDLE_SLOT, SCREW_HOLE, STR_D, STRING_GAP, T, TA
 from .shapes import (
     BR_Y, BRIDGE_HALF, BRIDGE_REAR, BRIDGE_SCREWS, BRIDGE_X0, BRIDGE_X1, circle, COMB_LEN, COVER,
-    COVER_SCREWS, COVERS, NUT_Y, OPENING, polys, rrect, SADDLE_HALF, screw_holes, string_y)
+    COVER_SCREWS, COVERS, NUT_Y, OPENING, polys, rrect, SADDLE_HALF, screw_holes, string_y, STRING_Z)
 
 
 def bridge_outline():
@@ -68,9 +68,8 @@ def bridge_plate(kind, slant):
 
 
 def saddle_height():
-    z_string = 6 * T + FRET_H + 2 * ACTION
     floor = 5 * T + TA + PIEZO
-    return z_string - floor
+    return STRING_Z - floor
 
 
 def profile(region):

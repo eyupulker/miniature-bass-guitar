@@ -10,7 +10,7 @@ from shapely import affinity
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from .settings import BUSHING, BUSHING_DRAWN, DOWEL_HOLE, G, KP, NAME, PANEL_SRC, ROD_SLOT, T, TA
+from .settings import ACTION, BUSHING, BUSHING_DRAWN, DOWEL_HOLE, FRET_H, G, KP, NAME, PANEL_SRC, ROD_SLOT, T, TA
 from .text import text_shapes
 
 
@@ -36,6 +36,7 @@ HEAD_T = 3 * T                          # head thickness at the tuners: A + B + 
 STOP_BODY, STOP_HEAD = 6.0, 3.0         # roundover widths, mm
 SLOT_EDGE = 3.0                         # fret slots stop this far from the fretboard edge
 BRIDGE_BACK, BRIDGE_FWD = 10.0, 1.3     # how far the bridge may move from nominal, toward the tail / the neck
+STRING_Z = 6 * T + FRET_H + 2 * ACTION  # string underside at the saddle, from the back: 5 body plies, fretboard, fret, 2 × action
 
 
 def hw(x):

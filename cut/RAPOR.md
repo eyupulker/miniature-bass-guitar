@@ -94,7 +94,7 @@ Kullanılan kerf: kontrplak **0.13 mm**, pleksi **0.25 mm**. Parçalar bu kadar 
 | deneme-sap-B | 1 | 10 cm sap örneği, B katmanı (yüzü arkaya) | kazıma yüzü yukarı = gitarın ARKASI |
 | burgu-şeridi | 2 | deneme kartının BURGU delikleriyle aynı: kart + 2 şerit = burgu yerindeki kafa (3 kat), burç sıkıyor mu diye | — |
 
-### `20-pleksi` · Pleksi 3 mm siyah döküm (50 × 35 cm)
+### `20-pleksi` · Pleksi 2,95 mm siyah döküm (50 × 35 cm)
 
 ![20-pleksi](20-pleksi.png)
 

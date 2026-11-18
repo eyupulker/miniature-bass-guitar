@@ -5,7 +5,7 @@ from .part import Sheet
 from .practice import (
     mini_body, mini_masks, practice_neck, test_card_acrylic, test_card_ply, test_saddle_strip,
     tuner_stack_strip)
-from .settings import BUSHING, PH, PW
+from .settings import BUSHING, PH, PW, TA
 from .wood import (
     body_layer, bridge_jig, caul, dowel_jig, fret_press, fretboard, head_plate, jack_jig, knob_cap,
     knob_guide, layer_a, layer_b, mortise_filler, neck_gauge, rockers, roundover_gauge, sanding_blocks)
@@ -46,7 +46,7 @@ def build():
     t1.pack([test_card_ply()] + ([tuner_stack_strip()] if BUSHING > 0 else []) + practice_neck() + mini_body(), test_area)
     sheets.append(t1)
 
-    acr = Sheet("20-pleksi", "Pleksi 3 mm siyah döküm (50 × 35 cm)", "acr", 500, 350)
+    acr = Sheet("20-pleksi", f"Pleksi {TA:g} mm siyah döküm (50 × 35 cm)".replace(".", ",", 1), "acr", 500, 350)
     acr_test = (360, 230, 490, 340)
     acr.reserved.append(acr_test)
     parts = [bridge_base()]

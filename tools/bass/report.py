@@ -1,10 +1,10 @@
 """cut/RAPOR.md: laser settings, what is on each sheet, the numbers to cut by hand and the check results."""
 from .acrylic import ROOF, saddle_height
 from .checks import zero_fret_angles
-from .settings import ACTION, FRET_H, G, KA, KNOT, KNOT_LEN, KP, LEFT, NAME, OUT, ROD, S, T
+from .settings import ACTION, G, KA, KNOT, KNOT_LEN, KP, LEFT, NAME, OUT, ROD, S, T
 from .shapes import (
     BRIDGE_BACK, BRIDGE_FWD, COMB_X, DOT_FRETS, FB_END, FB_TAIL, FX, HEAD_T, hw, NUT, ROD_X0, ROD_X1, ROD_Y,
-    SLOT_EDGE, tuner_hole_d)
+    SLOT_EDGE, STRING_Z, tuner_hole_d)
 
 
 def report(sheets, parts, results):
@@ -58,7 +58,7 @@ def report(sheets, parts, results):
                     face = "yazı alt yüzde kalır"
             L.append(f"| {part.name} | {counts[part.name]} | {part.note} | {face} |")
         L.append("")
-    zs = 6 * T + FRET_H + 2 * ACTION
+    zs = STRING_Z
     L += ["## Sayılar", "",
           f"- Kontrplak {T:.2f} mm → gövde {5 * T:.1f} mm, sap derinliği {3 * T:.1f} mm (klavye dahil, perdesiz), kafa {2 * T:.1f} mm, burgu yerinde kafa arkası plakasıyla {HEAD_T:.1f} mm.",
           f"- Sap çubukları: **2 × {ROD_X1 - ROD_X0 - 1:.0f} mm** kes (kanal {ROD_X1 - ROD_X0:.0f} mm), çap {ROD} mm, merkezleri sap ekseninden ±{ROD_Y:g} mm.",
@@ -71,7 +71,7 @@ def report(sheets, parts, results):
           f"- Burgu deliği: {tuner_hole_d():.1f} mm" + (" (öncü delik, burgu ölçülünce büyür)" if tuner_hole_d() == 3.0 else "") + ".",
           f"- Eşik yüksekliği (aksiyon {ACTION:.2f} mm için): {saddle_height() + 0.6:.2f} mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.",
           f"- Tel altı yüksekliği eşikte {zs:.1f} mm (gövde üstünden {zs - 5 * T:.1f} mm).",
-          f"- Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).",
+          "- Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).",
           f"- Tellerin ucundaki pul kullanılmaz. Siyah tutucu ({KNOT:g} × {KNOT_LEN:g} mm) köprünün arka yüzüne yaslanır; "
           f"tel T plakasının arkadaki {ROOF:g} mm'lik şeridinin altından geçip yarıktan eşiğe çıkar.",
           f"- Klavye {FB_TAIL - FB_END:.0f} mm, sıfır perde ile tarak yuvası arası {COMB_X - NUT:.1f} mm.", ""]

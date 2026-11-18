@@ -12,7 +12,8 @@ from .shapes import (
     A_OUT, B_POCKETS, BODY, BR_Y, BRIDGE_BACK, BRIDGE_FWD, BRIDGE_HALF, BRIDGE_REAR, BRIDGE_SCREWS, BRIDGE_X1,
     CAVITY, circle, COMB_LEN, COMB_X, COVER, COVER_SCREWS, COVERS, DOT_FRETS, dot_x, DOWELS, FB_END, FB_TAIL,
     FX, HEAD_T, hw, JACK_IN, KNOB, name_box, name_height, NAME_ZONE, NUT, NUT_Y, OPENING, PANELS, PLATE_RAMP,
-    PLATE_X0, polys, POSTS, ROD_X0, ROD_Y, rrect, SCALE, SLOT_EDGE, STOP_BODY, string_y, strip, WIRE_SLOT)
+    PLATE_X0, polys, POSTS, ROD_X0, ROD_Y, rrect, SCALE, SLOT_EDGE, STOP_BODY, string_y, STRING_Z, strip,
+    WIRE_SLOT)
 from .text import text_region
 from .wood import caul
 
@@ -162,7 +163,7 @@ def checks(parts):
     worst = min(walls, key=walls.get)
     add(walls[worst] >= 2.0, "klavyede en ince tahta " + f"{walls[worst]:.1f} mm ({worst}); "
         + ", ".join(f"{k} {v:.1f}" for k, v in walls.items()))
-    zs = 6 * T + FRET_H + 2 * ACTION
+    zs = STRING_Z
     drop = zs - (5 * T + 3 * TA)
     ang = math.degrees(math.atan2(drop, 14))
     add(ang >= 15, f"köprüde telin arkaya kırılma açısı ~{ang:.0f}° (piezo için ≥15°)")

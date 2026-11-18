@@ -19,6 +19,14 @@ class Part:
         self.texts.append((s, x, y, h, angle, anchor))
         return self
 
+    def clip(self, area):
+        """Keep only what lies inside area (the 10 cm practice neck pieces); labels are dropped."""
+        self.region = self.region.intersection(area)
+        self.etch = [g.intersection(area) for g in self.etch if not g.intersection(area).is_empty]
+        self.drawn = [g.intersection(area) for g in self.drawn if not g.intersection(area).is_empty]
+        self.texts = []
+        return self
+
     def kerf(self):
         return {"ply": KP, "acr": KA, "tape": 0.1}[self.material]
 
