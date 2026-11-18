@@ -4,3 +4,6 @@ __pycache__/
 # 72 render frames (~75 MB); turntable.mp4 holds the same animation
 docs/renders/turntable/
 .shot/
+# Claude Code session state
+.claude/scheduled_tasks.lock
+.claude/settings.local.json

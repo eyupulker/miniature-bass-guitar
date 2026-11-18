@@ -1,0 +1,10 @@
+# Python 3.12. Kurulum: make kur  (ya da: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)
+# Sistemde ayrıca DejaVu Sans Bold yazı tipi gerekli: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf (Ubuntu: fonts-dejavu-core).
+ezdxf==1.4.5
+fonttools==4.67.0
+Markdown==3.11.2
+numpy==2.5.4
+pillow==13.0.0
+scipy==1.18.1
+shapely==2.2.0
+scikit-image==0.26.0        # yalnız tools/trace_sr.py (ilk tasarım aşaması)
