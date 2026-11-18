@@ -1,4 +1,4 @@
-"""Render docs/yapim-kilavuzu.md and docs/GECE-NOTU-22-EKIM.md as printable HTML pages next to them."""
+"""Render docs/yapim-kilavuzu.md and docs/arsiv/GECE-NOTU-22-EKIM.md as printable HTML pages next to them."""
 import pathlib
 
 import markdown
@@ -21,7 +21,7 @@ img{max-width:100%}
 @media print{body{background:#fff;font-size:12pt}h2{break-before:page}h3{break-after:avoid}table,blockquote{break-inside:avoid}a{color:inherit}}
 """
 
-for name in ("yapim-kilavuzu", "GECE-NOTU-22-EKIM"):
+for name in ("yapim-kilavuzu", "arsiv/GECE-NOTU-22-EKIM"):
     src = ROOT / "docs" / f"{name}.md"
     body = markdown.markdown(src.read_text(), extensions=["tables", "fenced_code", "sane_lists"])
     body = body.replace('yapim-kilavuzu.md"', 'yapim-kilavuzu.html"')

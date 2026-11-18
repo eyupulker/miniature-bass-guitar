@@ -8,6 +8,8 @@
 - 🆕 = 22–24 Ekim'de eklendi ya da değişti.
 - ✅ = alındı.
 
+🆕 **18 Kasım:** Liste 23–24 Ekim'de yazıldı, ✅ işaretleri sonradan eklendi. 17 Kasım Bauhaus alımları (köprü vidası, matkap) ve kalan vidalar aşağıda, **Koçtaş** bölümünde.
+
 Fiyatlar internette görülen yaklaşık fiyatlardır, dükkânda farklı olabilir.
 **Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). 🆕 Burgular, perde teli ve piezo şeridi alındı (24 Ekim); teller kargoda. 🆕 **25 Ekim:** kavela levhaları kesmeden önce lazım; askı pimi ve tel bastırıcı montaja kadar bekleyebilir.
 
@@ -44,11 +46,12 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 | 🟠 B | Zımpara kağıdı | 120, 180, 240, 320, 400, 600, 🆕 1000 (perde parlatma, kart 27-P) | 170–510 |
 | 🟠 B | 🆕 **Siyah keçeli kalem** (asetat ya da permanent) | Perde düzlemede perde tepelerini boyamak için (kart 27-P). | 30–50 |
 | 🟠 B | 🆕 **İnce çift taraflı bant** | 320 zımparayı su terazisine yapıştırmak için (kart 27-P). Halı bandı gibi kalın olmasın. | 50–110 |
-| 🟠 B | 🆕 **Vidalar** | **Köprü:** 3,5 × 16, yuvarlak başlı, 4 tane (siyahı varsa o). **Arka kapak:** 3 × 12 yuvarlak başlı, 4 tane. **Manyetik kapakları:** 2,5 × 8, 4 tane (delikleri 2,5 mm vidaya göre; 10 mm'lik içerideki pil cebine taşar). Küçük karışık vida kutusu da olur. | 100–200 |
+| 🟠 B | 🆕 **Vidalar** (17 Kasım) | **Köprü:** ✅ Suki 3,5 × 16 yuvarlak başlı, PZ2, 4 tane (Bauhaus). **Arka kapak:** DIN 7981 2,9 × 13 yuvarlak başlı sac vidası (PH1), 4–5 tane. 3,5 mm vida kapağın deliğinde pleksiyi çatlatır; SPAX 3 × 10 yuvarlak başlı Bauhaus'ta yoktu. **Manyetik kapakları:** DIN 7981 2,9 × 6,5 (PH1), 4–5 tane; kapak delikleri elle 3,5 mm'ye açılır. Yedek: hırdavatçıdan 2,2 × 6,5 sac vidası, delik açmadan. Kapak 1'in altında pil cebi var: ~8,5 mm'den uzun vida içeri taşar. | 100–200 |
 | 🟠 B | 🆕 **Kavela, 6 mm, yivsiz (düz)** | **6 mm olsun**: hizalama pimleri ve klavyedeki açık renkli noktalar bundan çıkıyor (8 mm nokta üst perdelerde sığmıyor). **Yivsiz** olanı tercih et, noktanın kenarında yiv izi görünmez. 🆕 Toplam ~25 cm lazım (perde basarken 6 geçici parça daha): uzun çubuk ya da 30 mm'lik pimlerden 10 tane. 🆕 **Levhaları kesmeden önce al:** deneme kartındaki delik ölçüsü bununla seçiliyor. | 100 |
 | 🟠 B | 🆕 **Alüminyum düz cetvel ya da su terazisi, 40–60 cm** | Sapın ve perdelerin düzlüğünü kontrol etmek için. Kenarı düz ve çiziksiz olanı seç; iki tane yan yana koyup ışığa tut, arada boşluk görünmesin. 🆕 **Perde düzlemede (kart 27-P) zımpara bunun üstüne yapıştırılıp perdelerin üstünde sürülecek; bu iş için su terazisi daha iyi** (kutu profil, eğilmez, tutması kolay). En az 40 cm, 60 cm daha rahat. | 150–400 |
 | 🟠 B | 🆕 **İnce metal eğe** | Yassı, ince dişli (ahşap raspası değil). Perde uçlarını yuvarlamak için. Raspa setinde metal eğe varsa gerekmez. | 100–250 |
-| 🟠 B | 🆕 **HSS matkap ucu 2 mm + 2,5 mm** | Vida öncü delikleri ve sapın yan noktaları için. | 50–100 |
+| 🟠 B | 🆕 **HSS matkap uçları 1,5 / 2 / 2,5 / 3 / 3,5 mm** (ya da küçük set) + PH1 ve PZ2 uçlu bits | Vida öncü delikleri, burgu kulak vidaları, kapak deliklerini 3,5 mm'ye açmak için. Bits fiyatına bakılmadı. | 50–100 |
+| 🟠 B | ✅ **Akülü matkap** (17 Kasım) | Bosch Professional GSB 18V-65, 2 × 2 Ah akü + şarj aleti, Bauhaus 9.990 TL (internetteki en düşük ~9.887 TL). Kömürsüz motor, 20 tork kademesi. Bu iş için: 1. vites, darbe kapalı, tork 3–5. Einhell kampanya seti fırçalı ve zayıf olduğu için alınmadı. | 9.990 |
 | 🟠 B | Nitril eldiven + boya maskesi | Epoksi, boya ve sprey için. Maske organik buhar filtreli olsun. | 150–400 |
 | 🟠 B | İzopropil alkol | Çubukları ve boya öncesi yüzeyleri temizlemek için. 🆕 **Lazerle kesilmiş pleksiye sürme**, kesim kenarlarında ince çatlaklar açabiliyor. Eczanede de bulunur. | 100 |
 | 🟡 C | HSS metal matkap ucu 4,5 / 5 / 5,5 / 6 mm + havşa ucu | Burgu deliği genişletmek gerekirse. | 150–300 |

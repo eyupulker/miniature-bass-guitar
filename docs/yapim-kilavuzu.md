@@ -35,6 +35,8 @@ Lazerdeki işaretlerin anlamı:
 
 🆕 **25 Ekim:** Kesim kaydı, gün başlıkları ilk takvime göre duruyor; kartları sırayla izle. 1 Kasım artık esnek bir hedef: bir kart bitmeden sonrakine geçme.
 
+🆕 **18 Kasım:** Takvim ilk plandaki haliyle duruyor. Neyin gerçekte ne zaman yapıldığı `docs/GUNLUK.md`'de, sıradaki iş `README.md`'nin **Durum** bölümünde. Son yapılan: 17 Kasım akşamı klavye sapa yapıştırıldı (kart 26-2). Sıradaki: perde uçları (kart 26-U), sonra perde düzleme (kart 27-P).
+
 ---
 
 ## Perşembe 22 Ekim
@@ -42,7 +44,7 @@ Lazerdeki işaretlerin anlamı:
 ### Kart 22-1 · Hazırlık
 **Yap**
 
-1. `docs/GECE-NOTU` ve bu dosyayı oku; değişen kararları onayla ya da bana yaz.
+1. `docs/arsiv/GECE-NOTU-22-EKIM.md` ve bu dosyayı oku; değişen kararları onayla ya da bana yaz.
 2. DORE'yi ara (0850 955 77 77): Kala Road Toad Pahoehoe U-Bass tel seti stokta mı? Cuma ayırtsınlar.
 3. Annenle konuş: Cumartesi bütün gün lazer lazım; Pazar, Pazartesi, Salı akşamları ve Çarşamba öğleden sonra kısa çalışma.
 4. Atölyeye sor: lazer hangi programla çalışıyor (RDWorks mi, LightBurn mi)? SVG ya da DXF açabiliyor mu? Bir USB bellek hazırla.
@@ -261,18 +263,18 @@ Lazerdeki işaretlerin anlamı:
 1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 38,0 mm'den 20. perde 49,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 3 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
 2. 🆕 **Elle düzlet (kesmeden önce, 72 mm'lik parçanın tamamını):** parçayı taç yukarı tut; köprü gibi kavisli, ortası kabarık. Elini bezle sar. İki işaret parmağın iki ucun altında, iki başparmağın tacın ortasının üstünde: kalem kırar gibi yavaşça bastır. Sonra taç aşağı alüminyum cetvelin üstüne koy, ortasını parmağınla tut (bastırma). A4 kâğıdı iki kez katla (4 kat, ~0,4 mm), iki ucun altına itmeye çalış:
    - Kâğıt giriyor: hâlâ kavisli, biraz daha bük. (Fabrikadan ~2,7 mm kavisli gelir.)
-   - Kâğıt girmiyor: bitti. Işık geçmeyecek kadar düz olması gerekmiyor: 72 mm'de kalan 0,4 mm, kestiğin perdede 0,2 mm'nin altına iner; pres takozu ortayı bastırır, japon yapıştırıcısı kilitler.
+   - Kâğıt girmiyor: bitti. Işık geçmeyecek kadar düz olması gerekmiyor: 72 mm'de kalan 0,4 mm, kestiğin perdede 0,2 mm'nin altına iner; pres takozu ortayı bastırır, tırtıllar tutar.
    - Uçlar cetvele değiyor, ortası havada: fazla büktün (ters kavis). İstenmeyen tek durum bu, çünkü takılınca uçlar kalkar. Ters çevir, hafifçe geri bük.
    İşkenceyle düz bastırmak yetmeyebilir: metal düzden öteye bükülmediği için yaylanıp kavisine geri döner. Pense kullanma, taçta iz bırakır. İlk denemeyi 3 yedek parçadan biriyle yap.
 3. Teli yuvanın üstüne **ortalayarak** koy (parçanın en düz yeri ortası), iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
 4. 🆕 **Tek seferde bastır:** klavye düz tahtanın üstünde, boyalı yüz (kalemle ok çizdiğin üst yüz) yukarıda. 🆕 Klavyenin **altına** bir şerit pişirme kâğıdı ser: japon yapıştırıcısı boydan boya açık yuvadan aşağı akarsa klavye tahtaya yapışmasın. Nokta deliklerine **1 kat boyundaki** (6 mm) geçici kavela parçalarını, tarak yuvasına **yuva-dolgusunu** **tutkalsız** tak. İkisi de klavyeyle aynı hizada kalır, perdelerin yanındaki ince duvarları içeriden destekler ve pres takozuna çarpmaz. 🆕 12 mm'lik kavelaları ya da tarağı burada kullanma: klavyeden 4–6 mm taşarlar, pres takozu onlara biner, perdeye basamaz. Perdeyi yuvaya elle yerleştir. Üstüne bir şerit pişirme kâğıdı, onun üstüne pres takozunu koy: takoz perdenin **tamamını** örtsün, ortası perdenin ortasında olsun. İşkenceyle sık; perde boydan boya aynı anda oturur. Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
-5. 🆕 **Kilitle:** takoz perdenin iki yanını da örtüyor, yapıştırıcıyı takoz üstündeyken süremezsin. İşkenceyi aç, takozu ve kâğıdı kaldır: perde tırtıllarıyla yerinde durur. Perdenin iki yanına, **boydan boya**, ince japon yapıştırıcısı yürüt (sadece uçlara değil). Yapıştırıcı tacın altına kendisi çekilir. 🆕 Az kullan: ince bir çizgi yeter, fazlası yuvadan alta akar. Verniğe taşanı kâğıt havluyla hemen sil (aseton kullanma, verniği bozar). Sonra kâğıdı ve takozu geri koy, işkenceyle 1 dakika sık: yapıştırıcı donarken perdenin ortası kalkmasın. Pişirme kâğıdı takozun yapışmasını önler. Pamuklu eldiven giyme: japon yapıştırıcısı pamukla ısınır.
+5. 🆕 **Japon yapıştırıcısını şimdi sürme (17 Kasım'da denendi, olmadı).** Perde tırtıllarıyla yuvada durur; yapıştırıcı sadece sigorta. Tacın yanına sürülen yapıştırıcı tacın altına çekilmedi: taç sıkı oturuyor, elimizdeki yapıştırıcı orta kıvamda. Klavyenin altından sürmek de olmadı: diş yuvanın sadece ~1,5 mm'sine giriyor, altındaki ~4 mm boş yuvanın duvarları yapıştırıcıyı emiyor. Yapıştırıcı uçlar eğelendikten sonra, sadece perde uçlarına, iğne ucuyla sürülür (kart 26-U). Pamuklu eldiven giyme: japon yapıştırıcısı pamukla ısınır.
 6. 21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak: tacın altında hiçbir yerde ışık yok.
 7. 🆕 **Ölç:** klavye hâlâ gevşekken, sıfır perde senden uzakta dursun. Her perdede 3 noktada kumpasın dış çeneleriyle **perdenin tepesinden klavyenin altına** toplam kalınlığı ölç ve tabloya yaz: sol uç ve sağ uç (perde ucundan ~3 mm içeride) ve orta. Bu ölçü hem perdenin oturmasını hem klavyenin o noktadaki kalınlığını yakalar.
    - Bir ölçü, iki komşu perdedeki aynı noktanın ortalamasından **0,05 mm'den fazla** büyükse: o perdeyi pres takozuyla tekrar sık, yeniden ölç.
    - Hâlâ düşmüyorsa (klavye orada kalın olabilir) sayıyı daire içine al. Kart 27-P'deki düzleme onu alacak.
    - Fark **0,15 mm'den fazlaysa** dur, tabloyu bana at.
-8. 🆕 Perde uçlarının sadece **üst köşesini** ince eğeyle hafifçe yuvarla (~0,3–0,5 mm). **45° pah verme:** kalın E teli 12–20. perdelerde perdenin ucundan kayar. Elini kenar boyunca kaydırdığında takılmasın. 🆕 İstersen bunu 3. adımda, perdeyi bastırmadan önce yap (eğe masada, vernik çizilmez); takınca elinle bir kez daha kontrol et.
+8. 🆕 Perde uçlarını şimdi eğeleme: klavye sapa yapıştırıldıktan sonra, bant çizgisine göre hepsi birlikte eğelenir ve yuvarlatılır (kart 26-U).
 
 | Perde | Sol uç | Orta | Sağ uç |
 |---|---|---|---|
@@ -305,7 +307,7 @@ Lazerdeki işaretlerin anlamı:
 - perde-terazisi-60 ile (alçak perdelerde) ve perde-terazisi-30 ile (üst perdelerde) üç perdeye birden koyduğunda sallanmıyor.
 
 **Fazla gittin, eğer** bir perde sallanıyor (diğerlerinden yüksek): pres takozuyla tekrar oturt. Hâlâ yüksekse 🆕 **eğeleme**, tabloda işaretle. Bütün perdeler kart 27-P'de birlikte düzlenecek; tek bir perdeyi şimdi eğelemek onu diğerlerinden alçak bırakabilir.
-**Süre** ~3 saat (düzletme ve ölçüm dahil). Japon yapıştırıcısı 5 dk.
+**Süre** ~3 saat (düzletme ve ölçüm dahil).
 
 ### Kart 25-5 · Mini gövdede yuvarlatma denemesi
 **Alet** raspa, 120 zımpara + zımpara takozu, R6 mastarı.
@@ -355,6 +357,27 @@ Lazerdeki işaretlerin anlamı:
 
 **Fazla gittin, eğer** bir kavela tepesi taşıyor: tutkal kuruyunca 320 zımparayla, sadece kavelanın üstünü zımparala; çevresi açılırsa bir damla klavye boyası.
 **Süre / bekleme** 30 dk. **Bir gece** işkencede.
+
+🆕 **17 Kasım'da böyle yapıldı:** 3 işkence yetti. Önce ortadaki (~12. perde), sonra kafa ucu (sıfır perdeden ~2 cm içeride), sonra gövde ucu; aralara 2–3 kg ağırlık. Takoz1'in altına pişirme kâğıdı (karton yok), işkenceler elle sıkı. Kenarların çoğundan tutkal taştı, birkaç yerden az. **Klavyenin kenarlarını perde uçlarına kadar zımparalama:** boydan boya kesik yuvalı klavyeyi bir arada tutan o 3 mm'lik kenar şeritleri.
+
+### Kart 26-U · 🆕 Perde uçları: bant çizgisiyle eğeleme, uçlara japon
+**Alet** kâğıt bant, kumpas, düz metal eğe (elindeki yeter, mini eğe gerekmez), 1000 zımpara, japon yapıştırıcısı, iğne ya da kürdan, telefon.
+
+> **Neden:** 16 Kasım'da üç fotoğraftan ölçüldü (`tools/perde_analiz.py`): birkaç perdenin ucu yuva ucundan 0,3–1,2 mm taşıyor ve sol ile sağ eşit değil. Eğe sap boyunca, perde uçlarının yanından geçtiği için büyük eğe de sığar.
+
+**Yap**
+
+1. İşkenceleri sök (kart 26-2), yuva dolgusunu tarak yuvasından çıkar. Kenarlarda aralık var mı bak; varsa fotoğrafını at, ince tutkalla doldurulur. Kavela tepeleri taşıyorsa 26-2'deki gibi sadece kavelanın üstünü zımparala.
+2. Klavyenin üst yüzünün iki kenarına, boydan boya, **iki kat** kâğıt bant yapıştır. Bant perdelerin arasından geçer, kenardan yan yüze biraz döner.
+3. Kumpası **3,00 mm**'ye aç ve kilitle. Sabit çeneyi klavyenin yan yüzüne yasla, hareketli çenenin ucuyla bandın üstüne klavye boyunca çizgi çiz. İki yanda da. Çizgi yuvaların bittiği yer: perde uçları buraya kadar.
+4. Taşan uçları yerinde eğele: eğe dik, yüzü klavyenin yan yüzüne paralel, **sap boyunca** sür. Sadece taşan ucun yanına değsin, çizgiye gelince dur. Perdenin tacına (üstüne) eğe değdirme, o kart 27-P'de düzlenecek. Bant yırtılırsa yenile.
+5. Uçların sadece **üst köşesini** hafifçe yuvarla (~0,3–0,5 mm). **45° pah verme:** kalın E teli 12–20. perdelerde perdenin ucundan kayar. 1000 zımparayla parlat. Bantları sök.
+6. **Japon yapıştırıcısı:** her perdenin iki ucunda, perdenin tahtaya girdiği yere iğne ucuyla tek damla. Tırnakla 20 saniye bastır. Taşanı hemen kâğıt havluyla al (aseton kullanma, verniği bozar). Hepsine birden sürme: birkaç perde sür, bastır, sonra devam.
+7. 30 dakika sonra her ucu tırnakla yokla. Sonra aynı düzende üç fotoğraf çek (telefon tam üstte, klavye kadrajı dolduruyor, flaş yok) ve bana at: yeniden ölçülür.
+
+**Bitti, eğer** hiçbir uç çizgiyi geçmiyor, sol ve sağ pay arasındaki fark ~0,3 mm'yi geçmiyor (8. perdede ~0,45 olabilir), elini kenar boyunca kaydırınca takılmıyor, hiçbir uç oynamıyor.
+**Fazla gittin, eğer** bir ucu çizginin 0,5 mm'den fazla içine eğeledin: dur, fotoğraf at. Uç yuvarlak kaldıkça çalmayı etkilemez.
+**Süre** ~1 saat, yapıştırıcı için 30 dk.
 
 ### Kart 26-3 · Mini gövde: mühür, maske, dolgu astarı
 Kart 28-3 ve 28-4'ün provası.
@@ -597,19 +620,22 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
 
 ### Kart 31-3 · Montaj
 **Alet** tornavida, matkap + 1,5 mm, 2 mm, 2,5 mm, 3 mm uçlar, bant (matkap ucuna derinlik bayrağı), kumpas, cetvel, 15 mm anahtar.
+
+🆕 **Matkap (Bosch GSB 18V-65) ayarı:** 1. vites, darbe kapalı, tork 3–5'ten başla. Pleksiden geçen vidalarda son turu elle at: pleksi çatlar.
+
 **Yap**
 
 1. **Burgular:** 🆕 DJ242B'nin boynunu arkadan deliğe sok. Boyun (12 mm) kafanın içinde kalır: burgu yerinde kafa 3 kat (17,5 mm), pul gerekmez. 🆕 Paketlerde sol ve sağ yazmıyor; burgular kulağın yerinden ayrılıyor (arkadan, gri disk sana dönük, anahtar sağa bakarken). **Kulağı aşağıda olan ikisi E ve A teline, yukarıda olan ikisi D ve G teline.** Böylece anahtarlar kafanın kenarından dışarı, anahtarın mili (sonsuz vida) sıfır perde tarafına bakar; ters takılırsa kutular kafanın kenarındaki yuvarlatmaya biner. Kontrol: takınca anahtarın mili sıfır perdeye yakın tarafta olmalı. Önden pulu ve altıgen burcu tak; burç kafanın içinden inip boyna vidalanır. Elle sonuna kadar çevir: pul tahtaya dayanınca durur. Sonra 15 mm anahtarla çeyrek tur. 🆕 Burç sonuna kadar dönüp burgu hâlâ oynuyorsa dur, bana yaz. Kulak vidaları için 1,5 mm öncü delik, 7 mm derin (matkap ucuna bant bayrak, burgu yerindeyken). Vidaları sıkma, otursun.
 2. **Tarak:** klavyedeki yuvasına it. Tutkal yok (ters çevirme ihtimali var). Tarak-yedek kutuda dursun. Asıl tarak ters çevrilince de aynı işi görür.
 3. **Askı pimleri:** biri kuyruğun ortasında, gövde kalınlığının tam ortasında (her iki yüzden 15 mm), diğeri uzun boynuzun ucunda. 3 mm öncü delik. Kuyruktaki pim ileride elektronik jakla değişecek. Üçüncü pim kutuda: ters çevrilirse öbür boynuza.
-4. **Arka kapak:** "İÇ YÜZ" yazısı içe. Delikleri kılavuz yap, 2 mm öncü delik, 4 × 3 × 12 yuvarlak başlı vida.
+4. **Arka kapak:** "İÇ YÜZ" yazısı içe. Delikleri kılavuz yap, 2 mm öncü delik, 🆕 4 × **2,9 × 13 DIN 7981** yuvarlak başlı sac vidası (PH1). 3,5 mm vida kapağın 3,6 mm'lik deliğinde pleksiyi çatlatır; 3 × 10–12 yuvarlak başlı vida (SPAX) Bauhaus'ta yoktu.
 
 ### Kart 31-4 · Köprü, teller, oktav ayarı
 **Alet**
 
 - Köprü-taban, köprü-K0 + köprü-T0, eşik+0.0 (diğer eşikler ve K/T çiftleri yanında).
 - Köprü-şablonu, işkence + yumuşak bez, teller, akort cihazı.
-- Matkap + 2,5 mm uç, 4 × 3,5 × 16 vida.
+- Matkap + 2,5 mm uç, 4 × 3,5 × 16 yuvarlak başlı vida (🆕 Suki, PZ2, alındı). Pul yok: başın altı düz, 7,2 mm'lik baş köprüye tam oturuyor.
 
 **Yap**
 
@@ -643,7 +669,7 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
 **Süre** 1,5–2 saat.
 
 ### Kart 31-5 · Manyetik kapakları
-**Alet** cetvel, 2 mm uç, 4 × 2,5 × 8 vida (kapak 1'in altında pil cebi var, 10 mm vida içeri taşar).
+**Alet** cetvel, 2 mm ve 3,5 mm uç, 🆕 4 × **2,9 × 6,5 DIN 7981** yuvarlak başlı sac vidası (PH1). Kapaklardaki delikler 2,9 mm: 3,5 mm uçla, matkap kapalı, ucu elle çevirerek aç. Yedek yol: 2,2 × 6,5 sac vidası (hırdavatçıda), delik açmadan. Kapak 1'in altında pil cebi var: ~8,5 mm'den uzun vida içeri taşar.
 **Yap**
 
 1. Kapakları tellerin altına, sap ekseninde ortala; teller iki kapağın ortasından geçsin.
@@ -652,7 +678,7 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
    - **Manyetik-kapağı-2** **122,8 mm**'de başlar.
 
    Kapak 1'in yeri önemli: düğme-deliği-kılavuzu ileride ona oturacak.
-3. Delikleri kılavuz yap, 2 mm öncü delik, vidala.
+3. Delikleri kılavuz yap, 2 mm öncü delik (2,2 mm vidayla 1,5 mm), ~4 mm derin (uca bant bayrak). Vidala, son turu elle.
 
 ### Kart 31-6 · Akort ve oturtma
 Gün boyu birkaç saatte bir akort et; kauçuk teller ilk günler esner. Gece yatmadan akort et, saati yaz.

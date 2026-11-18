@@ -6,14 +6,14 @@ Günaydın. Gece boyunca incelemedeki maddeler üzerinde çalıştım. Hiçbir �
 
 | Ne | Nerede | Durum |
 |---|---|---|
-| Alışveriş listesi, düzeltilmiş | [`docs/alisveris-listesi.md`](alisveris-listesi.md) | Yarın için hazır. Yeni ya da değişen satırlarda 🆕 var. |
-| Ölçüm dosyası | [`olcumler.toml`](../olcumler.toml) | Sayılar tahmin; Cuma akşamı ölçünce dolacak. |
-| Kesim dosyası üreticisi | [`tools/cutfiles.py`](../tools/cutfiles.py) | Çalışıyor. Ölçümleri okuyup bütün levhaları yeniden çiziyor. |
-| Kesim dosyaları (SVG + DXF + önizleme) | [`cut/`](../cut/) | 6 dosya: 2 deneme kartı, 2 kontrplak levha, pleksi, maske. Solak. |
-| Kesim raporu | [`cut/RAPOR.md`](../cut/RAPOR.md) | Parça listesi, lazer renkleri, sayılar, perde boyları, 31 kontrol. Biri ölçüm bekliyor: çubuk A katmanından ince mi (kontrplak ölçülünce düzelir). |
-| Önden görünüm | [`cut/onizleme-montaj.png`](../cut/onizleme-montaj.png) | Solak hali bir bakışta. |
-| Yapım kılavuzu (adım kartları) | [`docs/yapim-kilavuzu.md`](yapim-kilavuzu.md), yazdırmak için [`.html`](yapim-kilavuzu.html) | Gün gün, her iş için kart. Atölyeye çıktısını götürebilirsin. |
-| Türkçe sayfa | [`docs/seker-elma-mini-bas.html`](seker-elma-mini-bas.html) | Yeni 10 günlük takvim, kesim önizlemesi, 1 Kasım testleri, açık maddeler. |
+| Alışveriş listesi, düzeltilmiş | [`docs/alisveris-listesi.md`](../alisveris-listesi.md) | Yarın için hazır. Yeni ya da değişen satırlarda 🆕 var. |
+| Ölçüm dosyası | [`olcumler.toml`](../../olcumler.toml) | Sayılar tahmin; Cuma akşamı ölçünce dolacak. |
+| Kesim dosyası üreticisi | [`tools/cutfiles.py`](../../tools/cutfiles.py) | Çalışıyor. Ölçümleri okuyup bütün levhaları yeniden çiziyor. |
+| Kesim dosyaları (SVG + DXF + önizleme) | [`cut/`](../../cut/) | 6 dosya: 2 deneme kartı, 2 kontrplak levha, pleksi, maske. Solak. |
+| Kesim raporu | [`cut/RAPOR.md`](../../cut/RAPOR.md) | Parça listesi, lazer renkleri, sayılar, perde boyları, 31 kontrol. Biri ölçüm bekliyor: çubuk A katmanından ince mi (kontrplak ölçülünce düzelir). |
+| Önden görünüm | [`cut/onizleme-montaj.png`](../../cut/onizleme-montaj.png) | Solak hali bir bakışta. |
+| Yapım kılavuzu (adım kartları) | [`docs/yapim-kilavuzu.md`](../yapim-kilavuzu.md), yazdırmak için [`.html`](../yapim-kilavuzu.html) | Gün gün, her iş için kart. Atölyeye çıktısını götürebilirsin. |
+| Türkçe sayfa | [`docs/seker-elma-mini-bas.html`](../seker-elma-mini-bas.html) | Yeni 10 günlük takvim, kesim önizlemesi, 1 Kasım testleri, açık maddeler. |
 
 İngilizce sayfayı 15 Ekim halinde dondurdum; güncel olan Türkçe sayfa.
 
