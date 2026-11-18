@@ -1,5 +1,6 @@
 """Writers: SVG, DXF (R2010 and R12), PNG previews of each sheet, and the assembled front view."""
 import logging
+from collections import OrderedDict
 
 import ezdxf
 from PIL import Image, ImageDraw, ImageFont
@@ -69,6 +70,10 @@ def _write_dxf(sheet, paths, version, path):
     if not r12:
         doc.header["$EXTMIN"] = (0, 0, 0)
         doc.header["$EXTMAX"] = (sheet.w, sheet.h, 0)
+        # ezdxf adds the CLASS entries for the entity types in use from a set, so their order changes from run
+        # to run; register them now in a fixed order (saving keeps entries that are already there).
+        doc.classes.add_required_classes(doc.dxfversion)
+        doc.classes.classes = OrderedDict(sorted(doc.classes.classes.items()))
     path.parent.mkdir(exist_ok=True)
     doc.saveas(path)
 
