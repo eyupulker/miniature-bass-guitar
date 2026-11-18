@@ -13,7 +13,7 @@ import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import cutfiles as cf  # noqa: E402
+from bass import acrylic, practice, settings, shapes, wood  # noqa: E402
 from shapely.geometry import LineString, box  # noqa: E402
 
 PAGES = [("page_template.html", "candy-apple-mini-bass.html"),
@@ -27,7 +27,7 @@ def pts(g):
 
 
 def rings(g):
-    return [pts(q) for q in cf.polys(g)]
+    return [pts(q) for q in shapes.polys(g)]
 
 
 def ring(r):
@@ -37,7 +37,7 @@ def ring(r):
 def solids(g, tol=0.12):
     """Polygons as [exterior, *holes], small slivers dropped."""
     out = []
-    for q in cf.polys(g):
+    for q in shapes.polys(g):
         if q.geom_type != "Polygon" or q.area < 4:
             continue
         q = q.simplify(tol, preserve_topology=True)
@@ -46,57 +46,57 @@ def solids(g, tol=0.12):
 
 
 def lines(gs, tol=0.15):
-    return [ring(ln.simplify(tol)) for ln in cf.flat_lines(gs)]
+    return [ring(ln.simplify(tol)) for ln in shapes.flat_lines(gs)]
 
 
 def parts_3d():
     """Real part shapes for the 3D build. A and B are split into body, neck strip and head
     so the neck can be carved and the body rounded separately."""
-    A, B, card, fb = cf.layer_a(), cf.layer_b(), cf.test_card_ply(), cf.fretboard()
-    nut_side = box(0, -300, cf.NUT + 2, 300)
-    out = {f"L{n}": solids(cf.body_layer(n).region) for n in (1, 2, 3)}
+    A, B, card, fb = wood.layer_a(), wood.layer_b(), practice.test_card_ply(), wood.fretboard()
+    nut_side = box(0, -300, shapes.NUT + 2, 300)
+    out = {f"L{n}": solids(wood.body_layer(n).region) for n in (1, 2, 3)}
     for k, part in (("A", A), ("B", B)):
-        rest = part.region.difference(cf.BODY)
-        out[k + "_body"] = solids(part.region.intersection(cf.BODY))
+        rest = part.region.difference(shapes.BODY)
+        out[k + "_body"] = solids(part.region.intersection(shapes.BODY))
         out[k + "_strip"] = solids(rest.intersection(nut_side))
         out[k + "_head"] = solids(rest.difference(nut_side))
-    out["plate"] = solids(cf.head_plate().region)
+    out["plate"] = solids(wood.head_plate().region)
     out["FB"] = solids(fb.region, 0.05)
     out["card"] = solids(card.region, 0.05)
-    out["base"] = solids(cf.bridge_base().region)
-    out["K"] = solids(cf.bridge_plate("K", 0).region)
-    out["T"] = solids(cf.bridge_plate("T", 0).region)
-    out["cover"] = solids(cf.back_cover().region)
-    panel_lines = [LineString(q.exterior.coords) for q in cf.PANELS.values()]
-    etch = {k: lines([ln for ln in cf.flat_lines(part.etch) if not any(ln.equals(q) for q in panel_lines)])
-            for k, part in (("A", A), ("B", B), ("L1", cf.body_layer(1)))}
-    x0, y0, x1, y1 = cf.name_box()
+    out["base"] = solids(acrylic.bridge_base().region)
+    out["K"] = solids(acrylic.bridge_plate("K", 0).region)
+    out["T"] = solids(acrylic.bridge_plate("T", 0).region)
+    out["cover"] = solids(acrylic.back_cover().region)
+    panel_lines = [LineString(q.exterior.coords) for q in shapes.PANELS.values()]
+    etch = {k: lines([ln for ln in shapes.flat_lines(part.etch) if not any(ln.equals(q) for q in panel_lines)])
+            for k, part in (("A", A), ("B", B), ("L1", wood.body_layer(1)))}
+    x0, y0, x1, y1 = shapes.name_box()
     return {"parts": out, "etch": etch, "fb_slots": lines(fb.drawn), "card_lines": lines(card.drawn + card.etch),
-            "pins": [[round(cf.dot_x(n), 1), 0] for n in cf.DOT_FRETS],
-            "plugs": [[round(cf.dot_x(12), 1), -9], [round(cf.dot_x(12), 1), 9]],
-            "cover_screws": [list(p) for p in cf.COVER_SCREWS],
+            "pins": [[round(shapes.dot_x(n), 1), 0] for n in shapes.DOT_FRETS],
+            "plugs": [[round(shapes.dot_x(12), 1), -9], [round(shapes.dot_x(12), 1), 9]],
+            "cover_screws": [list(p) for p in shapes.COVER_SCREWS],
             "name_box": [[round(x0, 1), round(y0, 1)], [round(x1, 1), round(y1, 1)]]}
 
 
 def current_design():
     """Right-handed shapes from the cut-file generator, in the page's coordinates."""
-    dot_pts = [(cf.dot_x(n), 0) for n in cf.DOT_FRETS] + [(cf.dot_x(12), -9), (cf.dot_x(12), 9)]
+    dot_pts = [(shapes.dot_x(n), 0) for n in shapes.DOT_FRETS] + [(shapes.dot_x(12), -9), (shapes.dot_x(12), 9)]
     return {
-        "lefty": cf.LEFT,
-        "ply": cf.T, "acrylic": cf.TA,
-        "cavity": rings(cf.CAVITY), "opening": rings(cf.OPENING), "cover": rings(cf.COVER),
-        "pockets": rings(cf.B_POCKETS), "wire": rings(cf.WIRE_SLOT),
-        "panels": {k: pts(v) for k, v in cf.PANELS.items()},
+        "lefty": settings.LEFT,
+        "ply": settings.T, "acrylic": settings.TA,
+        "cavity": rings(shapes.CAVITY), "opening": rings(shapes.OPENING), "cover": rings(shapes.COVER),
+        "pockets": rings(shapes.B_POCKETS), "wire": rings(shapes.WIRE_SLOT),
+        "panels": {k: pts(v) for k, v in shapes.PANELS.items()},
         "dots": [[round(x, 1), y] for x, y in dot_pts],
-        "dowels": [list(p) for p in cf.DOWELS],
-        "rods": {"x0": round(cf.ROD_X0, 1), "x1": round(cf.ROD_X1, 1), "y": cf.ROD_Y},
-        "comb_x": round(cf.COMB_X, 1), "fb_tail": round(cf.FB_TAIL, 1),
-        "plate": {"x0": round(cf.PLATE_X0, 1), "x1": round(cf.PLATE_X0 + cf.PLATE_RAMP, 1)},
-        "bridge": rings(cf.bridge_outline()), "saddle_x": round(cf.XS, 1), "saddle_half": cf.SADDLE_HALF,
-        "screws": [list(p) for p in cf.BRIDGE_SCREWS],
-        "br_y": list(cf.BR_Y), "nut_y": list(cf.NUT_Y),
-        "knob": list(cf.KNOB),
-        "stop": rings(cf.BODY.buffer(-cf.STOP_BODY)),
+        "dowels": [list(p) for p in shapes.DOWELS],
+        "rods": {"x0": round(shapes.ROD_X0, 1), "x1": round(shapes.ROD_X1, 1), "y": shapes.ROD_Y},
+        "comb_x": round(shapes.COMB_X, 1), "fb_tail": round(shapes.FB_TAIL, 1),
+        "plate": {"x0": round(shapes.PLATE_X0, 1), "x1": round(shapes.PLATE_X0 + shapes.PLATE_RAMP, 1)},
+        "bridge": rings(acrylic.bridge_outline()), "saddle_x": round(acrylic.XS, 1), "saddle_half": shapes.SADDLE_HALF,
+        "screws": [list(p) for p in shapes.BRIDGE_SCREWS],
+        "br_y": list(shapes.BR_Y), "nut_y": list(shapes.NUT_Y),
+        "knob": list(shapes.KNOB),
+        "stop": rings(shapes.BODY.buffer(-shapes.STOP_BODY)),
         **parts_3d(),
     }
 
@@ -107,7 +107,7 @@ def dec(v, n=2):
 
 def plates_html():
     """Plate table for the status board, from [plakalar] in olcumler.toml, evenest first."""
-    pl = cf.S.get("plakalar", {})
+    pl = settings.S.get("plakalar", {})
     olc = pl.get("olcum", {})
     if not olc:
         return ""
@@ -134,13 +134,13 @@ def plates_html():
                    f"<td class=\"num\">{dec(spread)}</td><td>{tag}</td></tr>")
     uneven = [k for k, v in rows if max(v) - min(v) > 0.15]
     vals = [x for k, v in olc.items() if k not in uneven for x in v]
-    T, stack = cf.T, 3 * cf.T
+    T, stack = settings.T, 3 * settings.T
     notes = [
         f"Kesim dosyaları <b>{dec(T)} mm</b>'ye göre üretildi (seçilen plakaların en ince noktası). Gövde {dec(5 * T, 1)} mm, sap {dec(3 * T, 1)} mm.",
         "Lazerin güç ve hızını önce düzensiz plakalardan birinde (15 ya da 16) bul; iyi plakalar deneme kartına ve asıl kesime kalsın.",
         "Seçimden önce adayların düzlüğüne bak: plakayı dik tut, damar yönünde cetvel daya. En düzü levha 1'e. Seçince <code>olcumler.toml</code>'da <code>levha1</code> ve <code>levha2</code>'ye numarasını yaz.",
         f"Pazar gövde yapıştırma: sapın altındaki tahta 1+2+3 katları kadar olmalı, yani ~{dec(stack, 1)} mm. 18 mm'lik tahta ~{dec(18 - stack, 1)} mm yüksek kalır: fark kadar kâğıt ya da kartonu <b>gövdenin altına</b> koy. Tahtayı ve üç katı önce kumpasla ölç.",
-        f"Sap çubuğu M5. Kanal {dec(cf.ROD_SLOT, 1)} mm çiziliyor; deneme kartındaki beş kanaldan çubuğun hafif zorla girdiğini seç.",
+        f"Sap çubuğu M5. Kanal {dec(settings.ROD_SLOT, 1)} mm çiziliyor; deneme kartındaki beş kanaldan çubuğun hafif zorla girdiğini seç.",
     ]
     return ('<div class="plates">\n      <h3>Kontrplak plakaları</h3>\n'
             f'      <p class="tr-note">24 Ekim ölçümü, 3 yerden. Kalınlığı düzensiz plakalar ({", ".join(sorted(uneven, key=int))}) hariç {dec(min(vals))}–{dec(max(vals))} mm, ortalama {dec(sum(vals) / len(vals))}. En düzgün kalınlıktan en düzensize sıralı.</p>\n'
@@ -216,16 +216,16 @@ ESTIMATE_NAMES = {"levha": "plaka ölçüsü", "kontrplak": "kontrplak kalınlı
 
 def estimates_html():
     """Sections of olcumler.toml still marked olculdu = false."""
-    est = [v for k, v in ESTIMATE_NAMES.items() if not cf.S[k].get("olculdu")]
+    est = [v for k, v in ESTIMATE_NAMES.items() if not settings.S[k].get("olculdu")]
     return ", ".join(est) + "." if est else "hiçbiri, hepsi ölçüldü."
 
 
 tr_geo = dict(geo, cut=current_design())
-if cf.LEFT:
+if settings.LEFT:
     keep = {k: tr_geo[k] for k in ("units", "scale", "saddle_x", "nut_x", "frets", "fret_x", "neck", "pickups", "bridge", "checks")}
     tr_geo = dict(mirror(tr_geo), **keep)
     tr_geo["cut"]["lefty"] = True
-    tr_geo["cut"]["rods"]["y"] = cf.ROD_Y
+    tr_geo["cut"]["rods"]["y"] = shapes.ROD_Y
 
 for template, name in PAGES:
     page = (ROOT / "tools" / template).read_text()
