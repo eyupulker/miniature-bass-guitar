@@ -247,6 +247,7 @@ Lazerdeki işaretlerin anlamı:
 **Alet**
 
 - Perde teli, tepe keski, plastik tokmak.
+- 🆕 Alüminyum cetvel, bez ya da eldiven (perdenin dişi tırtıllı ve keskin).
 - İnce metal eğe, japon yapıştırıcısı (ince).
 - 🆕 perde-pres-takozu (Cumartesi akşamı yapıştırıldı), 1 işkence, düz tahta, iki şerit pişirme kâğıdı (klavyenin altına ve üstüne).
 - 🆕 Bir yuva-dolgusu (levha 1) ve 6 geçici 6 mm kavela parçası (kart 25-3).
@@ -258,16 +259,20 @@ Lazerdeki işaretlerin anlamı:
 **Yap**
 
 1. Tabloda her perdenin tel boyu var: 0. perde (sıfır perde) 38,0 mm'den 20. perde 49,6 mm'ye. Perde **yuvanın boyu kadar** kesilir. Yuva klavye kenarına 3 mm kala bitiyor, perde de orada biter. Diş kesme (tırnak budama) yok.
-2. 🆕 **Düzlet:** perde telini taç yukarı düz tahtaya koy, pres takozunu üstüne yatır, işkenceyle 10 saniye sık. Kaldır, alüminyum cetvelin üstüne koyup yandan ışığa tut. Altında ışık yoksa düz; varsa bir kez daha sık.
-3. Teli yuvanın üstüne koy, iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
+2. 🆕 **Elle düzlet (kesmeden önce, 72 mm'lik parçanın tamamını):** parçayı taç yukarı tut; köprü gibi kavisli, ortası kabarık. Elini bezle sar. İki işaret parmağın iki ucun altında, iki başparmağın tacın ortasının üstünde: kalem kırar gibi yavaşça bastır. Sonra taç aşağı alüminyum cetvelin üstüne koy, ortasını parmağınla tut (bastırma). A4 kâğıdı iki kez katla (4 kat, ~0,4 mm), iki ucun altına itmeye çalış:
+   - Kâğıt giriyor: hâlâ kavisli, biraz daha bük. (Fabrikadan ~2,7 mm kavisli gelir.)
+   - Kâğıt girmiyor: bitti. Işık geçmeyecek kadar düz olması gerekmiyor: 72 mm'de kalan 0,4 mm, kestiğin perdede 0,2 mm'nin altına iner; pres takozu ortayı bastırır, japon yapıştırıcısı kilitler.
+   - Uçlar cetvele değiyor, ortası havada: fazla büktün (ters kavis). İstenmeyen tek durum bu, çünkü takılınca uçlar kalkar. Ters çevir, hafifçe geri bük.
+   İşkenceyle düz bastırmak yetmeyebilir: metal düzden öteye bükülmediği için yaylanıp kavisine geri döner. Pense kullanma, taçta iz bırakır. İlk denemeyi 3 yedek parçadan biriyle yap.
+3. Teli yuvanın üstüne **ortalayarak** koy (parçanın en düz yeri ortası), iki ucunu işaretle, tepe keskiyle kes. Uçları eğeyle düzelt, tam yuva boyunda olsun.
 4. 🆕 **Tek seferde bastır:** klavye düz tahtanın üstünde, boyalı yüz (kalemle ok çizdiğin üst yüz) yukarıda. 🆕 Klavyenin **altına** bir şerit pişirme kâğıdı ser: japon yapıştırıcısı boydan boya açık yuvadan aşağı akarsa klavye tahtaya yapışmasın. Nokta deliklerine **1 kat boyundaki** (6 mm) geçici kavela parçalarını, tarak yuvasına **yuva-dolgusunu** **tutkalsız** tak. İkisi de klavyeyle aynı hizada kalır, perdelerin yanındaki ince duvarları içeriden destekler ve pres takozuna çarpmaz. 🆕 12 mm'lik kavelaları ya da tarağı burada kullanma: klavyeden 4–6 mm taşarlar, pres takozu onlara biner, perdeye basamaz. Perdeyi yuvaya elle yerleştir. Üstüne bir şerit pişirme kâğıdı, onun üstüne pres takozunu koy: takoz perdenin **tamamını** örtsün, ortası perdenin ortasında olsun. İşkenceyle sık; perde boydan boya aynı anda oturur. Klavye gevşekken yuvaların arasında sadece 3 mm kenar şeridi var: tokmağı sadece hafif vuruşlar için kullan, sert vurursan şerit çatlar.
-5. 🆕 **Kilitle:** işkence sıkılıyken perdenin iki yanına, **boydan boya**, ince japon yapıştırıcısı yürüt (sadece uçlara değil). Yapıştırıcı tacın altına kendisi çekilir. 🆕 Az kullan: ince bir çizgi yeter, fazlası yuvadan alta akar. 1 dakika bekle, işkenceyi aç, taşanı hemen sil. Pişirme kâğıdı takozun yapışmasını önler.
+5. 🆕 **Kilitle:** takoz perdenin iki yanını da örtüyor, yapıştırıcıyı takoz üstündeyken süremezsin. İşkenceyi aç, takozu ve kâğıdı kaldır: perde tırtıllarıyla yerinde durur. Perdenin iki yanına, **boydan boya**, ince japon yapıştırıcısı yürüt (sadece uçlara değil). Yapıştırıcı tacın altına kendisi çekilir. 🆕 Az kullan: ince bir çizgi yeter, fazlası yuvadan alta akar. Verniğe taşanı kâğıt havluyla hemen sil (aseton kullanma, verniği bozar). Sonra kâğıdı ve takozu geri koy, işkenceyle 1 dakika sık: yapıştırıcı donarken perdenin ortası kalkmasın. Pişirme kâğıdı takozun yapışmasını önler. Pamuklu eldiven giyme: japon yapıştırıcısı pamukla ısınır.
 6. 21 perdenin hepsini tak (0'dan 20'ye). Her biri bitince yandan ışığa bak: tacın altında hiçbir yerde ışık yok.
 7. 🆕 **Ölç:** klavye hâlâ gevşekken, sıfır perde senden uzakta dursun. Her perdede 3 noktada kumpasın dış çeneleriyle **perdenin tepesinden klavyenin altına** toplam kalınlığı ölç ve tabloya yaz: sol uç ve sağ uç (perde ucundan ~3 mm içeride) ve orta. Bu ölçü hem perdenin oturmasını hem klavyenin o noktadaki kalınlığını yakalar.
    - Bir ölçü, iki komşu perdedeki aynı noktanın ortalamasından **0,05 mm'den fazla** büyükse: o perdeyi pres takozuyla tekrar sık, yeniden ölç.
    - Hâlâ düşmüyorsa (klavye orada kalın olabilir) sayıyı daire içine al. Kart 27-P'deki düzleme onu alacak.
    - Fark **0,15 mm'den fazlaysa** dur, tabloyu bana at.
-8. 🆕 Perde uçlarının sadece **üst köşesini** ince eğeyle hafifçe yuvarla (~0,3–0,5 mm). **45° pah verme:** kalın E teli 12–20. perdelerde perdenin ucundan kayar. Elini kenar boyunca kaydırdığında takılmasın.
+8. 🆕 Perde uçlarının sadece **üst köşesini** ince eğeyle hafifçe yuvarla (~0,3–0,5 mm). **45° pah verme:** kalın E teli 12–20. perdelerde perdenin ucundan kayar. Elini kenar boyunca kaydırdığında takılmasın. 🆕 İstersen bunu 3. adımda, perdeyi bastırmadan önce yap (eğe masada, vernik çizilmez); takınca elinle bir kez daha kontrol et.
 
 | Perde | Sol uç | Orta | Sağ uç |
 |---|---|---|---|
@@ -614,10 +619,11 @@ Kart 30-1/4'teki kurala göre: kutu sorun çıkarmıyorsa 1 kat daha. Yoksa geç
    - Eksi (−) çentikler kuyruğa doğru, en fazla −10. −8'den sonra köprünün arka köşeleri kenar yuvarlatmasına biraz biner; −10'a kadar sorun değil.
 3. Köprüyü işkenceyle tut (gövdenin altına ve üstüne yumuşak bez).
 4. **Teller:**
-   - Telin ucundaki düğüm ya da top, K plakasının arka kenarındaki cebe girer; tel T plakasındaki yarıktan yukarı çıkar.
-   - Ucunda top yoksa iki kat düğüm (8 düğümü) at.
+   - 🆕 Telin ucundaki metal pulu çıkar: telin düz ucundan kaydırıp al. Pul kullanılmıyor.
+   - 🆕 Telin düz ucunu köprünün arkasından, T plakasının arka şeridinin altındaki kanala sok, yarıktan yukarı çıkar. Siyah tutucu köprünün arka yüzüne yaslanır.
    - Tel eşiğin üstünden, sıfır perdenin üstünden, taraktaki yuvasından geçip burguya gider.
-   - Burguda 3–4 tur sar, **sargıları aşağı doğru** sar. En alttaki sargı mile yakın olsun. Bu, teli sıfır perdeye bastırır.
+   - 🆕 Burguda **kilit sargı:** milin yarığı bu tellere dar, kullanılmıyor. Teli milden ~5 cm fazla bırak. Ucu milin arkasından bir tur dolaştır, sıfır perdeden gelen telin altından geçir, yukarı kıvır. Ucu tutarak burguyu çevir: gelen tel ucun üstüne sarılıp onu kilitler.
+   - **Sargılar aşağı doğru** insin, en alttaki sargı burca yakın olsun. Bu, teli sıfır perdeye bastırır. E telinde milde ~2 tur yer var.
 5. Akort: **E A D G** (bas gitarla aynı). Kauçuk tel çok esner: teli gövdeden hafifçe çekip uzat, tekrar akort et, 3–4 kez.
 6. **Oktav ayarı:** her tel için önce açık teli, sonra 12. perdeye basıp aynı teli çal. Akort cihazında 12. perde açığa göre kaç sent tiz (+) ya da pes (−), yaz.
 7. **Dört telin ortalaması** tiz ise köprüyü **kuyruğa doğru** kaydır, pes ise sapa doğru. Kural: **10 sent ≈ 3 mm.** Kaydırınca tekrar akort et, tekrar ölç.
