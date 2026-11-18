@@ -42,6 +42,7 @@ KA = 20.0 - LA["kare"] if LA["kare"] != 20.0 else 0.15      # acrylic kerf
 PW, PH = S["levha"]["genislik"], S["levha"]["yukseklik"]   # plywood sheet, grain along PW
 STR_D = S["teller"]["cap"]                                   # E A D G
 KNOT = S["teller"]["uc"]
+KNOT_LEN = S["teller"].get("uc_boyu", 15.5)
 FRET_H = S["perde_teli"]["tac_yuksekligi"]
 FRET_W = S["perde_teli"]["tac_genisligi"]
 ROD = S["cubuk"]["cap"]
@@ -96,7 +97,7 @@ HEAD = Polygon(G["head"]).buffer(0)
 POSTS = G["posts"]                      # E A D G
 KNOB = tuple(G["knob"])
 BR = G["bridge"]
-NUT_Y = [-15, -5, 5, 15]                # string centres at the zero fret, E A D G
+NUT_Y = [-14.25, -4.15, 5.44, 14.25]    # string centres at the zero fret, E A D G: equal 5.2 mm gaps between strings, E 1.7+ mm inside the fret ends (16 Nov)
 BR_Y = [-22.5, -7.5, 7.5, 22.5]         # string centres at the saddle, 15 mm apart: E stays well inside the fret ends
 COMB_X = NUT + 3.5                      # front face of the comb mortise, 3.3 mm of wood after the zero-fret slot
 FB_TAIL = COMB_X + TA + 0.1 + 2.5       # fretboard runs past the comb mortise
@@ -342,6 +343,7 @@ B_POCKETS = unary_union([rrect(68, -2, 100, 50, 4), circle(*KNOB, 15),
 
 BRIDGE_X0, BRIDGE_X1, BRIDGE_HALF = BR["x0"], BR["x1"], BR["half"]
 BRIDGE_SCREWS = [(BRIDGE_X0 + 14, -16), (BRIDGE_X0 + 14, 16), (BRIDGE_X0 + 33, -16), (BRIDGE_X0 + 33, 16)]
+BRIDGE_REAR = BRIDGE_X0 + 5.0           # plates start 5 mm ahead of the traced edge: the string stoppers lie on the body behind them
 SADDLE_HALF = 31.5
 
 COVERS = [rrect(p["x0"], -p["half"], p["x1"], p["half"], 6) for p in G["pickups"]]
@@ -629,7 +631,7 @@ def jack_jig():
 
 # ---------------------------------------------------------------- acrylic parts
 def bridge_outline():
-    return rrect(BRIDGE_X0, -BRIDGE_HALF, BRIDGE_X1, BRIDGE_HALF, 4)
+    return rrect(BRIDGE_REAR, -BRIDGE_HALF, BRIDGE_X1, BRIDGE_HALF, 4)
 
 
 def screw_holes(pts, d):
@@ -646,15 +648,32 @@ def saddle_slot(slant):
     return LineString([a, b]).buffer(SADDLE_SLOT / 2, cap_style="flat")
 
 
-def knot_pockets():
-    w = KNOT + 1.5
-    return unary_union([box(BRIDGE_X0 - 2, y - w / 2, BRIDGE_X0 + 7, y + w / 2) for y in BR_Y])
+ROOF = 4.0                   # T stays solid this far over the string channels: the strings leave the stoppers flat under it
+SLANTS = (-4, -2, 0, 2, 4)   # one K/T pair per slant
+
+
+def string_channels(level, slant=None):
+    """Slots for the strings in bridge ply `level` (0 taban, 1 K, 2 T). The stoppers press on the back face; each
+    string runs flat under the T plate's roof, then climbs to the saddle. Taban and K are cut until the thickest
+    string clears them by 0.5 mm (the base serves every slant, so it takes the shallowest climb); T's slots run into
+    the saddle slot, so no thin strip is left in front of the saddle."""
+    w = max(STR_D) + 0.4     # same width for all four, so a flipped plate still fits every string
+    x_roof = BRIDGE_REAR + ROOF
+    lift = T + FRET_H + 2 * ACTION                    # string underside above the body at the saddle
+    x_end = XS if level == 2 else x_roof
+    for s in (SLANTS if slant is None else (slant,)) if level < 2 else ():
+        for k, y in enumerate(BR_Y):
+            bottom = max(0.0, 2 * TA - STR_D[k])      # underside where the string leaves the roof
+            rise = (lift - bottom) / (XS + s / 2 * y / SADDLE_HALF - x_roof)
+            x_end = max(x_end, x_roof + ((level + 1) * TA + 0.5 - bottom) / rise)
+    x0 = x_roof if level == 2 else BRIDGE_REAR - 2
+    return unary_union([box(x0, y - w / 2, x_end, y + w / 2) for y in BR_Y])
 
 
 def bridge_base():
     region = bridge_outline().difference(screw_holes(BRIDGE_SCREWS, SCREW_HOLE))
     region = region.difference(box(XS - 5, 26.5, XS + 5, 31))
-    region = max(polys(region.difference(knot_pockets())), key=lambda g: g.area)   # knots sit on the wood, two plies of room
+    region = max(polys(region.difference(string_channels(0))), key=lambda g: g.area)
     p = Part("köprü-taban", "acr", region, "back", note="köprü alt plakası; telin kablosu için yarık")
     p.label("TABAN", XS, -20, 3)
     return p
@@ -662,16 +681,11 @@ def bridge_base():
 
 def bridge_plate(kind, slant):
     region = bridge_outline().difference(screw_holes(BRIDGE_SCREWS, SCREW_HOLE)).difference(saddle_slot(slant))
-    cuts = [knot_pockets()] if kind == "K" else []
-    for k, y in enumerate(BR_Y):
-        if kind != "K":
-            w = max(STR_D) + 0.4     # same width for all four, so a flipped plate still fits every string
-            cuts.append(box(BRIDGE_X0 - 2, y - w / 2, BRIDGE_X0 + 10, y + w / 2))
-    region = region.difference(unary_union(cuts))
+    region = region.difference(string_channels(1 if kind == "K" else 2, slant))
     region = max(polys(region), key=lambda g: g.area)
     name = f"köprü-{kind}{slant:+d}" if slant else f"köprü-{kind}0"
     p = Part(name, "acr", region, "back",
-             note=("düğüm katı" if kind == "K" else "üst kat") +
+             note=("orta kat" if kind == "K" else "üst kat, arkası tel kanallarının tavanı") +
              (f", eğim {slant:+d} mm ({'E' if slant > 0 else 'G'} ucu {abs(slant)} mm geride)" if slant else ", düz"))
     p.label(f"{kind} {slant:+d}" if slant else f"{kind} 0", XS + 9, 0, 3, angle=90)
     return p
@@ -900,7 +914,7 @@ def test_card_acrylic():
     for i, w in enumerate(TA + v for v in (-0.4, -0.3, -0.2, -0.1, 0.0)):
         x = 36 + i * 9
         p.drawn.append(LineString(box(x - w / 2, 5, x + w / 2, 25).exterior.coords))
-        p.label(f"{w:.1f}".replace(".", ","), x, 29, 2.2)
+        p.label(f"{w:.2f}".replace(".", ","), x, 29, 2.0)      # two decimals: 2.95 − 0.4 is 2.55, not "2,6"
     p.label("EŞİK YUVASI", 54, 34, 2.4)
     for i, d in enumerate((3.4, 3.6, 3.8)):
         x = 92 + i * 10
@@ -1054,7 +1068,7 @@ def build():
     acr_test = (360, 230, 490, 340)
     acr.reserved.append(acr_test)
     parts = [bridge_base()]
-    for s in (-4, -2, 0, 2, 4):
+    for s in SLANTS:
         parts += [bridge_plate("K", s), bridge_plate("T", s)]
     parts += [saddle(o) for o in (-1.0, -0.5, 0.0, 0.5, 1.0)]
     parts += [comb(), comb(reverse=True), pickup_cover(0), pickup_cover(1), back_cover()]
@@ -1083,8 +1097,6 @@ def coords(g):
 
 def sheet_paths(sheet):
     paths = {"etch": [], "inner": [], "outer": []}
-    for x, y in ((2, 2), (sheet.w - 2, sheet.h - 2)):    # same frame in every file of a sheet
-        paths["etch"] += [LineString([(x - 1.5, y), (x + 1.5, y)]), LineString([(x, y - 1.5), (x, y + 1.5)])]
     feet = []
     for part, outer, inner, drawn, etch, foot in sheet.geometry():
         paths["outer"] += outer
@@ -1199,7 +1211,7 @@ def checks(parts):
         return (x, -y) if LEFT else (x, y)
 
     def bridge_at(shift):
-        return rrect(BRIDGE_X0 + shift, -BRIDGE_HALF, BRIDGE_X1 + shift, BRIDGE_HALF, 4)
+        return rrect(BRIDGE_REAR + shift, -BRIDGE_HALF, BRIDGE_X1 + shift, BRIDGE_HALF, 4)
 
     A, B = parts["A"], parts["B"]
 
@@ -1208,8 +1220,20 @@ def checks(parts):
     add(pot.within(OPENING.buffer(0.01)), "Ø24'e kadar pot arka açıklıktan dik girer (açıklık düğme cebinin üstünde)")
     d = min(math.dist(JACK_IN, sc) for sc in COVER_SCREWS)
     add(d >= 14.5, f"jakın iç somunu (Ø18) arka kapak vida desteklerine çarpmaz: en yakın vida {d:.1f} mm")
-    add(KNOT <= 2 * TA, f"tel ucu ({KNOT:g} mm) köprüdeki düğüm cebine sığar (cep {2 * TA:g} mm: taban + düğüm katı); "
-        "sığmazsa üst kat düğümün üstünde kasılır ve çatlar")
+    w = max(STR_D) + 0.4
+    add(w + 1.5 <= KNOT <= 3 * TA + 0.5, f"tel ucundaki tutucu ({KNOT:g} mm) köprünün arka yüzüne yaslanır: "
+        f"yüz {3 * TA:g} mm yüksek, kanal {w:.1f} mm geniş")
+    add(max(STR_D) <= 2 * TA, f"en kalın tel ({max(STR_D):g} mm) arka kanaldan geçer (kanal {2 * TA:g} mm: taban + K, tavanı T)")
+    gap = min(saddle_slot(s).distance(string_channels(1, s)) for s in SLANTS)
+    add(gap >= 1.0, f"K plakasında tel yarığı ile eşik yuvası arası en az {gap:.1f} mm (en az 1; T'nin yarıkları eşik yuvasına açılır)")
+    pieces = [len(polys(bridge_outline().difference(saddle_slot(s)).difference(string_channels(lv, s)))) for s in SLANTS for lv in (1, 2)]
+    add(max(pieces) == 1, "köprü K ve T plakaları yarıklarla bölünmüyor, her biri tek parça")
+    ends = []
+    for y in BR_Y:
+        hit = LineString([(BRIDGE_REAR, y), (-50, y)]).intersection(BODY.exterior)
+        ends.append(BRIDGE_REAR - max(q.x for q in getattr(hit, "geoms", [hit])) - KNOT_LEN)
+    add(min(ends) >= 3, f"köprü 0'dayken tel tutucularının ({KNOT_LEN:g} mm) ucu gövde kenarına {min(ends):.1f} mm; "
+        f"köprü kuyruğa doğru {min(ends):.0f} mm'den fazla kayarsa tutucular kenardan taşar")
     rest = T + FRET_H - 0.3
     wall = (T + FRET_H - 0.8 + max(STR_D) / 2 + 2.8) - (rest + max(STR_D) / 2)
     add(wall >= 1.5, f"tarak duvarı en kalın telin ortasının {wall:.1f} mm üstüne çıkıyor (en az 1,5)")
@@ -1314,7 +1338,9 @@ def checks(parts):
     drop = zs - (5 * T + 3 * TA)
     ang = math.degrees(math.atan2(drop, 14))
     add(ang >= 15, f"köprüde telin arkaya kırılma açısı ~{ang:.0f}° (piezo için ≥15°)")
-    add(saddle_height() + 0.6 - 1.0 > 2 * TA + 1.5, f"en kısa eşik yuvadan {saddle_height() + 0.6 - 1.0 - 2 * TA:.1f} mm çıkıyor")
+    out_min = saddle_height() + 0.6 - 1.0 + PIEZO - 2 * TA     # the saddle stands on the piezo at the bottom of the slot
+    add(out_min > 1.5 and 2 * TA - PIEZO >= 2.5,
+        f"en kısa eşik köprüden {out_min:.1f} mm çıkıyor, yuvaya {2 * TA - PIEZO:.1f} mm giriyor")
     return out
 
 
@@ -1336,11 +1362,14 @@ def report(sheets, parts, results):
           "⚠️ **Mavi katmanı *Fill* ya da *Scan* (tarama/doldurma) moduna alma.** Kapalı mavi çizgilerin (durma çizgisi, resim alanı çerçeveleri, daireler) "
           "içi dolu yakılır; A'nın ön yüzü ve resim alanları gider. Kazıma tırnağa takılmayan, kahverengi bir çizgi olsun (~0,05–0,1 mm): "
           "bazı çizgiler sapın ve kafanın vernikli arka yüzünde kalıyor, sonunda zımparayla silinecek.", "",
-          "Her dosyanın SVG ve DXF hali var, ikisi de aynı. RDWorks DXF'i, LightBurn ikisini de rahat açar. "
-          "Program DXF'i açmazsa önce SVG'yi, o da olmazsa `cut/r12/` içindeki eski biçim (R12) DXF'i dene. "
+          "Her dosyanın SVG ve DXF hali var, ikisi de aynı. LaserWork/RDWorks DXF'i **File → Import** ile alır (Open yalnız `.rld` açar), LightBurn ikisini de açar. "
+          "Açılmazsa `cut/r12/` içindeki eski biçim (R12) DXF'i dene. "
           "Ölçek **mm, 1:1**. İçeri alınca bir parçanın ölçüsünü kumpasla kontrol et (örneğin deneme kartı 175 × 110 mm).", "",
-          "**Levha çerçevesi:** her dosyanın sol üst ve sağ alt köşesinde küçük birer artı var. "
-          "**Deneme dosyasını (`00-deneme-kontrplak`) ayrı bir yedek plakada kes**, levha 2'nin plakasında değil: böylece iki dosyanın başlangıç noktasını tutturmak gerekmez. "
+          "⚠️ **LaserWork/RDWorks: Handle → Cut optimize → *Order of layer* işaretli olsun.** İşaretsizken lazer katman sırasına bakmadan "
+          "5 cm'lik şeritlerle kesiyor; parçanın dış hattı delikleri kesilmeden kesilip parça düşüyor (25 Ekim deneme kesiminde oldu).", "",
+          "**Başlangıç noktası:** dosyalarda köşe artısı yok, işin çerçevesi parçalar kadar. Kafayı plakanın köşesine (kenarlardan 1–2 cm içeri) getir, "
+          "panelde **Origin**, sonra **Frame** ile çerçevenin plakanın üstünde kaldığını gör. "
+          "**Deneme dosyasını (`00-deneme-kontrplak`) ayrı bir yedek plakada kes**, levha 2'nin plakasında değil. "
           "Plakayı tablaya düz bastır (kesim yolunun dışındaki köşelere ağırlık). **Kesim bitince plakayı oynatma:** önce parçaların düştüğüne bak, "
           "düşmeyen varsa aynı başlangıç noktasıyla kırmızı katmanı bir kez daha çalıştır.", "",
           f"Kullanılan kerf: kontrplak **{KP:.2f} mm**, pleksi **{KA:.2f} mm**. Parçalar bu kadar büyük çizildi, delikler bu kadar küçük.", ""]
@@ -1380,6 +1409,8 @@ def report(sheets, parts, results):
           f"- Eşik yüksekliği (aksiyon {ACTION:.2f} mm için): {saddle_height() + 0.6:.2f} mm. Set: ±0,5 ve ±1,0 mm, yani 12. perdede ±0,25 ve ±0,5 mm.",
           f"- Tel altı yüksekliği eşikte {zs:.1f} mm (gövde üstünden {zs - 5 * T:.1f} mm).",
           f"- Köprü plakaları vidalarla tutulur, yapıştırılmaz. Eğim seti −4…+4 mm (E ucu G ucuna göre geride).",
+          f"- Tellerin ucundaki pul kullanılmaz. Siyah tutucu ({KNOT:g} × {KNOT_LEN:g} mm) köprünün arka yüzüne yaslanır; "
+          f"tel T plakasının arkadaki {ROOF:g} mm'lik şeridinin altından geçip yarıktan eşiğe çıkar.",
           f"- Klavye {FB_TAIL - FB_END:.0f} mm, sıfır perde ile tarak yuvası arası {COMB_X - NUT:.1f} mm.", ""]
     L += ["### Perde boyları (yuva boyu = perde teli boyu)", "", "| Perde | Sıfırdan uzaklık (mm) | Tel boyu (mm) |", "|---|---|---|"]
     for n in range(G["frets"] + 1):
