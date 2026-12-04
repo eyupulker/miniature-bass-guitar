@@ -15,8 +15,8 @@ Son güncelleme: 18 Kasım 2026
 
 ## 15 Ekim, Perşembe · fikir ve ilk tasarım
 
-- Hedef: hediye edilecek kişi için **çalınabilir** bir mini bas. İlk hedef tarih 1 Kasım.
-- Makine: annemin BY Lazer FBY100B CO2 lazeri. Ruida kontrol kartı. Freze değil, metal kesmez. Gücü bilinmiyor (~100 W sanılıyor).
+- Hedef: **çalınabilir** bir mini bas gitar. İlk hedef tarih 1 Kasım (sonradan esnek hedefe alındı).
+- Makine: atölyedeki BY Lazer FBY100B CO2 lazeri. Ruida kontrol kartı. Freze değil, metal kesmez. Gücü bilinmiyor (~100 W sanılıyor).
 - Görünüş referansı: Ibanez SR300EB, Candy Apple Red.
 - İlk fikir hazır sap + lazerle kesilmiş gövdeydi. Aynı gece **tamamen sıfırdan yapım** seçildi: sap gövdeden geçen (neck-through), katmanlı 6 mm huş kontrplak.
 - Ölçek: "~21 inç uke-bas" isteğinden 20 inç (508 mm) çıktı. Perde: 20 + sıfır perde.
@@ -27,14 +27,13 @@ Son güncelleme: 18 Kasım 2026
 - Bütün parçalar fiyatlandı (hepsi alınırsa ~23.290 TL). Hiçbir şey sipariş edilmedi.
 - Telefon uygulaması (akort, şarkı dersi) önerildi, **park edildi**.
 - İngilizce proje sayfası, 3B model ve Blender görselleri yapıldı (sağ elle, bugün hâlâ öyle).
-- Sayfa yanlışlıkla internette yayınlandı; kaldırılması istendi. O günden beri kural: hiçbir şey yayınlanmaz, dosyalar yerelde kalır.
 
 ## 16–21 Ekim · kayıt yok
 
 ## 22 Ekim, Perşembe · gece işi, ilk alışveriş
 
-- Gece: Türkçe sayfa yapıldı. Kontrplak tanımı: 6 mm huş, iç mekân tutkallı. Annemde huş yok, alınacak.
-- Kararlar: **solak ama çevrilebilir** (simetrik tarak, ayna eğim plakaları; el testi yok, sürprizi bozar). Ön yüzde iki boyasız resim alanı (A + B). Elektronik 1 Kasım'dan sonra, gövde "elektroniğe hazır".
+- Gece: Türkçe sayfa yapıldı. Kontrplak tanımı: 6 mm huş, iç mekân tutkallı. Atölyede huş yok, alınacak.
+- Kararlar: **solak ama çevrilebilir** (simetrik tarak, ayna eğim plakaları). Ön yüzde iki boyasız resim alanı (A + B). Elektronik sonra, gövde "elektroniğe hazır".
 - 04:30 yerel git açıldı (`0dd1fd1`). Aynı gece: `25f6e97` alışveriş listesi, `da439e1` kesim üreteci (`tools/cutfiles.py`), `6ed3d38` sayfa ve 10 günlük takvim, `0a8e4cf` yapım kılavuzu ve gece notu, `40bc44e`, `ad066a1`.
 - Bağımsız denetim 14 sorun buldu, hepsi düzeltildi (`e31caf4`, `b537fda`).
 - 12 tasarım kararı onaya sunuldu (`docs/arsiv/GECE-NOTU-22-EKIM.md`). Kesim bunlarla yapıldı.
@@ -49,7 +48,7 @@ Son güncelleme: 18 Kasım 2026
 - **Alındı:** 16 plaka 76 × 76 cm, 6 mm huş, iç mekân tutkallı (marin değil), Elikawood (Kemerburgaz), 5.600 TL. Dükkân partinin tamamını sattı. Bas 2 plaka kullanıyor, maliyete 700 TL yazılıyor (`c91eb4f`, `ce34730`).
 - Kesim levhaları 76 × 76'ya göre yeniden dizildi (`d5eea0f`). Damar yönü notu (`d9c9098`).
 - Bauhaus'ta dolu alüminyum çubuk yok, sadece boru. **Alındı:** M5 gijon, 1 m (2 × 345 mm kesilecek).
-- Pleksi Bauhaus'ta yok, annemde de yok. Pleksi Online (Kağıthane) seçildi, alınmadı.
+- Pleksi Bauhaus'ta yok, atölyede de yok. Pleksi Online (Kağıthane) seçildi, alınmadı.
 - Mastarlar pleksiden kontrplak levha 2'ye taşındı (`29a2d1a`).
 - Ses düğmesi başlığı satın alınmıyor, lazerle huştan kesilecek (`db2cc36`).
 - Gövde eğimi (Ibanez'deki kol ve göbek eğimi) yapılmayacak: çevrilebilirlik ve zaman.
@@ -61,7 +60,7 @@ Son güncelleme: 18 Kasım 2026
 
 - **Ölçüldü:** 16 plaka, her biri 3 yerden. 12, 15 ve 16 düzensiz. Geri kalanı 5,75–5,94 mm, ortalama 5,83. Dosyalar **5,82 mm** ile çiziliyor (`4b88c5c`, `6bf8f13`, `a994471`).
 - Sayfa "Odak" görünümüne geçti (`b5e6568`, `6696141`, `098f38e`, `dde8f08`).
-- Hediye edilecek kişiye gecikebileceği söylendi. **1 Kasım esnek hedef** oldu; kesin şart "çalınabilir".
+- **1 Kasım esnek hedef** oldu; kesin şart "çalınabilir".
 - Perde planı değişti: hazır kavisli perdeler düzletilip gevşek klavyeye basılır; klavye yapıştırılınca hepsi düzlenip parlatılır. Yeni kart 27-P, pres takozu, perde arası maskeler (`b40b2c8`, `67695e5`).
 - Elektronik: hazır Artec EPP-PLUS-A yerine **kendi preamfi** (TL072) + Artec PP607/PP617 piezo şeridi. ESP32 gövdeye girmez. Çıkış için harici bir ses kutusu ve kulaklık düşünüldü.
 - İnceleme düzeltmeleri (`3c8457c`): köprüde tel aralığı 15 mm, arka açıklık düğme cebini örter, kapak vidaları jak somunundan uzak, tarak daha yüksek, takoz 1'de ince şerit yok, jak kılavuzu.
@@ -79,16 +78,16 @@ Son güncelleme: 18 Kasım 2026
 - "Normal basa çevrilebilir mi?" sorusu: hayır (kauçuk tel, plaka boyu). 21 inç ve gövde 0,80 önizlemesi çizildi (`c80279a`). **Benimsenmedi:** levhalar aynı gün 20 inçle kesildi.
 - Kesimden önce son inceleme (`eab4dee`, son commit): tarak yuvası dolgusu, numaralı jak kılavuzu, kazıma işaretleri çıplak kalan yüzlerden çekildi, mavi katman için çizgi modu uyarısı, deneme kartı ayrı plakada, kafa arkası plakası perde düzlemeden sonra (kart 27-K), R12 DXF yedeği, tel bastırıcı listeye.
 - 6 mm kavela alındı.
-- Öğleden sonra annemin atölyesi. Program LaserWork V6 (RDWorks ya da LightBurn değil). DXF yalnız **File → Import** ile giriyor.
+- Öğleden sonra lazer atölyesi. Program LaserWork V6 (RDWorks ya da LightBurn değil). DXF yalnız **File → Import** ile giriyor.
 - Katman ayar penceresi ancak lazer USB ile bağlanıp program yeniden açılınca açıldı. Atölyenin varsayılan ayarları karışıktı. Kullanılan: mavi kazıma 100 mm/s %12–17; iç ve dış kesim 20 mm/s %30–65.
-- Annem: işin çerçevesi parçalar kadar olmalı. Köşe artıları silindi.
+- Atölye notu: işin çerçevesi parçalar kadar olmalı. Köşe artıları silindi.
 - DENEME2 (plaka 11): bazı parçalar içleri kesilmeden düştü. Sebep: "Order of layer" işaretsiz. Düzeltildi; DENEME3'te parçalar en sonda düştü.
 - **Ölçüldü:** deneme karesi 19,90 × 19,84, kerf 0,13 mm.
 - Perde teli, burgu ve M5 çubuk atölyeye getirilmemişti. Perde yuvası ,40, burgu deliği 13,7, çubuk kanalı 5,0 hesapla seçildi. Kavela deliği 5,9.
-- Lazer hafızası doluydu: "File download success" dedi ama dosyayı saklamadı. Annem 2 dosya sildi.
+- Lazer hafızası doluydu: "File download success" dedi ama dosyayı saklamadı. Makineden 2 eski dosya silindi.
 - **Kesildi:** LEVHA2 (plaka 5), sonra LEVHA1 (plaka 2), ~20:45 bitti. Yedek plaka 10. Pleksi ve maske kesilmedi.
 - A ile B'nin alt kısımları tam kesilmedi, zor çıktı. Öneri: alttan maket bıçağı, zımpara yok.
-- Deneme parçaları (mini gövde, deneme sapı, deneme kartı) annemde kaldı.
+- Deneme parçaları (mini gövde, deneme sapı, deneme kartı) atölyede kaldı.
 - Gece evde: kuru deneme (1, 2, 3, B, A). **M5 çubuklar A'ya epoksilendi** (30 dakikalık epoksi). Evde işkence yoktu.
 
 ## 26 Ekim, Pazartesi · Bauhaus, gövde yapıştırma
@@ -118,7 +117,7 @@ Son güncelleme: 18 Kasım 2026
 
 - İş yok. Deneme pleksi kartının dosyaları gösterildi (`cut/00-deneme-pleksi.*`). Boyut önizlemesi için karar bekleniyor; tasarım değişmedi.
 
-## 29 Ekim, Perşembe (doğum günü)
+## 29 Ekim, Perşembe
 
 - Klavye: hafif zımpara (320/240), 2. kat venge. Renk eşit değil. 3. kat ertesi sabah, gün ışığında önerildi.
 - Pleksi alınmadı. Köprü onayı bekliyor.
@@ -151,7 +150,7 @@ Son güncelleme: 18 Kasım 2026
 - **Ölçüldü:** levha 1: 2,97 / 2,95 / 2,94 → **2,95 mm**. Levha 2 ~2,80 (yedek).
 - Köprü tasarımı **onaylandı**.
 - Kullanıcı fark etti: perde uçları klavye kenarına kadar gelmiyor (yuvalar kenardan 3 mm önce bitiyor). Tarağı 10 → 9,5 mm daraltma önerisi yerine **eşit aralıklı tarak** seçildi: teller arası 5,22 mm, E teli perde ucundan 1,7–1,9 mm içeride.
-- Annemin atölyesi. Pleksi ayarları: kazıma 100 mm/s %12–17, kesim 20 mm/s %40–55, Path optimize kapalı, odak ~7 mm. Lazeri yalnız kullanıcı panelden başlatır.
+- Lazer atölyesi. Pleksi ayarları: kazıma 100 mm/s %12–17, kesim 20 mm/s %40–55, Path optimize kapalı, odak ~7 mm. Lazeri yalnız kullanıcı panelden başlatır.
 - **Kesildi:** PLEKSI1 (deneme kartı). **Ölçüldü:** deneme eşiği 19,90 × 9,91 (çizim 20,15 × 10,15), kerf 0,245. Eşik 2,65'lik yuvaya oturdu. Vida deliği ve tel payı denenmedi (vida ve tel yanında yoktu).
 - **Kesildi:** PLEKSI2. 21 parça toplandı: arka kapak 1, köprü plakası 11, manyetik kapak 2, eşik 5, tarak 2.
 - Evde: koruyucu filmler montaja kadar kalıyor (arka kapağın iç yüz filmi söküldü).
@@ -180,7 +179,7 @@ Son güncelleme: 18 Kasım 2026
 ## 18 Kasım, Çarşamba
 
 - Plan: işkenceleri sök, yuva dolgusunu çıkar, kenarlarda aralık var mı bak, perde uçlarını eğele, uçlara japon, aynı düzenle 3 fotoğraf çek ve yeniden ölç. Sonuç bu notlar yazılırken yoktu (**açık**).
-- Proje toparlandı: bekleyen işler konu konu commit edildi, kesim üreteci `tools/bass/` modüllerine bölündü (çıktılar birebir aynı), perde fotoğraf ölçümü `tools/perde_analiz.py` oldu, kılavuza kart 26-U ve vida satırları yazıldı, bu üç geçmiş belgesi eklendi. Depo GitHub'a özel olarak gönderildi.
+- Proje toparlandı: bekleyen işler konu konu commit edildi, kesim üreteci `tools/bass/` modüllerine bölündü (çıktılar birebir aynı), perde fotoğraf ölçümü `tools/perde_analiz.py` oldu, kılavuza kart 26-U ve vida satırları yazıldı, bu üç geçmiş belgesi eklendi. Depo GitHub'a gönderildi.
 
 ---
 
@@ -195,5 +194,5 @@ Son güncelleme: 18 Kasım 2026
 - Kafadaki isim seçilmedi.
 - Elektronik: preamfi yapılmadı. Jak, ses düğmesi ve piezo sonra (kart S-1, S-2, S-3).
 - Lazerin gücü doğrulanmadı.
-- Deneme parçaları (mini gövde, deneme sapı, deneme kartı) annemde.
+- Deneme parçaları (mini gövde, deneme sapı, deneme kartı) atölyede.
 - Kılavuzda kalanlar: LaserWork dersleri (24-1), renkli vernik (25-2), 27-K hizalama, pleksi lazer ayarları.

@@ -3,7 +3,7 @@
 **Önem dereceleri**
 - 🔴 **A · Kritik:** kesim dosyaları buna bağlı ya da başka yerde bulunmuyor. Önce al.
 - 🟠 **B · Gerekli:** yapımda lazım, ama birkaç gün kayabilir.
-- 🟡 **C · Koşullu:** annende yoksa al, ya da elektronik şimdi takılacaksa al.
+- 🟡 **C · Koşullu:** atölyede yoksa al, ya da elektronik şimdi takılacaksa al.
 - ⚪ **D · İsteğe bağlı:** olursa iyi olur.
 - 🆕 = 22–24 Ekim'de eklendi ya da değişti.
 - ✅ = alındı.
@@ -11,7 +11,7 @@
 🆕 **18 Kasım:** Liste 23–24 Ekim'de yazıldı, ✅ işaretleri sonradan eklendi. 17 Kasım Bauhaus alımları (köprü vidası, matkap) ve kalan vidalar aşağıda, **Koçtaş** bölümünde.
 
 Fiyatlar internette görülen yaklaşık fiyatlardır, dükkânda farklı olabilir.
-**Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; annende yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). 🆕 Burgular, perde teli ve piezo şeridi alındı (24 Ekim); teller kargoda. 🆕 **25 Ekim:** kavela levhaları kesmeden önce lazım; askı pimi ve tel bastırıcı montaja kadar bekleyebilir.
+**Sıra (kalanlar, 24 Ekim):** Bauhaus ya da Koçtaş (kavela, zımpara, bant, vidalar, keçeli kalem, çift taraflı bant; atölyede yoksa işkence) → pleksi (Pleksi Online, Kağıthane) → oto boyacı (dört sprey, aynı marka ve seri) → hobi (klavye boyası, mat vernik). 🆕 Burgular, perde teli ve piezo şeridi alındı (24 Ekim); teller kargoda. 🆕 **25 Ekim:** kavela levhaları kesmeden önce lazım; askı pimi ve tel bastırıcı montaja kadar bekleyebilir.
 
 ## Tahmini toplam
 Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralığın ortası.
@@ -20,19 +20,19 @@ Fiyat aralıkları dükkâna ve markaya göre değişiyor. Ortadaki rakam aralı
 |---|---|---|---|
 | 🔴 A · Kritik | kumpas, tutkal, sap çubuğu, epoksi, kontrplak, teller, burgular, perde teli | 7.220 – 8.700 | **~7.960** |
 | 🟠 B · Gerekli | küçük malzemeler, 🆕 düz cetvel, metal eğe, küçük matkap uçları, askı pimi, akort cihazı, boyalar, klavye boyası, mat vernik, pişirme kağıdı, 🆕 siyah pleksi, 🆕 perde düzleme (keçeli kalem, çift taraflı bant, 1000 zımpara), 🆕 tel bastırıcı | 5.830 – 8.440 | **~7.140** |
-| 🟡 C · Aletler | işkence + tahta, raspa, tepe keski, testere, tokmak (annende yoksa) | 1.720 – 2.900 | ~2.310 |
+| 🟡 C · Aletler | işkence + tahta, raspa, tepe keski, testere, tokmak (atölyede yoksa) | 1.720 – 2.900 | ~2.310 |
 | 🟡 C · Burgu deliği | HSS uçlar + havşa (gerekirse) | 150 – 300 | ~230 |
 | 🟡 C · Elektronik | piezo + preamfi, bas amfisi, pil, mıknatıs (1 Kasım'dan sonra) | 8.510 – 9.780 | ~9.150 |
 | ⚪ D · İsteğe bağlı | ahşap yağı, Tusq (düğme sonra) | 660 – 1.060 | ~860 |
 
 | Senaryo | Toplam (TL) |
 |---|---|
-| **En az:** A + B (aletler annende, elektronik sonra) | **~15.100** (13.050 – 17.140) |
+| **En az:** A + B (aletler atölyede, elektronik sonra) | **~15.100** (13.050 – 17.140) |
 | + aletler de alınırsa | ~17.410 (14.770 – 20.040) |
 | + elektronik şimdi | ~24.250 (21.560 – 26.920) |
 | Hepsi (aletler + elektronik) | ~26.560 (23.280 – 29.820) |
 
-Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı. Pleksi annende yok, B grubuna geçti (~600). 🆕 Perde düzleme malzemeleri (kart 27-P) ~100–180 TL ekledi. 🆕 Tel bastırıcı ~100 TL ekledi (25 Ekim).
+Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı (plaka 350 TL, toplam 700). Dükkân tam levha sattı, 16 plaka için 5.600 TL ödendi; kalan 14 plaka (4.900 TL) yedek ve sonraki işler için elde. Cepten çıkan para bu yüzden toplamlardan 4.900 TL fazla. 🆕 Burgu ve perde teli seçilince toplam ~650 TL arttı. Pleksi atölyede yok, B grubuna geçti (~600). 🆕 Perde düzleme malzemeleri (kart 27-P) ~100–180 TL ekledi. 🆕 Tel bastırıcı ~100 TL ekledi (25 Ekim).
 
 ## 1. Koçtaş (ilk durak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
@@ -55,11 +55,11 @@ Toplamlar **basın maliyeti**: kontrplaktan sadece kullanılan 2 plaka sayıldı
 | 🟠 B | Nitril eldiven + boya maskesi | Epoksi, boya ve sprey için. Maske organik buhar filtreli olsun. | 150–400 |
 | 🟠 B | İzopropil alkol | Çubukları ve boya öncesi yüzeyleri temizlemek için. 🆕 **Lazerle kesilmiş pleksiye sürme**, kesim kenarlarında ince çatlaklar açabiliyor. Eczanede de bulunur. | 100 |
 | 🟡 C | HSS metal matkap ucu 4,5 / 5 / 5,5 / 6 mm + havşa ucu | Burgu deliği genişletmek gerekirse. | 150–300 |
-| 🟡 C | İşkence ×6 + 2 düz kalın tahta | Annende yoksa. F tipi, 200 mm. Tahtalar (18 mm MDF/kontrplak artığı) baskıyı gövdeye yayar. 🆕 Ayrıca bir **sap tahtası**: 45–50 cm uzun, düz, ~18 mm kalın ve **en fazla 4 cm geniş** (topukta boynuzların arasına girmeli). Sap onun üstünde yapıştırılıyor, klavye yapıştırma ve perde düzlemede de kullanılıyor. | 750–1.100 |
-| 🟡 C | Ahşap raspası + eğe seti | Annende yoksa | 270–950 |
-| 🟡 C | Tepe keski 140–160 mm | Annende yoksa. Elektronikçi tipi değil, perde teline yetmez. | 400 |
-| 🟡 C | Demir testeresi | Annende yoksa. Çubuğu kesmek için. | 150–300 |
-| 🟡 C | Plastik tokmak | Annende yoksa. Perdeleri yuvaya oturtmak için. | 150 |
+| 🟡 C | İşkence ×6 + 2 düz kalın tahta | Atölyede yoksa. F tipi, 200 mm. Tahtalar (18 mm MDF/kontrplak artığı) baskıyı gövdeye yayar. 🆕 Ayrıca bir **sap tahtası**: 45–50 cm uzun, düz, ~18 mm kalın ve **en fazla 4 cm geniş** (topukta boynuzların arasına girmeli). Sap onun üstünde yapıştırılıyor, klavye yapıştırma ve perde düzlemede de kullanılıyor. | 750–1.100 |
+| 🟡 C | Ahşap raspası + eğe seti | Atölyede yoksa | 270–950 |
+| 🟡 C | Tepe keski 140–160 mm | Atölyede yoksa. Elektronikçi tipi değil, perde teline yetmez. | 400 |
+| 🟡 C | Demir testeresi | Atölyede yoksa. Çubuğu kesmek için. | 150–300 |
+| 🟡 C | Plastik tokmak | Atölyede yoksa. Perdeleri yuvaya oturtmak için. | 150 |
 | 🟡 C | 9V alkalin pil, 10 × 3 mm mıknatıs ×4 | Elektronikle birlikte, 1 Kasım'dan sonra. | 130 + 150 |
 | ⚪ D | Ahşap yağı | Sap için, gıdaya uygun. Koçtaş'ta yoksa hobi dükkânından. | 150–550 |
 
@@ -111,7 +111,7 @@ Dört kutunun **hepsi aynı marka ve aynı seri** olsun (Motip, Bosny ya da Dupl
 | 🟡 C | 🆕 **Şeffaf kırmızı su bazlı renkli vernik / ahşap boyası**, küçük kutu | **Yedek boya planı** için (Çarşamba akşamı şekillendirme bitmezse). Kullanılmazsa dursun. | ~150 |
 | 🟠 B | Küçük boy su bazlı mat vernik | Resim alanlarını kirlenmeden korumak için. 🆕 Boya bandından **önce** sürülüyor, bant kenarından boya sızmasın diye. | 100–200 |
 
-## 6. Pleksi (🆕 annende yok, satın alınacak)
+## 6. Pleksi (🆕 atölyede yok, satın alınacak)
 | Önem | Ürün | Özellik / dikkat | ~TL |
 |---|---|---|---|
 | 🟠 B | **Siyah pleksi, 2,8 ya da 3 mm, en az 50 × 35 cm** | 🆕 **Pleksi Online, Kağıthane** (Yeşilce Mah. Emektar Çıkmazı Sk. No:1/1a), 0212 296 81 46, WhatsApp 0532 219 48 82. [2,8 mm siyah](https://www.pleksionline.com/urun/2-8mm-siyah-renkli-pleksi) m² üzerinden satılıyor, ~2.335 TL/m²: 50 × 35 ≈ 410 TL. Sitede "İstanbul aynı gün kargo" yazıyor; gidip almayı da sor, çalışma saati sitede yok. Yedek: Hepsiburada, Mazeron Reklam, 50 × 70 3 mm siyah, 759 TL. Döküm olursa daha iyi (lazerde temiz kenar, sert eşik), yoksa ekstrüzyon da olur. 2,8 mm sorun değil: gerçek kalınlık `olcumler.toml`'a yazılır, eşikler ona göre çizilir. Köprü katları, eşikler, tarak, manyetik kapakları ve arka kapak bundan çıkıyor; **mastarlar artık kontrplakta.** Cumartesi 31'deki montaja kadar lazım. | ~600 |

@@ -311,10 +311,10 @@ for k in range(4):
     t.data.materials.append(M["rubber"])
     keep(t)
 
-# Her name, bare wood through the painted headstock face (SR logo position).
+# Optional bare-wood stencil text through the painted headstock face (SR logo position).
 bpy.ops.object.text_add(location=V(NUT + 143, 0, 30.02), rotation=(0, 0, math.pi / 2))
 name = bpy.context.object
-name.data.body = "HER NAME"
+name.data.body = "MINI SR"
 name.data.size = 7 * MM
 name.data.extrude = 0.02 * MM
 name.data.align_x = "CENTER"

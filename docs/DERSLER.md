@@ -45,7 +45,7 @@ Her madde: **ne oldu** → neden → şimdi ne yapıyoruz. Tarihler 2026. Bitmem
 - **Burgu stoğu güvenilmez.** 2+2 setler tükenmiş, sitedeki stok bilgisi çelişkili. Bir ilan "bas burgusu" diye mandolin burgusuydu. → Dükkânı ara, tek tek sol ve sağ al, tartmalarını iste.
 - **Burgu paketlerinde sol/sağ yazmıyor.** → Arkadan bakınca kulak yönüne göre ayrıldı, bantla işaretlendi.
 - **Dolu alüminyum çubuk yoktu**, sadece boru. → M5 gijon.
-- **Pleksi ne Bauhaus'ta ne annemde vardı.** Alımı 23 Ekim'den 16 Kasım'a kaydı; köprü ve tarak bekledi. → Kritik malzeme ilk gün alınır.
+- **Pleksi ne Bauhaus'ta ne atölyede vardı.** Alımı 23 Ekim'den 16 Kasım'a kaydı; köprü ve tarak bekledi. → Kritik malzeme ilk gün alınır.
 - **Evde işkence yoktu (25 Ekim gecesi).** Bilgisayar kasasının ağırlığı tutkal için çok az. → 26 Ekim'de 6 F-işkence.
 - **MDF tahta yoktu.** Kitaplık rafları kullanıldı; iki rafın kalınlığı farklı (18,42 / 18,15). → Fark kâğıtla dolduruldu.
 - **Vidalar bulunamadı.** 2,5 × 8 Bauhaus'ta yok, önerilen kutu havşa başlıydı, SPAX 3 × 10 yoktu. → DIN 7981 yuvarlak başlı sac vidası. Havşa ve "M" ile başlayan makine vidası alınmaz.
@@ -77,8 +77,6 @@ Her madde: **ne oldu** → neden → şimdi ne yapıyoruz. Tarihler 2026. Bitmem
 
 | Tarih | Asistan ne dedi | Doğrusu |
 |---|---|---|
-| 15 Eki | Proje sayfasını internette yayınladı | Kaldırılması istendi. Kural: hiçbir şey yayınlanmaz, her şey yerelde |
-| 15 Eki | Araştırmada oturum açık tarayıcıyı kullandı | Sürprizi bozacak iz kalıyor. Sonra hep izole, gizli pencere |
 | 15 Eki | Uzun açıklamanın ardından soru penceresi açtı, açıklama kayboldu | Düz metinle sor |
 | 22 Eki | "Burgu mili enine delikli olmalı" | Tepeden yarıklı da olur (`1e21cee`) |
 | 22 Eki | Marin kontrplak "kömürleşir" | Abartılıydı. Asıl sorun 9 mm olmasıydı |
@@ -107,10 +105,9 @@ Her madde: **ne oldu** → neden → şimdi ne yapıyoruz. Tarihler 2026. Bitmem
 - **10 günlük takvim çok sıkıydı.** 1 Kasım tutmadı. → 24 Ekim'de esnek hedefe geçildi; kesin şart "çalınabilir". Kılavuzdaki gün başlıkları hâlâ eski takvime göre; kartlar sırayla izleniyor.
 - **Kesim günü 24'ten 25'e kaydı.** Levha 1 burguların ölçülmesini bekledi. Doğru karar: kafa sorunu kesimden önce çıktı.
 - **Aynı klasörde birden çok asistan oturumu çalıştı.** 25 Ekim'de biri, öteki dosyayı düzenlerken düzenlemeye başladı. → Biri çalışırken öteki yalnız okur. Commit kullanıcı isteyince, main'de.
-- **25 Ekim'den sonra commit atılmadı.** Köprü, teller, pleksi, tarak ve kılavuz değişiklikleri üç hafta commit dışında kaldı. → 18 Kasım'da konu konu commit edildi, depo GitHub'a özel olarak gönderildi. Bundan sonra her iş günü sonunda commit.
+- **25 Ekim'den sonra commit atılmadı.** Köprü, teller, pleksi, tarak ve kılavuz değişiklikleri üç hafta commit dışında kaldı. → 18 Kasım'da konu konu commit edildi, depo GitHub'a gönderildi. Bundan sonra her iş günü sonunda commit.
 - **Kılavuz geride kaldı.** 18 Kasım'da pim 28 mm, vida satırları, perde ucu eğeleme ve japon yöntemi (kart 26-U, 25-4) yazıldı. LaserWork dersleri, renkli vernik, 27-K hizalaması ve pleksi ayarları hâlâ yazılmadı (**açık**).
 - **DXF'lerde sadece tarih değişiyordu.** Dosyalar yeniden üretilince değişmeyen levhalar da "değişti" görünüyordu. → 18 Kasım'dan beri DXF'ler sabit tarihle yazılıyor; bir dosya ancak çizimi değişince değişir.
 - **4–15 Kasım iş durdu.** Pleksi alınamadı, perdeler japonsuz bekledi.
 - **İnce düzeltmeler yordu.** → En az iş planı: önce perde oturuyor mu, görünüş sonra. 0,3–0,5 mm fark tel takılınca fark edilmez.
-- **Sürpriz korunuyor.** Evde ekranda resim açılmıyor, bildirimler nötr, alışveriş bağlantıları gizli pencerede.
 - **Lazeri yalnız makinenin başındaki kişi panelden başlatır** (Origin → Frame → Start).

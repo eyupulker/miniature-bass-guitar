@@ -1,6 +1,6 @@
 # Gece notu · 22 Ekim, 04:20 → sabah
 
-Günaydın. Gece boyunca incelemedeki maddeler üzerinde çalıştım. Hiçbir şey yayınlanmadı, her şey bu klasörde. Değişiklikleri adım adım görmek istersen klasörde yerel bir git deposu açtım (`git log`), hiçbir yere gönderilmiyor.
+Gece boyunca incelemedeki maddeler üzerinde çalışıldı ve değişikliklerin adım adım takip edilmesi için yerel bir git deposu açıldı (`git log`).
 
 ## Ne hazır
 
